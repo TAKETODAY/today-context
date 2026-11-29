@@ -48,7 +48,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * @author Sam Brannen
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
- * @since 27.05.2003
+ * @since 1.0
  */
 public class RedirectViewTests {
 

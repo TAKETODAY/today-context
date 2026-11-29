@@ -40,7 +40,7 @@ import static org.mockito.Mockito.mock;
  * Tests for chunked response framing.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class ServerHttpExchangeSseTests {
 

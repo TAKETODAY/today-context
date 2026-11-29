@@ -20,7 +20,7 @@ package infra.test.context.aot.samples.common;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class SpanishMessageService implements MessageService {
 

@@ -48,7 +48,7 @@ import javax.lang.model.util.Types;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class TypeUtils {
 

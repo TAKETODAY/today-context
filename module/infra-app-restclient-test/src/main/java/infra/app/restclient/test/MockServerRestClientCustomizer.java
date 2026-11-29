@@ -61,7 +61,7 @@ import infra.restclient.RestClientCustomizer;
  * @author Scott Frederick
  * @see #getServer()
  * @see #getServer(RestClient.Builder)
- * @since 5.0
+ * @since 1.0
  */
 public class MockServerRestClientCustomizer implements RestClientCustomizer {
 

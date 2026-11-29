@@ -36,7 +36,7 @@ import infra.format.annotation.DurationUnit;
  * @author Stephane Nicoll
  * @author Kedar Joshi
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "messages")
 public class MessageSourceProperties {

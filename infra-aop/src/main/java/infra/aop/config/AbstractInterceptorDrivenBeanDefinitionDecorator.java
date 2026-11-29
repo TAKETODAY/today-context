@@ -58,7 +58,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see org.aopalliance.intercept.MethodInterceptor
- * @since 4.0 2022/3/7 19:29
+ * @since 1.0
  */
 public abstract class AbstractInterceptorDrivenBeanDefinitionDecorator implements BeanDefinitionDecorator {
 

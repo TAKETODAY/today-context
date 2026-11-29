@@ -33,7 +33,7 @@ import infra.restclient.RestTemplate;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setRestTemplate
  * @see RestTemplate
- * @since 4.0
+ * @since 1.0
  */
 public class RestGatewaySupport {
 

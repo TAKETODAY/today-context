@@ -43,7 +43,7 @@ import reactor.core.publisher.Flux;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DataBufferDecoder extends AbstractDataBufferDecoder<DataBuffer> {
 

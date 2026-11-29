@@ -60,7 +60,7 @@ import infra.beans.factory.BeanFactory;
  * @author Rob Harrop
  * @see BeanFactory#getBean
  * @see #postProcessTargetObject
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class LazyInitTargetSource extends AbstractBeanFactoryTargetSource {

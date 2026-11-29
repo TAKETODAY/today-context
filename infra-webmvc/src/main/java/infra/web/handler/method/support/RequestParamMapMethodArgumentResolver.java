@@ -50,7 +50,7 @@ import infra.web.multipart.Part;
  * @see RequestParamMethodArgumentResolver
  * @see ServerHttpExchange#getParameters()
  * @see MultipartRequest#getParts()
- * @since 4.0 2022/4/28 15:26
+ * @since 1.0
  */
 public class RequestParamMapMethodArgumentResolver implements ParameterResolvingStrategy {
 

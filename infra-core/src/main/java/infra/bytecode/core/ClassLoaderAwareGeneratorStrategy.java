@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0 2021/10/30 17:59
+ * @since 1.0
  */
 public class ClassLoaderAwareGeneratorStrategy extends DefaultGeneratorStrategy {
 
@@ -51,7 +51,6 @@ public class ClassLoaderAwareGeneratorStrategy extends DefaultGeneratorStrategy 
    * Create a decorator for the given GeneratorStrategy delegate, exposing the given ClassLoader.
    *
    * @param classLoader the ClassLoader to expose as current thread context ClassLoader
-   * @since 5.0
    */
   public ClassLoaderAwareGeneratorStrategy(@Nullable ClassLoader classLoader, @Nullable GeneratorStrategy delegate) {
     this.classLoader = classLoader;

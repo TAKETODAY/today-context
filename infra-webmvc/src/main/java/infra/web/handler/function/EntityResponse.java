@@ -43,7 +43,7 @@ import infra.util.MultiValueMap;
  * @param <T> the entity type
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface EntityResponse<T> extends ServerResponse {
 
@@ -112,7 +112,6 @@ public interface EntityResponse<T> extends ServerResponse {
      * @param headers the headers
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     Builder<T> headers(@Nullable HttpHeaders headers);
 
@@ -146,7 +145,6 @@ public interface EntityResponse<T> extends ServerResponse {
      * @param name the cookie name
      * @param values the cookie value(s)
      * @return this builder
-     * @since 5.0
      */
     Builder<T> cookie(String name, String... values);
 
@@ -168,7 +166,6 @@ public interface EntityResponse<T> extends ServerResponse {
      * @param cookies the cookies
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     Builder<T> cookies(@Nullable Collection<ResponseCookie> cookies);
 
@@ -178,7 +175,6 @@ public interface EntityResponse<T> extends ServerResponse {
      * @param cookies the cookies
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     Builder<T> cookies(@Nullable MultiValueMap<String, ResponseCookie> cookies);
 

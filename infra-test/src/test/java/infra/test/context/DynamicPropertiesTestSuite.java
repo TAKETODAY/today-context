@@ -36,7 +36,7 @@ import org.junit.platform.suite.api.Suite;
  * </pre>
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @Suite
 @SelectClasses(

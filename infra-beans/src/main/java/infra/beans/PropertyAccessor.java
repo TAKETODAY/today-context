@@ -35,7 +35,7 @@ import infra.core.TypeDescriptor;
  * @see BeanWrapper
  * @see BeanWrapper#forBeanPropertyAccess
  * @see BeanWrapper#forDirectFieldAccess
- * @since 4.0 2022/2/17 17:37
+ * @since 1.0
  */
 public interface PropertyAccessor {
 

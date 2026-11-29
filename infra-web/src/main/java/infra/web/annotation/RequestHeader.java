@@ -44,7 +44,7 @@ import infra.util.MultiValueMap;
  * @see RequestMapping
  * @see RequestParam
  * @see CookieValue
- * @since 2018-08-21 19:19
+ * @since 1.0
  */
 @Documented
 @RequestParam
@@ -61,7 +61,6 @@ public @interface RequestHeader {
   /**
    * The name of the request header to bind to.
    *
-   * @since 4.0
    */
   @AliasFor(annotation = RequestParam.class, attribute = "name")
   String name() default "";

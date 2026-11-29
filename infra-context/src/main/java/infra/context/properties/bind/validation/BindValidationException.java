@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ValidationErrors
  * @see ValidationBindHandler
- * @since 4.0
+ * @since 1.0
  */
 public class BindValidationException extends RuntimeException {
 

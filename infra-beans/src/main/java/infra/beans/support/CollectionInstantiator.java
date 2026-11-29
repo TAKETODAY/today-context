@@ -24,7 +24,7 @@ import infra.util.CollectionUtils;
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CollectionUtils#createCollection(Class, Class, int)
- * @since 3.0 2021/1/29 15:56
+ * @since 1.0
  */
 public class CollectionInstantiator extends BeanInstantiator {
 

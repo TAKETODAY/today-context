@@ -41,7 +41,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @see AopUtils
  * @see AopProxyUtils
  * @see ReflectionTestUtils
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AopTestUtils {
 

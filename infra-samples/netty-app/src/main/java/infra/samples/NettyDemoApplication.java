@@ -21,7 +21,7 @@ import infra.app.builder.ApplicationBuilder;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/20 13:10
+ * @since 1.0
  */
 @InfraApplication
 public class NettyDemoApplication {

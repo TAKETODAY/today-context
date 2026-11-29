@@ -27,7 +27,7 @@ import infra.messaging.SubscribableChannel;
  * Abstract base class for {@link SubscribableChannel} implementations.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractSubscribableChannel extends AbstractMessageChannel implements SubscribableChannel {
 

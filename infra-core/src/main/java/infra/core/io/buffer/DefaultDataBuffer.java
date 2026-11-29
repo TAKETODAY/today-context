@@ -42,7 +42,7 @@ import infra.util.ObjectUtils;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.core.io.buffer.DefaultDataBufferFactory
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultDataBuffer extends DataBuffer {
 

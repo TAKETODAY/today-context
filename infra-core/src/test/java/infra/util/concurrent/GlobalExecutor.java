@@ -31,7 +31,7 @@ import infra.logging.LoggerFactory;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/27 14:02
+ * @since 1.0
  */
 public class GlobalExecutor implements Executor {
 

@@ -28,7 +28,7 @@ import infra.context.ConfigurableApplicationContext;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BootstrapRegistry#addCloseListener(ApplicationListener)
- * @since 4.0 2022/3/29 10:54
+ * @since 1.0
  */
 public class BootstrapContextClosedEvent extends ApplicationEvent {
 

@@ -32,7 +32,7 @@ import java.util.Objects;
  *
  * @author Brian Clozel
  * @see PropertyPath#parse(String)
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class InvalidPropertyPathException extends PropertyAccessException {

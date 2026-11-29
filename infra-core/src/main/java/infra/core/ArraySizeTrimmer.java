@@ -22,7 +22,7 @@ package infra.core;
  * of this instance.
  *
  * @author TODAY 2021/9/14 11:02
- * @since 4.0
+ * @since 1.0
  */
 public interface ArraySizeTrimmer {
 

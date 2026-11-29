@@ -36,7 +36,7 @@ import static org.mockito.BDDMockito.given;
  * @author Phillip Webb
  * @author Sam Brannen
  * @see MockitoSpyBeanWithGenericsOnTestFieldForExistingGenericBeanIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoBeanWithGenericsOnTestFieldForNewBeanIntegrationTests {

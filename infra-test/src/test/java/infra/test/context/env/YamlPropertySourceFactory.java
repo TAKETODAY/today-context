@@ -32,7 +32,7 @@ import infra.util.StringUtils;
  * Demo {@link PropertySourceFactory} that provides YAML support.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class YamlPropertySourceFactory implements PropertySourceFactory {
 

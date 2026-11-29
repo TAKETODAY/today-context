@@ -36,7 +36,7 @@ import java.util.Properties;
  * @author Juergen Hoeller
  * @author Martin Kersten
  * @author Craig Andrews
- * @since 4.0
+ * @since 1.0
  */
 class HtmlCharacterEntityReferences {
 

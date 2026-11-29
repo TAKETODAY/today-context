@@ -50,7 +50,7 @@ import infra.util.StringUtils;
  * {@link MariaDB} bean is present.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @EnableRequiredBy
 @DisableDIAutoConfiguration(before = DataSourceAutoConfiguration.class)

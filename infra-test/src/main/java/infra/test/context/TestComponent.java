@@ -40,7 +40,7 @@ import infra.stereotype.Component;
  * @author Phillip Webb
  * @see TypeExcludeFilter
  * @see TestConfiguration
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

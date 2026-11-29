@@ -52,7 +52,7 @@ import static infra.context.condition.ConditionalOnWebApplication.Type;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Brian Clozel
- * @since 4.0 2022/10/21 12:12
+ * @since 1.0
  */
 @Lazy
 @DisableDIAutoConfiguration

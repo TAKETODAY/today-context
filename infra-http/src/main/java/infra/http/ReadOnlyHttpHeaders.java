@@ -33,7 +33,7 @@ import java.util.Set;
  * @author Brian Clozel
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/5 16:46
+ * @since 1.0
  */
 final class ReadOnlyHttpHeaders extends HttpHeaders {
 

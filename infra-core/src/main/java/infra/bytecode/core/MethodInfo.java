@@ -36,7 +36,7 @@ import static java.lang.reflect.Modifier.STATIC;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2019-09-03 19:01
+ * @since 1.0
  */
 public abstract class MethodInfo {
 
@@ -51,7 +51,6 @@ public abstract class MethodInfo {
       }
       objectMethods.add(method);
     }
-    // @since 4.0
     OBJECT_METHODS = ReflectionUtils.toMethodArray(objectMethods);
   }
 
@@ -83,9 +82,6 @@ public abstract class MethodInfo {
     return getSignature().toString();
   }
 
-  /**
-   * @since 4.0
-   */
   public boolean isConstructor() {
     return MethodSignature.CONSTRUCTOR_NAME.equals(getSignature().getName());
   }

@@ -49,7 +49,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Sam Brannen
  * @see MockitoBean @MockitoBean
  * @see MockitoSpyBean @MockitoSpyBean
- * @since 5.0
+ * @since 1.0
  */
 public class MockitoResetTestExecutionListener extends AbstractTestExecutionListener {
 

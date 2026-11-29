@@ -30,7 +30,7 @@ import infra.app.env.ConfigTreePropertySource.Option;
  *
  * @author Madhura Bhave
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class ConfigTreeConfigDataLoader implements ConfigDataLoader<ConfigTreeConfigDataResource> {
 

@@ -26,7 +26,7 @@ import infra.messaging.Message;
  * method handling a {@link Message}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface HandlerMethodReturnValueHandler {
 

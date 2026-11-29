@@ -44,7 +44,7 @@ import infra.util.InfraStrategies;
  * @see Future#timeout
  * @see java.util.concurrent.Executor
  * @see java.util.concurrent.ScheduledExecutorService
- * @since 5.0 2024/8/5 15:25
+ * @since 1.0
  */
 public interface Scheduler extends Executor {
 

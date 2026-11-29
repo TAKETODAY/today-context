@@ -46,7 +46,7 @@ import infra.origin.OriginLookup;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class MutuallyExclusiveConfigurationPropertiesFailureAnalyzer
         extends AbstractFailureAnalyzer<MutuallyExclusiveConfigurationPropertiesException> {

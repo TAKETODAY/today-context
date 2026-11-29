@@ -99,7 +99,7 @@ import infra.util.StringUtils;
  * @see DefaultResourceLoader
  * @see ResourceBundleMessageSource
  * @see java.util.ResourceBundle
- * @since 4.0
+ * @since 1.0
  */
 public class ReloadableResourceBundleMessageSource extends AbstractResourceBasedMessageSource implements ResourceLoaderAware {
 

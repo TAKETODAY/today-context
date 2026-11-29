@@ -27,7 +27,7 @@ import infra.util.Assert;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public enum ConfigurationPropertyState {
 
@@ -81,7 +81,6 @@ public enum ConfigurationPropertyState {
    * @param predicate the predicate used to test for presence
    * @return {@link #PRESENT} if the iterable contains a matching item, otherwise
    * {@link #ABSENT}.
-   * @since 5.0
    */
   static <T> ConfigurationPropertyState search(T[] source, int startInclusive, int endExclusive, Predicate<T> predicate) {
     Assert.notNull(source, "Source is required");

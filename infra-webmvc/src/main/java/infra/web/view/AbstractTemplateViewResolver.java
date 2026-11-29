@@ -28,7 +28,7 @@ package infra.web.view;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractTemplateView
  * @see infra.web.view.freemarker.FreeMarkerViewResolver
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTemplateViewResolver extends UrlBasedViewResolver {
 

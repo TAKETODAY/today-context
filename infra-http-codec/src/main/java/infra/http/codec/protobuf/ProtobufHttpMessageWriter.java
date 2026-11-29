@@ -51,7 +51,7 @@ import reactor.core.publisher.Mono;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ProtobufEncoder
- * @since 4.0
+ * @since 1.0
  */
 public class ProtobufHttpMessageWriter extends EncoderHttpMessageWriter<Message> {
 

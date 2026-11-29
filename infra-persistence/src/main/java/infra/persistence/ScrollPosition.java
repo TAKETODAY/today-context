@@ -46,7 +46,7 @@ import infra.util.Assert;
  * @param cursor the non-empty ordered keyset entries
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ScrollPositionSource
- * @since 5.0
+ * @since 1.0
  */
 public record ScrollPosition(List<Entry> cursor) {
 

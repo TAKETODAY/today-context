@@ -71,7 +71,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Stephane Nicoll
  * @author Olga Maciaszek-Sharma
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class BeanDefinitionPropertiesCodeGeneratorTests {
 

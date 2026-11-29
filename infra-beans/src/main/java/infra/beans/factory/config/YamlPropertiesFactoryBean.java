@@ -83,7 +83,7 @@ import infra.util.CollectionUtils;
  * @author Stephane Nicoll
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/30 14:11
+ * @since 1.0
  */
 public class YamlPropertiesFactoryBean extends YamlProcessor implements FactoryBean<Properties>, InitializingBean {
 

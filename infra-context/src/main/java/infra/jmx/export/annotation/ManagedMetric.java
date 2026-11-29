@@ -33,7 +33,7 @@ import infra.jmx.support.MetricType;
  *
  * @author Jennifer Hickey
  * @see infra.jmx.export.metadata.ManagedMetric
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

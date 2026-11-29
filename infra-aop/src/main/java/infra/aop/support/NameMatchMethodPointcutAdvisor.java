@@ -31,7 +31,7 @@ import infra.aop.Pointcut;
  * @author Rob Harrop
  * @author TODAY 2021/2/4 12:09
  * @see NameMatchMethodPointcut
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class NameMatchMethodPointcutAdvisor extends AbstractGenericPointcutAdvisor {

@@ -52,7 +52,7 @@ import reactor.core.publisher.Flux;
  * an actual server. Use the static methods to obtain a builder.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public final class MockServerHttpRequest extends AbstractServerHttpRequest {
 
@@ -285,7 +285,6 @@ public final class MockServerHttpRequest extends AbstractServerHttpRequest {
     /**
      * Set the local address to return.
      *
-     * @since 4.0
      */
     B localAddress(InetSocketAddress localAddress);
 

@@ -16,7 +16,7 @@ import java.util.StringTokenizer;
  *
  * @author Gavin King
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/12 19:20
+ * @since 1.0
  */
 public final class HighlightingSQLFormatter implements SQLFormatter {
 

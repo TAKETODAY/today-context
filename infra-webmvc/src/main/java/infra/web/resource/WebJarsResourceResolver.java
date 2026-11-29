@@ -42,7 +42,7 @@ import infra.web.ServerHttpExchange;
  *
  * @author Brian Clozel
  * @see <a href="https://www.webjars.org">webjars.org</a>
- * @since 4.0
+ * @since 1.0
  */
 public class WebJarsResourceResolver extends AbstractResourceResolver {
 

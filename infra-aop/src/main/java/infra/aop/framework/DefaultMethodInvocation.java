@@ -36,7 +36,7 @@ import infra.util.ObjectUtils;
  * Default ProxyMethodInvocation
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-11-10 13:14
+ * @since 1.0
  */
 public class DefaultMethodInvocation extends DefaultAttributeAccessor implements ProxyMethodInvocation, Cloneable {
 

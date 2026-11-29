@@ -28,7 +28,7 @@ import infra.beans.factory.support.FactoryMethodBeanException;
  * by a {@link FactoryMethodBeanException}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/5/31 22:54
+ * @since 1.0
  */
 class FactoryMethodBeanFailureAnalyzer extends AbstractInjectionFailureAnalyzer<FactoryMethodBeanException> {
 

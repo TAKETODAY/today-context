@@ -55,7 +55,7 @@ import infra.web.mock.MockUtils;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 public class MockServerHttpRequest extends AbstractHttpRequest implements ServerHttpRequest {
 

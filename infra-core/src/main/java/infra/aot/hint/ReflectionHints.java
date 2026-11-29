@@ -44,7 +44,7 @@ import infra.util.ClassUtils;
  * @author Andy Wilkinson
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReflectionHints {
 
@@ -65,7 +65,6 @@ public class ReflectionHints {
    * Return the lambda hints.
    *
    * @return a stream of {@link LambdaHint}
-   * @since 5.0
    */
   public Stream<LambdaHint> lambdaHints() {
     return this.lambdaHints.stream();
@@ -265,7 +264,6 @@ public class ReflectionHints {
    *
    * @param type the type that should be serializable
    * @return {@code this}, to facilitate method chaining
-   * @since 5.0
    */
   public ReflectionHints registerJavaSerialization(Class<?> type) {
     return registerJavaSerialization(type, null);
@@ -277,7 +275,6 @@ public class ReflectionHints {
    * @param type the type that should be serializable
    * @param serializationHint a builder to further customize the serialization hint, or {@code null}
    * @return {@code this}, to facilitate method chaining
-   * @since 5.0
    */
   public ReflectionHints registerJavaSerialization(Class<?> type, @Nullable Consumer<TypeHint.Builder> serializationHint) {
     return registerType(TypeReference.of(type), typeHint -> {
@@ -294,7 +291,6 @@ public class ReflectionHints {
    * @param declaringClass the type declaring the lambda
    * @param lambdaHint the consumer of the hint builder
    * @return {@code this}, to facilitate method chaining
-   * @since 5.0
    */
   public ReflectionHints registerLambda(TypeReference declaringClass, Consumer<LambdaHint.Builder> lambdaHint) {
     LambdaHint.Builder builder = LambdaHint.of(declaringClass);
@@ -309,7 +305,6 @@ public class ReflectionHints {
    * @param declaringClass the type declaring the lambda
    * @param lambdaHint the consumer of the hint builder
    * @return {@code this}, to facilitate method chaining
-   * @since 5.0
    */
   public ReflectionHints registerLambda(Class<?> declaringClass, Consumer<LambdaHint.Builder> lambdaHint) {
     return registerLambda(TypeReference.of(declaringClass), lambdaHint);

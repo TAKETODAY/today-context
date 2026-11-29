@@ -68,7 +68,7 @@ import infra.scheduling.concurrent.ExecutorConfigurationSupport;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see LifecycleProcessor
  * @see ConfigurableApplicationContext
- * @since 4.0 2021/11/12 16:28
+ * @since 1.0
  */
 public interface SmartLifecycle extends Lifecycle, Phased {
 
@@ -139,7 +139,6 @@ public interface SmartLifecycle extends Lifecycle, Phased {
    * @see LifecycleProcessor#onClose()
    * @see ConfigurableApplicationContext#pause()
    * @see ConfigurableApplicationContext#close()
-   * @since 5.0
    */
   default boolean isPausable() {
     return true;
@@ -177,7 +176,6 @@ public interface SmartLifecycle extends Lifecycle, Phased {
    * @see #stop(Runnable)
    * @see #isPausable()
    * @see ConfigurableApplicationContext#pause()
-   * @since 5.0
    */
   default void pause(Runnable callback) {
     stop(callback);
@@ -192,7 +190,6 @@ public interface SmartLifecycle extends Lifecycle, Phased {
    * @see #start()
    * @see #isPausable()
    * @see ConfigurableApplicationContext#restart()
-   * @since 5.0
    */
   default void restart() {
     start();

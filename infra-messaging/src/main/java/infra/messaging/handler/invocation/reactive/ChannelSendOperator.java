@@ -51,7 +51,7 @@ import reactor.util.context.Context;
  * @param <T> the type of element signaled
  * @author Rossen Stoyanchev
  * @author Stephane Maldini
- * @since 5.0
+ * @since 1.0
  */
 class ChannelSendOperator<T> extends Mono<Void> implements Scannable {
 

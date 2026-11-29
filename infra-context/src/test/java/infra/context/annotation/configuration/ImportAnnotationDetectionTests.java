@@ -39,7 +39,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
  * is processed last.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("resource")
 public class ImportAnnotationDetectionTests {

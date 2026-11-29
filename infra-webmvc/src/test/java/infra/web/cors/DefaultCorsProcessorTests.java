@@ -39,7 +39,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/10/24 16:42
+ * @since 1.0
  */
 class DefaultCorsProcessorTests {
 

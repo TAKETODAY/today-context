@@ -39,7 +39,7 @@ import infra.http.client.ClientHttpRequest;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RestTemplate#execute
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RequestCallback {

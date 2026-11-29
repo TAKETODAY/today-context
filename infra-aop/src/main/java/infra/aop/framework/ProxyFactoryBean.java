@@ -91,7 +91,7 @@ import infra.util.ObjectUtils;
  * @see org.aopalliance.intercept.MethodInterceptor
  * @see Advisor
  * @see Advised
- * @since 4.0
+ * @since 1.0
  */
 public class ProxyFactoryBean extends ProxyCreatorSupport implements FactoryBean<Object>, BeanClassLoaderAware, BeanFactoryAware {
 

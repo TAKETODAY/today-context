@@ -57,7 +57,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #register(Class...)
  * @see #scan(String...)
- * @since 4.0 2023/2/3 16:46
+ * @since 1.0
  */
 public class AnnotationConfigWebServerApplicationContext extends GenericWebServerApplicationContext implements AnnotationConfigRegistry {
 

@@ -71,7 +71,7 @@ import org.jspecify.annotations.Nullable;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.core.annotation.Order
  * @see infra.core.Ordered
- * @since 4.0 2022/9/20 12:47
+ * @since 1.0
  */
 public interface BatchExecutionListener extends Listener {
 

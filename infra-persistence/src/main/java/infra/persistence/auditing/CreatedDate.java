@@ -31,7 +31,7 @@ import infra.aot.hint.annotation.Reflective;
  *
  * @see AuditingEntityListener
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @Documented
 @Reflective

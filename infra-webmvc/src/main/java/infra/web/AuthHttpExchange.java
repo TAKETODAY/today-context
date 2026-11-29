@@ -39,7 +39,7 @@ import java.security.Principal;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public interface AuthHttpExchange {
 
@@ -48,7 +48,6 @@ public interface AuthHttpExchange {
    * if the user has not been authenticated.
    *
    * @return the authenticated user's {@link Principal}, or {@code null}
-   * @since 5.0
    */
   @Nullable
   Principal getPrincipal();
@@ -60,7 +59,6 @@ public interface AuthHttpExchange {
    * <p>This is a convenience derived from {@link #getPrincipal()}.
    *
    * @return the username of the authenticated user, or {@code null}
-   * @since 5.0
    */
   default @Nullable String getUsername() {
     Principal principal = getPrincipal();
@@ -72,7 +70,6 @@ public interface AuthHttpExchange {
    *
    * @param role the role to check; must not be {@code null}
    * @return {@code true} if the user is in the specified role, {@code false} otherwise
-   * @since 5.0
    */
   boolean isUserInRole(String role);
 

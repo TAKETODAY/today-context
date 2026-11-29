@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @param <V> the return value type
  * @param <P> the parameter type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ResultStatementRunnable<V extends @Nullable Object, P extends @Nullable Object> {
 

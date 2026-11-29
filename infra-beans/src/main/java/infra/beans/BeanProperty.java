@@ -95,7 +95,7 @@ import infra.util.ReflectionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #isWriteable()
  * @see #isReadable()
- * @since 3.0 2021/1/27 22:28
+ * @since 1.0
  */
 public class BeanProperty extends Property {
 
@@ -292,7 +292,6 @@ public class BeanProperty extends Property {
    * @see #setDirectly(Object, Object)
    * @see #handleOptional(Object, Class)
    * @see SetterMethod#set(Object, Object)
-   * @since 4.0
    */
   public final void setValue(Object obj, @Nullable Object value, TypeConverter converter) {
     Class<?> propertyType;
@@ -340,7 +339,6 @@ public class BeanProperty extends Property {
    * @param conversionService the service used to perform type conversion if necessary
    * @throws NotWritablePropertyException If this property is read only
    * @see SetterMethod#set(Object, Object)
-   * @since 5.0
    */
   public final void setValue(Object obj, @Nullable Object value, ConversionService conversionService) {
     Class<?> propertyType;
@@ -362,7 +360,6 @@ public class BeanProperty extends Property {
     setDirectly(obj, value);
   }
 
-  // @since 4.0
   static @Nullable Object handleOptional(@Nullable Object value, Class<?> propertyType) {
     // convertedValue == null
     if (value == null && propertyType == Optional.class) {
@@ -398,7 +395,6 @@ public class BeanProperty extends Property {
    * property allows null values.
    * @throws NotWritablePropertyException if the property is not writable.
    * @see SetterMethod#set(Object, Object)
-   * @since 3.0.2
    */
   public final void setDirectly(Object obj, @Nullable Object value) {
     var accessor = accessor();
@@ -439,9 +435,6 @@ public class BeanProperty extends Property {
     return accessor;
   }
 
-  /**
-   * @since 3.0.2
-   */
   private PropertyAccessor createAccessor() {
     Field field = getField();
     if (field == null) {
@@ -455,7 +448,6 @@ public class BeanProperty extends Property {
     return accessor().isWriteable();
   }
 
-  // @since 5.0
   void setField(@Nullable Field field) {
     this.field = field;
   }
@@ -486,7 +478,6 @@ public class BeanProperty extends Property {
    * @return a new {@code BeanProperty} instance encapsulating the provided field
    * and its associated read and write methods
    * @throws IllegalArgumentException if the provided {@code field} is {@code null}
-   * @since 4.0
    */
   public static BeanProperty valueOf(Field field) {
     Assert.notNull(field, "Field is required");

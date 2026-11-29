@@ -37,7 +37,7 @@ import infra.web.socket.server.HandshakeCapable;
  *
  * @author Rossen Stoyanchev
  * @author TODAY 2021/11/12 16:49
- * @since 4.0
+ * @since 1.0
  */
 public class LoggingWebSocketHandler extends WebSocketHandler implements HandshakeCapable {
 

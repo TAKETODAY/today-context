@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/7 14:03
+ * @since 1.0
  */
 class PathExtensionContentNegotiationStrategyTests {
 

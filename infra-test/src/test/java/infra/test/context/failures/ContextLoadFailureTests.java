@@ -38,7 +38,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  * Tests for failures that occur while loading an {@link ApplicationContext}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class ContextLoadFailureTests {
 

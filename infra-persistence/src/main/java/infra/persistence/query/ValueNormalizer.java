@@ -37,7 +37,7 @@ import infra.persistence.annotation.Trim;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PropertyConditionStrategy
  * @see Trim
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ValueNormalizer {

@@ -90,7 +90,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * @author Chris Beams
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/6 22:35
+ * @since 1.0
  */
 @Order(Integer.MAX_VALUE - 10)
 class XmlBeanFactoryTests {

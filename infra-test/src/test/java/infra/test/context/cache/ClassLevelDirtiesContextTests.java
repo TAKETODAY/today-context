@@ -49,7 +49,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  * {@link DirtiesContext @DirtiesContext} at the class level.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class ClassLevelDirtiesContextTests {
 

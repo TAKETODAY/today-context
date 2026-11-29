@@ -46,7 +46,7 @@ import infra.web.handler.method.ResponseBodyAdvice;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/22 21:44
+ * @since 1.0
  */
 public class RequestResponseBodyAdviceChain implements RequestBodyAdvice, ResponseBodyAdvice<Object> {
 

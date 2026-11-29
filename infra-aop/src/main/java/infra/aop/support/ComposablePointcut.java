@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Pointcut
- * @since 3.0 2021/2/1 18:18
+ * @since 1.0
  */
 public class ComposablePointcut implements Pointcut, Serializable {
 

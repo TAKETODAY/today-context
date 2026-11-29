@@ -52,7 +52,7 @@ import infra.util.Assert;
  * @see BeanFactory#getBean
  * @see PrototypeTargetSource
  * @see ThreadLocalTargetSource
- * @since 3.0
+ * @since 1.0
  */
 public abstract class AbstractBeanFactoryTargetSource implements TargetSource, BeanFactoryAware, Serializable {
 

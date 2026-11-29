@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class H2DatabasePopulatorTests extends AbstractDatabasePopulatorTests {
 
@@ -45,9 +45,6 @@ class H2DatabasePopulatorTests extends AbstractDatabasePopulatorTests {
     return EmbeddedDatabaseType.H2;
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void scriptWithH2Alias() throws Exception {
     databasePopulator.addScript(usersSchema());
@@ -64,7 +61,6 @@ class H2DatabasePopulatorTests extends AbstractDatabasePopulatorTests {
   /**
    * https://github.com/spring-projects/spring-framework/issues/27008
    *
-   * @since 4.0
    */
   @Test
   void automaticallyCommitsIfAutoCommitIsDisabled() throws Exception {

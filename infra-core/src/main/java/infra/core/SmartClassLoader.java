@@ -32,7 +32,7 @@ import java.security.ProtectionDomain;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/10/30 17:55
- * @since 4.0
+ * @since 1.0
  */
 public interface SmartClassLoader {
 

@@ -52,7 +52,7 @@ import infra.util.ResourceUtils;
  * @see ResourceLoader
  * @see FileEditor
  * @see URLEditor
- * @since 4.0
+ * @since 1.0
  */
 public class PathEditor extends PropertyEditorSupport {
 

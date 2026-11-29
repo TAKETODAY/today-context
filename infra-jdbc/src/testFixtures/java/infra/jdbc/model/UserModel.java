@@ -24,7 +24,7 @@ import infra.persistence.annotation.Table;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/16 22:57
+ * @since 1.0
  */
 @Table("t_user")
 public class UserModel {

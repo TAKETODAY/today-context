@@ -63,7 +63,7 @@ import infra.util.MultiValueMap;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationMetadata
  * @see MethodMetadata
- * @since 4.0
+ * @since 1.0
  */
 public interface AnnotatedTypeMetadata {
 

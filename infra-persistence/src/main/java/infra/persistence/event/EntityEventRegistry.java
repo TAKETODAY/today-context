@@ -44,7 +44,7 @@ import java.util.Collection;
  * @see BatchExecutionListener
  * @see infra.persistence.event.EventListenerGroup
  * @see infra.persistence.support.DefaultEntityManager#getEntityEventRegistry()
- * @since 5.0
+ * @since 1.0
  */
 public interface EntityEventRegistry {
 

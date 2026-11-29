@@ -61,7 +61,7 @@ import infra.app.loader.tools.RunProcess;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see StopMojo
- * @since 4.0
+ * @since 1.0
  */
 @Mojo(name = "start", requiresProject = true, defaultPhase = LifecyclePhase.PRE_INTEGRATION_TEST,
       requiresDependencyResolution = ResolutionScope.TEST)

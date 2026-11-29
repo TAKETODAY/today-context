@@ -30,7 +30,7 @@ import infra.test.context.transaction.BeforeTransaction;
  * {@link Sql @Sql} support.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(PopulatedSchemaDatabaseConfig.class)
 @DirtiesContext

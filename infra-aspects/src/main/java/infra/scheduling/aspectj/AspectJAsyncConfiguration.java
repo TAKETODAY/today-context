@@ -40,7 +40,7 @@ import infra.stereotype.Component;
  * @see EnableAsync
  * @see AsyncConfigurationSelector
  * @see ProxyAsyncConfiguration
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

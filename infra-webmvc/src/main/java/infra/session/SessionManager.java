@@ -27,7 +27,7 @@ import infra.web.ServerHttpExchange;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SessionIdResolver
  * @see SessionRepository
- * @since 2019-09-27 20:24
+ * @since 1.0
  */
 public interface SessionManager {
 

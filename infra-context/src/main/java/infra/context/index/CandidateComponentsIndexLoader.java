@@ -40,7 +40,7 @@ import infra.util.InfraStrategies;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/9 21:35
+ * @since 1.0
  */
 public final class CandidateComponentsIndexLoader {
 
@@ -126,7 +126,6 @@ public final class CandidateComponentsIndexLoader {
    *
    * @param classLoader the ClassLoader to add the index for
    * @param index the associated CandidateComponentsIndex instance
-   * @since 5.0
    */
   public static void addIndex(ClassLoader classLoader, CandidateComponentsIndex index) {
     cache.put(classLoader, index);
@@ -135,7 +134,6 @@ public final class CandidateComponentsIndexLoader {
   /**
    * Clear the runtime index cache.
    *
-   * @since 5.0
    */
   public static void clearCache() {
     cache.clear();

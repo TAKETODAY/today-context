@@ -49,7 +49,7 @@ import infra.web.view.freemarker.FreeMarkerViewResolver;
  * @author Dave Syer
  * @author Kazuki Shimizu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Lazy
 @DisableDIAutoConfiguration

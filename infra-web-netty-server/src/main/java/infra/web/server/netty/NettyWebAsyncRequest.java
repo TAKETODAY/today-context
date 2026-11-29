@@ -33,7 +33,7 @@ import io.netty.util.concurrent.ScheduledFuture;
  * results are handed back to the request context to resume processing.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/21 13:47
+ * @since 1.0
  */
 public class NettyWebAsyncRequest extends WebAsyncRequest {
 

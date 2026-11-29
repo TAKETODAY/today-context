@@ -33,7 +33,7 @@ import infra.core.type.AnnotatedTypeMetadata;
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnCloudPlatform
- * @since 4.0 2022/4/4 12:21
+ * @since 1.0
  */
 class OnCloudPlatformCondition extends InfraCondition {
 

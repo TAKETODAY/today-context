@@ -22,7 +22,7 @@ import infra.transaction.annotation.Transactional;
 
 /**
  * @author Adrian Colyer
- * @since 2.0
+ * @since 1.0
  */
 public class ClassWithProtectedAnnotatedMember {
 

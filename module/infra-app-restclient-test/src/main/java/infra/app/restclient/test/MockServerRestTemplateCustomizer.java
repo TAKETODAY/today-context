@@ -63,7 +63,7 @@ import infra.restclient.RestTemplateCustomizer;
  * @author Chinmoy Chakraborty
  * @see #getServer()
  * @see #getServer(RestTemplate)
- * @since 5.0
+ * @since 1.0
  */
 public class MockServerRestTemplateCustomizer implements RestTemplateCustomizer {
 

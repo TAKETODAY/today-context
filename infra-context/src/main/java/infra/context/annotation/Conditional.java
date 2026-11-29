@@ -57,7 +57,7 @@ import java.lang.annotation.Target;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Condition
- * @since 2018-11-14 18:50
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

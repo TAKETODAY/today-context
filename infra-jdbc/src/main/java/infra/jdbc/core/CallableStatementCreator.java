@@ -42,7 +42,7 @@ import java.sql.SQLException;
  * @see JdbcTemplate#execute(CallableStatementCreator, CallableStatementCallback)
  * @see JdbcTemplate#call
  * @see SqlProvider
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface CallableStatementCreator {

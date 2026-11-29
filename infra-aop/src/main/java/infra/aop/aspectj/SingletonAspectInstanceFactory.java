@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @see SimpleAspectInstanceFactory
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SingletonAspectInstanceFactory implements AspectInstanceFactory, Serializable {

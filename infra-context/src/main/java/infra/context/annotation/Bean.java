@@ -247,7 +247,7 @@ import infra.stereotype.Component;
  * @see Component
  * @see Autowired
  * @see Value
- * @since 4.0
+ * @since 1.0
  */
 @Component
 @Documented
@@ -325,7 +325,6 @@ public @interface Bean {
    * <p>Default is {@code true}; set this to {@code false} for internal delegates
    * that are not meant to get in the way of beans of the same type in other places.
    *
-   * @since 4.0
    */
   @AliasFor(annotation = Component.class)
   boolean autowireCandidate() default true;
@@ -340,7 +339,6 @@ public @interface Bean {
    * injection in general, just enforces an additional indication such as a qualifier.
    *
    * @see #autowireCandidate()
-   * @since 4.0
    */
   @AliasFor(annotation = Component.class)
   boolean defaultCandidate() default true;
@@ -356,7 +354,6 @@ public @interface Bean {
    * - with completion allowed at a later point, enforcing it when actually accessed.
    *
    * @see Lazy
-   * @since 4.0
    */
   @AliasFor(annotation = Component.class)
   Component.Bootstrap bootstrap() default Component.Bootstrap.DEFAULT;

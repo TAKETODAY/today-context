@@ -44,7 +44,7 @@ import static org.mockito.Mockito.mock;
  * @author Chris Beams
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 22:02
+ * @since 1.0
  */
 class BeanWrapperTests extends AbstractPropertyAccessorTests {
 

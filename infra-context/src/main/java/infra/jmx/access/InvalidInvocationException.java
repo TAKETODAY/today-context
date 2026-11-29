@@ -30,7 +30,7 @@ import javax.management.JMRuntimeException;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see MBeanClientInterceptor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class InvalidInvocationException extends JMRuntimeException {

@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * Integration tests for handling JSR-303 {@link jakarta.inject.Qualifier} annotations.
  *
  * @author Juergen Hoeller
- * @since 3.0
+ * @since 1.0
  */
 public class InjectAnnotationAutowireContextTests {
 

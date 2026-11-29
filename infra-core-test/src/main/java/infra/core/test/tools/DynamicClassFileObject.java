@@ -34,7 +34,7 @@ import javax.tools.SimpleJavaFileObject;
  * In-memory {@link JavaFileObject} used to hold class bytecode.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class DynamicClassFileObject extends SimpleJavaFileObject {
 

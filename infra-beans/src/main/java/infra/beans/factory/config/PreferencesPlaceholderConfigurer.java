@@ -45,7 +45,7 @@ import infra.beans.factory.InitializingBean;
  * @see #setSystemTreePath
  * @see #setUserTreePath
  * @see java.util.prefs.Preferences
- * @since 4.0 2022/3/9 9:13
+ * @since 1.0
  */
 public class PreferencesPlaceholderConfigurer extends PropertyPlaceholderConfigurer implements InitializingBean {
 

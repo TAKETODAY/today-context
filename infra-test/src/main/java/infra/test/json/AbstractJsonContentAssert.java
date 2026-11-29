@@ -67,7 +67,7 @@ import infra.util.Assert;
  * @author Andy Wilkinson
  * @author Diego Berrueta
  * @author Camille Vienot
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractJsonContentAssert<SELF extends AbstractJsonContentAssert<SELF>>
         extends AbstractObjectAssert<SELF, JsonContent> {

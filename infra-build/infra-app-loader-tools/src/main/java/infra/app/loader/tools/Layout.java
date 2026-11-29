@@ -30,7 +30,7 @@ import org.jspecify.annotations.Nullable;
  * @see Layouts
  * @see RepackagingLayout
  * @see CustomLoaderLayout
- * @since 4.0
+ * @since 1.0
  */
 public interface Layout {
 

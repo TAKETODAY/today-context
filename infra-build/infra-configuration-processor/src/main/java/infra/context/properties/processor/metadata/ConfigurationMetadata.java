@@ -34,7 +34,7 @@ import infra.context.properties.processor.support.ConventionUtils;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ItemMetadata
- * @since 4.0
+ * @since 1.0
  */
 public class ConfigurationMetadata {
 

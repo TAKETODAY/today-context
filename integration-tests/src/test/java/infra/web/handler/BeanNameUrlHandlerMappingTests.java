@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/31 16:21
+ * @since 1.0
  */
 class BeanNameUrlHandlerMappingTests {
 

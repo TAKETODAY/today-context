@@ -39,7 +39,7 @@ import infra.beans.factory.support.AbstractBeanDefinition;
  * {@link BeanPostProcessor} interface as far as possible.
  *
  * @author TODAY 2021/2/1 14:42
- * @since 3.0
+ * @since 1.0
  */
 public interface InstantiationAwareBeanPostProcessor extends BeanPostProcessor {
 
@@ -81,7 +81,6 @@ public interface InstantiationAwareBeanPostProcessor extends BeanPostProcessor {
    * instances being invoked on this bean instance.
    * @throws BeansException in case of errors
    * @see #postProcessBeforeInstantiation
-   * @since 4.0
    */
   default boolean postProcessAfterInstantiation(Object bean, String beanName) throws BeansException {
     return true;

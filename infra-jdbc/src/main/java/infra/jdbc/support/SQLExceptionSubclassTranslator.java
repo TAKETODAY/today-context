@@ -61,7 +61,7 @@ import infra.jdbc.BadSqlGrammarException;
  * @see SQLTransientException
  * @see SQLTransientException
  * @see SQLRecoverableException
- * @since 4.0
+ * @since 1.0
  */
 public class SQLExceptionSubclassTranslator extends AbstractFallbackSQLExceptionTranslator {
 

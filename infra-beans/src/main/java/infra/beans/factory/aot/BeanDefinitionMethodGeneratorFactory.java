@@ -40,7 +40,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinitionMethodGenerator
  * @see #getBeanDefinitionMethodGenerator(RegisteredBean)
- * @since 4.0
+ * @since 1.0
  */
 class BeanDefinitionMethodGeneratorFactory {
 

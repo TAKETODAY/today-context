@@ -47,7 +47,7 @@ import static infra.util.StringUtils.prependLeadingSlash;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.6 2019-05-15 13:37
+ * @since 1.0
  */
 public abstract class ResourceUtils {
   /** Pseudo URL prefix for loading from the class path: "classpath:". */
@@ -176,7 +176,6 @@ public abstract class ResourceUtils {
     return new FileSystemResource(file);
   }
 
-  // @since 2.1.7
 
   /**
    * Determine whether the given URL points to a resource in the file system, i.e.
@@ -346,7 +345,6 @@ public abstract class ResourceUtils {
    * @param resourceLocation Target resource string
    * @return A {@link InputStream}
    * @throws IOException If any IO {@link Exception} occurred
-   * @since 4.0
    */
   public static InputStream getResourceAsStream(String resourceLocation) throws IOException {
     Resource resource = getResource(resourceLocation);
@@ -368,7 +366,6 @@ public abstract class ResourceUtils {
    * "classpath:" pseudo URL, a "file:" URL, or a plain file path
    * @return a corresponding URL object
    * @throws FileNotFoundException if the resource cannot be resolved to a URL
-   * @since 4.0
    */
   public static URL getURL(String resourceLocation) throws FileNotFoundException {
     Assert.notNull(resourceLocation, "Resource location is required");
@@ -407,7 +404,6 @@ public abstract class ResourceUtils {
    * @return a corresponding File object
    * @throws FileNotFoundException if the resource cannot be resolved to
    * a file in the file system
-   * @since 4.0
    */
   public static File getFile(String resourceLocation) throws FileNotFoundException {
     Assert.notNull(resourceLocation, "Resource location is required");
@@ -440,7 +436,6 @@ public abstract class ResourceUtils {
    * @return a corresponding File object
    * @throws FileNotFoundException if the URL cannot be resolved to
    * a file in the file system
-   * @since 4.0
    */
   public static File getFile(URL resourceUrl) throws FileNotFoundException {
     return getFile(resourceUrl, "URL");
@@ -456,7 +451,6 @@ public abstract class ResourceUtils {
    * @return a corresponding File object
    * @throws FileNotFoundException if the URL cannot be resolved to
    * a file in the file system
-   * @since 4.0
    */
   public static File getFile(URL resourceUrl, String description) throws FileNotFoundException {
     Assert.notNull(resourceUrl, "Resource URL is required");
@@ -481,7 +475,6 @@ public abstract class ResourceUtils {
    * @return a corresponding File object
    * @throws FileNotFoundException if the URL cannot be resolved to
    * a file in the file system
-   * @since 4.0
    */
   public static File getFile(URI resourceUri) throws FileNotFoundException {
     return getFile(resourceUri, "URI");
@@ -497,7 +490,6 @@ public abstract class ResourceUtils {
    * @return a corresponding File object
    * @throws FileNotFoundException if the URL cannot be resolved to
    * a file in the file system
-   * @since 4.0
    */
   public static File getFile(URI resourceUri, String description) throws FileNotFoundException {
     Assert.notNull(resourceUri, "Resource URI is required");
@@ -515,7 +507,6 @@ public abstract class ResourceUtils {
    * @param location the location String to convert into a URL instance
    * @return the URL instance
    * @throws MalformedURLException if the location wasn't a valid URL
-   * @since 4.0
    */
   public static URL toURL(String location) throws MalformedURLException {
     try {
@@ -537,7 +528,6 @@ public abstract class ResourceUtils {
    * @param relativePath the relative path to apply
    * @return the relative URL instance
    * @throws MalformedURLException if the end result is not a valid URL
-   * @since 4.0
    */
   public static URL toRelativeURL(URL root, String relativePath) throws MalformedURLException {
     // # can appear in filenames, java.net.URL should not treat it as a fragment

@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class MainClassFinder {
 

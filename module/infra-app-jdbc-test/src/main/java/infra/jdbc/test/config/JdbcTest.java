@@ -64,7 +64,7 @@ import infra.transaction.annotation.Transactional;
  * @author Artsiom Yudovin
  * @see AutoConfigureJdbc
  * @see AutoConfigureTestDatabase
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

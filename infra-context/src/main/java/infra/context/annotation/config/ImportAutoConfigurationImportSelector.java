@@ -51,7 +51,7 @@ import infra.util.ObjectUtils;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 23:56
+ * @since 1.0
  */
 public class ImportAutoConfigurationImportSelector extends AutoConfigurationImportSelector implements DeterminableImports {
 

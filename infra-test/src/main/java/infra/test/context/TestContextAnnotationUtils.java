@@ -74,7 +74,7 @@ import infra.util.ObjectUtils;
  * @see AnnotationUtils
  * @see AnnotatedElementUtils
  * @see AnnotationDescriptor
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TestContextAnnotationUtils {
 

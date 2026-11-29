@@ -35,7 +35,7 @@ import infra.jdbc.datasource.DelegatingDataSource;
  * @author Tadaya Tsuyukubo
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DataSourceUnwrapper {
 
@@ -94,7 +94,6 @@ public abstract class DataSourceUnwrapper {
    *
    * @param dataSource the datasource to unwrap
    * @return the root {@link DataSource}
-   * @since 5.0
    */
   public static DataSource unwrapRoot(DataSource dataSource) {
     DataSource unwrapped = safeUnwrap(dataSource);

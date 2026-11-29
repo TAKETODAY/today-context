@@ -43,7 +43,7 @@ import infra.web.view.ModelAndView;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ResponseBodyEmitter#forServerSentEvents
- * @since 4.0 2022/4/8 23:55
+ * @since 1.0
  */
 public class SseEmitter extends ResponseBodyEmitter {
 

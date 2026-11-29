@@ -33,7 +33,7 @@ import infra.util.ObjectUtils;
  * @author Andy Clement
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 abstract class AccessorUtils {
 

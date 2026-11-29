@@ -74,7 +74,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/3/31 11:34
+ * @since 1.0
  */
 class MvcUriComponentsBuilderTests {
 

@@ -38,7 +38,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * @author Marcel Overdijk
  * @author Kazuki Shimizu
  * @author TODAY 2021/4/15 14:21
- * @since 3.0
+ * @since 1.0
  */
 class ResponseEntityTests {
 

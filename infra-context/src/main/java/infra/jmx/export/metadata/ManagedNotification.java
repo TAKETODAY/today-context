@@ -26,7 +26,7 @@ import infra.util.StringUtils;
  * Metadata that indicates a JMX notification emitted by a bean.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 public class ManagedNotification {
 

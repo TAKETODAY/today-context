@@ -24,7 +24,7 @@ import infra.test.context.ContextConfiguration;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ContextConfiguration(classes = ContextConfigurationTestInterface.Config.class)
 interface ContextConfigurationTestInterface {

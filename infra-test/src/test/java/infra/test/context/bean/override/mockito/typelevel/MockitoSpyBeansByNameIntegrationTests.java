@@ -41,7 +41,7 @@ import static org.mockito.BDDMockito.given;
  *
  * @author Sam Brannen
  * @see MockitoSpyBeansByTypeIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @MockitoSpyBean(name = "s1", types = ExampleService.class)

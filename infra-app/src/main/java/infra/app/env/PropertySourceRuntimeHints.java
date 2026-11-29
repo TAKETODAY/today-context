@@ -29,7 +29,7 @@ import infra.aot.hint.TypeReference;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class PropertySourceRuntimeHints implements RuntimeHintsRegistrar {
 

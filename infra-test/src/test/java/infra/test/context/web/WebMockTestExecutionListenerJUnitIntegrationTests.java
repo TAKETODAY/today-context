@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * JUnit-based integration tests for {@link WebMockTestExecutionListener}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitWebConfig
 class WebMockTestExecutionListenerJUnitIntegrationTests {

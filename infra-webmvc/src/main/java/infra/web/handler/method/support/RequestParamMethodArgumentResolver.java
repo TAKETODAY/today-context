@@ -71,7 +71,7 @@ import infra.web.util.UriComponentsBuilder;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RequestParamMapMethodArgumentResolver
- * @since 4.0 2022/4/28 13:57
+ * @since 1.0
  */
 public class RequestParamMethodArgumentResolver extends AbstractNamedValueResolvingStrategy implements UriComponentsContributor {
 

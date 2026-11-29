@@ -31,7 +31,7 @@ import infra.util.ClassUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/12 00:06
+ * @since 1.0
  */
 public class TypeMismatchException extends PropertyAccessException {
 

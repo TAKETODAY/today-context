@@ -57,7 +57,7 @@ import infra.test.context.SmartContextLoader;
  * @see #detectDefaultConfigurationClasses(Class)
  * @see #loadBeanDefinitions(GenericApplicationContext, MergedContextConfiguration)
  * @see GenericXmlContextLoader
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotationConfigContextLoader extends AbstractGenericContextLoader {
 

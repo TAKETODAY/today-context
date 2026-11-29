@@ -44,7 +44,7 @@ import infra.scheduling.TriggerContext;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CronExpression
- * @since 4.0
+ * @since 1.0
  */
 public class CronTrigger implements Trigger {
 
@@ -94,7 +94,6 @@ public class CronTrigger implements Trigger {
    * expression conventions
    * @param zoneId a time zone in which the trigger times will be generated
    * @see CronExpression#parse(String)
-   * @since 4.0
    */
   public CronTrigger(String expression, ZoneId zoneId) {
     this.expression = CronExpression.parse(expression);
@@ -178,7 +177,6 @@ public class CronTrigger implements Trigger {
    * @param expression a space-separated list of time fields, following cron
    * expression conventions
    * @see #resumeLenientExecution
-   * @since 5.0
    */
   public static CronTrigger forLenientExecution(String expression) {
     return new CronTrigger(expression);
@@ -198,7 +196,6 @@ public class CronTrigger implements Trigger {
    * possibly immediately firing (but only once, every subsequent calculation
    * will start from the completion time of that first resumed trigger)
    * @see #forLenientExecution
-   * @since 5.0
    */
   public static CronTrigger resumeLenientExecution(String expression, Instant resumptionTimestamp) {
     return new CronTrigger(expression) {
@@ -221,7 +218,6 @@ public class CronTrigger implements Trigger {
    * @param expression a space-separated list of time fields, following cron
    * expression conventions
    * @see #resumeFixedExecution
-   * @since 5.0
    */
   public static CronTrigger forFixedExecution(String expression) {
     return new CronTrigger(expression) {
@@ -246,7 +242,6 @@ public class CronTrigger implements Trigger {
    * scheduled timestamp), with every trigger in-between immediately firing
    * to make up for every execution that would have happened in the meantime
    * @see #forFixedExecution
-   * @since 5.0
    */
   public static CronTrigger resumeFixedExecution(String expression, Instant resumptionTimestamp) {
     return new CronTrigger(expression) {

@@ -24,7 +24,7 @@ import infra.web.server.HttpRequestExecutor;
  * request handling logic using virtual threads.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/12/17 15:59
+ * @since 1.0
  */
 public class VirtualThreadHttpRequestExecutor implements HttpRequestExecutor {
 

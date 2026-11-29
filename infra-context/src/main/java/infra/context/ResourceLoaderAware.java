@@ -61,7 +61,7 @@ import infra.core.io.ResourceLoader;
  * @see ApplicationContextAware
  * @see Resource
  * @see ResourceLoader
- * @since 4.0
+ * @since 1.0
  */
 public interface ResourceLoaderAware extends Aware {
 

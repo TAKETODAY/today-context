@@ -32,7 +32,7 @@ import java.lang.annotation.Target;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.web.bind.WebDataBinder#construct
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.PARAMETER, ElementType.FIELD })
 @Retention(RetentionPolicy.RUNTIME)

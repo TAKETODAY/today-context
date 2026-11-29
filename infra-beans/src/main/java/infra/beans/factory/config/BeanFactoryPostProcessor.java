@@ -67,7 +67,7 @@ import infra.core.annotation.Order;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanPostProcessor
- * @since 2.1.7 2020-02-27 11:15
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BeanFactoryPostProcessor {

@@ -32,7 +32,7 @@ import infra.core.NestedRuntimeException;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/2/2 11:36
- * @since 3.0
+ * @since 1.0
  */
 public class BeansException extends NestedRuntimeException {
 

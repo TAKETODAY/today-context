@@ -25,7 +25,7 @@ package infra.transaction;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-10-09 11:09
+ * @since 1.0
  */
 public class InvalidTimeoutException extends TransactionUsageException {
 

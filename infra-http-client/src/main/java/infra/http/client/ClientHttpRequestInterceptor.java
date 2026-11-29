@@ -32,7 +32,7 @@ import infra.util.Assert;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ClientHttpRequestInterceptor {
@@ -74,7 +74,6 @@ public interface ClientHttpRequestInterceptor {
    *
    * @param interceptor the next interceptor
    * @return a new interceptor that chains the two
-   * @since 5.0
    */
   default ClientHttpRequestInterceptor andThen(ClientHttpRequestInterceptor interceptor) {
     Assert.notNull(interceptor, "ClientHttpRequestInterceptor is required");
@@ -91,7 +90,6 @@ public interface ClientHttpRequestInterceptor {
    *
    * @param execution the execution to delegate to
    * @return a new execution instance
-   * @since 5.0
    */
   default ClientHttpRequestExecution apply(ClientHttpRequestExecution execution) {
     Assert.notNull(execution, "ClientHttpRequestExecution is required");

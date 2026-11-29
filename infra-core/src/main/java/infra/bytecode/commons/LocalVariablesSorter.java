@@ -344,16 +344,10 @@ public class LocalVariablesSorter extends MethodVisitor {
     return local;
   }
 
-  /**
-   * @since 4.0
-   */
   public Type[] getArgumentTypes() {
     return argumentTypes;
   }
 
-  /**
-   * @since 4.0
-   */
   public Type[] cloneArgumentTypes() {
     return argumentTypes.clone();
   }

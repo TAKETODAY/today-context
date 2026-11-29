@@ -43,7 +43,7 @@ import tools.jackson.dataformat.xml.annotation.JacksonXmlProperty;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonRootName(value = "problem", namespace = ProblemDetailJacksonXmlMixin.NAMESPACE)

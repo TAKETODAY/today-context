@@ -68,7 +68,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  * class is typically accessed via {@link MockRestRequestMatchers#content()}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class ContentRequestMatchers {
 

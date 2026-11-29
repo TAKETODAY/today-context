@@ -26,7 +26,7 @@ import infra.core.NestedRuntimeException;
  * Fatal exception thrown when we can't connect to an RDBMS using JDBC.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-11-09 14:53
+ * @since 1.0
  */
 public class CannotGetJdbcConnectionException extends NestedRuntimeException {
 

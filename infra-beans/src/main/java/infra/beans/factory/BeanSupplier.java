@@ -40,7 +40,7 @@ import infra.util.ClassUtils;
  *
  * @param <T> the bean type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/29 21:13
+ * @since 1.0
  */
 public class BeanSupplier<T> implements Supplier<T>, Serializable {
 

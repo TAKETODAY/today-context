@@ -30,7 +30,7 @@ import infra.core.env.Environment;
  * @author Andy Wilkinson
  * @author Phillip Webb
  * @see DockerComposeConnectionDetailsFactory
- * @since 5.0
+ * @since 1.0
  */
 public final class DockerComposeConnectionSource {
 

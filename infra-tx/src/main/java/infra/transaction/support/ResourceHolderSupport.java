@@ -34,7 +34,7 @@ import infra.transaction.TransactionTimedOutException;
  * @author Juergen Hoeller
  * @see infra.jdbc.datasource.DataSourceTransactionManager#doBegin
  * @see infra.jdbc.datasource.DataSourceUtils#applyTransactionTimeout
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ResourceHolderSupport implements ResourceHolder {
 

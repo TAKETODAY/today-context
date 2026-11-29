@@ -71,7 +71,7 @@ import infra.util.StringUtils;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultTableNameGenerator
- * @since 4.0 2022/8/16 21:19
+ * @since 1.0
  */
 public interface TableNameGenerator {
 

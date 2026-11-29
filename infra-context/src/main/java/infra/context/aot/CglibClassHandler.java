@@ -40,7 +40,7 @@ import infra.core.io.ByteArrayResource;
  * @see BytecodeCompiler#setGeneratedClassHandler
  * @see BytecodeCompiler#setLoadedClassHandler
  * @see ClassHintUtils#registerProxyIfNecessary
- * @since 4.0
+ * @since 1.0
  */
 class CglibClassHandler {
 

@@ -24,7 +24,7 @@ import infra.web.config.annotation.EnableWebMvc;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/14 22:22
+ * @since 1.0
  */
 @EnableWebMvc
 @RestController

@@ -29,7 +29,7 @@ import infra.core.env.ConfigurableEnvironment;
  * @author Chris Beams
  * @author Sam Brannen
  * @see MockPropertySource
- * @since 4.0
+ * @since 1.0
  */
 public class MockEnvironment extends AbstractEnvironment {
 

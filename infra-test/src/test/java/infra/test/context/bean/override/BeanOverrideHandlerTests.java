@@ -45,7 +45,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
  * @author Simon Baslé
  * @author Stephane Nicoll
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class BeanOverrideHandlerTests {
 

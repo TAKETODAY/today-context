@@ -34,7 +34,7 @@ import infra.beans.factory.support.RegisteredBean;
  * @author Stephane Nicoll
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class BeanRegistrationsAotProcessor implements BeanFactoryInitializationAotProcessor {
 

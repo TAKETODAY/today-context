@@ -53,7 +53,7 @@ import infra.util.ObjectUtils;
  * @author Moritz Halbritter
  * @author Andy Wilkinson
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public abstract class ContainerConnectionDetailsFactory<C extends Container<?>, D extends ConnectionDetails>
         implements ConnectionDetailsFactory<ContainerConnectionSource<C>, D> {

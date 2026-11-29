@@ -67,7 +67,7 @@ import reactor.core.publisher.Mono;
  *
  * @param <T> the type of the Object that contains information mapping information
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMethodMessageHandler<T>
         implements ReactiveMessageHandler, ApplicationContextAware, InitializingBean, BeanNameAware {
@@ -418,7 +418,6 @@ public abstract class AbstractMethodMessageHandler<T>
    * @param mapping the mapping to be added
    * @param handlerMethod the target handler for the mapping
    * @return a new mapping or the same
-   * @since 5.0
    */
   protected T extendMapping(T mapping, HandlerMethod handlerMethod) {
     return mapping;

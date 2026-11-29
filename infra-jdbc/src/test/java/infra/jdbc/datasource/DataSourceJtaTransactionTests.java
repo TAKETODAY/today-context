@@ -60,7 +60,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @Execution(ExecutionMode.SAME_THREAD)
 public class DataSourceJtaTransactionTests {

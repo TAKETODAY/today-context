@@ -40,7 +40,7 @@ import static org.mockito.Mockito.doReturn;
  * of stubbing.
  *
  * @author Simon Baslé
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestMethodOrder(OrderAnnotation.class)

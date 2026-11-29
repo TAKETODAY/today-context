@@ -42,7 +42,7 @@ import static org.mockito.BDDMockito.given;
  * @author Sam Brannen
  * @see MockitoBeanDuplicateTypeCreationIntegrationTests
  * @see MockitoSpyBeanDuplicateTypeIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 public class MockitoBeanDuplicateTypeReplacementIntegrationTests {

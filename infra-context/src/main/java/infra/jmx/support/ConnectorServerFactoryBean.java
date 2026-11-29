@@ -55,7 +55,7 @@ import infra.util.CollectionUtils;
  * @author Juergen Hoeller
  * @see JMXConnectorServer
  * @see MBeanServer
- * @since 4.0
+ * @since 1.0
  */
 public class ConnectorServerFactoryBean extends MBeanRegistrationSupport
         implements FactoryBean<JMXConnectorServer>, InitializingBean, DisposableBean {

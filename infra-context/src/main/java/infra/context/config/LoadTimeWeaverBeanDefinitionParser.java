@@ -34,7 +34,7 @@ import infra.context.weaving.AspectJWeavingEnabler;
  * Parser for the &lt;context:load-time-weaver/&gt; element.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 class LoadTimeWeaverBeanDefinitionParser extends AbstractSingleBeanDefinitionParser {
 

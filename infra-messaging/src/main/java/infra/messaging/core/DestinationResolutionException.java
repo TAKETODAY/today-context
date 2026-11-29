@@ -25,7 +25,7 @@ import infra.messaging.MessagingException;
  *
  * @author Mark Fisher
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DestinationResolutionException extends MessagingException {

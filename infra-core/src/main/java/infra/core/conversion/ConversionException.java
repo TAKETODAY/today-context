@@ -24,7 +24,7 @@ import infra.core.NestedRuntimeException;
  * Base class for exceptions thrown by the conversion system.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-06-28 17:05:34
+ * @since 1.0
  */
 public abstract class ConversionException extends NestedRuntimeException {
 

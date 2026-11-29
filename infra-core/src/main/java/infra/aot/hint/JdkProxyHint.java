@@ -31,7 +31,7 @@ import java.util.Objects;
  *
  * @author Stephane Nicoll
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 public final class JdkProxyHint implements ConditionalHint {
 
@@ -85,7 +85,6 @@ public final class JdkProxyHint implements ConditionalHint {
    * Return whether this hint registers the proxy for Java serialization.
    *
    * @return whether the proxy is registered for Java serialization
-   * @since 5.0
    */
   public boolean hasJavaSerialization() {
     return this.javaSerialization;
@@ -157,7 +156,6 @@ public final class JdkProxyHint implements ConditionalHint {
      *
      * @param javaSerialization whether to register this proxy for Java serialization
      * @return {@code this}, to facilitate method chaining
-     * @since 5.0
      */
     public Builder withJavaSerialization(boolean javaSerialization) {
       this.javaSerialization = javaSerialization;

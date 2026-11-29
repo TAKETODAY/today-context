@@ -32,7 +32,7 @@ import infra.core.env.PropertySource;
  * @author TODAY 2021/10/28 17:35
  * @see PropertySourceFactory
  * @see ResourcePropertySource
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultPropertySourceFactory implements PropertySourceFactory {
 

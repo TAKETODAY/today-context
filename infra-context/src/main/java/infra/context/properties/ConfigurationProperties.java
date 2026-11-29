@@ -46,7 +46,7 @@ import infra.stereotype.Indexed;
  * @see ConstructorBinding
  * @see ConfigurationPropertiesBindingPostProcessor
  * @see EnableConfigurationProperties
- * @since 4.0
+ * @since 1.0
  */
 @Indexed
 @Documented

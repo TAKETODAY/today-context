@@ -34,7 +34,7 @@ import infra.web.util.UriComponentsBuilder;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/18 16:45
+ * @since 1.0
  */
 public class UriComponentsBuilderParameterStrategy implements ParameterResolvingStrategy {
 

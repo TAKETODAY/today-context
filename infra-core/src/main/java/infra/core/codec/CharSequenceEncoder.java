@@ -43,7 +43,7 @@ import reactor.core.publisher.Flux;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see StringDecoder
- * @since 4.0
+ * @since 1.0
  */
 public final class CharSequenceEncoder extends AbstractEncoder<CharSequence> {
 

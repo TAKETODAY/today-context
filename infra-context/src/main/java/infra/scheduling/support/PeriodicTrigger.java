@@ -49,7 +49,7 @@ import infra.scheduling.TriggerContext;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 public class PeriodicTrigger implements Trigger {
 

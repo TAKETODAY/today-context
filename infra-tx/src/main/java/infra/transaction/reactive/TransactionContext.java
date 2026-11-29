@@ -34,7 +34,7 @@ import java.util.Set;
  * @author Juergen Hoeller
  * @see TransactionContextManager
  * @see reactor.util.context.Context
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionContext {
 

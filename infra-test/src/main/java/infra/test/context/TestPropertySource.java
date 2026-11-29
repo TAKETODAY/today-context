@@ -101,7 +101,7 @@ import infra.util.ResourceUtils;
  * @see Environment
  * @see infra.core.env.PropertySource
  * @see PropertySource
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

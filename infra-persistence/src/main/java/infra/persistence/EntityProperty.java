@@ -44,7 +44,7 @@ import infra.jdbc.type.TypeHandler;
  * @see EntityMetadata
  * @see BeanProperty
  * @see TypeHandler
- * @since 4.0 2022/9/7 22:46
+ * @since 1.0
  */
 public class EntityProperty {
 
@@ -195,7 +195,6 @@ public class EntityProperty {
    *
    * @return the bean property name
    * @see #getColumnName()
-   * @since 5.0
    */
   public String getName() {
     return beanProperty.getName();
@@ -209,7 +208,6 @@ public class EntityProperty {
    *
    * @return the property type
    * @see #getTypeHandler()
-   * @since 5.0
    */
   public Class<?> getType() {
     return beanProperty.getType();
@@ -223,7 +221,6 @@ public class EntityProperty {
    *
    * @param entity the entity instance to inspect
    * @return {@code true} if {@link #getValue(Object)} is not {@code null}, {@code false} otherwise
-   * @since 5.0
    */
   public boolean hasValue(Object entity) {
     return getValue(entity) != null;
@@ -265,7 +262,6 @@ public class EntityProperty {
    * @throws java.util.NoSuchElementException if the annotation is not present
    * @see #getAnnotation(Class)
    * @see #isPresent(Class)
-   * @since 5.0
    */
   public <A extends Annotation> A synthesizedAnnotation(Class<A> annType) {
     return getAnnotations().get(annType).synthesize();

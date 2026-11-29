@@ -70,7 +70,7 @@ import java.nio.charset.StandardCharsets;
  * @see infra.web.annotation.RequestParam#defaultValue()
  * @see infra.web.annotation.RequestHeader#defaultValue()
  * @see infra.web.annotation.CookieValue#defaultValue()
- * @since 2018-01-16 10:56
+ * @since 1.0
  */
 public interface Constant extends Serializable {
 
@@ -107,7 +107,6 @@ public interface Constant extends Serializable {
 
   String SUID_FIELD_NAME = "serialVersionUID";
 
-  //@since 2.1.6
 
   /** The package separator character: {@code '.'}. */
   char PACKAGE_SEPARATOR = '.';

@@ -63,7 +63,7 @@ import static org.junit.platform.launcher.TagFilter.excludeTags;
  * End-to-end integration tests for AOT support in the TestContext framework.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Disabled
 @CompileWithForkedClassLoader

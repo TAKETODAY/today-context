@@ -22,7 +22,7 @@ package infra.jmx.support;
  * Represents how the measurement values of a {@code ManagedMetric} will change over time.
  *
  * @author Jennifer Hickey
- * @since 4.0
+ * @since 1.0
  */
 public enum MetricType {
 

@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.*;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/10/31 19:31
+ * @since 1.0
  */
 class SingletonSupplierTests {
 

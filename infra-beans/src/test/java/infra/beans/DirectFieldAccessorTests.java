@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Chris Beams
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 22:03
+ * @since 1.0
  */
 
 class DirectFieldAccessorTests extends AbstractPropertyAccessorTests {

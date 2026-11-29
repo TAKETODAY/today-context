@@ -48,7 +48,7 @@ import infra.util.InfraStrategies;
  * Defaults to {@link StorageFormat#NANOSECONDS} to maintain compatibility with previous behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/11 14:23
+ * @since 1.0
  */
 public class DurationTypeHandler extends BasicTypeHandler<Duration> {
 

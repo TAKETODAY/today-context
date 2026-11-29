@@ -28,7 +28,7 @@ import infra.context.annotation.config.AutoConfigurationImportListener;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/5 23:24
+ * @since 1.0
  */
 class ConditionEvaluationReportAutoConfigurationImportListener implements AutoConfigurationImportListener {
 

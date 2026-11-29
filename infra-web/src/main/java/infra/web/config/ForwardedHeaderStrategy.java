@@ -22,7 +22,7 @@ package infra.web.config;
  * Strategies for supporting forwarded headers.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public enum ForwardedHeaderStrategy {
 

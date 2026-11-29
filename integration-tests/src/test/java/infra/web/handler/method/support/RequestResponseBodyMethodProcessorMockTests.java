@@ -72,7 +72,7 @@ import static org.mockito.Mockito.verify;
  * <p>Also see {@link RequestResponseBodyMethodProcessorTests}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/28 14:34
+ * @since 1.0
  */
 public class RequestResponseBodyMethodProcessorMockTests {
 

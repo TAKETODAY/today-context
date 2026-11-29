@@ -28,7 +28,7 @@ import infra.web.handler.method.HandlerMethod;
  * Handles return values of type {@link HttpHeaders}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/28 11:00
+ * @since 1.0
  */
 public class HttpHeadersReturnValueHandler implements HandlerMethodReturnValueHandler {
 

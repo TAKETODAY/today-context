@@ -28,7 +28,7 @@ import infra.web.view.UrlBasedViewResolver;
  * @author Sebastien Deleuze
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/8 15:43
+ * @since 1.0
  */
 public class UrlBasedViewResolverRegistration {
 

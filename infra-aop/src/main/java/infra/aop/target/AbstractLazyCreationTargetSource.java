@@ -41,7 +41,7 @@ import infra.logging.LoggerFactory;
  * @author TODAY 2021/2/1 21:15
  * @see #isInitialized()
  * @see #createObject()
- * @since 3.0
+ * @since 1.0
  */
 public abstract class AbstractLazyCreationTargetSource implements TargetSource {
 

@@ -44,7 +44,7 @@ import infra.beans.factory.config.BeanDefinition;
  * @see Lazy
  * @see Bean
  * @see BeanDefinition#setFallback
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

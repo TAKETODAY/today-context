@@ -48,7 +48,7 @@ import infra.util.CollectionUtils;
  * @see #setServer
  * @see #setMappedObjectNames
  * @see #setNotificationListener
- * @since 4.0
+ * @since 1.0
  */
 public class NotificationListenerRegistrar extends NotificationListenerHolder
         implements InitializingBean, DisposableBean {

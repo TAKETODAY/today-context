@@ -25,7 +25,7 @@ import infra.persistence.query.StatementSequence;
  *
  * @author Gavin King
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleSelect implements StatementSequence {
 
@@ -109,7 +109,6 @@ public class SimpleSelect implements StatementSequence {
    * Clear both the limit and offset.
    *
    * @return this select
-   * @since 5.0
    */
   public SimpleSelect clearPagination() {
     this.limit = null;

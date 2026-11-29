@@ -33,7 +33,7 @@ import infra.core.annotation.AliasFor;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EnableRequiredBy
- * @since 5.0 2026/3/24 11:19
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

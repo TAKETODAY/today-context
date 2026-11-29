@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * nested test class hierarchies without the use of {@link ContextConfiguration}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 class DefaultContextConfigurationDetectionWithNestedTests {

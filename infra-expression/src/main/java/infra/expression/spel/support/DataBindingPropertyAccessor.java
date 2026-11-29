@@ -39,7 +39,7 @@ import infra.expression.PropertyAccessor;
  * @see SimpleEvaluationContext
  * @see StandardEvaluationContext
  * @see ReflectivePropertyAccessor
- * @since 4.0
+ * @since 1.0
  */
 public final class DataBindingPropertyAccessor extends ReflectivePropertyAccessor {
 

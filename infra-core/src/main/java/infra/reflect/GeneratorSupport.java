@@ -52,7 +52,7 @@ import static infra.bytecode.Opcodes.INVOKESTATIC;
  *
  * @param <T> the type of the generated Accessor subclass
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2020/9/11 16:32
+ * @since 1.0
  */
 public abstract class GeneratorSupport<T extends Accessor> {
 
@@ -118,9 +118,6 @@ public abstract class GeneratorSupport<T extends Accessor> {
     return newInstance(accessorClass);
   }
 
-  /**
-   * @since 3.0.2
-   */
   protected T newInstance(Class<T> accessorClass) throws Exception {
     return ReflectionUtils.accessibleConstructor(accessorClass).newInstance();
   }
@@ -243,9 +240,6 @@ public abstract class GeneratorSupport<T extends Accessor> {
     return ce;
   }
 
-  /**
-   * @since 3.0.2
-   */
   protected void generateConstructor(ClassEmitter ce) {
     EmitUtils.nullConstructor(ce);
   }

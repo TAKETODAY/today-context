@@ -34,7 +34,7 @@ import infra.web.ServerHttpExchange;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see HandlerInterceptor
- * @since 4.0 2022/5/22 22:42
+ * @since 1.0
  */
 public class HandlerExecutionChain implements HandlerWrapper, HandlerAdapterAware, HttpRequestHandler {
 

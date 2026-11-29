@@ -39,7 +39,7 @@ import infra.http.client.ClientHttpResponse;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see HttpHeaders#setBasicAuth
  * @see HttpHeaders#AUTHORIZATION
- * @since 4.0
+ * @since 1.0
  */
 public class BasicAuthenticationInterceptor implements ClientHttpRequestInterceptor {
 

@@ -31,7 +31,7 @@ import infra.util.InfraStrategies;
  * first non-null result from {@link #resolveDependency(DependencyDescriptor, Context)}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/16 22:50
+ * @since 1.0
  */
 public class DependencyResolvingStrategies implements DependencyResolvingStrategy {
 

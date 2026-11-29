@@ -26,7 +26,7 @@ import infra.test.context.aot.DisabledInAotMode;
  * support with an explicitly named properties file in the classpath.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @TestPropertySource("explicit.properties")
 // Since ExplicitPropertiesFileTestPropertySourceTests is disabled in AOT mode, this class must be also.

@@ -33,7 +33,7 @@ import infra.util.ObjectUtils;
  * @author Chris Beams
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/23 11:31
+ * @since 1.0
  */
 abstract class PropertyDescriptorUtils {
 

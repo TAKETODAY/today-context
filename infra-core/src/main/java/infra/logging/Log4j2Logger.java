@@ -26,7 +26,7 @@ import java.io.Serial;
 
 /**
  * @author TODAY
- * @since 2019-11-03 16:09
+ * @since 1.0
  */
 final class Log4j2Logger extends Logger {
 

@@ -22,7 +22,7 @@ import infra.core.NestedRuntimeException;
  * Reflection operations exception
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2020-08-13 18:46
+ * @since 1.0
  */
 public class ReflectionException extends NestedRuntimeException {
 

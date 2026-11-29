@@ -28,7 +28,7 @@ import java.util.Set;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/19 22:51
+ * @since 1.0
  */
 class StartupExceptionHandler implements Thread.UncaughtExceptionHandler {
 

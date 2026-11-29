@@ -33,7 +33,7 @@ import infra.util.CollectionUtils;
  * <p>The default behavior is to return {@code null} if no discoverer matches.
  *
  * @author TODAY 2021/9/10 23:02
- * @since 4.0
+ * @since 1.0
  */
 public class CompositeParameterNameDiscoverer extends ParameterNameDiscoverer implements ArraySizeTrimmer {
 

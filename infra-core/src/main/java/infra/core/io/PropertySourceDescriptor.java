@@ -36,7 +36,7 @@ import infra.core.env.PropertySource;
  * @param encoding the encoding, or {@code null} to use the default encoding
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public record PropertySourceDescriptor(List<String> locations, boolean ignoreResourceNotFound, @Nullable String name,
         @Nullable Class<? extends PropertySourceFactory> propertySourceFactory, @Nullable String encoding) {

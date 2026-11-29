@@ -40,7 +40,7 @@ import static org.mockito.Mockito.verify;
  * but we may extend the scope of this test class in the future.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 @ExtendWith(InfraExtension.class)

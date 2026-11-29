@@ -33,7 +33,7 @@ import infra.beans.factory.InitializationBeanPostProcessor;
  * @author Juergen Hoeller
  * @see #setAdvisorAdapterRegistry
  * @see AdvisorAdapter
- * @since 4.0
+ * @since 1.0
  */
 public class AdvisorAdapterRegistrationManager implements InitializationBeanPostProcessor {
 

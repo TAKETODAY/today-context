@@ -75,7 +75,7 @@ import static infra.validation.ValidationUtils.BEAN_VALIDATION_PRESENT;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-06-25 20:03:11
+ * @since 1.0
  */
 public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
 
@@ -103,7 +103,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
   /**
    * The CORS configuration associated with this handler method.
    *
-   * @since 4.0
    */
   @Nullable CorsConfiguration corsConfig;
 
@@ -118,7 +117,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
    * Variant of {@link #HandlerMethod(Object, Method)} that
    * also accepts a {@link MessageSource} for use from subclasses.
    *
-   * @since 5.0
    */
   protected HandlerMethod(Object bean, Method method, @Nullable MessageSource messageSource) {
     super(method);
@@ -185,7 +183,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
    * <p>Subclasses can override this to ensure that a HandlerMethod is of the
    * same type if re-created.
    *
-   * @since 5.0
    */
   protected HandlerMethod(HandlerMethod other, @Nullable Object handler, boolean initValidateFlags) {
     super(other);
@@ -267,7 +264,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
    * <p><strong>Note:</strong> if the class is annotated with {@link Validated},
    * this method returns false, deferring to method validation via AOP proxy.
    *
-   * @since 5.0
    */
   public boolean shouldValidateArguments() {
     return this.validateArguments;
@@ -280,7 +276,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
    * <p><strong>Note:</strong> if the class is annotated with {@link Validated},
    * this method returns false, deferring to method validation via AOP proxy.
    *
-   * @since 5.0
    */
   public boolean shouldValidateReturnValue() {
     return this.validateReturnValue;
@@ -293,7 +288,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
    * for an AOP proxy without a target (with all behavior in advisors), also
    * check on proxied interfaces.
    *
-   * @since 5.0
    */
   public Class<?>[] getValidationGroups() {
     return validationGroups != null ? validationGroups : Constant.EMPTY_CLASSES;
@@ -329,7 +323,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
    * Re-create the HandlerMethod and initialize
    * {@link #shouldValidateArguments()} and {@link #shouldValidateReturnValue()}.
    *
-   * @since 5.0
    */
   public HandlerMethod withValidateFlags() {
     return new HandlerMethod(this, null, true);
@@ -338,7 +331,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
   /**
    * create with a new bean
    *
-   * @since 4.0
    */
   public HandlerMethod withBean(Object handler) {
     return new HandlerMethod(this, handler, false);
@@ -347,7 +339,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
   /**
    * Return a short representation of this handler method for log message purposes.
    *
-   * @since 4.0
    */
   public String getShortLogMessage() {
     return "%s#%s[%d args]".formatted(getBeanType().getName(), this.method.getName(), this.method.getParameterCount());
@@ -402,7 +393,6 @@ public class HandlerMethod extends AnnotatedMethod implements AsyncHandler {
    *
    * @param handler the object to check
    * @return {@code true} if the object is a handler method, {@code false} otherwise
-   * @since 5.0
    */
   public static boolean isHandlerMethod(@Nullable Object handler) {
     return resolve(handler) != null;

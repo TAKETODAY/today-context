@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * expression.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class JsonPathValueAssert extends AbstractJsonValueAssert<JsonPathValueAssert> {
 

@@ -37,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Abstract base class for integration tests involving database initialization.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Execution(ExecutionMode.SAME_THREAD)
 abstract class AbstractDatabaseInitializationTests {

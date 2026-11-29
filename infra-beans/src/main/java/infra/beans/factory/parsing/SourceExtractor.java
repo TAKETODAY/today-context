@@ -37,7 +37,7 @@ import infra.core.io.Resource;
  * @author Juergen Hoeller
  * @see BeanMetadataElement#getSource()
  * @see BeanDefinition
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface SourceExtractor {

@@ -52,7 +52,7 @@ import reactor.core.publisher.Mono;
  * @author Brian Clozel
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ClientResponse {
 
@@ -221,7 +221,6 @@ public interface ClientResponse {
    * the status, headers, cookies, and replace or transform the body.
    *
    * @return a builder to mutate the response with
-   * @since 4.0
    */
   default Builder mutate() {
     return new DefaultClientResponseBuilder(this, true);

@@ -33,7 +33,7 @@ import javax.tools.Diagnostic;
  *
  * @author Phillip Webb
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class CompilationException extends RuntimeException {
@@ -89,7 +89,6 @@ public class CompilationException extends RuntimeException {
    * Return the {@linkplain Problem problems} that lead to this exception.
    *
    * @return the problems
-   * @since 5.0
    */
   public List<Problem> getProblems() {
     return this.problems;
@@ -100,7 +99,6 @@ public class CompilationException extends RuntimeException {
    *
    * @param kinds the {@linkplain Diagnostic.Kind kinds} to filter on
    * @return the problems with the given kinds, or an empty list
-   * @since 5.0
    */
   public List<Problem> getProblems(Diagnostic.Kind... kinds) {
     List<Diagnostic.Kind> toMatch = Arrays.asList(kinds);
@@ -115,7 +113,7 @@ public class CompilationException extends RuntimeException {
    *
    * @param kind the kind of problem
    * @param message the description of the problem
-   * @since 5.0
+   * @since 1.0
    */
   public record Problem(Diagnostic.Kind kind, String message) {
 

@@ -29,7 +29,7 @@ import infra.core.type.AnnotationMetadata;
  *
  * @author Chris Beams
  * @author TODAY 2020-02-06 21:36
- * @since 2.1.7
+ * @since 1.0
  */
 public interface ImportAware {
 

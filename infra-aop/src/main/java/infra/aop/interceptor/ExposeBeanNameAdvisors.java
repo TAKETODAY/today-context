@@ -43,7 +43,7 @@ import infra.beans.factory.NamedBean;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NamedBean
- * @since 4.0 2022/3/9 22:22
+ * @since 1.0
  */
 public abstract class ExposeBeanNameAdvisors {
 

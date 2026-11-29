@@ -39,7 +39,7 @@ import infra.web.annotation.RequestAttribute;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class RequestAttributeArgumentResolver extends AbstractNamedValueArgumentResolver {
 

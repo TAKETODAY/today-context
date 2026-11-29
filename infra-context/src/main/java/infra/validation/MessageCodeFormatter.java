@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * @author Chris Beams
  * @see DefaultMessageCodesResolver
  * @see DefaultMessageCodesResolver.Format
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MessageCodeFormatter {

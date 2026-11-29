@@ -62,7 +62,7 @@ import static org.mockito.Mockito.verify;
  * White-box tests for the bit-packed {@link AbstractServerHttpExchange} state.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class AbstractServerHttpExchangeStateTests {
 

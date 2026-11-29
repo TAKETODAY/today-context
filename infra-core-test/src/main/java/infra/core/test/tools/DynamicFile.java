@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @author Phillip Webb
  * @see SourceFile
  * @see ResourceFile
- * @since 4.0
+ * @since 1.0
  */
 public abstract sealed class DynamicFile permits SourceFile, ResourceFile {
 

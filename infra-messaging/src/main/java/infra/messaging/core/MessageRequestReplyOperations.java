@@ -32,7 +32,7 @@ import infra.messaging.converter.MessageConverter;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @see GenericMessagingTemplate
- * @since 5.0
+ * @since 1.0
  */
 public interface MessageRequestReplyOperations<D> {
 
@@ -93,7 +93,6 @@ public interface MessageRequestReplyOperations<D> {
    * @param targetClass the target type to convert the payload of the reply to
    * @return the payload of the reply message, possibly {@code null} if the message
    * could not be received, for example due to a timeout
-   * @since 5.0
    */
   <T> @Nullable T convertSendAndReceive(Object request, @Nullable Map<String, Object> headers, Class<T> targetClass)
           throws MessagingException;
@@ -161,7 +160,6 @@ public interface MessageRequestReplyOperations<D> {
    * @param requestPostProcessor post-process to apply to the request message
    * @return the payload of the reply message, possibly {@code null} if the message
    * could not be received, for example due to a timeout
-   * @since 5.0
    */
   <T> @Nullable T convertSendAndReceive(
           Object request, @Nullable Map<String, Object> headers, Class<T> targetClass,

@@ -25,7 +25,7 @@ import infra.web.mock.MockResponse;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ServerHttpExchange
- * @since 4.0 2023/3/6 17:27
+ * @since 1.0
  */
 public interface MockIndicator {
 

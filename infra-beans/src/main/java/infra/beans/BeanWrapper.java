@@ -49,7 +49,7 @@ import infra.beans.factory.BeanFactory;
  * @see BeanFactory
  * @see infra.validation.BeanPropertyBindingResult
  * @see infra.validation.DataBinder#initBeanPropertyAccess()
- * @since 4.0 2022/2/17 17:37
+ * @since 1.0
  */
 public interface BeanWrapper extends ConfigurablePropertyAccessor {
 
@@ -57,14 +57,12 @@ public interface BeanWrapper extends ConfigurablePropertyAccessor {
    * Specify a limit for array and collection/set/list auto-growing.
    * <p>Default is unlimited on a plain BeanWrapper.
    *
-   * @since 4.0
    */
   void setAutoGrowCollectionLimit(int autoGrowCollectionLimit);
 
   /**
    * Return the limit for array and collection auto-growing.
    *
-   * @since 4.0
    */
   int getAutoGrowCollectionLimit();
 

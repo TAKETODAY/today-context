@@ -32,7 +32,7 @@ import java.io.Flushable;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultTransactionStatus#isRollbackOnly
- * @since 4.0
+ * @since 1.0
  */
 public interface SmartTransactionObject extends Flushable {
 

@@ -61,7 +61,7 @@ import infra.web.context.support.WebScopeRegistrar;
  * @author Chris Beams
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/20 21:03
+ * @since 1.0
  */
 public class GenericMockWebApplicationContext extends GenericApplicationContext
         implements ConfigurableApplicationContext {

@@ -59,7 +59,7 @@ import infra.util.StringUtils;
  *
  * @param <SELF> the type of assertions
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractJsonValueAssert<SELF extends AbstractJsonValueAssert<SELF>>
         extends AbstractObjectAssert<SELF, Object> {

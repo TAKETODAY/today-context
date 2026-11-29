@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * Unit tests for {@link GenericPropertiesContextLoader}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("deprecation")
 class GenericPropertiesContextLoaderTests {

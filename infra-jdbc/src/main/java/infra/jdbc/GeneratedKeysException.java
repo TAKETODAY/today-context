@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * @author TODAY 2021/8/25 22:38
- * @since 4.0
+ * @since 1.0
  */
 public class GeneratedKeysException extends PersistenceException {
 

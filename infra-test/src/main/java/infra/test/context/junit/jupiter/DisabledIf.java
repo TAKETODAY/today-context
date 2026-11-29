@@ -69,7 +69,7 @@ import infra.core.env.Environment;
  * @see EnabledIf
  * @see org.junit.jupiter.api.Disabled
  * @see org.junit.jupiter.api.condition.DisabledIf
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

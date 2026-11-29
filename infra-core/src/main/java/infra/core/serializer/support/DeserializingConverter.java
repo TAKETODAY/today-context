@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @author Gary Russell
  * @author Mark Fisher
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class DeserializingConverter implements Converter<byte[], Object> {
 

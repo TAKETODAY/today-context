@@ -64,7 +64,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinition
  * @see ChildBeanDefinition
- * @since 4.0 2022/3/7 16:41
+ * @since 1.0
  */
 public class RootBeanDefinition extends AbstractBeanDefinition {
 

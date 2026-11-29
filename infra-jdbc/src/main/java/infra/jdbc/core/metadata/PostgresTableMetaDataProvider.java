@@ -32,7 +32,7 @@ import java.sql.SQLException;
  * @author Thomas Risberg
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class PostgresTableMetaDataProvider extends GenericTableMetaDataProvider {
 

@@ -34,7 +34,7 @@ import infra.test.context.ContextHierarchy;
  * Custom context hierarchy configuration annotation.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ContextHierarchy(@ContextConfiguration(classes = { DevConfig.class, ProductionConfig.class }))
 @ActiveProfiles("dev")

@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author TODAY 2021/4/28 13:44
- * @since 3.0
+ * @since 1.0
  */
 class HandlerParameterTests {
 

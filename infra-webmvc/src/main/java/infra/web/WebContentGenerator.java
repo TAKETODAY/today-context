@@ -51,7 +51,7 @@ import infra.util.StringUtils;
  * @see #setCacheSeconds
  * @see #setCacheControl
  * @see #setRequireSession
- * @since 4.0 2022/1/29 10:25
+ * @since 1.0
  */
 public abstract class WebContentGenerator extends ApplicationObjectSupport {
 

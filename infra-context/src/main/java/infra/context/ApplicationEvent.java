@@ -33,7 +33,7 @@ import infra.context.event.EventListener;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationListener
  * @see EventListener
- * @since 2018-09-09 21:23
+ * @since 1.0
  */
 public abstract class ApplicationEvent extends EventObject {
 

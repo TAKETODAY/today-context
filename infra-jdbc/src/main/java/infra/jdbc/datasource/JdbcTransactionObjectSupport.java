@@ -46,7 +46,7 @@ import infra.transaction.support.SmartTransactionObject;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataSourceTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public abstract class JdbcTransactionObjectSupport implements SavepointManager, SmartTransactionObject {
 

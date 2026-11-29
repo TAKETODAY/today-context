@@ -80,7 +80,7 @@ import infra.util.Assert;
  * <p>Note: Implementations should ensure thread safety if used in concurrent environments.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/7/30 23:32
+ * @since 1.0
  */
 public interface TypeHandlerResolver {
 

@@ -29,7 +29,7 @@ import infra.util.Assert;
  *
  * @author Phillip Webb
  * @author Diego Berrueta
- * @since 5.0
+ * @since 1.0
  */
 public final class JsonContent implements AssertProvider<JsonContentAssert> {
 
@@ -78,7 +78,6 @@ public final class JsonContent implements AssertProvider<JsonContentAssert> {
   /**
    * Return the {@link JsonConverterDelegate} to use to decode JSON content.
    *
-   * @since 5.0
    */
   public @Nullable JsonConverterDelegate getJsonConverterDelegate() {
     return this.converterDelegate;

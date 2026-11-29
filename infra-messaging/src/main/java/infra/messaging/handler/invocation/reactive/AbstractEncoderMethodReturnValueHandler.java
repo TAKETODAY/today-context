@@ -53,7 +53,7 @@ import reactor.core.publisher.Mono;
  * returns {@code true} for any method parameter type.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractEncoderMethodReturnValueHandler implements HandlerMethodReturnValueHandler {
 

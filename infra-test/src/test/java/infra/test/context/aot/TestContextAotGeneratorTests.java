@@ -92,7 +92,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * {@link AotTestAttributes}, {@link AotContextLoader}, and run-time hints.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @CompileWithForkedClassLoader
 class TestContextAotGeneratorTests extends AbstractAotTests {

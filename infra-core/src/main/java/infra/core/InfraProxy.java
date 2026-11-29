@@ -34,7 +34,7 @@ package infra.core;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.transaction.support.TransactionSynchronizationManager
- * @since 4.0 2021/12/10 23:03
+ * @since 1.0
  */
 public interface InfraProxy {
 

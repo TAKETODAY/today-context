@@ -86,7 +86,7 @@ import infra.util.ClassUtils;
  * @see IdPropertyDiscover
  * @see ColumnNameDiscover
  * @see TypeHandlerManager
- * @since 4.0 2022/9/5 11:38
+ * @since 1.0
  */
 public class DefaultEntityMetadataFactory extends EntityMetadataFactory {
 

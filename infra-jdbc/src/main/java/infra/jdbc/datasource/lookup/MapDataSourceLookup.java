@@ -37,7 +37,7 @@ import infra.util.Assert;
  * @author Costin Leau
  * @author Juergen Hoeller
  * @author Rick Evans
- * @since 4.0
+ * @since 1.0
  */
 public class MapDataSourceLookup implements DataSourceLookup {
 

@@ -63,7 +63,7 @@ import infra.util.StringUtils;
  * HTTP caching - Google developers reference</a>
  * @see <a href="https://www.mnot.net/cache_docs/">Mark Nottingham's cache documentation</a>
  * @see <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control">Mozilla Cache-Control</a>
- * @since 2.3.7
+ * @since 1.0
  */
 public class CacheControl {
 
@@ -200,7 +200,6 @@ public class CacheControl {
    * @return {@code this}, to facilitate method chaining
    * @throws IllegalStateException if the "no-store" directive has not been set
    * @see <a href="https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.3">rfc9111 section 5.2.2.3</a>
-   * @since 5.0
    */
   public CacheControl mustUnderstand() {
     Assert.state(this.noStore, "The \"no-store\" directive should be set as a fallback, "
@@ -387,7 +386,6 @@ public class CacheControl {
    *
    * @return {@code this}, to facilitate method chaining
    * @see <a href="https://tools.ietf.org/html/rfc8246">rfc8246</a>
-   * @since 4.0
    */
   public CacheControl immutable() {
     this.immutable = true;

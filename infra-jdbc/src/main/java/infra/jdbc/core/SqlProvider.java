@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * @see PreparedStatementCreator
  * @see CallableStatementCreator
  * @see StatementCallback
- * @since 4.0
+ * @since 1.0
  */
 public interface SqlProvider {
 

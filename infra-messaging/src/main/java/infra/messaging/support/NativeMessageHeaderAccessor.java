@@ -42,7 +42,7 @@ import infra.util.ObjectUtils;
  * to and from an external messaging source.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class NativeMessageHeaderAccessor extends MessageHeaderAccessor {
 
@@ -211,7 +211,6 @@ public class NativeMessageHeaderAccessor extends MessageHeaderAccessor {
   /**
    * Variant of {@link #addNativeHeader(String, String)} for all values.
    *
-   * @since 5.0
    */
   public void setNativeHeaderValues(String name, @Nullable List<String> values) {
     Assert.state(isMutable(), "Already immutable");

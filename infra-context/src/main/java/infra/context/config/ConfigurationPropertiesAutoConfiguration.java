@@ -33,7 +33,7 @@ import infra.context.properties.EnableConfigurationProperties;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableConfigurationProperties
  * @see ConfigurationProperties
- * @since 4.0
+ * @since 1.0
  */
 @Lazy
 @DisableDIAutoConfiguration

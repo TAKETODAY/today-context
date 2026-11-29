@@ -28,7 +28,7 @@ import java.util.stream.Stream;
  *
  * @param <T> the type of elements returned by the stream
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/14 18:46
+ * @since 1.0
  */
 public class StreamIterable<T> implements Iterable<T> {
 

@@ -31,7 +31,7 @@ import infra.util.Assert;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataBuffer#asInputStream(boolean)
- * @since 4.0
+ * @since 1.0
  */
 final class DataBufferInputStream extends InputStream {
 

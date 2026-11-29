@@ -39,7 +39,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableCaching
  * @see ProxyCachingConfiguration
- * @since 4.0
+ * @since 1.0
  */
 public class CachingConfigurationSelector extends AdviceModeImportSelector<EnableCaching> {
 

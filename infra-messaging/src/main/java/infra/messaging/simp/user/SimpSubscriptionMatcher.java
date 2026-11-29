@@ -20,7 +20,7 @@ package infra.messaging.simp.user;
  * A strategy for matching subscriptions.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface SimpSubscriptionMatcher {

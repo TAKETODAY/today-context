@@ -22,7 +22,7 @@ package infra.test.json;
  * Modes that can be used to compare JSON.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public enum JsonCompareMode {
 

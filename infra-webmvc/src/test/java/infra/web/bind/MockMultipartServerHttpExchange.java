@@ -24,7 +24,7 @@ import infra.web.multipart.MultipartRequest;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/5 17:04
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MockMultipartServerHttpExchange extends MockServerHttpExchange {

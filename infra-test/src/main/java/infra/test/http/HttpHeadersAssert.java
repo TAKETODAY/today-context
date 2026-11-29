@@ -39,7 +39,7 @@ import infra.http.HttpHeaders;
  *
  * @author Stephane Nicoll
  * @author Simon Baslé
- * @since 5.0
+ * @since 1.0
  */
 public class HttpHeadersAssert extends AbstractObjectAssert<HttpHeadersAssert, HttpHeaders> {
 

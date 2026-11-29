@@ -41,7 +41,7 @@ import infra.util.ObjectUtils;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MergedAnnotations#valueOf(Collection)
- * @since 4.0
+ * @since 1.0
  */
 final class MergedAnnotationsCollection implements MergedAnnotations {
 

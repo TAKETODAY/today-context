@@ -36,7 +36,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @author Greg Turnquist
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 15:46
+ * @since 1.0
  */
 public abstract class InfraCondition implements Condition {
 

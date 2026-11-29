@@ -22,7 +22,7 @@ import infra.web.handler.method.HandlerParameter;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/27 17:03
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MockHandlerParameter extends HandlerParameter {

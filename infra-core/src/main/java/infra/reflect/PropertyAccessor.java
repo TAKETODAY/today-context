@@ -55,7 +55,6 @@ public abstract class PropertyAccessor implements SetterMethod, GetterMethod, Ac
    * Indicates whether the property can be written to.
    *
    * @return {@code true} if the property is writable, {@code false} otherwise
-   * @since 4.0
    */
   public boolean isWriteable() {
     return true;

@@ -36,7 +36,7 @@ import infra.http.HttpRequest;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class BufferingClientHttpRequestFactory extends ClientHttpRequestFactoryWrapper {
 
@@ -55,7 +55,6 @@ public class BufferingClientHttpRequestFactory extends ClientHttpRequestFactoryW
    * Constructor variant with an additional predicate to decide whether to
    * buffer the response.
    *
-   * @since 5.0
    */
   public BufferingClientHttpRequestFactory(ClientHttpRequestFactory requestFactory,
           @Nullable Predicate<HttpRequest> bufferingPredicate) {

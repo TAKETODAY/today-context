@@ -40,7 +40,7 @@ import static org.mockito.Mockito.when;
  * a bean is only mocked "by name" in the parent.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy({

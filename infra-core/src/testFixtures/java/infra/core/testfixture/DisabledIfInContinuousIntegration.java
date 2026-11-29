@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.extension.ConditionEvaluationResult.enabled;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/9 23:19
+ * @since 1.0
  */
 @Documented
 @Target({ ElementType.TYPE, ElementType.METHOD })

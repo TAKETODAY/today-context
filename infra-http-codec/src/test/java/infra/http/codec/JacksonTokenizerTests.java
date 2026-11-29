@@ -51,7 +51,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Tests for {@link JacksonTokenizer}.
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 class JacksonTokenizerTests extends AbstractLeakCheckingTests {
 

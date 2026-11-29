@@ -68,7 +68,7 @@ import infra.util.StringUtils;
  * @see #setExitMessage
  * @see #setExceptionMessage
  * @see SimpleTraceInterceptor
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class CustomizableTraceInterceptor extends AbstractTraceInterceptor {

@@ -44,7 +44,7 @@ import infra.util.StringUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/10 22:06
+ * @since 1.0
  */
 public class InstantiationStrategy {
 
@@ -67,7 +67,6 @@ public class InstantiationStrategy {
    * @param instanceSupplier the instance supplier
    * @param <T> the type of the instance
    * @return the result of the instance supplier
-   * @since 5.0
    */
   public static <T> T instantiateWithFactoryMethod(Method method, Supplier<T> instanceSupplier) {
     Method priorInvokedFactoryMethod = currentlyInvokedFactoryMethod.get();

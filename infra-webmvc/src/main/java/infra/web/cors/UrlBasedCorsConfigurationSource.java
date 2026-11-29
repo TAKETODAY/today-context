@@ -39,7 +39,7 @@ import infra.web.util.pattern.PathPatternParser;
  *
  * @author Sebastien Deleuze
  * @author TODAY 2020/12/10 23:09
- * @since 3.0
+ * @since 1.0
  */
 public class UrlBasedCorsConfigurationSource implements CorsConfigurationSource {
 
@@ -58,7 +58,6 @@ public class UrlBasedCorsConfigurationSource implements CorsConfigurationSource 
    * Constructor with a {@link PathPatternParser} to parse patterns with.
    *
    * @param parser the parser to use
-   * @since 4.0
    */
   public UrlBasedCorsConfigurationSource(PathPatternParser parser) {
     Assert.notNull(parser, "PathPatternParser is required");

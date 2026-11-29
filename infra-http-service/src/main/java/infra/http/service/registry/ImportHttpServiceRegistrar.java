@@ -29,7 +29,7 @@ import infra.core.type.AnnotationMetadata;
  * @author Rossen Stoyanchev
  * @author Phillip Webb
  * @author Olga Maciaszek-Sharma
- * @since 5.0
+ * @since 1.0
  */
 class ImportHttpServiceRegistrar extends AbstractHttpServiceRegistrar {
 

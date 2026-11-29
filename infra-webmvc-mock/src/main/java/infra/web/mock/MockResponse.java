@@ -56,7 +56,7 @@ import infra.web.mock.api.MockOutputStream;
  * @author Vedran Pavic
  * @author Sebastien Deleuze
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class MockResponse {
 

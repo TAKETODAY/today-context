@@ -35,7 +35,7 @@ import infra.util.ObjectUtils;
  * @param <T> the payload type
  * @author Mark Fisher
  * @see MessageBuilder
- * @since 5.0
+ * @since 1.0
  */
 public class GenericMessage<T> implements Message<T>, Serializable {
 

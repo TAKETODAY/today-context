@@ -28,7 +28,7 @@ import infra.util.Assert;
  * @author Madhura Bhave
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ApplicationContentFilter implements ContentFilter<String> {
 

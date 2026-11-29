@@ -31,7 +31,7 @@ import infra.transaction.PlatformTransactionManager;
  * Empty database configuration class for SQL script integration tests.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Configuration
 public class EmptyDatabaseConfig {

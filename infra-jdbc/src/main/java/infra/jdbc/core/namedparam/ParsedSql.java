@@ -26,7 +26,7 @@ import java.util.List;
  *
  * @author Thomas Risberg
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class ParsedSql {
 

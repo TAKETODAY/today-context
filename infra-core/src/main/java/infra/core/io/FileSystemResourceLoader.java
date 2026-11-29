@@ -31,7 +31,7 @@ package infra.core.io;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultResourceLoader
- * @since 4.0 2022/2/20 16:39
+ * @since 1.0
  */
 public class FileSystemResourceLoader extends DefaultResourceLoader {
 

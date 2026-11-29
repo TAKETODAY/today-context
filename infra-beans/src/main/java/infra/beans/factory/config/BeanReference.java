@@ -31,7 +31,7 @@ import infra.beans.BeanMetadataElement;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/9 14:44
+ * @since 1.0
  */
 public interface BeanReference extends BeanMetadataElement {
 

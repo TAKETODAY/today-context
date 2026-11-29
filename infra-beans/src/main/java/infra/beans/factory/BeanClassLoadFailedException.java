@@ -27,7 +27,7 @@ import infra.beans.BeansException;
  * of a given bean.
  *
  * @author TODAY 2021/10/23 19:19
- * @since 4.0
+ * @since 1.0
  */
 public class BeanClassLoadFailedException extends BeansException {
 

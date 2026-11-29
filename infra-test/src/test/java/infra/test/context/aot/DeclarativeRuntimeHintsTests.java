@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * via the {@link TestContextAotGenerator}
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class DeclarativeRuntimeHintsTests extends AbstractAotTests {
 

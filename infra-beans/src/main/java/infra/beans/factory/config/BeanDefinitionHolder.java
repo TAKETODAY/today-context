@@ -44,7 +44,7 @@ import infra.util.StringUtils;
  * @see BeanNameAware
  * @see RootBeanDefinition
  * @see ChildBeanDefinition
- * @since 4.0 2022/3/9 9:03
+ * @since 1.0
  */
 public class BeanDefinitionHolder extends BeanNameHolder implements BeanMetadataElement {
 

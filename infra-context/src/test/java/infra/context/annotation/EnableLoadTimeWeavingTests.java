@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Tests for {@link EnableLoadTimeWeaving @EnableLoadTimeWeaving}.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public class EnableLoadTimeWeavingTests {
 

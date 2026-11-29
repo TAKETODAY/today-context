@@ -63,7 +63,7 @@ import static org.mockito.Mockito.spy;
  * Resource ownership tests for response files awaiting transfer to the pipeline.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class PendingResponseFileTests {
 

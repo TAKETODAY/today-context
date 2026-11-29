@@ -44,7 +44,7 @@ import infra.util.ObjectUtils;
  * @see #setPattern
  * @see #setPatterns
  * @see JdkRegexpMethodPointcut
- * @since 4.0 2022/3/12 23:27
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class RegexpMethodPointcutAdvisor extends AbstractGenericPointcutAdvisor {

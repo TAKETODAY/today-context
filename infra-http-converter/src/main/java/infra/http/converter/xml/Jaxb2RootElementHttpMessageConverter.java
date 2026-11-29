@@ -64,7 +64,7 @@ import jakarta.xml.bind.annotation.XmlType;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MarshallingHttpMessageConverter
- * @since 4.0
+ * @since 1.0
  */
 public class Jaxb2RootElementHttpMessageConverter extends AbstractJaxb2HttpMessageConverter<Object> {
 

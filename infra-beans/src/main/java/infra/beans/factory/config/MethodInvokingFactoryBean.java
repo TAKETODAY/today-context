@@ -84,7 +84,7 @@ import infra.util.ReflectiveMethodInvoker;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MethodInvokingBean
  * @see ReflectiveMethodInvoker
- * @since 4.0 2022/2/18 11:14
+ * @since 1.0
  */
 public class MethodInvokingFactoryBean extends MethodInvokingBean implements FactoryBean<Object> {
 

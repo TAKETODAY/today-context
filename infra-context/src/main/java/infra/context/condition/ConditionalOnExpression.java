@@ -30,7 +30,7 @@ import infra.context.annotation.Conditional;
  * Unified Expression Language
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-06-18 15:11
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Conditional(OnExpressionCondition.class)

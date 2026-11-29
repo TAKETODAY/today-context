@@ -37,7 +37,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/12/2 21:13
+ * @since 1.0
  */
 class SingleConnectionDataSourceTests {
 

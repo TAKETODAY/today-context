@@ -92,7 +92,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setInitAnnotationType
  * @see #setDestroyAnnotationType
- * @since 4.0 2021/12/3 16:46
+ * @since 1.0
  */
 public class InitDestroyAnnotationBeanPostProcessor extends OrderedSupport implements BeanFactoryAware,
         DestructionAwareBeanPostProcessor, MergedBeanDefinitionPostProcessor, InitializationBeanPostProcessor,

@@ -28,7 +28,7 @@ import java.util.Set;
  * @author Keith Donald
  * @author Juergen Hoeller
  * @author TODAY 2021/3/21 17:55
- * @since 3.0
+ * @since 1.0
  */
 public interface ConverterRegistry {
 
@@ -52,7 +52,6 @@ public interface ConverterRegistry {
   /**
    * Add a generic converter to this registry.
    *
-   * @since 4.0
    */
   void addConverter(GenericConverter converter);
 
@@ -61,7 +60,6 @@ public interface ConverterRegistry {
    * The convertible source/target type pair is derived from the ConverterFactory's parameterized types.
    *
    * @throws IllegalArgumentException if the parameterized types could not be resolved
-   * @since 4.0
    */
   void addConverterFactory(ConverterFactory<?, ?> factory);
 
@@ -70,7 +68,6 @@ public interface ConverterRegistry {
    *
    * @param sourceType the source type
    * @param targetType the target type
-   * @since 4.0
    */
   void removeConvertible(Class<?> sourceType, Class<?> targetType);
 
@@ -82,7 +79,6 @@ public interface ConverterRegistry {
    * @param converters the converter objects: implementing {@link Converter},
    * {@link ConverterFactory}, or {@link GenericConverter}
    * @param registry the target registry
-   * @since 4.0
    */
   static void registerConverters(@Nullable Set<?> converters, ConverterRegistry registry) {
     if (converters != null) {

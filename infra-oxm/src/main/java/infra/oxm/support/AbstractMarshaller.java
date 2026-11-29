@@ -71,7 +71,7 @@ import infra.util.xml.StaxUtils;
  * @author Arjen Poutsma
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractMarshaller implements Marshaller, Unmarshaller {
 

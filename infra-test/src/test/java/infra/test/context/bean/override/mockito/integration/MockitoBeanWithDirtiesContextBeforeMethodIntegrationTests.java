@@ -39,7 +39,7 @@ import static org.mockito.BDDMockito.given;
  * @author Andy Wilkinson
  * @author Sam Brannen
  * @see MockitoSpyBeanWithDirtiesContextBeforeMethodIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoBeanWithDirtiesContextBeforeMethodIntegrationTests {

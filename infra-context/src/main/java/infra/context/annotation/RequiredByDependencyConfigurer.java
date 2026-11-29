@@ -22,7 +22,7 @@ import infra.util.StringUtils;
  * establish their dependency order on other beans specified by name or type.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/3/24 23:24
+ * @since 1.0
  */
 public class RequiredByDependencyConfigurer implements ImportBeanDefinitionRegistrar {
 

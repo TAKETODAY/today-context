@@ -56,7 +56,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * </ul>
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class TestExecutionListenersTests {
 
@@ -78,9 +78,6 @@ class TestExecutionListenersTests {
     assertRegisteredListeners(DefaultListenersTestCase.class, expected);
   }
 
-  /**
-   * @since 4.1
-   */
   @Test
   void defaultListenersMergedWithCustomListenerPrepended() {
     List<Class<?>> expected = List.of(//

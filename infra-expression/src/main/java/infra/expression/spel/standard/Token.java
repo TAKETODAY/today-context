@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  * stream (start/end).
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 class Token {
 

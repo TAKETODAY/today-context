@@ -32,7 +32,7 @@ import infra.util.Assert;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-02-23 10:36
+ * @since 1.0
  */
 public class BeanFactoryResolver implements BeanResolver {
 

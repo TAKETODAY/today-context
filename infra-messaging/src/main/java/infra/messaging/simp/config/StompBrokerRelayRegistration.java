@@ -29,7 +29,7 @@ import infra.scheduling.TaskScheduler;
  * Registration class for configuring a {@link StompBrokerRelayMessageHandler}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class StompBrokerRelayRegistration extends AbstractBrokerRegistration {
 
@@ -180,7 +180,6 @@ public class StompBrokerRelayRegistration extends AbstractBrokerRegistration {
    * {@link #setRelayHost(String) host} or {@link #setRelayPort(int) port}
    * specified are effectively ignored.
    *
-   * @since 5.0
    */
   public StompBrokerRelayRegistration setTcpClient(TcpOperations<byte[]> tcpClient) {
     this.tcpClient = tcpClient;
@@ -199,7 +198,6 @@ public class StompBrokerRelayRegistration extends AbstractBrokerRegistration {
    * a heartbeat to the broker when ignoring a message with a non-broker
    * destination prefix.
    *
-   * @since 5.0
    */
   public StompBrokerRelayRegistration setTaskScheduler(@Nullable TaskScheduler taskScheduler) {
     this.taskScheduler = taskScheduler;

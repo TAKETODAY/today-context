@@ -43,7 +43,7 @@ import infra.app.loader.log.DebugLogger;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT">Chapter
  * 4.3.16 of the Zip File Format Specification</a>
- * @since 5.0
+ * @since 1.0
  */
 record ZipEndOfCentralDirectoryRecord(short numberOfThisDisk, short diskWhereCentralDirectoryStarts,
         short numberOfCentralDirectoryEntriesOnThisDisk, short totalNumberOfCentralDirectoryEntries,

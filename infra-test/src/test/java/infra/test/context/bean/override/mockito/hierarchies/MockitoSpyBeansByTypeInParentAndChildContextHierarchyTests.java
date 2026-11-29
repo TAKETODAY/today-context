@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * configured via class-level {@code @MockitoSpyBean} declarations.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy({

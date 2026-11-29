@@ -42,7 +42,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/12 00:34
+ * @since 1.0
  */
 class PropertySourceProcessorTests {
 

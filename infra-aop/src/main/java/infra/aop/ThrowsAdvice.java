@@ -49,7 +49,7 @@ package infra.aop;
  * @author TODAY 2021/2/20 22:20
  * @see AfterReturningAdvice
  * @see MethodBeforeAdvice
- * @since 3.0
+ * @since 1.0
  */
 public interface ThrowsAdvice extends AfterAdvice {
 

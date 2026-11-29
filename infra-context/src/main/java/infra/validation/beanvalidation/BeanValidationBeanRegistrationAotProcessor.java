@@ -59,7 +59,7 @@ import jakarta.validation.metadata.PropertyDescriptor;
  * @author Sebastien Deleuze
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/24 14:06
+ * @since 1.0
  */
 class BeanValidationBeanRegistrationAotProcessor implements BeanRegistrationAotProcessor {
 

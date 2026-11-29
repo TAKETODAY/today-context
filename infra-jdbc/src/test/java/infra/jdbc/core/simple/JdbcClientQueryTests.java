@@ -47,7 +47,7 @@ import static org.mockito.Mockito.verify;
 /**
  * @author Juergen Hoeller
  * @author Yanming Zhou
- * @since 4.0
+ * @since 1.0
  */
 class JdbcClientQueryTests {
 

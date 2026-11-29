@@ -64,7 +64,7 @@ import infra.util.MultiValueMap;
  * @author Olga Maciaszek-Sharma
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AbstractHttpServiceRegistrar
- * @since 5.0
+ * @since 1.0
  */
 public final class HttpServiceProxyRegistryFactoryBean implements ApplicationContextAware,
         BeanClassLoaderAware, InitializingBean, FactoryBean<HttpServiceProxyRegistry>, EmbeddedValueResolverAware {

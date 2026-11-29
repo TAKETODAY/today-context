@@ -38,7 +38,7 @@ import infra.context.annotation.Configuration;
  * @author Stephane Nicoll
  * @see AbstractAsyncConfiguration
  * @see EnableAsync
- * @since 4.0
+ * @since 1.0
  */
 public interface AsyncConfigurer {
 

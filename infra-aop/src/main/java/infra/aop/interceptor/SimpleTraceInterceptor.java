@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author TODAY
  * @see CustomizableTraceInterceptor
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SimpleTraceInterceptor extends AbstractTraceInterceptor {

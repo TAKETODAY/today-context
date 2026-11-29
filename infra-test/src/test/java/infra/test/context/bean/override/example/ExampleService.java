@@ -20,7 +20,7 @@ package infra.test.context.bean.override.example;
  * Example service interface for tests.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public interface ExampleService {
 

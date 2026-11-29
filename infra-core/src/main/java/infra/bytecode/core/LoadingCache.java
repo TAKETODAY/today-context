@@ -30,7 +30,7 @@ import java.util.function.Function;
  * @param <K> key
  * @param <KK> key map type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-09-01 22:04
+ * @since 1.0
  */
 @SuppressWarnings({ "unchecked" })
 final class LoadingCache<K, KK, V> {

@@ -36,7 +36,7 @@ import infra.mail.javamail.JavaMailSenderImpl;
  *
  * @author Johannes Edmeier
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(after = MailSenderAutoConfiguration.class)
 @ConditionalOnClass({ JavaMailSenderImpl.class, MailHealthIndicator.class, ConditionalOnEnabledHealthIndicator.class })

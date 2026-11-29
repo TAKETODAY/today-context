@@ -42,7 +42,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @author Colin Sampaleanu
  * @see ResourceEntityResolver
- * @since 04.06.2003
+ * @since 1.0
  */
 public class BeansDtdResolver implements EntityResolver {
 

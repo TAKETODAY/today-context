@@ -32,7 +32,7 @@ import infra.web.socket.WebSocketSession;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see WebSocketHandler
  * @see HandshakeInterceptor
- * @since 5.0 2024/10/10 10:08
+ * @since 1.0
  */
 public interface HandshakeCapable {
 

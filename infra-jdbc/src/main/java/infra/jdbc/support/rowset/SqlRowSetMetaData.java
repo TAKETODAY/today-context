@@ -35,7 +35,7 @@ import infra.jdbc.InvalidResultSetAccessException;
  * @see SqlRowSet#getMetaData()
  * @see java.sql.ResultSetMetaData
  * @see InvalidResultSetAccessException
- * @since 4.0
+ * @since 1.0
  */
 public interface SqlRowSetMetaData {
 

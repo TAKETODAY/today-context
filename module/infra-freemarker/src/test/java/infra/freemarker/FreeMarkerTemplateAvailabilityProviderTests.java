@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/4/27 15:41
+ * @since 1.0
  */
 class FreeMarkerTemplateAvailabilityProviderTests {
 

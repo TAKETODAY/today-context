@@ -48,7 +48,7 @@ import tools.jackson.databind.json.JsonMapper;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see JacksonJsonDecoder
- * @since 5.0
+ * @since 1.0
  */
 public class JacksonJsonEncoder extends AbstractJacksonEncoder<JsonMapper> {
 

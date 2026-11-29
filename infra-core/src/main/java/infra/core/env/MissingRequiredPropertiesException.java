@@ -27,7 +27,7 @@ import java.util.Set;
  * @author Chris Beams
  * @see ConfigurablePropertyResolver#setRequiredProperties(String...)
  * @see ConfigurablePropertyResolver#validateRequiredProperties()
- * @since 4.0
+ * @since 1.0
  */
 public class MissingRequiredPropertiesException extends IllegalStateException {
   @Serial

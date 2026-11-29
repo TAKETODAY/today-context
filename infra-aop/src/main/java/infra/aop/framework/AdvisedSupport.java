@@ -68,7 +68,7 @@ import infra.util.CollectionUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AopProxy
- * @since 3.0 2021/2/1 20:23
+ * @since 1.0
  */
 public class AdvisedSupport extends ProxyConfig implements Advised {
 
@@ -107,7 +107,6 @@ public class AdvisedSupport extends ProxyConfig implements Advised {
    * to be assigned to the {@link #advisors} field on reduction.
    *
    * @see #reduceToAdvisorKey
-   * @since 4.0
    */
   ArrayList<Advisor> advisorKey = this.advisors;
 
@@ -118,7 +117,6 @@ public class AdvisedSupport extends ProxyConfig implements Advised {
   /**
    * Cache with shared interceptors which are not method-specific.
    *
-   * @since 4.0
    */
   private transient volatile MethodInterceptor @Nullable [] cachedInterceptors;
 
@@ -127,7 +125,6 @@ public class AdvisedSupport extends ProxyConfig implements Advised {
    * Used for {@link JdkDynamicAopProxy.ProxiedInterfacesCache}.
    *
    * @see JdkDynamicAopProxy#JdkDynamicAopProxy(AdvisedSupport)
-   * @since 4.0
    */
   @Nullable
   transient volatile Object proxyMetadataCache;
@@ -172,7 +169,6 @@ public class AdvisedSupport extends ProxyConfig implements Advised {
    * Set the advisor chain factory to use.
    * <p>Default is a {@link DefaultInterceptorChainFactory}.
    *
-   * @since 4.0
    */
   public void setInterceptorChainFactory(InterceptorChainFactory interceptorChainFactory) {
     Assert.notNull(interceptorChainFactory, "AdvisorChainFactory is required");
@@ -182,7 +178,6 @@ public class AdvisedSupport extends ProxyConfig implements Advised {
   /**
    * Return the advisor chain factory to use (never {@code null}).
    *
-   * @since 4.0
    */
   public InterceptorChainFactory getInterceptorChainFactory() {
     return this.interceptorChainFactory;
@@ -721,7 +716,7 @@ public class AdvisedSupport extends ProxyConfig implements Advised {
    *
    * @see #getConfigurationOnlyCopy()
    * @see #advisorKey
-   * @since 4.0
+   * @since 1.0
    */
   private static class AdvisorKeyEntry implements Advisor {
 

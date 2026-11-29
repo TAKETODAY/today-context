@@ -29,7 +29,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link ControllerAdvice} and {@link RestControllerAdvice} beans.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class ComponentScannedControllerAdviceTests {
 

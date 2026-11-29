@@ -82,7 +82,7 @@ import infra.web.util.UriBuilderFactory;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface RestClient {
 
@@ -103,7 +103,6 @@ public interface RestClient {
    *
    * @param uri fully constructed {@link URI}.
    * @return a spec for specifying the target URL
-   * @since 5.0
    */
   default RequestHeadersSpec<?> get(URI uri) {
     return get().uri(uri);
@@ -119,7 +118,6 @@ public interface RestClient {
    * @param uri URI template.
    * @param uriVariables URI variables
    * @return a spec for specifying the target URL
-   * @since 5.0
    */
   default RequestHeadersSpec<?> get(String uri, Object... uriVariables) {
     return get().uri(uri, uriVariables);
@@ -209,7 +207,6 @@ public interface RestClient {
    *
    * @param baseURI the base URI for all requests
    * @see #builder()
-   * @since 5.0
    */
   static RestClient create(URI baseURI) {
     return new DefaultRestClientBuilder().baseURI(baseURI).build();
@@ -309,7 +306,6 @@ public interface RestClient {
      * @return this builder
      * @see DefaultUriBuilderFactory#DefaultUriBuilderFactory(String)
      * @see #uriBuilderFactory(UriBuilderFactory)
-     * @since 5.0
      */
     Builder baseURI(@Nullable URI baseURI);
 
@@ -375,7 +371,6 @@ public interface RestClient {
      *
      * @param headers the headers
      * @return this builder
-     * @since 5.0
      */
     Builder defaultHeaders(HttpHeaders headers);
 
@@ -385,7 +380,6 @@ public interface RestClient {
      *
      * @param cookie the cookie name
      * @param values the cookie values
-     * @since 5.0
      */
     Builder defaultCookie(String cookie, String @Nullable ... values);
 
@@ -394,7 +388,6 @@ public interface RestClient {
      * declared so far with the possibility to add, replace, or remove.
      *
      * @param cookiesConsumer a function that consumes the cookies map
-     * @since 5.0
      */
     Builder defaultCookies(Consumer<MultiValueMap<String, String>> cookiesConsumer);
 
@@ -403,7 +396,6 @@ public interface RestClient {
      * if the request does not already contain such a cookie.
      *
      * @param cookies the cookies map
-     * @since 5.0
      */
     Builder defaultCookies(MultiValueMap<String, String> cookies);
 
@@ -413,7 +405,6 @@ public interface RestClient {
      *
      * @param version the version to use
      * @return this builder
-     * @since 5.0
      */
     Builder defaultApiVersion(Object version);
 
@@ -423,7 +414,6 @@ public interface RestClient {
      * is inserted into the request.
      *
      * @param apiVersionInserter the inserter to use
-     * @since 5.0
      */
     Builder apiVersionInserter(@Nullable ApiVersionInserter apiVersionInserter);
 
@@ -475,7 +465,6 @@ public interface RestClient {
      * @see ResponseErrorHandler#hasError(ClientHttpResponse)
      * @see ResponseSpec#toEntity(Class)
      * @see ResponseSpec#toEntity(ParameterizedTypeReference)
-     * @since 5.0
      */
     default Builder ignoreStatus() {
       return ignoreStatus(true);
@@ -491,7 +480,6 @@ public interface RestClient {
      * @see ResponseErrorHandler#hasError(ClientHttpResponse)
      * @see ResponseSpec#toEntity(Class)
      * @see ResponseSpec#toEntity(ParameterizedTypeReference)
-     * @since 5.0
      */
     Builder ignoreStatus(boolean ignoreStatus);
 
@@ -501,7 +489,6 @@ public interface RestClient {
      * @param detectEmptyBody detect empty message body
      * @return this builder
      * @see IntrospectingClientHttpResponse#hasMessageBody()
-     * @since 5.0
      */
     Builder detectEmptyMessageBody(boolean detectEmptyBody);
 
@@ -529,7 +516,6 @@ public interface RestClient {
      *
      * @param predicate to determine whether to buffer for the given request
      * @return this builder
-     * @since 5.0
      */
     Builder bufferContent(Predicate<HttpRequest> predicate);
 
@@ -581,7 +567,6 @@ public interface RestClient {
      * @param configurer the configurer to apply on the
      * {@link HttpMessageConverters.ClientBuilder}
      * @return this builder
-     * @since 5.0
      */
     Builder configureMessageConverters(Consumer<HttpMessageConverters.ClientBuilder> configurer);
 
@@ -599,7 +584,6 @@ public interface RestClient {
      * @param messageConverters the list of {@link HttpMessageConverter} to use
      * @return this builder
      * @see #messageConverters(Consumer)
-     * @since 5.0
      */
     Builder messageConverters(List<HttpMessageConverter<?>> messageConverters);
 
@@ -737,7 +721,6 @@ public interface RestClient {
      * @param headers the headers
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     S headers(@Nullable HttpHeaders headers);
 
@@ -747,7 +730,6 @@ public interface RestClient {
      * @param name the cookie name
      * @param value the cookie value
      * @return this builder
-     * @since 5.0
      */
     S cookie(String name, String value);
 
@@ -757,7 +739,6 @@ public interface RestClient {
      *
      * @param cookiesConsumer the consumer to provide access to
      * @return this builder
-     * @since 5.0
      */
     S cookies(Consumer<MultiValueMap<String, String>> cookiesConsumer);
 
@@ -767,7 +748,6 @@ public interface RestClient {
      * Duplicate key-value pairs will be overwritten
      *
      * @param cookies the cookies map
-     * @since 5.0
      */
     S cookies(MultiValueMap<String, String> cookies);
 
@@ -779,7 +759,6 @@ public interface RestClient {
      * @param version the API version of the request; this can be a String or
      * some Object that can be formatted the inserter, e.g. through an
      * {@link ApiVersionFormatter}.
-     * @since 5.0
      */
     S apiVersion(@Nullable Object version);
 
@@ -789,7 +768,6 @@ public interface RestClient {
      * @param name the name of the attribute to add
      * @param value the value of the attribute to add
      * @return this builder
-     * @since 5.0
      */
     S attribute(String name, Object value);
 
@@ -799,7 +777,6 @@ public interface RestClient {
      *
      * @param attributesConsumer the consumer to provide access to
      * @return this builder
-     * @since 5.0
      */
     S attributes(Consumer<Map<String, Object>> attributesConsumer);
 
@@ -809,7 +786,6 @@ public interface RestClient {
      * @param attributes the attributes to add
      * @return this builder
      * @see Map#putAll(Map)
-     * @since 5.0
      */
     S attributes(@Nullable Map<String, Object> attributes);
 
@@ -878,7 +854,6 @@ public interface RestClient {
      *
      * @return {@code AsyncSpec} to specify how to decode the body
      * @see ClientHttpRequest#async(Executor)
-     * @since 5.0
      */
     default AsyncSpec async() {
       return async(null);
@@ -909,7 +884,6 @@ public interface RestClient {
      *
      * @return {@code AsyncSpec} to specify how to decode the body
      * @see ClientHttpRequest#async(Executor)
-     * @since 5.0
      */
     AsyncSpec async(@Nullable Executor executor);
 
@@ -938,7 +912,6 @@ public interface RestClient {
      *
      * @return the Future Response
      * @see ClientHttpRequest#async(Executor)
-     * @since 5.0
      */
     default Future<ClientResponse> send() {
       return send(null);
@@ -969,7 +942,6 @@ public interface RestClient {
      *
      * @return the Future Response
      * @see ClientHttpRequest#async(Executor)
-     * @since 5.0
      */
     Future<ClientResponse> send(@Nullable Executor executor);
 
@@ -1172,7 +1144,6 @@ public interface RestClient {
      * @param key the key of the hint to add
      * @param value the value of the hint to add
      * @return this builder
-     * @since 5.0
      */
     RequestBodySpec hint(String key, Object value);
   }
@@ -1224,7 +1195,6 @@ public interface RestClient {
      * @see #toEntity(Class)
      * @see #toEntity(ParameterizedTypeReference)
      * @see #toBodilessEntity()
-     * @since 5.0
      */
     default ResponseSpec ignoreStatus() {
       return ignoreStatus(true);
@@ -1241,7 +1211,6 @@ public interface RestClient {
      * @see #toEntity(Class)
      * @see #toEntity(ParameterizedTypeReference)
      * @see #toBodilessEntity()
-     * @since 5.0
      */
     ResponseSpec ignoreStatus(boolean ignoreStatus);
 
@@ -1253,7 +1222,6 @@ public interface RestClient {
      * @param key the key of the hint to add
      * @param value the value of the hint to add
      * @return this builder
-     * @since 5.0
      */
     ResponseSpec hint(String key, Object value);
 
@@ -1296,7 +1264,6 @@ public interface RestClient {
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
      * handling.
-     * @since 5.0
      */
     <T> T requiredBody(Class<T> bodyType);
 
@@ -1311,7 +1278,6 @@ public interface RestClient {
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
      * handling.
-     * @since 5.0
      */
     <T> T requiredBody(ParameterizedTypeReference<T> bodyType);
 
@@ -1364,7 +1330,6 @@ public interface RestClient {
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
      * handling.
      * @see #toBodilessEntity()
-     * @since 5.0
      */
     void toBodiless() throws RestClientException;
 
@@ -1388,7 +1353,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     <T extends @Nullable String> ServerSentEvents<T> events();
 
@@ -1415,7 +1379,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     <T extends @Nullable Object> ServerSentEvents<T> events(Class<T> bodyType);
 
@@ -1442,7 +1405,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     <T extends @Nullable Object> ServerSentEvents<T> events(Class<T> bodyType, @Nullable MediaType mediaType);
 
@@ -1470,7 +1432,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     <T extends @Nullable Object> ServerSentEvents<T> events(ParameterizedTypeReference<T> bodyType);
 
@@ -1498,7 +1459,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     <T extends @Nullable Object> ServerSentEvents<T> events(ParameterizedTypeReference<T> bodyType, @Nullable MediaType mediaType);
 
@@ -1519,7 +1479,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     @SuppressWarnings({ "rawtypes", "unchecked" })
     default <T extends @Nullable String> void events(Consumer<ServerSentEvent<T>> consumer) {
@@ -1549,7 +1508,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     default <T extends @Nullable Object> void events(Class<T> bodyType, Consumer<ServerSentEvent<T>> consumer) {
       events(bodyType, null, consumer);
@@ -1575,7 +1533,6 @@ public interface RestClient {
      * @throws RestClientResponseException by default when receiving a
      * response with a status code of 4xx or 5xx. Use
      * {@link #onStatus(Predicate, ErrorHandler)} to customize error response
-     * @since 5.0
      */
     default <T extends @Nullable Object> void events(Class<T> bodyType,
             @Nullable MediaType mediaType, Consumer<ServerSentEvent<T>> consumer) {
@@ -1634,7 +1591,6 @@ public interface RestClient {
      * @see #toEntity(Class)
      * @see #toEntity(ParameterizedTypeReference)
      * @see #toBodilessEntity()
-     * @since 5.0
      */
     default AsyncSpec ignoreStatus() {
       return ignoreStatus(true);
@@ -1651,7 +1607,6 @@ public interface RestClient {
      * @see #toEntity(Class)
      * @see #toEntity(ParameterizedTypeReference)
      * @see #toBodilessEntity()
-     * @since 5.0
      */
     AsyncSpec ignoreStatus(boolean ignoreStatus);
 
@@ -1663,7 +1618,6 @@ public interface RestClient {
      * @param key the key of the hint to add
      * @param value the value of the hint to add
      * @return this builder
-     * @since 5.0
      */
     AsyncSpec hint(String key, Object value);
 
@@ -1782,7 +1736,6 @@ public interface RestClient {
      *
      * @return {@code Future<Void>}
      * @see #toBodilessEntity()
-     * @since 5.0
      */
     Future<Void> toBodiless();
 
@@ -1811,7 +1764,6 @@ public interface RestClient {
      * </ul>
      *
      * @return a {@link Future} of {@link ServerSentEvents} to consume SSE events
-     * @since 5.0
      */
     <T extends @Nullable String> Future<ServerSentEvents<T>> events();
 
@@ -1843,7 +1795,6 @@ public interface RestClient {
      * @param bodyType the type to decode the event data into
      * @param <T> the body type
      * @return a {@link Future} of {@link ServerSentEvents} to consume SSE events
-     * @since 5.0
      */
     <T extends @Nullable Object> Future<ServerSentEvents<T>> events(Class<T> bodyType);
 
@@ -1875,7 +1826,6 @@ public interface RestClient {
      * @param mediaType the media type to use for decoding the event data
      * @param <T> the body type
      * @return a {@link Future} of {@link ServerSentEvents} to consume SSE events
-     * @since 5.0
      */
     <T extends @Nullable Object> Future<ServerSentEvents<T>> events(Class<T> bodyType, @Nullable MediaType mediaType);
 
@@ -1908,7 +1858,6 @@ public interface RestClient {
      * @param bodyType the type reference to decode the event data into
      * @param <T> the body type
      * @return a {@link Future} of {@link ServerSentEvents} to consume SSE events
-     * @since 5.0
      */
     <T extends @Nullable Object> Future<ServerSentEvents<T>> events(ParameterizedTypeReference<T> bodyType);
 
@@ -1941,7 +1890,6 @@ public interface RestClient {
      * @param mediaType the media type to use for decoding the event data
      * @param <T> the body type
      * @return a {@link Future} of {@link ServerSentEvents} to consume SSE events
-     * @since 5.0
      */
     <T extends @Nullable Object> Future<ServerSentEvents<T>> events(ParameterizedTypeReference<T> bodyType, @Nullable MediaType mediaType);
 

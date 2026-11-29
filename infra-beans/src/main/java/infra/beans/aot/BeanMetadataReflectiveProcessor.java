@@ -54,7 +54,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see RegisterBeanMetadata
  * @see BeanMetadata
- * @since 5.0 2026/4/7 13:21
+ * @since 1.0
  */
 class BeanMetadataReflectiveProcessor implements ReflectiveProcessor {
 

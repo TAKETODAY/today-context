@@ -39,7 +39,7 @@ import jakarta.transaction.Transactional;
  * Strategy implementation for parsing JTA 1.2's {@link jakarta.transaction.Transactional} annotation.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class JtaTransactionAnnotationParser implements TransactionAnnotationParser, Serializable {

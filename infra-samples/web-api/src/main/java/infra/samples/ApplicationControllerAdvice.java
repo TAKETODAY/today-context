@@ -22,7 +22,7 @@ import infra.web.async.AsyncRequestTimeoutException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/11/5 20:59
+ * @since 1.0
  */
 @RestControllerAdvice
 public class ApplicationControllerAdvice {

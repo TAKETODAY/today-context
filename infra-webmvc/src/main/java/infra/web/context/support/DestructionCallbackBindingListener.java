@@ -26,7 +26,7 @@ import infra.session.Session;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/30 21:31
+ * @since 1.0
  */
 public class DestructionCallbackBindingListener implements AttributeBindingListener, Serializable {
 

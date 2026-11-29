@@ -24,7 +24,7 @@ import infra.web.MultipartException;
  * Exception thrown when a request is expected to be multipart but is not.
  *
  * @author TODAY 2021/3/21 21:08
- * @since 3.0
+ * @since 1.0
  */
 public class NotMultipartRequestException extends MultipartException {
 

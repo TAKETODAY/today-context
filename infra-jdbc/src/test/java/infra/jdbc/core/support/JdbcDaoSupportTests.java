@@ -32,7 +32,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author Juergen Hoeller
- * @since 30.07.2003
+ * @since 1.0
  */
 public class JdbcDaoSupportTests {
 

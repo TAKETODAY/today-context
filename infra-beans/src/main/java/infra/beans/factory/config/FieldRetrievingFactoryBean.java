@@ -57,7 +57,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setStaticField
- * @since 4.0 2021/11/30 14:46
+ * @since 1.0
  */
 public class FieldRetrievingFactoryBean implements FactoryBean<Object>, BeanNameAware, BeanClassLoaderAware, InitializingBean {
 

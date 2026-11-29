@@ -36,7 +36,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  * @author Rob Worsnop
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see WebTestClient.ResponseSpec#expectHeader()
- * @since 4.0
+ * @since 1.0
  */
 public class HeaderAssertions extends AbstractHeaderAssertions<ExchangeResult, WebTestClient.ResponseSpec> {
 

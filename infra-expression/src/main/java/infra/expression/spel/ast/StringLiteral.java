@@ -28,7 +28,7 @@ import infra.util.StringUtils;
  *
  * @author Andy Clement
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class StringLiteral extends Literal {
 

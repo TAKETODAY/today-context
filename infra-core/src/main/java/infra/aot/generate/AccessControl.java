@@ -40,7 +40,7 @@ import infra.util.ClassUtils;
  *
  * @author Stephane Nicoll
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public final class AccessControl {
 

@@ -26,7 +26,7 @@ package infra.transaction.support;
  * @param <K> the resource key type
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ResourceHolderSynchronization<H extends ResourceHolder, K>
         implements TransactionSynchronization {

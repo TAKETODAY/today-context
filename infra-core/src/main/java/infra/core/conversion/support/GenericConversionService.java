@@ -60,7 +60,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @author David Haraburda
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 16:39
+ * @since 1.0
  */
 public class GenericConversionService implements ConfigurableConversionService {
 

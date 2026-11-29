@@ -57,7 +57,7 @@ import infra.util.Assert;
  * @see ClassPathResource
  * @see FileSystemResource
  * @see UrlResource
- * @since 3.0 2021/3/7 11:18
+ * @since 1.0
  */
 public class InputStreamResource extends AbstractResource {
 

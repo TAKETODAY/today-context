@@ -29,7 +29,7 @@ import java.util.function.Predicate;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see MergedAnnotations#get(Class, Predicate, MergedAnnotationSelector)
  * @see MergedAnnotations#get(String, Predicate, MergedAnnotationSelector)
- * @since 4.0
+ * @since 1.0
  */
 public abstract class MergedAnnotationSelectors {
 

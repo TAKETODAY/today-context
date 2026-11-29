@@ -59,7 +59,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/15 22:44
+ * @since 1.0
  */
 @DisabledIf(expression = "#{T(java.util.Locale).getDefault() != T(java.util.Locale).ENGLISH}")
 class MethodValidationAdapterTests {

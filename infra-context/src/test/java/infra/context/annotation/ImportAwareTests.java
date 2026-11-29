@@ -49,7 +49,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Chris Beams
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @Execution(ExecutionMode.SAME_THREAD)
 public class ImportAwareTests {

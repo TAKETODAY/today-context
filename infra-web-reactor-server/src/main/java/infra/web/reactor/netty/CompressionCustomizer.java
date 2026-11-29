@@ -43,7 +43,7 @@ import reactor.netty.http.server.HttpServerResponse;
  * @author Phillip Webb
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class CompressionCustomizer implements ReactorNettyServerCustomizer {
 

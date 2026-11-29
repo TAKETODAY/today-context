@@ -29,7 +29,7 @@ import java.beans.PropertyChangeEvent;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 17:34
+ * @since 1.0
  */
 public abstract class PropertyAccessException extends BeansException {
 

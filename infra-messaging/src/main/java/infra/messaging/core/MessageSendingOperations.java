@@ -31,7 +31,7 @@ import infra.messaging.converter.MessageConverter;
  * @author Mark Fisher
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public interface MessageSendingOperations<D> {
 
@@ -76,7 +76,6 @@ public interface MessageSendingOperations<D> {
    *
    * @param payload the Object to use as payload
    * @param headers the headers for the message to send
-   * @since 5.0
    */
   void convertAndSend(Object payload, Map<String, Object> headers) throws MessagingException;
 
@@ -124,7 +123,6 @@ public interface MessageSendingOperations<D> {
    * @param payload the Object to use as payload
    * @param headers the headers for the message to send
    * @param postProcessor the post-processor to apply to the message
-   * @since 5.0
    */
   void convertAndSend(Object payload, @Nullable Map<String, Object> headers,
           @Nullable MessagePostProcessor postProcessor) throws MessagingException;

@@ -28,7 +28,7 @@ import java.lang.annotation.Target;
  * Copy of the standard {@code Component} annotation for testing purposes.
  *
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

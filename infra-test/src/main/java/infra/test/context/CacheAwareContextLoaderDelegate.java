@@ -39,7 +39,7 @@ import infra.test.context.cache.DefaultCacheAwareContextLoaderDelegate;
  *
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface CacheAwareContextLoaderDelegate {
 
@@ -173,7 +173,6 @@ public interface CacheAwareContextLoaderDelegate {
    * @param key the context key; never {@code null}
    * @param testClass the test class that is using the application context(s)
    * @see #unregisterContextUsage(MergedContextConfiguration, Class)
-   * @since 5.0
    */
   default void registerContextUsage(MergedContextConfiguration key, Class<?> testClass) {
   }
@@ -190,7 +189,6 @@ public interface CacheAwareContextLoaderDelegate {
    * @param key the context key; never {@code null}
    * @param testClass the test class that is no longer using the application context(s)
    * @see #registerContextUsage(MergedContextConfiguration, Class)
-   * @since 5.0
    */
   default void unregisterContextUsage(MergedContextConfiguration key, Class<?> testClass) {
   }

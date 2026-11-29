@@ -42,7 +42,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  * regarding concurrent access to the {@linkplain Parameter parameters} of such methods.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class ParallelExecutionInfraExtensionTests {
 

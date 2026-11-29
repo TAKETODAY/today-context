@@ -26,7 +26,7 @@ import infra.util.MimeType;
  * Resolve the content type for a message.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ContentTypeResolver {

@@ -28,7 +28,7 @@ import infra.web.ServerHttpExchange;
  * Simple {@link HttpRequestExecutor} implementation that delegates to an {@link Executor}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/9/18 15:59
+ * @since 1.0
  */
 public class SimpleHttpRequestExecutor implements HttpRequestExecutor {
 

@@ -25,7 +25,7 @@ import infra.beans.FatalBeanException;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/25 15:05
+ * @since 1.0
  */
 public class BeanExpressionException extends FatalBeanException {
 

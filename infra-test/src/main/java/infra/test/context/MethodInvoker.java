@@ -42,7 +42,7 @@ import java.lang.reflect.Method;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see org.junit.jupiter.api.extension.ExecutableInvoker
  * @see infra.util.ReflectiveMethodInvoker
- * @since 5.0
+ * @since 1.0
  */
 public interface MethodInvoker {
 

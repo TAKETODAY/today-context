@@ -48,7 +48,7 @@ import infra.logging.LoggerFactory;
  * @see #afterAccess()
  * @see infra.aop.interceptor.ConcurrencyThrottleInterceptor
  * @see java.io.Serializable
- * @since 4.0 2021/9/11 15:45
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class ConcurrencyThrottleSupport implements Serializable {
@@ -135,7 +135,6 @@ public abstract class ConcurrencyThrottleSupport implements Serializable {
    * Triggered by {@link #beforeAccess()} when the concurrency limit has been reached.
    * The default implementation blocks until the concurrency count allows for entering.
    *
-   * @since 5.0
    */
   protected void onLimitReached() {
     boolean interrupted = false;
@@ -169,7 +168,6 @@ public abstract class ConcurrencyThrottleSupport implements Serializable {
    * @param msg the rejection message (common exception messages are designed
    * so that they can be appended with an identifier separated by a space
    * in custom subclasses)
-   * @since 5.0
    */
   protected void onAccessRejected(String msg) {
     throw new IllegalStateException(msg);

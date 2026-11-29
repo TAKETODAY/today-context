@@ -45,7 +45,7 @@ import infra.web.handler.method.ParameterResolvingStrategies;
  * method argument resolvers.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class ParameterResolvingRegistryFactory {
 

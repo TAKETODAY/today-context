@@ -35,7 +35,7 @@ import java.util.Set;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-07-06 13:36:29
+ * @since 1.0
  */
 public abstract class NumberUtils {
 

@@ -40,7 +40,7 @@ import static org.mockito.BDDMockito.then;
  * @author Sam Brannen
  * @see MockitoBeanWithGenericsOnTestFieldForNewBeanIntegrationTests
  * @see MockitoSpyBeanWithGenericsOnTestFieldForExistingGenericBeanProducedByFactoryBeanIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoSpyBeanWithGenericsOnTestFieldForExistingGenericBeanIntegrationTests {

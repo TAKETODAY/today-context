@@ -91,7 +91,7 @@ import infra.core.env.Environment;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2019-06-18 15:06
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Conditional(OnPropertyCondition.class)

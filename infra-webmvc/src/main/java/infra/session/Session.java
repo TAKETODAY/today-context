@@ -30,7 +30,7 @@ import infra.core.AttributeAccessor;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AttributeBindingListener
- * @since 2019-09-27 20:16
+ * @since 1.0
  */
 public interface Session extends AttributeAccessor {
 
@@ -181,7 +181,6 @@ public interface Session extends AttributeAccessor {
    * Return the names Iterator.
    *
    * @see #getAttributeNames()
-   * @since 4.0
    */
   @Override
   Iterable<String> attributeNames();
@@ -190,7 +189,6 @@ public interface Session extends AttributeAccessor {
    * Returns {@code true} if this map contains no key-value mappings.
    *
    * @return {@code true} if this map contains no key-value mappings
-   * @since 4.0
    */
   @Override
   boolean hasAttributes();

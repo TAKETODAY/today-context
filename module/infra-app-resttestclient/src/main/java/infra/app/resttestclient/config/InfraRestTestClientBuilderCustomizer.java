@@ -30,7 +30,7 @@ import infra.test.web.mock.client.RestTestClient;
  * directly.
  *
  * @author Andy Wilkinson
- * @since 5.0
+ * @since 1.0
  */
 public class InfraRestTestClientBuilderCustomizer implements RestTestClientBuilderCustomizer {
 

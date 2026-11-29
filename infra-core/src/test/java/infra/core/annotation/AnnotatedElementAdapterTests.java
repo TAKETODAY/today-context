@@ -29,7 +29,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/3/21 16:34
+ * @since 1.0
  */
 class AnnotatedElementAdapterTests {
 

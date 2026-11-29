@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author Rob Harrop
- * @since 2.0
+ * @since 1.0
  */
 public class XsltViewResolverTests {
 

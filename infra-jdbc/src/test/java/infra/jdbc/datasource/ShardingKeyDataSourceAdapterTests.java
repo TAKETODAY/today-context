@@ -36,7 +36,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/12/11 23:19
+ * @since 1.0
  */
 class ShardingKeyDataSourceAdapterTests {
 

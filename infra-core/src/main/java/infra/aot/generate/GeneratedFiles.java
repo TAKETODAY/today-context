@@ -41,7 +41,7 @@ import infra.util.function.ThrowingConsumer;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InMemoryGeneratedFiles
  * @see FileSystemGeneratedFiles
- * @since 4.0
+ * @since 1.0
  */
 public interface GeneratedFiles {
 

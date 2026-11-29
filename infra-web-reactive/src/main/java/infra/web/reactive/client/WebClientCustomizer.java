@@ -25,7 +25,7 @@ package infra.web.reactive.client;
  *
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface WebClientCustomizer {

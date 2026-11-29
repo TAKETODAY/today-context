@@ -46,7 +46,7 @@ import reactor.core.publisher.Mono;
  *
  * @author Rossen Stoyanchev
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public interface RSocketRequester extends Disposable {
 

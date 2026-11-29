@@ -25,7 +25,7 @@ import infra.web.handler.method.HandlerMethod;
  * just for HandlerMethod return-value handling
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-12-13 13:52
+ * @since 1.0
  */
 public interface HandlerMethodReturnValueHandler extends ReturnValueHandler {
 

@@ -32,7 +32,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @see java.util.Locale
  * @see StringUtils#parseLocaleString
- * @since 4.0
+ * @since 1.0
  */
 public class LocaleEditor extends PropertyEditorSupport {
 

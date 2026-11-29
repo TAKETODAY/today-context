@@ -39,7 +39,7 @@ import infra.test.context.support.DynamicPropertyRegistrarBeanInitializer;
  *
  * @author Phillip Webb
  * @author Andy Wilkinson
- * @since 5.0
+ * @since 1.0
  */
 @AutoConfiguration
 @Order(Ordered.HIGHEST_PRECEDENCE)

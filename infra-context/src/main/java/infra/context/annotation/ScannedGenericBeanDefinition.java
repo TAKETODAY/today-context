@@ -51,7 +51,7 @@ import infra.util.Assert;
  * @see #getBeanClassName()
  * @see MetadataReaderFactory
  * @see AnnotatedBeanDefinition
- * @since 4.0
+ * @since 1.0
  */
 public class ScannedGenericBeanDefinition extends GenericBeanDefinition implements AnnotatedBeanDefinition {
 

@@ -28,7 +28,7 @@ import infra.context.properties.bind.ConstructorBinding;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConstructorBinding
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ConstructorBound {
 

@@ -30,7 +30,7 @@ import infra.web.util.WebUtils;
  * Store {@link RedirectModel} in {@link Session}
  *
  * @author TODAY 2021/4/2 21:55
- * @since 3.0
+ * @since 1.0
  */
 public class SessionRedirectModelManager extends AbstractRedirectModelManager implements RedirectModelManager {
 

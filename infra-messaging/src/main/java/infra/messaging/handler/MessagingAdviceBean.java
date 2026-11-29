@@ -32,7 +32,7 @@ import infra.core.Ordered;
  * annotated exception handler methods but the concept applies more generally.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface MessagingAdviceBean extends Ordered {
 

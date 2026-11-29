@@ -28,7 +28,7 @@ import infra.scheduling.annotation.ScheduledAnnotationBeanPostProcessor;
  * @author Juergen Hoeller
  * @see ScheduledTaskRegistrar
  * @see ScheduledAnnotationBeanPostProcessor
- * @since 4.0
+ * @since 1.0
  */
 public interface ScheduledTaskHolder {
 

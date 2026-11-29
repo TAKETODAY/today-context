@@ -39,7 +39,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Juergen Hoeller
  * @see TransactionSynchronization
  * @see TransactionSynchronizationManager#getSynchronizations()
- * @since 4.0
+ * @since 1.0
  */
 abstract class TransactionSynchronizationUtils {
 

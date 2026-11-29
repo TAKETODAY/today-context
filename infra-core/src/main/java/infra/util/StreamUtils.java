@@ -45,7 +45,7 @@ import infra.lang.Constant;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FileCopyUtils
- * @since 4.0 2021/8/21 00:03
+ * @since 1.0
  */
 public abstract class StreamUtils {
 
@@ -209,7 +209,6 @@ public abstract class StreamUtils {
    * @return the number of bytes copied
    * @throws IOException in case of I/O errors
    * @throws NullPointerException if the buffer is {@code null}.
-   * @since 5.0
    */
   public static long copy(InputStream in, OutputStream out, byte[] buffer) throws IOException {
     Assert.notNull(in, "No InputStream specified");
@@ -337,7 +336,6 @@ public abstract class StreamUtils {
    * @return a version of the OutputStream that ignores calls to flush/close,
    * or the given OutputStream if it is non-flushing already
    * @see #nonClosing(OutputStream)
-   * @since 5.0
    */
   public static OutputStream nonFlushing(OutputStream out) {
     if (out instanceof NonFlushingOutputStream) {
@@ -375,7 +373,6 @@ public abstract class StreamUtils {
    *
    * @param input the InputStream to close, may be null or already closed.
    * @see Throwable#addSuppressed(Throwable)
-   * @since 5.0
    */
   public static void closeQuietly(final @Nullable AutoCloseable input) {
     closeQuietly(input, null);
@@ -386,7 +383,6 @@ public abstract class StreamUtils {
    *
    * @param closeable The resource to close, may be null.
    * @param consumer Consumes the Exception thrown by {@link AutoCloseable#close()}.
-   * @since 5.0
    */
   public static void closeQuietly(final @Nullable AutoCloseable closeable, final @Nullable Consumer<Exception> consumer) {
     if (closeable != null) {

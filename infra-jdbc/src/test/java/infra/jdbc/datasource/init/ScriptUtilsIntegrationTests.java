@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Sam Brannen
  * @see ScriptUtilsUnitTests
- * @since 4.0
+ * @since 1.0
  */
 @ParameterizedClass
 @EnumSource(EmbeddedDatabaseType.class)

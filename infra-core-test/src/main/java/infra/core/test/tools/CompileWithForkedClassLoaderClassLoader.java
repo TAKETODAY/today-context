@@ -33,7 +33,7 @@ import java.util.function.Function;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 final class CompileWithForkedClassLoaderClassLoader extends ClassLoader {
 

@@ -33,7 +33,7 @@ import infra.http.HttpStatusCode;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultResponseErrorHandler
- * @since 4.0
+ * @since 1.0
  */
 public class HttpServerErrorException extends HttpStatusCodeException {
 

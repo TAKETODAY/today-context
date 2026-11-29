@@ -27,7 +27,7 @@ import infra.test.web.support.AbstractStatusAssertions;
  *
  * @author Rob Worsnop
  * @see ResponseSpec#expectStatus()
- * @since 5.0
+ * @since 1.0
  */
 public class StatusAssertions extends AbstractStatusAssertions<ExchangeResult, RestTestClient.ResponseSpec> {
 

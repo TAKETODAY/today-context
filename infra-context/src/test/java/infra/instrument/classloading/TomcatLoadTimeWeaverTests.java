@@ -27,7 +27,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/14 14:42
+ * @since 1.0
  */
 class TomcatLoadTimeWeaverTests {
 

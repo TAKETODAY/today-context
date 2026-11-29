@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * @see ObjectError
  * @see FieldError
  * @see infra.context.MessageSourceResolvable#getCodes()
- * @since 4.0
+ * @since 1.0
  */
 public interface MessageCodesResolver {
 

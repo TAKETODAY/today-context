@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/29 21:30
+ * @since 1.0
  */
 public final class JacksonMixinModuleEntries {
 

@@ -45,7 +45,7 @@ import infra.restclient.RestTemplateRequestCustomizer;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 14:40
+ * @since 1.0
  */
 @Lazy
 @ConditionalOnClass({ RestTemplate.class, HttpMessageConverters.class })

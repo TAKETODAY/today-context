@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
  * @author Juergen Hoeller
  * @see Pattern
  * @see Pattern#compile(String)
- * @since 4.0
+ * @since 1.0
  */
 public class PatternEditor extends PropertyEditorSupport {
 

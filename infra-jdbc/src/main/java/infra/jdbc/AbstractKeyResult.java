@@ -49,7 +49,7 @@ import infra.util.CollectionUtils;
  *
  * @param <T> the type of generated keys
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractKeyResult<T extends @Nullable Object> extends ExecutionResult {
 

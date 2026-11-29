@@ -47,7 +47,7 @@ import infra.util.CollectionUtils;
  * registered subscribers.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractBrokerMessageHandler
         implements MessageHandler, ApplicationEventPublisherAware, SmartLifecycle {
@@ -152,7 +152,6 @@ public abstract class AbstractBrokerMessageHandler
    *
    * @param predicate the predicate to identify user messages with a non-null
    * destination as messages with a user destinations.
-   * @since 5.0
    */
   public void setUserDestinationPredicate(@Nullable Predicate<String> predicate) {
     this.userDestinationPredicate = predicate;
@@ -168,7 +167,6 @@ public abstract class AbstractBrokerMessageHandler
    * order to preserve the order of publication.
    *
    * @param preservePublishOrder whether to publish in order
-   * @since 5.0
    */
   public void setPreservePublishOrder(boolean preservePublishOrder) {
     OrderedMessageChannelDecorator.configureInterceptor(this.clientOutboundChannel, preservePublishOrder);
@@ -178,7 +176,6 @@ public abstract class AbstractBrokerMessageHandler
   /**
    * Whether to ensure messages are received in the order of publication.
    *
-   * @since 5.0
    */
   public boolean isPreservePublishOrder() {
     return this.preservePublishOrder;
@@ -207,7 +204,6 @@ public abstract class AbstractBrokerMessageHandler
    * <p>By default, this is {@link SmartLifecycle#DEFAULT_PHASE}, but with
    * {@code @EnableWebSocketMessageBroker} configuration it is set to 0.
    *
-   * @since 5.0
    */
   public void setPhase(int phase) {
     this.phase = phase;
@@ -359,7 +355,6 @@ public abstract class AbstractBrokerMessageHandler
    * Get the MessageChannel to use for sending messages to clients, possibly
    * a per-session wrapper when {@code preservePublishOrder=true}.
    *
-   * @since 5.0
    */
   protected MessageChannel getClientOutboundChannelForSession(String sessionId) {
     return this.preservePublishOrder ?

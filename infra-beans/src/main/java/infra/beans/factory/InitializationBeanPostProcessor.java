@@ -32,7 +32,7 @@ import infra.beans.factory.config.BeanPostProcessor;
  * </p>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/19 21:23</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface InitializationBeanPostProcessor extends BeanPostProcessor {
 

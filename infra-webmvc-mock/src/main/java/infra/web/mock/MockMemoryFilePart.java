@@ -49,7 +49,7 @@ import infra.web.multipart.Part;
  * @author Eric Crampton
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MultipartMockRequest
- * @since 4.0
+ * @since 1.0
  */
 public class MockMemoryFilePart implements Part {
 

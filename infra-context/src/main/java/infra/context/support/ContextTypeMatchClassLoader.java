@@ -41,7 +41,7 @@ import infra.util.ReflectionUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AbstractApplicationContext
  * @see ConfigurableBeanFactory#setTempClassLoader
- * @since 4.0 2021/10/30 17:50
+ * @since 1.0
  */
 final class ContextTypeMatchClassLoader extends DecoratingClassLoader implements SmartClassLoader {
 

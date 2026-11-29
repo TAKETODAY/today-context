@@ -43,7 +43,7 @@ import javax.lang.model.element.TypeElement;
  *
  * @author Stephane Nicoll
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class CandidateComponentsIndexer implements Processor {
 

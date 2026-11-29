@@ -38,7 +38,7 @@ import infra.util.PathMatcher;
  *
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class MessageBrokerRegistry {
 
@@ -164,7 +164,6 @@ public class MessageBrokerRegistry {
    * SimpUserRegistry} to use as a {@link SmartApplicationListener}.
    *
    * @param order the order value
-   * @since 5.0
    */
   public void setUserRegistryOrder(int order) {
     this.userRegistryOrder = order;
@@ -190,7 +189,6 @@ public class MessageBrokerRegistry {
    * also used to match message destinations when brokering messages.
    *
    * @see DefaultSubscriptionRegistry#setPathMatcher
-   * @since 5.0
    */
   public MessageBrokerRegistry setPathMatcher(PathMatcher pathMatcher) {
     this.pathMatcher = pathMatcher;
@@ -207,7 +205,6 @@ public class MessageBrokerRegistry {
    * subscription registry. The default cache limit there is 1024.
    *
    * @see DefaultSubscriptionRegistry#setCacheLimit
-   * @since 5.0
    */
   public MessageBrokerRegistry setCacheLimit(int cacheLimit) {
     this.cacheLimit = cacheLimit;
@@ -223,7 +220,6 @@ public class MessageBrokerRegistry {
    * will be sent to the {@code "clientOutboundChannel"} one at a time in
    * order to preserve the order of publication.
    *
-   * @since 5.0
    */
   public MessageBrokerRegistry setPreservePublishOrder(boolean preservePublishOrder) {
     this.preservePublishOrder = preservePublishOrder;

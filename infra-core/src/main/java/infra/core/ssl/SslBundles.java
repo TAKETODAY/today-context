@@ -26,7 +26,7 @@ import java.util.function.Consumer;
  *
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface SslBundles {
 
@@ -52,7 +52,6 @@ public interface SslBundles {
    * Return the names of all bundles managed by this instance.
    *
    * @return the bundle names
-   * @since 5.0
    */
   List<String> getBundleNames();
 

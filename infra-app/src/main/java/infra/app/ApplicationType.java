@@ -33,7 +33,7 @@ import static infra.util.FeatureDetector.isPresent;
  * An enumeration of possible types of application.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/15 14:58
+ * @since 1.0
  */
 public enum ApplicationType {
 
@@ -87,7 +87,7 @@ public enum ApplicationType {
    * Strategy that may be implemented by a module that can deduce the
    * {@link ApplicationType}.
    *
-   * @since 5.0
+   * @since 1.0
    */
   @FunctionalInterface
   public interface Resolver {

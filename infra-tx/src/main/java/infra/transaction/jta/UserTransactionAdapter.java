@@ -52,7 +52,7 @@ import jakarta.transaction.UserTransaction;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class UserTransactionAdapter implements UserTransaction {
 
@@ -98,7 +98,6 @@ public class UserTransactionAdapter implements UserTransaction {
    * @throws NotSupportedException if an earlier JTA API does not support a read-only
    * transaction, or the provider rejects the transaction
    * @throws SystemException if the provider encounters a system error
-   * @since 5.0
    */
   public void begin(boolean isReadOnly) throws NotSupportedException, SystemException {
     if (beginWithReadOnlyMethod == null) {
@@ -130,7 +129,6 @@ public class UserTransactionAdapter implements UserTransaction {
    *
    * @return whether the transaction is read-only
    * @throws SystemException if the provider encounters a system error
-   * @since 5.0
    */
   public boolean isReadOnly() throws SystemException {
     if (isReadOnlyMethod != null) {

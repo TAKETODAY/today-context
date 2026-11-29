@@ -91,7 +91,7 @@ import infra.stereotype.Component;
  * @see AbstractEnvironment#KEY_ACTIVE_PROFILES
  * @see AbstractEnvironment#KEY_DEFAULT_PROFILES
  * @see Conditional
- * @since 2018-11-14 22:55
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Conditional(ProfileCondition.class)

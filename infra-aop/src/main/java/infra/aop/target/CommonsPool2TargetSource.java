@@ -67,7 +67,7 @@ import infra.util.Assert;
  * @see #setMaxWait
  * @see #setTimeBetweenEvictionRunsMillis
  * @see #setMinEvictableIdleTimeMillis
- * @since 4.0 2021/12/13 22:33
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked", "deprecation" })
 public class CommonsPool2TargetSource extends AbstractPoolingTargetSource implements PooledObjectFactory<Object> {

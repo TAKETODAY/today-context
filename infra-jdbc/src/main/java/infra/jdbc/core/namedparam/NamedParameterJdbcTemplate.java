@@ -74,7 +74,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NamedParameterJdbcOperations
  * @see JdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public class NamedParameterJdbcTemplate implements NamedParameterJdbcOperations {
 
@@ -115,7 +115,6 @@ public class NamedParameterJdbcTemplate implements NamedParameterJdbcOperations 
    *
    * @param original the original NamedParameterJdbcTemplate to copy from
    * @param classicJdbcTemplate the actual JdbcTemplate delegate to use
-   * @since 5.0
    */
   public NamedParameterJdbcTemplate(NamedParameterJdbcTemplate original, JdbcTemplate classicJdbcTemplate) {
     Assert.notNull(classicJdbcTemplate, "JdbcTemplate is required");

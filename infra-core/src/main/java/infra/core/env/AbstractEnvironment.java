@@ -53,7 +53,7 @@ import infra.util.InfraStrategies;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConfigurableEnvironment
  * @see StandardEnvironment
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractEnvironment implements ConfigurableEnvironment, IterablePropertyResolver {
   private static final Logger log = LoggerFactory.getLogger(AbstractEnvironment.class);

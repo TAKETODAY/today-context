@@ -54,7 +54,7 @@ import infra.oxm.Marshaller;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see javax.xml.transform.Transformer
- * @since 4.0
+ * @since 1.0
  */
 public class MarshallingSource extends SAXSource {
 

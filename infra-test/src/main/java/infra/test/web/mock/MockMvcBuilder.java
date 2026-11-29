@@ -29,7 +29,7 @@ import infra.test.web.mock.setup.MockMvcBuilders;
  * {@link MockMvcBuilders MockMvcBuilders}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public interface MockMvcBuilder {
 

@@ -51,7 +51,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * Provides various {@link CacheResolver} customisations scenario
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public class CacheResolverCustomizationTests {
 

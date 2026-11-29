@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * Unit tests for {@link DelegatingSmartContextLoader}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class DelegatingSmartContextLoaderTests {
 

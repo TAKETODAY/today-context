@@ -39,7 +39,7 @@ package infra.test.web.reactive.server;
  *
  * @author Rossen Stoyanchev
  * @see WebTestClientConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public interface MockServerConfigurer {
 

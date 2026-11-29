@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/23 20:09
+ * @since 1.0
  */
 class JakartaAnnotationsRuntimeHintsTests {
 

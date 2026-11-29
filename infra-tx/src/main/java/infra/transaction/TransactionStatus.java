@@ -38,7 +38,7 @@ import java.io.Flushable;
  * @see PlatformTransactionManager#getTransaction
  * @see infra.transaction.support.TransactionCallback#doInTransaction
  * @see infra.transaction.interceptor.TransactionInterceptor#currentTransactionStatus()
- * @since 2018-11-16 21:25
+ * @since 1.0
  */
 public interface TransactionStatus extends TransactionExecution, SavepointManager, Flushable {
 

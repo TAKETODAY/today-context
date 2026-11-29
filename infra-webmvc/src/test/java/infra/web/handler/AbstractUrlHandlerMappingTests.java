@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/5/3 22:25
+ * @since 1.0
  */
 class AbstractUrlHandlerMappingTests {
 

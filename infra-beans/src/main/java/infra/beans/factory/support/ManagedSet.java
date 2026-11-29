@@ -34,7 +34,7 @@ import infra.util.CollectionUtils;
  * @param <E> the element type
  * @author Juergen Hoeller
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ManagedSet<E> extends LinkedHashSet<E> implements Mergeable, BeanMetadataElement {

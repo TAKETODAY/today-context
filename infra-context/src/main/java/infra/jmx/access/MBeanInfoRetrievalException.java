@@ -29,7 +29,7 @@ import infra.jmx.JmxException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MBeanClientInterceptor
  * @see MBeanProxyFactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanInfoRetrievalException extends JmxException {
 

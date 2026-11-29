@@ -68,7 +68,7 @@ import reactor.core.publisher.Mono;
  * @see #isSynchronizationActive
  * @see #registerSynchronization
  * @see TransactionSynchronization
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionSynchronizationManager {
 

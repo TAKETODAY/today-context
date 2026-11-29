@@ -64,7 +64,7 @@ import infra.web.util.UriBuilder;
  *
  * @author Rob Worsnop
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 class DefaultRestTestClient implements RestTestClient {
 

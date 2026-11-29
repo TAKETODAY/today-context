@@ -27,7 +27,7 @@ import java.lang.annotation.Target;
  * package.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.CLASS)

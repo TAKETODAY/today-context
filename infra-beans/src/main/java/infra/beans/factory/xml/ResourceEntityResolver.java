@@ -52,7 +52,7 @@ import infra.util.ResourceUtils;
  * @author Juergen Hoeller
  * @see ResourceLoader
  * @see infra.context.ApplicationContext
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceEntityResolver extends DelegatingEntityResolver {
 

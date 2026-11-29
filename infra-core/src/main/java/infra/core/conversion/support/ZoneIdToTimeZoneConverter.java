@@ -34,7 +34,7 @@ import infra.core.conversion.Converter;
  *
  * @author Juergen Hoeller
  * @see TimeZone#getTimeZone(ZoneId)
- * @since 4.0
+ * @since 1.0
  */
 final class ZoneIdToTimeZoneConverter implements Converter<ZoneId, TimeZone> {
 

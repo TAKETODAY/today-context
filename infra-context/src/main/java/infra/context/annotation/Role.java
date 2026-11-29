@@ -46,7 +46,7 @@ import infra.stereotype.Component;
  * @see BeanDefinition#ROLE_APPLICATION
  * @see BeanDefinition#ROLE_INFRASTRUCTURE
  * @see Component
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Target({ ElementType.TYPE, ElementType.METHOD })

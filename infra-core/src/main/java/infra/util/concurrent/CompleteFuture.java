@@ -32,7 +32,7 @@ import infra.util.Assert;
  *
  * @param <V> value type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/26 21:28
+ * @since 1.0
  */
 final class CompleteFuture<V extends @Nullable Object> extends Future<V> {
 

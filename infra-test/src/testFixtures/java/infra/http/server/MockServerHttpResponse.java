@@ -45,7 +45,7 @@ import infra.util.MultiValueMap;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Rossen Stoyanchev
- * @since 3.0
+ * @since 1.0
  */
 public class MockServerHttpResponse implements ServerHttpResponse {
 

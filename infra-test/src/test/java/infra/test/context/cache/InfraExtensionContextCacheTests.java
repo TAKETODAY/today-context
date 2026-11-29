@@ -46,7 +46,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Juergen Hoeller
  * @see ContextCacheTests
  * @see LruContextCacheTests
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(locations = "../junit4/JUnit4ClassRunnerAppCtxTests-context.xml")
 @TestExecutionListeners({ DependencyInjectionTestExecutionListener.class, DirtiesContextTestExecutionListener.class })

@@ -91,7 +91,7 @@ import infra.web.ServerHttpExchange;
  * @see AbstractController
  * @see ApplicationContextAware
  * @see ResourceLoaderAware
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Controller extends HttpRequestHandler {

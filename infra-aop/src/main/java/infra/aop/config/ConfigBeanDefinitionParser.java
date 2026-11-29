@@ -59,7 +59,7 @@ import infra.util.xml.DomUtils;
  * @author Adrian Colyer
  * @author Mark Fisher
  * @author Ramnivas Laddad
- * @since 4.0
+ * @since 1.0
  */
 class ConfigBeanDefinitionParser implements BeanDefinitionParser {
 

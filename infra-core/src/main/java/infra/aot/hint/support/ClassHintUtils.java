@@ -40,7 +40,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.aot.hint.ProxyHints
  * @see infra.aot.hint.ReflectionHints
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ClassHintUtils {
 

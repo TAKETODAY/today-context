@@ -216,16 +216,10 @@ public final class Type {
   // Methods to get Type(s) from a descriptor, a reflected Method or Constructor, other types, etc.
   // -----------------------------------------------------------------------------------------------
 
-  /**
-   * @since 4.0
-   */
   public static Type parse(String s) {
     return forDescriptor(getDescriptor(s));
   }
 
-  /**
-   * @since 4.0
-   */
   @Nullable
   public static String resolvePrimitiveTypeDescriptor(String type) {
     return PRIMITIVE_TYPE_DESCRIPTORS.get(type);
@@ -327,9 +321,6 @@ public final class Type {
             internalName.charAt(0) == '[' ? ARRAY : INTERNAL, internalName, 0, internalName.length());
   }
 
-  /**
-   * @since 4.0
-   */
   public static Type @Nullable [] forInternalNames(String @Nullable [] names) {
     if (names == null) {
       return null;
@@ -364,7 +355,6 @@ public final class Type {
    * @return the {@link Type}s corresponding to the given Executable's ExceptionTypes.
    * @throws IllegalArgumentException not a Executable
    * @see Executable#getExceptionTypes()
-   * @since 4.0
    */
   public static Type @Nullable [] forExceptionTypes(Member member) {
     if (member instanceof Executable) {
@@ -677,7 +667,6 @@ public final class Type {
    *  Object, Object ,Class -> Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Class;
    * </pre>
    *
-   * @since 4.0
    */
   public static String getDescriptor(String parameterTypes) {
     return getDescriptor(parameterTypes, 0, parameterTypes.length(), false);
@@ -816,9 +805,6 @@ public final class Type {
     }
   }
 
-  /**
-   * @since 4.0
-   */
   public Type getComponentType() {
     if (isArray()) {
       return forDescriptor(getDescriptor().substring(1));
@@ -826,9 +812,6 @@ public final class Type {
     throw new IllegalArgumentException("Type " + this + " is not an array");
   }
 
-  /**
-   * @since 4.0
-   */
   public String emulateClassGetName() {
     if (isArray()) {
       return getDescriptor().replace('/', '.');
@@ -836,9 +819,6 @@ public final class Type {
     return getClassName();
   }
 
-  /**
-   * @since 4.0
-   */
   public static String @Nullable [] toInternalNames(Type @Nullable ... types) {
     if (types == null) {
       return null;
@@ -854,7 +834,6 @@ public final class Type {
    * get Boxed Type
    *
    * @return Boxed Type
-   * @since 4.0
    */
   public Type getBoxedType() {
     return switch (getSort()) {
@@ -870,9 +849,6 @@ public final class Type {
     };
   }
 
-  /**
-   * @since 4.0
-   */
   public Type getUnboxedType() {
     if (Type.TYPE_INTEGER.equals(this)) {
       return Type.INT_TYPE;
@@ -1112,9 +1088,6 @@ public final class Type {
     return items;
   }
 
-  /**
-   * @since 4.0
-   */
 
   public static Type @Nullable [] getTypes(final Class<?> @Nullable ... items) {
     if (items == null) {
@@ -1128,9 +1101,6 @@ public final class Type {
     return ret;
   }
 
-  /**
-   * @since 4.0
-   */
   public static Type @Nullable [] getTypes(String @Nullable ... items) {
     if (items == null) {
       return null;
@@ -1143,9 +1113,6 @@ public final class Type {
     return ret;
   }
 
-  /**
-   * @since 4.0
-   */
   public static int getStackSize(Type[] types) {
     int size = 0;
     for (final Type type : types) {
@@ -1160,7 +1127,6 @@ public final class Type {
    *
    * @return {@code true} if this object represents an array class;
    * {@code false} otherwise.
-   * @since 4.0
    */
   public boolean isArray() {
     return sort == ARRAY;
@@ -1191,7 +1157,6 @@ public final class Type {
    * @see java.lang.Float#TYPE
    * @see java.lang.Double#TYPE
    * @see java.lang.Void#TYPE
-   * @since 4.0
    */
   public boolean isPrimitive() {
     final int sort = getSort();

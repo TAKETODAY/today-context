@@ -30,7 +30,7 @@ import infra.core.env.Environment;
  *
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ApplicationEnvironmentPreparedEvent extends ApplicationStartupEvent {

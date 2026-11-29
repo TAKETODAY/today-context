@@ -51,7 +51,7 @@ import infra.jdbc.core.support.AbstractLobStreamingResultSetExtractor;
  * @see RowCallbackHandler
  * @see RowMapper
  * @see AbstractLobStreamingResultSetExtractor
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ResultSetExtractor<T extends @Nullable Object> {

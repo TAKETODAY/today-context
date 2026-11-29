@@ -22,7 +22,7 @@ package infra.expression;
  * An AccessException is thrown by an accessor if it has an unexpected problem.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AccessException extends Exception {

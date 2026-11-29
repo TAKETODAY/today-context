@@ -141,7 +141,7 @@ import static org.mockito.Mockito.spy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/21 14:47
+ * @since 1.0
  */
 @Execution(ExecutionMode.SAME_THREAD)
 @ExtendWith(OutputCaptureExtension.class)

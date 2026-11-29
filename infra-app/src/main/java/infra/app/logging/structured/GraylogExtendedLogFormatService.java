@@ -31,7 +31,7 @@ import infra.util.StringUtils;
  * @param version the version of the application
  * @author Samuel Lissner
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public record GraylogExtendedLogFormatService(@Nullable String name, @Nullable String version) {

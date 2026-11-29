@@ -70,7 +70,7 @@ import reactor.core.publisher.Mono;
  * require the presence of {@link Payload}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class PayloadMethodArgumentResolver implements HandlerMethodArgumentResolver {
 

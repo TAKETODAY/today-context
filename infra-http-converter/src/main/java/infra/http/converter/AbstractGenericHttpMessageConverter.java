@@ -36,7 +36,7 @@ import infra.http.StreamingHttpOutputMessage;
  * @author Sebastien Deleuze
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractGenericHttpMessageConverter<T>
         extends AbstractHttpMessageConverter<T> implements GenericHttpMessageConverter<T> {
@@ -64,7 +64,6 @@ public abstract class AbstractGenericHttpMessageConverter<T>
    *
    * @param defaultCharset the default character set
    * @param supportedMediaTypes the supported media types
-   * @since 5.0
    */
   protected AbstractGenericHttpMessageConverter(@Nullable Charset defaultCharset, MediaType... supportedMediaTypes) {
     super(defaultCharset, supportedMediaTypes);

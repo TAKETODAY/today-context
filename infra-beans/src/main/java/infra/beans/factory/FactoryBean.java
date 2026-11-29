@@ -66,7 +66,7 @@ import infra.core.AttributeAccessor;
  * @see BeanFactory
  * @see infra.aop.framework.ProxyFactoryBean
  * @see infra.jndi.JndiObjectFactoryBean
- * @since 2018-08-03 17:38
+ * @since 1.0
  */
 public interface FactoryBean<T> {
 
@@ -77,7 +77,6 @@ public interface FactoryBean<T> {
    * factory beans can signal their object type when it can't be deduced from
    * the factory bean class.
    *
-   * @since 4.0
    */
   String OBJECT_TYPE_ATTRIBUTE = "factoryBeanObjectType";
 
@@ -98,7 +97,6 @@ public interface FactoryBean<T> {
    * @return an instance of the bean (can be {@code null})
    * @throws Exception in case of creation errors
    * @see FactoryBeanNotInitializedException
-   * @since 4.0
    */
   @Nullable
   T getObject() throws Exception;
@@ -122,7 +120,6 @@ public interface FactoryBean<T> {
    * @return the type of object that this FactoryBean creates,
    * or {@code null} if not known at the time of the call
    * @see BeanFactory#getBeansOfType
-   * @since 2.1.2
    */
   @Nullable
   Class<?> getObjectType();

@@ -53,7 +53,7 @@ import static infra.test.context.TestContextAnnotationUtils.findAnnotationDescri
  * @see ContextConfigurationAttributes
  * @see ContextConfiguration
  * @see ContextHierarchy
- * @since 4.0
+ * @since 1.0
  */
 abstract class ContextLoaderUtils {
 

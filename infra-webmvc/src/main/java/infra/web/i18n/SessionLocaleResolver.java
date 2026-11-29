@@ -54,7 +54,7 @@ import infra.web.util.WebUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setDefaultLocale
  * @see #setDefaultTimeZone
- * @since 4.0
+ * @since 1.0
  */
 public class SessionLocaleResolver extends AbstractLocaleContextResolver {
 

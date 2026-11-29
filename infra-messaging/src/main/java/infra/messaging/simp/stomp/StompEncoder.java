@@ -41,7 +41,7 @@ import infra.messaging.support.NativeMessageHeaderAccessor;
  * @author Andy Wilkinson
  * @author Rossen Stoyanchev
  * @see StompDecoder
- * @since 5.0
+ * @since 1.0
  */
 public class StompEncoder {
 

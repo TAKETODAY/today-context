@@ -36,7 +36,7 @@ import infra.util.NumberUtils;
  * @author Andy Clement
  * @author Juergen Hoeller
  * @author Giovanni Dall'Oglio Risso
- * @since 4.0
+ * @since 1.0
  */
 public class StandardTypeComparator implements TypeComparator {
 

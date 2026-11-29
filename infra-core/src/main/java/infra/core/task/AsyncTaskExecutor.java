@@ -44,7 +44,7 @@ import infra.util.concurrent.FutureUtils;
  * @see Callable
  * @see java.util.concurrent.Executors
  * @see infra.scheduling.SchedulingTaskExecutor
- * @since 4.0
+ * @since 1.0
  */
 public interface AsyncTaskExecutor extends TaskExecutor {
 

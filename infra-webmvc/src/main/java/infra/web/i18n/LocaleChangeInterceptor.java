@@ -40,7 +40,7 @@ import infra.web.util.WebUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.web.LocaleResolver
- * @since 4.0
+ * @since 1.0
  */
 public class LocaleChangeInterceptor implements HandlerInterceptor {
 

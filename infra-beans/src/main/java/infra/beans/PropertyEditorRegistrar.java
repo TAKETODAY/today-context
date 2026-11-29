@@ -31,7 +31,7 @@ package infra.beans;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PropertyEditorRegistry
  * @see java.beans.PropertyEditor
- * @since 4.0 2022/2/17 17:41
+ * @since 1.0
  */
 public interface PropertyEditorRegistrar {
 
@@ -58,7 +58,6 @@ public interface PropertyEditorRegistrar {
    * @see PropertyEditorRegistry#registerCustomEditor
    * @see PropertyEditorRegistrySupport#overrideDefaultEditor
    * @see PropertyEditorRegistrySupport#setDefaultEditorRegistrar
-   * @since 5.0
    */
   default boolean overridesDefaultEditors() {
     return false;

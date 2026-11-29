@@ -35,7 +35,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PropertyMapper
  * @see DefaultConfigurationPropertySource
- * @since 4.0
+ * @since 1.0
  */
 final class DefaultPropertyMapper implements PropertyMapper {
 

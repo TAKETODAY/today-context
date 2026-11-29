@@ -41,7 +41,7 @@ import static org.mockito.Mockito.when;
  * Tests for {@link ServerSentEventIterator} and SSE parsing.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class ServerSentEventIteratorTests {
 

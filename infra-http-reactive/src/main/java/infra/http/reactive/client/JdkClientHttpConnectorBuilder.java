@@ -37,7 +37,7 @@ import infra.util.Assert;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class JdkClientHttpConnectorBuilder extends AbstractClientHttpConnectorBuilder<JdkClientHttpConnector> {
 
@@ -79,7 +79,6 @@ public final class JdkClientHttpConnectorBuilder extends AbstractClientHttpConne
    *
    * @param proxySelector the new proxy selector
    * @return a new {@link JdkClientHttpConnectorBuilder} instance
-   * @since 5.0
    */
   public JdkClientHttpConnectorBuilder withProxySelector(ProxySelector proxySelector) {
     return new JdkClientHttpConnectorBuilder(getCustomizers(), this.httpClientBuilder.withProxySelector(proxySelector));

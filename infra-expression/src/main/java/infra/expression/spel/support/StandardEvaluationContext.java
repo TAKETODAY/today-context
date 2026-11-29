@@ -87,7 +87,7 @@ import infra.util.Assert;
  * @see StandardTypeConverter
  * @see StandardTypeComparator
  * @see StandardOperatorOverloader
- * @since 4.0
+ * @since 1.0
  */
 public class StandardEvaluationContext implements EvaluationContext {
 

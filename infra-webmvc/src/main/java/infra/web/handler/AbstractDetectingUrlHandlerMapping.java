@@ -33,7 +33,7 @@ import infra.web.HandlerMapping;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #determineUrlsForHandler
- * @since 4.0 2022/1/29 00:26
+ * @since 1.0
  */
 public abstract class AbstractDetectingUrlHandlerMapping extends AbstractUrlHandlerMapping {
 

@@ -50,7 +50,7 @@ import infra.test.context.support.GenericXmlContextLoader;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SmartContextLoader
  * @see AnnotationConfigContextLoader
- * @since 4.0
+ * @since 1.0
  */
 public interface ContextLoader {
 

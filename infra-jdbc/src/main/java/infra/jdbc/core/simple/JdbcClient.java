@@ -76,7 +76,7 @@ import infra.jdbc.support.rowset.SqlRowSet;
  * @see NamedParameterJdbcOperations
  * @see JdbcTemplate
  * @see NamedParameterJdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public interface JdbcClient {
 
@@ -133,7 +133,6 @@ public interface JdbcClient {
    * @param jdbcTemplate the delegate to perform operations on
    * @param conversionService a {@link ConversionService} for converting fetched JDBC values
    * to mapped classes in {@link StatementSpec#query(Class)}
-   * @since 5.0
    */
   static JdbcClient create(NamedParameterJdbcOperations jdbcTemplate, ConversionService conversionService) {
     return new DefaultJdbcClient(jdbcTemplate, conversionService);
@@ -149,7 +148,6 @@ public interface JdbcClient {
      *
      * @param fetchSize the fetch size
      * @see infra.jdbc.core.JdbcTemplate#setFetchSize
-     * @since 5.0
      */
     StatementSpec withFetchSize(int fetchSize);
 
@@ -158,7 +156,6 @@ public interface JdbcClient {
      *
      * @param maxRows the maximum number of rows
      * @see infra.jdbc.core.JdbcTemplate#setMaxRows
-     * @since 5.0
      */
     StatementSpec withMaxRows(int maxRows);
 
@@ -167,7 +164,6 @@ public interface JdbcClient {
      *
      * @param queryTimeout the query timeout in seconds
      * @see infra.jdbc.core.JdbcTemplate#setQueryTimeout
-     * @since 5.0
      */
     StatementSpec withQueryTimeout(int queryTimeout);
 
@@ -404,7 +400,6 @@ public interface JdbcClient {
      *
      * @return a batch specification for accumulating batch entries
      * @see java.sql.PreparedStatement#executeBatch()
-     * @since 5.0
      */
     BatchSpec batch();
   }
@@ -422,7 +417,7 @@ public interface JdbcClient {
    *
    * @see StatementSpec#batch()
    * @see BatchEntry
-   * @since 5.0
+   * @since 1.0
    */
   interface BatchSpec {
 
@@ -555,7 +550,7 @@ public interface JdbcClient {
    * (but not both).
    *
    * @see BatchSpec#entry(Consumer)
-   * @since 5.0
+   * @since 1.0
    */
   interface BatchEntry {
 
@@ -702,7 +697,6 @@ public interface JdbcClient {
      * @return an Optional handle with the single column value from the single row
      * @see #singleValue()
      * @see DataAccessUtils#optionalResult(Collection)
-     * @since 5.0
      */
     default Optional<Object> optionalValue() {
       return DataAccessUtils.optionalResult(singleColumn());

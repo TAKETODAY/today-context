@@ -36,7 +36,7 @@ import infra.util.ClassUtils;
  * @see ProxyTransactionManagementConfiguration
  * @see TransactionManagementConfigUtils#TRANSACTION_ASPECT_CONFIGURATION_CLASS_NAME
  * @see TransactionManagementConfigUtils#JTA_TRANSACTION_ASPECT_CONFIGURATION_CLASS_NAME
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionManagementConfigurationSelector
         extends AdviceModeImportSelector<EnableTransactionManagement> {

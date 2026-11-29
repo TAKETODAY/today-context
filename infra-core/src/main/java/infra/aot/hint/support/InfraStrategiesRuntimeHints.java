@@ -38,7 +38,7 @@ import infra.util.InfraStrategies;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraStrategies
- * @since 4.0
+ * @since 1.0
  */
 class InfraStrategiesRuntimeHints implements RuntimeHintsRegistrar {
 

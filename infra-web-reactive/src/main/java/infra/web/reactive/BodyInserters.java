@@ -57,7 +57,7 @@ import reactor.core.publisher.Mono;
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class BodyInserters {
 
@@ -124,7 +124,6 @@ public abstract class BodyInserters {
    * {@link #fromProducer(Object, ParameterizedTypeReference)} should be used.
    * @see #fromPublisher(Publisher, ParameterizedTypeReference)
    * @see #fromProducer(Object, ParameterizedTypeReference)
-   * @since 5.0
    */
   public static <T> BodyInserter<T, ReactiveHttpOutputMessage> fromValue(T body, ParameterizedTypeReference<T> bodyType) {
     Assert.notNull(body, "'body' is required");

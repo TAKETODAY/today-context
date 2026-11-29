@@ -39,7 +39,7 @@ import infra.web.handler.result.SmartReturnValueHandler;
  * @see HandlerMethodReturnValueHandler
  * @see HandlerExceptionHandler
  * @see HandlerMethod
- * @since 4.0 2019-07-10 19:22
+ * @since 1.0
  */
 public interface ReturnValueHandler {
 

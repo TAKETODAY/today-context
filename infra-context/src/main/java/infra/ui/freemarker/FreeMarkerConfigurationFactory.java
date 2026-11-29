@@ -75,7 +75,7 @@ import infra.util.CollectionUtils;
  * @see FreeMarkerConfigurationFactoryBean
  * @see infra.web.view.freemarker.FreeMarkerConfigurer
  * @see freemarker.template.Configuration
- * @since 4.0 2022/2/5 13:02
+ * @since 1.0
  */
 public class FreeMarkerConfigurationFactory {
 
@@ -152,7 +152,6 @@ public class FreeMarkerConfigurationFactory {
    * <p>See {@link #setDefaultEncoding(String)} for details.
    *
    * @see java.nio.charset.StandardCharsets
-   * @since 5.0
    */
   public void setDefaultCharset(Charset defaultCharset) {
     this.defaultEncoding = defaultCharset.name();

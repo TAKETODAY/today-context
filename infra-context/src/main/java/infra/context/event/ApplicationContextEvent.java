@@ -27,7 +27,7 @@ import infra.context.ApplicationEvent;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 2018-09-09 23:05
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class ApplicationContextEvent extends ApplicationEvent {
@@ -47,7 +47,6 @@ public abstract class ApplicationContextEvent extends ApplicationEvent {
    *
    * @return the {@code ApplicationContext} that the event was raised for
    * @see #getApplicationContext()
-   * @since 5.0
    */
   @Override
   public ApplicationContext getSource() {

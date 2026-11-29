@@ -53,7 +53,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanWrapperImpl
  * @see SimpleTypeConverter
- * @since 4.0 2022/2/17 17:46
+ * @since 1.0
  */
 public class TypeConverterDelegate {
 

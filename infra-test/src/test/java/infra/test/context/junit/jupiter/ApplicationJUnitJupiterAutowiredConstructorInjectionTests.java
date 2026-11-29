@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Sam Brannen
  * @see InfraExtension
  * @see JUnitJupiterConstructorInjectionTests
- * @since 4.0
+ * @since 1.0
  */
 class ApplicationJUnitJupiterAutowiredConstructorInjectionTests {
 

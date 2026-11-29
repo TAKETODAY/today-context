@@ -38,14 +38,13 @@ import infra.test.context.aot.AotTestContextInitializers;
  * @author Sam Brannen
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DependencyInjectionTestExecutionListener extends AbstractTestExecutionListener {
 
   /**
    * The {@link #getOrder() order} value for this listener: {@value}.
    *
-   * @since 5.0
    */
   public static final int ORDER = 2000;
 

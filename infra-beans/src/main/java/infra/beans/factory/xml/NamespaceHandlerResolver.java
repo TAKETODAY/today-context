@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @author Rob Harrop
  * @see NamespaceHandler
  * @see DefaultBeanDefinitionDocumentReader
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface NamespaceHandlerResolver {

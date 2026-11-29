@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @BootstrapWith(BasicInfraJupiterTests.CustomXmlBootstrapper.class)
 // Override the default loader configured by the CustomXmlBootstrapper.

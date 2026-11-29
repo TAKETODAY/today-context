@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * for array parameter bind failed exception
  *
  * @author TODAY 2021/8/25 22:18
- * @since 4.0
+ * @since 1.0
  */
 public class ArrayParameterBindFailedException extends ParameterBindFailedException {
 

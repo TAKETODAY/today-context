@@ -52,7 +52,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @author Sam Brannen
  * @see <a href="https://tools.ietf.org/html/rfc3986#section-1.2.3">Hierarchical URIs</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 final class HierarchicalUriComponents extends UriComponents {

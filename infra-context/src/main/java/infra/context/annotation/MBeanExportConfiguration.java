@@ -47,7 +47,7 @@ import infra.util.StringUtils;
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableMBeanExport
- * @since 4.0 2022/3/7 23:07
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

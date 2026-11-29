@@ -48,7 +48,7 @@ import infra.validation.SimpleErrors;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NamedParameterJdbcTemplate
  * @see BeanPropertySqlParameterSource
- * @since 4.0
+ * @since 1.0
  */
 public class SimplePropertySqlParameterSource extends AbstractSqlParameterSource {
 

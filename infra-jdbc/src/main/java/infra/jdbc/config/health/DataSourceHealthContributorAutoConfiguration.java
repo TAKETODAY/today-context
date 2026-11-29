@@ -63,7 +63,7 @@ import infra.stereotype.Component;
  * @author Julio Gomez
  * @author Safeer Ansari
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(after = DataSourceAutoConfiguration.class)
 @ConditionalOnClass(ConditionalOnEnabledHealthIndicator.class)

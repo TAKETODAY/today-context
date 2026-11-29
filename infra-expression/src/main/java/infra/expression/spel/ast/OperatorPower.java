@@ -33,7 +33,7 @@ import infra.expression.spel.SpelMessage;
  *
  * @author Andy Clement
  * @author Giovanni Dall'Oglio Risso
- * @since 4.0
+ * @since 1.0
  */
 public class OperatorPower extends Operator {
 

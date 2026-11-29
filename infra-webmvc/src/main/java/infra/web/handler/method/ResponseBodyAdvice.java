@@ -41,7 +41,7 @@ import infra.web.ServerHttpExchange;
  * @param <T> the body type
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/22 21:43
+ * @since 1.0
  */
 public interface ResponseBodyAdvice<T> {
 
@@ -79,7 +79,6 @@ public interface ResponseBodyAdvice<T> {
    * @param selectedContentType the content type selected through content negotiation
    * @param selected the converter type selected to write to the response
    * @return the hints determined otherwise {@code null}
-   * @since 5.0
    */
   default @Nullable Map<String, Object> determineWriteHints(@Nullable T body, @Nullable MethodParameter returnType,
           MediaType selectedContentType, SmartHttpMessageConverter<?> selected) {

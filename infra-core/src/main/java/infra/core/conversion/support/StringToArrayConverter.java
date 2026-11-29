@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  * @author Keith Donald
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 final class StringToArrayConverter implements ConditionalGenericConverter {
 

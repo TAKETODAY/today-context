@@ -35,7 +35,7 @@ import infra.http.HttpMethod;
  * acts as a shortcut for {@code @RequestMapping(method = HttpMethod.PATCH)}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/25 17:45
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

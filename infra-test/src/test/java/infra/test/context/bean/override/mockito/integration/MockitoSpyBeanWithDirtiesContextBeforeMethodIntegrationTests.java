@@ -41,7 +41,7 @@ import static org.mockito.BDDMockito.then;
  * @author Andy Wilkinson
  * @author Sam Brannen
  * @see MockitoBeanWithDirtiesContextBeforeMethodIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoSpyBeanWithDirtiesContextBeforeMethodIntegrationTests {

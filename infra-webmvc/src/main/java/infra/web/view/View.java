@@ -48,7 +48,7 @@ import infra.web.ServerHttpExchange;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractView
  * @see ReturnValueHandler
- * @since 4.0 2022/1/29 11:07
+ * @since 1.0
  */
 public interface View {
 

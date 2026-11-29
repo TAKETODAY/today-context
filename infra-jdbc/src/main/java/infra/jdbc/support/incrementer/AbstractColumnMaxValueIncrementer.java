@@ -30,7 +30,7 @@ import infra.util.Assert;
  * of that table in their {@link #getNextKey()} implementation.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractColumnMaxValueIncrementer extends AbstractDataFieldMaxValueIncrementer {
 

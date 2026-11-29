@@ -61,7 +61,7 @@ import infra.jdbc.PersistenceException;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/11/15 15:50
+ * @since 1.0
  */
 public class IllegalEntityException extends PersistenceException {
 

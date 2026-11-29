@@ -18,7 +18,7 @@ package infra.bytecode;
 
 /**
  * @author TODAY 2021/7/28 22:41
- * @since 4.0
+ * @since 1.0
  */
 public final class EnumValueHolder extends AnnotationValueHolder {
 

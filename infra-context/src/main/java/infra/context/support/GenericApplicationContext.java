@@ -103,7 +103,7 @@ import infra.util.CollectionUtils;
  * @author TODAY 2021/10/1 16:25
  * @see #registerBeanDefinition
  * @see #refresh()
- * @since 4.0
+ * @since 1.0
  */
 public class GenericApplicationContext extends AbstractApplicationContext implements BeanDefinitionRegistry {
 
@@ -694,7 +694,6 @@ public class GenericApplicationContext extends AbstractApplicationContext implem
    * <p>Default is "true".
    *
    * @see #registerBeanDefinition
-   * @since 4.0
    */
   public void setAllowBeanDefinitionOverriding(boolean allowBeanDefinitionOverriding) {
     this.beanFactory.setAllowBeanDefinitionOverriding(allowBeanDefinitionOverriding);
@@ -706,7 +705,6 @@ public class GenericApplicationContext extends AbstractApplicationContext implem
    * <p>Default is "true". Turn this off to throw an exception when encountering
    * a circular reference, disallowing them completely.
    *
-   * @since 4.0
    */
   public void setAllowCircularReferences(boolean allowCircularReferences) {
     this.beanFactory.setAllowCircularReferences(allowCircularReferences);
@@ -720,7 +718,6 @@ public class GenericApplicationContext extends AbstractApplicationContext implem
    * individual calls to its context-level {@code registerBean} methods.
    *
    * @param registrars one or more {@link BeanRegistrar} instances
-   * @since 5.0
    */
   public void register(BeanRegistrar... registrars) {
     for (BeanRegistrar registrar : registrars) {

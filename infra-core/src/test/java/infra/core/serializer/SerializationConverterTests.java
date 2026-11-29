@@ -39,7 +39,7 @@ import static org.mockito.BDDMockito.given;
 /**
  * @author Gary Russell
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 class SerializationConverterTests {
 

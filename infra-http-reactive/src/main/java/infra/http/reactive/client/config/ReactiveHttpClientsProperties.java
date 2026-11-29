@@ -32,7 +32,7 @@ import infra.http.reactive.client.ClientHttpConnectorBuilder;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.http.client.config.HttpClientsProperties
- * @since 5.0
+ * @since 1.0
  */
 @ConfigurationProperties("http.clients.reactive")
 public class ReactiveHttpClientsProperties {

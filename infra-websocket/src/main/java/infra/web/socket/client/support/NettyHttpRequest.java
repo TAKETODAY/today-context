@@ -25,7 +25,7 @@ import infra.http.HttpRequest;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/12/26 20:19
+ * @since 1.0
  */
 final class NettyHttpRequest extends AbstractHttpRequest implements HttpRequest {
 

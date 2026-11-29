@@ -36,7 +36,7 @@ import infra.transaction.interceptor.TransactionInterceptor;
  * @author Sebastien Deleuze
  * @see EnableTransactionManagement
  * @see TransactionManagementConfigurationSelector
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

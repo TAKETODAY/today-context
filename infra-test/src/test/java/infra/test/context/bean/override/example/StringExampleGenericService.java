@@ -21,7 +21,7 @@ package infra.test.context.bean.override.example;
  *
  * @author Sam Brannen
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public record StringExampleGenericService(String greeting) implements ExampleGenericService<String> {
 }

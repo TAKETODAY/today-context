@@ -40,7 +40,7 @@ import infra.jmx.export.MBeanExporter;
  * @author Rob Harrop
  * @author Chris Beams
  * @see NotificationPublisher
- * @since 4.0
+ * @since 1.0
  */
 public interface NotificationPublisherAware extends Aware {
 

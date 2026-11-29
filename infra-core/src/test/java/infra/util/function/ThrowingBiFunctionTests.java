@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * Tests for {@link ThrowingBiFunction}.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class ThrowingBiFunctionTests {
 

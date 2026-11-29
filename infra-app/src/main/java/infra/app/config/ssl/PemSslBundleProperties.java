@@ -29,7 +29,7 @@ import infra.core.ssl.pem.PemSslStoreBundle;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PemSslStoreBundle
- * @since 4.0
+ * @since 1.0
  */
 public class PemSslBundleProperties extends SslBundleProperties {
 

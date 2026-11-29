@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  * Default {@link AbstractJsonContentAssert} implementation.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class JsonContentAssert extends AbstractJsonContentAssert<JsonContentAssert> {
 

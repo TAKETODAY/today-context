@@ -55,7 +55,7 @@ import infra.util.ErrorHandler;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setTaskExecutor
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleApplicationEventMulticaster extends AbstractApplicationEventMulticaster {
 

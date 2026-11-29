@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
  * @see ConfigurableTransactionManager#addListener
  * @see infra.transaction.support.TransactionSynchronizationManager#registerSynchronization
  * @see infra.transaction.reactive.TransactionSynchronizationManager#registerSynchronization
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionExecutionListener {
 

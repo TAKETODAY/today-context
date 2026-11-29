@@ -43,7 +43,7 @@ import infra.util.Assert;
  * @param <T> the element type
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Scroll
- * @since 5.0
+ * @since 1.0
  */
 public final class ScrollIterator<T> implements Iterator<T> {
 

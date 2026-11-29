@@ -44,7 +44,7 @@ import infra.lang.Constant;
  * @see Column
  * @see In
  * @see Between
- * @since 5.0
+ * @since 1.0
  */
 @Column
 @Reflective

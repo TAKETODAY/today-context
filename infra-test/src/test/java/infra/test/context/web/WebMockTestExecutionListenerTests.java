@@ -148,9 +148,6 @@ class WebMockTestExecutionListenerTests {
     assertWebAppConfigTestCase();
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void activateListenerWithoutExistingRequestAttributes() throws Exception {
     BDDMockito.<Class<?>>given(testContext.getTestClass()).willReturn(NoAtWebAppConfigWebTestCase.class);

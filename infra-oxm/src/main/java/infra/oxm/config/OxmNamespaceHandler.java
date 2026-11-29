@@ -25,7 +25,7 @@ import infra.beans.factory.xml.NamespaceHandlerSupport;
  * {@link NamespaceHandler} for the '{@code oxm}' namespace.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public class OxmNamespaceHandler extends NamespaceHandlerSupport {
 

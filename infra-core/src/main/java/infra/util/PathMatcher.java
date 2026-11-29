@@ -29,7 +29,7 @@ import java.util.Map;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2019-03-26 10:19
+ * @since 1.0
  */
 public interface PathMatcher {
 

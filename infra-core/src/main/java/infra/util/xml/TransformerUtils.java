@@ -29,7 +29,7 @@ import infra.util.Assert;
  *
  * @author Rick Evans
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TransformerUtils {
 

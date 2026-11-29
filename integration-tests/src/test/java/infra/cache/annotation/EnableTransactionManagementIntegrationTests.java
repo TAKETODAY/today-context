@@ -58,7 +58,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  *
  * @author Chris Beams
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("resource")
 class EnableTransactionManagementIntegrationTests {

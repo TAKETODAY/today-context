@@ -54,7 +54,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
  * @author Chris Baldwin
  * @author Nicolas Debeissat
  * @see ScriptUtilsIntegrationTests
- * @since 4.0
+ * @since 1.0
  */
 public class ScriptUtilsUnitTests {
 

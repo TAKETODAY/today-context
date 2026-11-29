@@ -45,7 +45,7 @@ import infra.util.Assert;
  * @author TODAY 2021/2/1 18:12
  * @see Pointcut
  * @see MethodMatcher
- * @since 3.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ClassFilter {
@@ -125,7 +125,6 @@ public interface ClassFilter {
    *
    * @param classFilter the {@link ClassFilter} to negate
    * @return a filter that represents the logical negation of the specified filter
-   * @since 4.0
    */
   static ClassFilter negate(ClassFilter classFilter) {
     Assert.notNull(classFilter, "ClassFilter is required");

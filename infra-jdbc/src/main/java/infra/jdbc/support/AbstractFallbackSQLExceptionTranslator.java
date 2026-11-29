@@ -37,7 +37,7 @@ import infra.logging.LoggerFactory;
  * @see #doTranslate
  * @see #setFallbackTranslator
  * @see #setCustomTranslator
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractFallbackSQLExceptionTranslator implements SQLExceptionTranslator {
 

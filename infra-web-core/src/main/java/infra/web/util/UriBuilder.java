@@ -42,7 +42,7 @@ import infra.util.MultiValueMap;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see UriBuilderFactory
  * @see UriComponentsBuilder
- * @since 4.0
+ * @since 1.0
  */
 public interface UriBuilder {
 
@@ -306,7 +306,6 @@ public interface UriBuilder {
    * Create a new, empty builder.
    *
    * @return the new {@code UriComponentsBuilder}
-   * @since 5.0
    */
   static UriComponentsBuilder forUriComponents() {
     return UriComponentsBuilder.create();

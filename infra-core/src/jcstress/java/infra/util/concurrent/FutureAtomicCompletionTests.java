@@ -35,7 +35,7 @@ import org.openjdk.jcstress.infra.results.III_Result;
  * against the shared initial {@code NEW} state — at least one must win.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @JCStressTest
 @Description("并发完成操作恰好一个成功（唯一胜者）")

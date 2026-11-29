@@ -36,7 +36,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AnnotatedElementUtils#isAnnotated(AnnotatedElement, Class)
  * @see AnnotatedElementUtils#getMergedAnnotation(AnnotatedElement, Class)
- * @since 5.0 2025/3/21 16:19
+ * @since 1.0
  */
 public final class AnnotatedElementAdapter implements AnnotatedElement, Serializable {
 

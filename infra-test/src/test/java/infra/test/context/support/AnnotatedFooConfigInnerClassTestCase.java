@@ -26,7 +26,7 @@ import infra.context.annotation.Configuration;
  *
  * @author Sam Brannen
  * @see AnnotationConfigContextLoaderTests
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotatedFooConfigInnerClassTestCase {
 

@@ -46,7 +46,7 @@ import infra.util.function.ThrowingFunction;
  * @author Stas Volsky
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionAwareCacheManagerProxy
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionAwareCacheDecorator implements Cache {
 

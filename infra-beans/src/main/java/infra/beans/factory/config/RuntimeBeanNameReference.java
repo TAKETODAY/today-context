@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @see RuntimeBeanReference
  * @see BeanDefinition#getPropertyValues()
  * @see BeanFactory#getBean
- * @since 4.0 2022/1/9 14:39
+ * @since 1.0
  */
 public class RuntimeBeanNameReference implements BeanReference {
 

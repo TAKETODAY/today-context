@@ -49,7 +49,7 @@ import infra.cache.annotation.Cacheable;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ProxyFactoryBean
  * @see CacheInterceptor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class CacheProxyFactoryBean extends AbstractSingletonProxyFactoryBean
@@ -74,7 +74,6 @@ public class CacheProxyFactoryBean extends AbstractSingletonProxyFactoryBean
    * <p>The default is a {@link SimpleKeyGenerator}.
    *
    * @see CacheInterceptor#setKeyGenerator
-   * @since 4.0
    */
   public void setKeyGenerator(KeyGenerator keyGenerator) {
     this.cacheInterceptor.setKeyGenerator(keyGenerator);
@@ -87,7 +86,6 @@ public class CacheProxyFactoryBean extends AbstractSingletonProxyFactoryBean
    * default cache manager.
    *
    * @see CacheInterceptor#setCacheResolver
-   * @since 4.0
    */
   public void setCacheResolver(CacheResolver cacheResolver) {
     this.cacheInterceptor.setCacheResolver(cacheResolver);

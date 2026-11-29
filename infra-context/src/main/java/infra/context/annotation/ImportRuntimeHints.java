@@ -66,7 +66,7 @@ import infra.aot.hint.RuntimeHintsRegistrar;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.aot.hint.RuntimeHints
  * @see ReflectiveScan @ReflectiveScan
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

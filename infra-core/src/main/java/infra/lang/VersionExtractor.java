@@ -35,7 +35,7 @@ import java.util.jar.Manifest;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Package#getImplementationVersion()
  * @see Attributes.Name#IMPLEMENTATION_VERSION
- * @since 4.0 2023/7/21 17:52
+ * @since 1.0
  */
 public abstract class VersionExtractor {
 

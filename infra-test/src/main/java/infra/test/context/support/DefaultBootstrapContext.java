@@ -27,7 +27,7 @@ import infra.test.context.CacheAwareContextLoaderDelegate;
  * Default implementation of the {@link BootstrapContext} interface.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultBootstrapContext implements BootstrapContext {
 

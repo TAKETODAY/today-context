@@ -84,7 +84,7 @@ import infra.test.context.web.WebDelegatingSmartContextLoader;
  * @see ActiveProfiles
  * @see ContextConfigurationAttributes
  * @see MergedContextConfiguration
- * @since 4.0
+ * @since 1.0
  */
 public interface SmartContextLoader extends ContextLoader {
 

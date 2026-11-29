@@ -42,7 +42,7 @@ import static org.mockito.Mockito.mock;
  * @author Sam Brannen
  * @see MockitoResetTestExecutionListenerWithMockitoBeanIntegrationTests
  * @see MockResetStrategiesIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestMethodOrder(MethodOrderer.MethodName.class)

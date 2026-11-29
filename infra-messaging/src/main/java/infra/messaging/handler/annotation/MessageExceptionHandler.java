@@ -29,7 +29,7 @@ import infra.aot.hint.annotation.Reflective;
  * specific handler class.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

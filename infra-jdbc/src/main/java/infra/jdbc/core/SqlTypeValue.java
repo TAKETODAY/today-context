@@ -43,7 +43,7 @@ import infra.jdbc.support.SqlValue;
  * @see PreparedStatement#setObject
  * @see JdbcOperations#update(String, Object[], int[])
  * @see SqlValue
- * @since 4.0
+ * @since 1.0
  */
 public interface SqlTypeValue {
 

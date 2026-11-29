@@ -45,7 +45,7 @@ import infra.web.handler.method.ResponseBodyAdvice;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see com.fasterxml.jackson.annotation.JsonView
  * @see tools.jackson.databind.ObjectMapper#writerWithView(Class)
- * @since 4.0 2022/2/11 21:02
+ * @since 1.0
  */
 public class JsonViewResponseBodyAdvice extends AbstractJacksonResponseBodyAdvice {
 

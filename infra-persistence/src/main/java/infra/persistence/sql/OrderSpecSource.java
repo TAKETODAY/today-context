@@ -31,7 +31,7 @@ package infra.persistence.sql;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see OrderSpec
- * @since 4.0 2024/3/31 19:28
+ * @since 1.0
  */
 public interface OrderSpecSource {
 

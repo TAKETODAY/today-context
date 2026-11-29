@@ -43,7 +43,7 @@ import infra.scheduling.TaskScheduler;
  * and {@link StompDecoder} to encode and decode STOMP messages.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class StompClientSupport {
 

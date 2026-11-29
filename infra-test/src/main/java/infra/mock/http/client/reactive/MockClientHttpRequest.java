@@ -46,7 +46,7 @@ import reactor.core.publisher.Mono;
  *
  * @author Brian Clozel
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class MockClientHttpRequest extends AbstractClientHttpRequest {
 

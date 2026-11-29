@@ -32,7 +32,7 @@ import infra.beans.factory.annotation.Qualifier;
  *
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Qualifier(ConfigurationPropertiesBinding.VALUE)
 @Target({ ElementType.TYPE, ElementType.METHOD })

@@ -37,7 +37,7 @@ import static org.assertj.core.api.Assertions.fail;
  * @see EnabledIfConditionTests
  * @see EnabledIf
  * @see InfraExtension
- * @since 4.0
+ * @since 1.0
  */
 class EnabledIfTests {
 

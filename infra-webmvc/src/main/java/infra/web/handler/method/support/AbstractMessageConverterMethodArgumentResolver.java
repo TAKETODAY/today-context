@@ -73,7 +73,7 @@ import infra.web.handler.method.RequestBodyAdvice;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/22 19:40
+ * @since 1.0
  */
 public abstract class AbstractMessageConverterMethodArgumentResolver implements ParameterResolvingStrategy {
 

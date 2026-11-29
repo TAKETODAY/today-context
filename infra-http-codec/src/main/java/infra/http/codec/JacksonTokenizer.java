@@ -41,7 +41,7 @@ import tools.jackson.databind.util.TokenBuffer;
  * well-formed JSON object with Jackson 3.x.
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 final class JacksonTokenizer {
 

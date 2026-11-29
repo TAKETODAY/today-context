@@ -56,7 +56,7 @@ import infra.util.NumberUtils;
  * @author Ivo Smid
  * @author Giovanni Dall'Oglio Risso
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class OpPlus extends Operator {
 
@@ -69,7 +69,6 @@ public class OpPlus extends Operator {
    * The non-String operand of the most recent String concatenation, or
    * {@code null} if the most recent evaluation was not such a concatenation.
    *
-   * @since 5.0
    */
   private volatile @Nullable SpelNodeImpl nonStringOperand;
 
@@ -78,7 +77,6 @@ public class OpPlus extends Operator {
    * <p>Unless the operand descriptor guarantees this type, compiled code
    * verifies that subsequent non-null values have exactly this type.
    *
-   * @since 5.0
    */
   private volatile @Nullable Class<?> nonStringOperandType;
 
@@ -88,7 +86,6 @@ public class OpPlus extends Operator {
    * instances of the same type that convert differently is detected only when
    * the expression may be compiled automatically.
    *
-   * @since 5.0
    */
   private volatile @Nullable Class<?> nonStringOperandTypeConverterType;
 
@@ -98,7 +95,6 @@ public class OpPlus extends Operator {
    * <p>This one-way latch prevents compilation once set, since compiled code
    * uses StringBuilder append overloads rather than the configured converter.
    *
-   * @since 5.0
    */
   private volatile boolean typeConversionDiffersFromToString;
 
@@ -254,7 +250,6 @@ public class OpPlus extends Operator {
    * converting the value to a {@code String} twice for every evaluation in
    * interpreted mode, while still supporting explicit compilation.
    *
-   * @since 5.0
    */
   private String convertNonStringOperandToString(TypedValue typedValue, ExpressionState state) {
     Object value = typedValue.getValue();
@@ -293,7 +288,6 @@ public class OpPlus extends Operator {
    * Determine if the expression may be compiled automatically, based on the
    * configured {@link SpelCompilerMode} and the {@code EvaluationContext}.
    *
-   * @since 5.0
    */
   private static boolean isCompilationEnabled(ExpressionState state) {
     return state.getConfiguration().getCompilerMode() != SpelCompilerMode.OFF
@@ -329,7 +323,6 @@ public class OpPlus extends Operator {
    * which requires the type to be {@code public} and its package to be exported
    * unconditionally by its module.
    *
-   * @since 5.0
    */
   private static boolean isAccessible(Class<?> type) {
     return Modifier.isPublic(type.getModifiers()) && type.getModule().isExported(type.getPackageName());
@@ -410,7 +403,6 @@ public class OpPlus extends Operator {
    * throws an {@link IllegalStateException} otherwise, which allows a compiled
    * expression to revert to interpreted mode in {@code SpelCompilerMode.MIXED}.
    *
-   * @since 5.0
    */
   private void appendNonStringOperand(MethodVisitor mv, @Nullable String descriptor) {
     if (CodeFlow.isPrimitive(descriptor)) {

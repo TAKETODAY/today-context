@@ -33,7 +33,7 @@ import infra.messaging.converter.MessageConverter;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.PARAMETER, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
@@ -57,7 +57,6 @@ public @interface Payload {
    * <li>RSocket interface client</li>
    * </ul>
    *
-   * @since 5.0
    */
   @AliasFor("value")
   String expression() default "";

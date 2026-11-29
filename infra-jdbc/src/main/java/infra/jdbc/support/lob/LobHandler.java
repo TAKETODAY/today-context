@@ -74,7 +74,7 @@ import java.sql.SQLException;
  * @see ResultSet#getString
  * @see ResultSet#getAsciiStream
  * @see ResultSet#getCharacterStream
- * @since 4.0
+ * @since 1.0
  */
 public interface LobHandler {
 

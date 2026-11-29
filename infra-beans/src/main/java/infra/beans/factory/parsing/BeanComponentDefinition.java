@@ -35,7 +35,7 @@ import infra.beans.factory.config.BeanReference;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class BeanComponentDefinition extends BeanDefinitionHolder implements ComponentDefinition {
 

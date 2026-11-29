@@ -30,7 +30,7 @@ import infra.test.web.client.match.MockRestRequestMatchers;
  * MockRestRequestMatchers} for static factory methods.
  *
  * @author Craig Walls
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RequestMatcher {

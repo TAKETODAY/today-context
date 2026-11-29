@@ -40,7 +40,7 @@ import infra.util.Assert;
  * @see Logger#info(Object)
  * @see Logger#debug(Object)
  * @see Logger#trace(Object)
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public abstract class LogMessage {

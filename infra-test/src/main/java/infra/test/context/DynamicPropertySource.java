@@ -108,7 +108,7 @@ import infra.test.annotation.DirtiesContext;
  * @see TestPropertySource
  * @see infra.core.env.PropertySource
  * @see DirtiesContext
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

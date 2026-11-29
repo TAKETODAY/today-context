@@ -35,7 +35,7 @@ import infra.test.context.MergedContextConfiguration;
  * Emulates {@code ImportsContextCustomizerFactory} from Infra testing support.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class ImportsContextCustomizerFactory implements ContextCustomizerFactory {
 

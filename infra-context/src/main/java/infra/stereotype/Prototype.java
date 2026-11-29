@@ -34,7 +34,7 @@ import infra.core.annotation.AliasFor;
  * Indicates that an annotated class is a prototype Bean.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-07-2 20:44:15
+ * @since 1.0
  */
 @Component
 @Retention(RetentionPolicy.RUNTIME)
@@ -82,7 +82,6 @@ public @interface Prototype {
    * <p>Default is {@code true}; set this to {@code false} for internal delegates
    * that are not meant to get in the way of beans of the same type in other places.
    *
-   * @since 4.0
    */
   @AliasFor(annotation = Component.class)
   boolean autowireCandidate() default true;
@@ -90,7 +89,6 @@ public @interface Prototype {
   /**
    * Alias for {@link Scope#proxyMode()}
    *
-   * @since 4.0
    */
   @AliasFor(annotation = Scope.class, attribute = "proxyMode")
   ScopedProxyMode proxyMode() default ScopedProxyMode.DEFAULT;
@@ -106,7 +104,6 @@ public @interface Prototype {
    * - with completion allowed at a later point, enforcing it when actually accessed.
    *
    * @see Lazy
-   * @since 5.0
    */
   @AliasFor(annotation = Component.class)
   Component.Bootstrap bootstrap() default Component.Bootstrap.DEFAULT;

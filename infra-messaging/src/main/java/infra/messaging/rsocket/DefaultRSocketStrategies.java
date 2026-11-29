@@ -47,7 +47,7 @@ import io.netty.buffer.PooledByteBufAllocator;
  *
  * @author Rossen Stoyanchev
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 final class DefaultRSocketStrategies implements RSocketStrategies {
 

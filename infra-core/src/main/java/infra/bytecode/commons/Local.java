@@ -32,7 +32,7 @@ package infra.bytecode.commons;
 import infra.bytecode.Type;
 
 /**
- * @since 4.0
+ * @since 1.0
  */
 public class Local {
   public final Type type;

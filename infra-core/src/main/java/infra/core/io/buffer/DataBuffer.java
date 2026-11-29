@@ -63,7 +63,7 @@ import infra.util.ObjectUtils;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataBufferFactory
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DataBuffer {
 
@@ -200,7 +200,6 @@ public abstract class DataBuffer {
    * reading position of this buffer.
    *
    * @return this buffer's byte array
-   * @since 5.0
    */
   public byte[] readBytes() {
     byte[] bytes = new byte[readableBytes()];
@@ -263,7 +262,6 @@ public abstract class DataBuffer {
    *
    * @param source the byte buffer to write into this buffer
    * @return this buffer
-   * @since 5.0
    */
   public abstract DataBuffer write(@Nullable DataBuffer source);
 
@@ -273,7 +271,6 @@ public abstract class DataBuffer {
    *
    * @param source the byte buffer to write into this buffer
    * @return this buffer
-   * @since 5.0
    */
   public abstract DataBuffer write(@Nullable ByteBuffer source);
 
@@ -546,7 +543,6 @@ public abstract class DataBuffer {
    * @return the position that was reached when processing was stopped,
    * or {@code -1} if the entire byte range was processed.
    * @throws IndexOutOfBoundsException when {@code index} is out of bounds
-   * @since 5.0
    */
   public int forEach(int index, int length, ByteProcessor processor) {
     Assert.isTrue(length >= 0, "Length must be >= 0");
@@ -587,7 +583,6 @@ public abstract class DataBuffer {
    * Associate the given hint with the data buffer for debugging purposes.
    *
    * @return this buffer
-   * @since 5.0
    */
   public DataBuffer touch(Object hint) {
     return this;
@@ -599,7 +594,6 @@ public abstract class DataBuffer {
    * Return {@code true} if this buffer is allocated;
    * {@code false} if it has been deallocated.
    *
-   * @since 5.0
    */
   public abstract boolean isAllocated();
 
@@ -607,7 +601,6 @@ public abstract class DataBuffer {
    * Increase the reference count for this buffer by one.
    *
    * @return this buffer
-   * @since 5.0
    */
   public DataBuffer retain() {
     return this;
@@ -628,7 +621,6 @@ public abstract class DataBuffer {
    * buffer returned by {@link #slice(int, int)}. However, this buffer
    * will share the capacity of the underlying buffer, and therefore
    * allows access to all the underlying content if necessary.
-   * @since 5.0
    */
   public DataBuffer duplicate() {
     return this;
@@ -647,7 +639,6 @@ public abstract class DataBuffer {
    * {@code duplicate().retain()} except that this method may return a
    * buffer implementation that produces less garbage.
    *
-   * @since 5.0
    */
   public DataBuffer retainedDuplicate() {
     return duplicate().retain();
@@ -662,7 +653,6 @@ public abstract class DataBuffer {
    * and deallocate it once the count reaches zero.
    *
    * @return {@code true} if the buffer was released; {@code false} otherwise.
-   * @since 5.0
    */
   public abstract boolean release();
 
@@ -670,7 +660,6 @@ public abstract class DataBuffer {
 
   /**
    * @return empty buffer
-   * @since 5.0
    */
   public static DataBuffer empty() {
     return DefaultDataBuffer.EMPTY;
@@ -693,7 +682,7 @@ public abstract class DataBuffer {
   /**
    * Process a range of bytes one by one.
    *
-   * @since 5.0
+   * @since 1.0
    */
   @FunctionalInterface
   interface ByteProcessor {

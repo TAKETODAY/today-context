@@ -30,7 +30,7 @@ import infra.test.context.ContextConfiguration;
  * {@link ContextConfiguration} as meta-annotations.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @WebAppConfiguration
 @ContextConfiguration(classes = FooConfig.class)

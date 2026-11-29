@@ -32,7 +32,7 @@ import infra.test.web.mock.client.RestTestClient;
  * Annotation that can be applied to a test class to enable a {@link RestTestClient}.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

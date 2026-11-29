@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/2/23 22:56
+ * @since 1.0
  */
 class ConfigurationPropertiesCharSequenceToObjectConverterTests {
 

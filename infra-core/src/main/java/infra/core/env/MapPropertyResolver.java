@@ -34,7 +34,7 @@ import infra.logging.LoggerFactory;
  * Map PropertyResolver implementation
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/10/3 15:04
+ * @since 1.0
  */
 public class MapPropertyResolver extends TypedPropertyResolver implements IterablePropertyResolver {
 

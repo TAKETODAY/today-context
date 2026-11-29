@@ -32,7 +32,7 @@ import infra.aot.hint.ReflectionHints;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RegisterReflectionForBinding @RegisterReflectionForBinding
- * @since 4.0
+ * @since 1.0
  */
 class RegisterReflectionForBindingProcessor extends RegisterReflectionReflectiveProcessor {
 

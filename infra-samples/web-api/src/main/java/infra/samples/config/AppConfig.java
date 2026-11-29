@@ -34,7 +34,7 @@ import static infra.web.handler.function.ServerResponse.ok;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/3/27 11:00
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 public class AppConfig {

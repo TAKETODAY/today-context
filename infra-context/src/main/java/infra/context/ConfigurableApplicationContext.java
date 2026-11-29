@@ -47,7 +47,7 @@ import infra.core.task.TaskExecutor;
  * @author Chris Beams
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-11-14 21:16
+ * @since 1.0
  */
 public interface ConfigurableApplicationContext extends ApplicationContext, Lifecycle, AutoCloseable {
 
@@ -62,7 +62,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * If none is supplied, default conversion rules apply.
    *
    * @see ConversionService
-   * @since 4.0
    */
   String CONVERSION_SERVICE_BEAN_NAME = "conversionService";
 
@@ -71,7 +70,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * the context will use a temporary ClassLoader for type matching, in order
    * to allow the LoadTimeWeaver to process all actual bean classes.
    *
-   * @since 4.0
    */
   String LOAD_TIME_WEAVER_BEAN_NAME = "loadTimeWeaver";
 
@@ -80,7 +78,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * shutdown hook} thread: {@value}.
    *
    * @see #registerShutdownHook()
-   * @since 4.0
    */
   String SHUTDOWN_HOOK_THREAD_NAME = "ContextShutdownHook";
 
@@ -91,14 +88,12 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * @see java.util.concurrent.Executor
    * @see TaskExecutor
    * @see ConfigurableBeanFactory#setBootstrapExecutor
-   * @since 4.0
    */
   String BOOTSTRAP_EXECUTOR_BEAN_NAME = "bootstrapExecutor";
 
   /**
    * Name of the {@link ApplicationStartup} bean in the factory: {@value}.
    *
-   * @since 5.0
    */
   String APPLICATION_STARTUP_BEAN_NAME = "applicationStartup";
 
@@ -106,7 +101,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * Return the {@code Environment} for this application context in configurable
    * form, allowing for further customization.
    *
-   * @since 2.1
    */
   @Override
   ConfigurableEnvironment getEnvironment();
@@ -125,14 +119,12 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * definitions get evaluated. To be invoked during context configuration.
    *
    * @param postProcessor the factory processor to register
-   * @since 2.1.7
    */
   void addBeanFactoryPostProcessor(BeanFactoryPostProcessor postProcessor);
 
   /**
    * Set the unique id of this application context.
    *
-   * @since 4.0
    */
   void setId(String id);
 
@@ -143,7 +135,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * for example in case of WebApplicationContext setup.
    *
    * @param parent the parent context
-   * @since 4.0
    */
   void setParent(@Nullable ApplicationContext parent);
 
@@ -151,7 +142,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * Set the {@code Environment} for this application context.
    *
    * @param environment the new environment
-   * @since 4.0
    */
   void setEnvironment(ConfigurableEnvironment environment);
 
@@ -161,7 +151,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * <p>Any such resolver will be invoked ahead of this context's standard
    * resolution rules. It may therefore also override any default rules.
    *
-   * @since 4.0
    */
   void addProtocolResolver(ProtocolResolver resolver);
 
@@ -170,7 +159,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * <p>This context class loader will be passed to the internal bean factory.
    *
    * @see DefaultResourceLoader#DefaultResourceLoader(ClassLoader)
-   * @since 4.0
    */
   void setClassLoader(ClassLoader classLoader);
 
@@ -184,7 +172,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * @throws ApplicationContextException if the bean factory could not be initialized
    * @throws IllegalStateException if already initialized and multiple refresh
    * attempts are not supported
-   * @since 2.0.1
    */
   void refresh() throws ApplicationContextException;
 
@@ -197,7 +184,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * @see #pause()
    * @see #start()
    * @see SmartLifecycle#isAutoStartup()
-   * @since 5.0
    */
   void restart();
 
@@ -208,7 +194,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * @see #restart()
    * @see #stop()
    * @see SmartLifecycle#isPausable()
-   * @since 5.0
    */
   void pause();
 
@@ -245,7 +230,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * a context becomes inactive once it has been fully shut down and the
    * original {@code close()} call has returned.
    *
-   * @since 5.0
    */
   boolean isClosed();
 
@@ -259,7 +243,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * @param listener the ApplicationListener to register
    * @see ContextRefreshedEvent
    * @see ContextClosedEvent
-   * @since 4.0
    */
   void addApplicationListener(ApplicationListener<?> listener);
 
@@ -268,7 +251,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * assuming it got registered via {@link #addApplicationListener} before.
    *
    * @param listener the ApplicationListener to deregister
-   * @since 4.0
    */
   void removeApplicationListener(ApplicationListener<?> listener);
 
@@ -280,7 +262,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * @see #refresh()
    * @see #close()
    * @see #getBeanFactory()
-   * @since 4.0
    */
   boolean isActive();
 
@@ -288,7 +269,6 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * Returns BootstrapContext
    *
    * @return Returns BootstrapContext
-   * @since 4.0
    */
   BootstrapContext getBootstrapContext();
 
@@ -298,14 +278,12 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
    * during startup.
    *
    * @param applicationStartup the new context event factory
-   * @since 5.0
    */
   void setApplicationStartup(ApplicationStartup applicationStartup);
 
   /**
    * Return the {@link ApplicationStartup} for this application context.
    *
-   * @since 5.0
    */
   ApplicationStartup getApplicationStartup();
 

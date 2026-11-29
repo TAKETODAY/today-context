@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.*;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/1 17:38
+ * @since 1.0
  */
 class SimpleCacheManagerTests {
 

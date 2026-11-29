@@ -55,7 +55,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AutowireCandidateQualifier
  * @see Qualifier
- * @since 4.0
+ * @since 1.0
  */
 public class QualifierAnnotationAutowireCandidateResolver extends GenericTypeAwareAutowireCandidateResolver {
 

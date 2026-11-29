@@ -51,7 +51,7 @@ import static org.assertj.core.api.Assertions.assertThatRuntimeException;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 14.05.2003
+ * @since 1.0
  */
 class ProxyFactoryTests {
 

@@ -56,7 +56,7 @@ import infra.javapoet.TypeSpec;
  * @author Phillip Webb
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class ApplicationContextInitializationCodeGenerator implements BeanFactoryInitializationCode {
 

@@ -55,7 +55,7 @@ import infra.util.InfraStrategies;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Scheduler
  * @see InfraStrategies
- * @since 4.0 2024/2/28 13:24
+ * @since 1.0
  */
 public interface SchedulerFactory {
 

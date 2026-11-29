@@ -9,7 +9,7 @@ import static infra.aop.InterceptorChainFactory.EMPTY_INTERCEPTOR;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/4/22 11:52
+ * @since 1.0
  */
 abstract class Pointcuts {
 

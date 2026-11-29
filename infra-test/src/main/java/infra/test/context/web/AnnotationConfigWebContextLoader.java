@@ -59,7 +59,7 @@ import infra.web.mock.support.GenericMockWebApplicationContext;
  * @see #detectDefaultConfigurationClasses(Class)
  * @see #loadBeanDefinitions(GenericApplicationContext, WebMergedContextConfiguration)
  * @see GenericXmlWebContextLoader
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotationConfigWebContextLoader extends AbstractGenericWebContextLoader {
 

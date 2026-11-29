@@ -32,7 +32,7 @@ import io.rsocket.Payload;
  *
  * @author Rossen Stoyanchev
  * @see MetadataExtractorRegistry
- * @since 5.0
+ * @since 1.0
  */
 public interface MetadataExtractor {
 

@@ -39,7 +39,7 @@ import infra.util.ExceptionUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/21 21:12
+ * @since 1.0
  */
 public class DisconnectedClientHelper {
 

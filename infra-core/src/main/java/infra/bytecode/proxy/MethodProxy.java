@@ -37,7 +37,7 @@ import infra.bytecode.reflect.MethodAccess;
  * a different object of the same type.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-10-21 23:49
+ * @since 1.0
  */
 public final class MethodProxy {
 

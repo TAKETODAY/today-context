@@ -44,7 +44,7 @@ import io.netty.handler.codec.http2.Http2HeadersFrame;
  * HTTP/2 pipeline no longer converts stream frames to HTTP objects.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/2 19:07
+ * @since 1.0
  */
 public class RedirectHandler extends ChannelInboundHandlerAdapter {
 

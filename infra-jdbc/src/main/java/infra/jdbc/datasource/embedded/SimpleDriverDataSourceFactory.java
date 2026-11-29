@@ -29,7 +29,7 @@ import infra.jdbc.datasource.SimpleDriverDataSource;
  *
  * @author Keith Donald
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 final class SimpleDriverDataSourceFactory implements DataSourceFactory {
 

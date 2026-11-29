@@ -51,7 +51,7 @@ import infra.core.io.ResourceLoader;
  *
  * @author Sebastien Deleuze
  * @see ScriptTemplateView
- * @since 4.0
+ * @since 1.0
  */
 public class ScriptTemplateConfigurer implements ScriptTemplateConfig {
 
@@ -221,7 +221,7 @@ public class ScriptTemplateConfigurer implements ScriptTemplateConfig {
    * <ol>
    * <li>{@code String template}: the template content</li>
    * <li>{@code Map model}: the view model</li>
-   * <li>{@code RenderingContext context}: the rendering context (since 5.0)</li>
+   * <li>{@code RenderingContext context}: the rendering context</li>
    * </ol>
    *
    * @see RenderingContext

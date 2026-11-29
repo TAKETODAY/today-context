@@ -44,7 +44,7 @@ import infra.util.MultiValueMap;
  * to ensure a case-insensitive view.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2020-01-30 18:31
+ * @since 1.0
  */
 public class DefaultHttpHeaders extends HttpHeaders {
 
@@ -77,7 +77,6 @@ public class DefaultHttpHeaders extends HttpHeaders {
    * headers map structures, primarily for internal use within the framework.
    *
    * @param headers the headers map (expected to operate with case-insensitive keys)
-   * @since 5.0
    */
   public DefaultHttpHeaders(MultiValueMap<String, String> headers) {
     Assert.notNull(headers, "MultiValueMap is required");

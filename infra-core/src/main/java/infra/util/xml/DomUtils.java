@@ -45,7 +45,7 @@ import infra.util.Assert;
  * @author Luke Taylor
  * @see Node
  * @see Element
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DomUtils {
 

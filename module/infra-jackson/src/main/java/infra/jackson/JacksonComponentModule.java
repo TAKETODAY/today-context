@@ -59,7 +59,7 @@ import tools.jackson.databind.module.SimpleModule;
  * @author Paul Aly
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JacksonComponent
- * @since 4.0
+ * @since 1.0
  */
 public class JacksonComponentModule extends SimpleModule implements BeanFactoryAware, InitializingBean {
 

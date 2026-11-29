@@ -107,7 +107,7 @@ import jakarta.mail.internet.MimeUtility;
  * @see #MULTIPART_MODE_RELATED
  * @see #getMimeMessage()
  * @see JavaMailSender
- * @since 4.0
+ * @since 1.0
  */
 public class MimeMessageHelper {
 
@@ -944,7 +944,6 @@ public class MimeMessageHelper {
    * @throws MessagingException in case of errors
    * @see #addInline(String, java.io.File)
    * @see #addInline(String, Resource)
-   * @since 5.0
    */
   public void addInline(String contentId, @Nullable String inlineFilename, DataSource dataSource)
           throws MessagingException {
@@ -1078,7 +1077,6 @@ public class MimeMessageHelper {
    * @see #getFileTypeMap
    * @see #addInline(String, Resource)
    * @see #addInline(String, String, jakarta.activation.DataSource)
-   * @since 5.0
    */
   public void addInline(String contentId, String inlineFilename, InputStreamSource inputStreamSource)
           throws MessagingException {
@@ -1110,7 +1108,6 @@ public class MimeMessageHelper {
    * @see #getFileTypeMap
    * @see #addInline(String, Resource)
    * @see #addInline(String, String, jakarta.activation.DataSource)
-   * @since 5.0
    */
   public void addInline(String contentId, String inlineFilename, InputStreamSource inputStreamSource, String contentType)
           throws MessagingException {

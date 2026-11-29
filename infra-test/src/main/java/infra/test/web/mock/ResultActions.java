@@ -33,7 +33,7 @@ import infra.test.web.mock.result.MockMvcResultMatchers;
  * @author Rossen Stoyanchev
  * @author Sam Brannen
  * @author Michał Rowicki
- * @since 4.0
+ * @since 1.0
  */
 public interface ResultActions {
 

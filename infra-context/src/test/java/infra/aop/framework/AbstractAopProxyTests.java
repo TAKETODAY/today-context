@@ -86,7 +86,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 13.03.2003
+ * @since 1.0
  */
 public abstract class AbstractAopProxyTests {
 

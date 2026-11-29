@@ -29,7 +29,7 @@ import infra.util.MimeType;
  * or a {@code String} that can be parsed into a {@code MimeType}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class DefaultContentTypeResolver implements ContentTypeResolver {
 

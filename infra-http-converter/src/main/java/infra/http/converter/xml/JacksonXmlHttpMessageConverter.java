@@ -49,7 +49,7 @@ import tools.jackson.dataformat.xml.XmlMapper;
  * </ul>
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class JacksonXmlHttpMessageConverter extends AbstractJacksonHttpMessageConverter<XmlMapper> {
 

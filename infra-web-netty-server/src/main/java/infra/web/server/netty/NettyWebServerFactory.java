@@ -66,7 +66,7 @@ import static infra.util.ClassUtils.isPresent;
  * Netty-specific options such as thread counts, connection limits, and logging levels.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/20 13:44
+ * @since 1.0
  */
 public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory implements GenericWebServerFactory {
 
@@ -112,13 +112,10 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
 
   private @Nullable ChannelHandler httpTrafficHandler;
 
-  /** @since 5.0 */
   private @Nullable String workerPoolName;
 
-  /** @since 5.0 */
   private @Nullable String acceptorPoolName;
 
-  /** @since 5.0 */
   private @Nullable Duration connectionTimeout;
 
   private NettyServerProperties nettyConfig = new NettyServerProperties();
@@ -131,7 +128,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * If not set, a default {@link MultiThreadIoEventLoopGroup} will be created during server initialization.
    *
    * @param acceptorGroup the acceptor {@link EventLoopGroup} to use, or {@code null} to use the default
-   * @since 4.0
    */
   public void setAcceptorGroup(@Nullable EventLoopGroup acceptorGroup) {
     this.acceptorGroup = acceptorGroup;
@@ -143,7 +139,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * If not set, a default {@link MultiThreadIoEventLoopGroup} will be created during server initialization.
    *
    * @param workerGroup the worker {@link EventLoopGroup} to use, or {@code null} to use the default
-   * @since 4.0
    */
   public void setWorkerGroup(@Nullable EventLoopGroup workerGroup) {
     this.workerGroup = workerGroup;
@@ -254,7 +249,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    *
    * @param channelConfigurer ChannelConfigurer instance to be used for configuring channels,
    * or {@code null} to clear the existing configurer
-   * @since 4.0
    */
   public void setChannelConfigurer(@Nullable ChannelConfigurer channelConfigurer) {
     this.channelConfigurer = channelConfigurer;
@@ -269,7 +263,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * @param bootstrapCustomizers A list of {@link ServerBootstrapCustomizer} instances
    * that will be used to customize the {@link ServerBootstrap}, or {@code null}
    * to clear any previously set customizers
-   * @since 4.0
    */
   public void setBootstrapCustomizers(@Nullable List<ServerBootstrapCustomizer> bootstrapCustomizers) {
     this.bootstrapCustomizers = bootstrapCustomizers;
@@ -279,7 +272,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * Set the worker thread pool name
    *
    * @param workerPoolName the name of the worker thread pool
-   * @since 5.0
    */
   public void setWorkerPoolName(@Nullable String workerPoolName) {
     this.workerPoolName = workerPoolName;
@@ -289,7 +281,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * Set the acceptor thread pool name
    *
    * @param acceptorPoolName the name of the acceptor thread pool
-   * @since 5.0
    */
   public void setAcceptorPoolName(@Nullable String acceptorPoolName) {
     this.acceptorPoolName = acceptorPoolName;
@@ -300,7 +291,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    *
    * @param trafficHandler the channel handler responsible for handling
    * HTTP traffic, or {@code null} to clear the handler
-   * @since 5.0
    */
   public void setHttpTrafficHandler(@Nullable ChannelHandler trafficHandler) {
     this.httpTrafficHandler = trafficHandler;
@@ -312,7 +302,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * If the provided {@code connectionTimeout} is {@code null}, no connection timeout will be set.
    *
    * @param connectionTimeout the connection timeout duration to set, or {@code null} for no timeout
-   * @since 5.0
    */
   public void setConnectionTimeout(@Nullable Duration connectionTimeout) {
     this.connectionTimeout = connectionTimeout;
@@ -325,7 +314,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    *
    * @param factory the HTTP/2 frame codec factory instance to use,
    * or {@code null} to clear the existing factory
-   * @since 5.0
    */
   public void setHttp2FrameCodecFactory(@Nullable Http2FrameCodecFactory factory) {
     this.http2FrameCodecFactory = factory != null ? factory : new DefaultHttp2FrameCodecFactory();
@@ -347,7 +335,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * Returns the worker {@link EventLoopGroup} used by the server.
    *
    * @return the worker {@link EventLoopGroup}, or {@code null} if not set
-   * @since 4.0
    */
   public @Nullable EventLoopGroup getWorkerGroup() {
     return workerGroup;
@@ -357,7 +344,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * Returns the acceptor {@link EventLoopGroup} used by the server.
    *
    * @return the acceptor {@link EventLoopGroup}, or {@code null} if not set
-   * @since 4.0
    */
   public @Nullable EventLoopGroup getAcceptorGroup() {
     return acceptorGroup;
@@ -377,7 +363,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * Returns the HTTP traffic handler for processing incoming requests.
    *
    * @return the channel handler responsible for handling HTTP traffic, or {@code null} if not set
-   * @since 5.0
    */
   public @Nullable ChannelHandler getHttpTrafficHandler() {
     return httpTrafficHandler;
@@ -491,7 +476,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * server starts.
    *
    * @param bootstrap the Netty {@link ServerBootstrap} instance being prepared
-   * @since 4.0
    */
   protected void preBootstrap(ServerBootstrap bootstrap) {
   }
@@ -503,7 +487,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * that should occur after all standard configuration is complete.
    *
    * @param bootstrap the Netty {@link ServerBootstrap} instance that has been configured
-   * @since 4.0
    */
   protected void postBootstrap(ServerBootstrap bootstrap) {
   }
@@ -522,7 +505,6 @@ public class NettyWebServerFactory extends AbstractConfigurableWebServerFactory 
    * </ul>
    *
    * @param netty the {@link NettyServerProperties} containing the configuration to apply
-   * @since 4.0
    */
   public void applyFrom(NettyServerProperties netty) {
     if (netty.leakDetection != null) {

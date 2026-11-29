@@ -29,7 +29,7 @@ import infra.bytecode.proxy.Factory;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AopProxyUtils#instantiateProxyClass(Class)
- * @since 4.0 2022/1/12 14:03
+ * @since 1.0
  */
 class InstantiationAwareCglibAopProxy extends CglibAopProxy {
 

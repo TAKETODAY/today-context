@@ -32,7 +32,7 @@ import infra.aot.hint.ReflectionHints;
  * processing for a given {@link AnnotatedElement} type.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleReflectiveProcessor implements infra.aot.hint.annotation.ReflectiveProcessor {
 

@@ -50,7 +50,7 @@ import io.netty.handler.codec.http.websocketx.WebSocketServerHandshakerFactory;
  * Netty RequestUpgradeStrategy
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/22 21:43
+ * @since 1.0
  */
 public class NettyRequestUpgradeStrategy implements RequestUpgradeStrategy {
 
@@ -73,7 +73,6 @@ public class NettyRequestUpgradeStrategy implements RequestUpgradeStrategy {
    * Constructor specifying the websocket frames decoder options.
    *
    * @param decoderConfig Frames decoder options.
-   * @since 5.0
    */
   public NettyRequestUpgradeStrategy(WebSocketDecoderConfig decoderConfig) {
     Assert.notNull(decoderConfig, "WebSocketDecoderConfig is required");

@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Scope
- * @since 4.0 2021/10/26 15:57
+ * @since 1.0
  */
 public class AnnotationScopeMetadataResolver implements ScopeMetadataResolver {
 

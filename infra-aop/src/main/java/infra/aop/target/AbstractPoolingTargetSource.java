@@ -54,7 +54,7 @@ import infra.beans.factory.DisposableBean;
  * @see #getTarget
  * @see #releaseTarget
  * @see #destroy
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractPoolingTargetSource extends AbstractPrototypeTargetSource implements PoolingConfig, DisposableBean {

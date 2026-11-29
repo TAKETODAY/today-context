@@ -26,7 +26,7 @@ import infra.messaging.tcp.reactor.AbstractNioBufferReactorNettyCodec;
  * Simple delegation to StompDecoder and StompEncoder.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class StompReactorNettyCodec extends AbstractNioBufferReactorNettyCodec<byte[]> {
 

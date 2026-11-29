@@ -26,7 +26,7 @@ import infra.messaging.Message;
  * in the form of a thread-bound {@link SimpAttributes} object.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class SimpAttributesContextHolder {
 

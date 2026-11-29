@@ -46,7 +46,7 @@ import infra.test.web.mock.result.MockMvcResultHandlers;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ResultHandler {

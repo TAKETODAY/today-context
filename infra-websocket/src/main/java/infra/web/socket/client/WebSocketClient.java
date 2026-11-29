@@ -39,7 +39,7 @@ import infra.web.util.UriComponentsBuilder;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see WebSocketConnectionManager
- * @since 4.0 2021/11/12 15:58
+ * @since 1.0
  */
 public interface WebSocketClient {
 
@@ -50,7 +50,6 @@ public interface WebSocketClient {
    * @param handler the session handler
    * @param uri the URI
    * @return a future that completes when the session is available
-   * @since 5.0
    */
   default Future<WebSocketSession> connect(UriBuilder uri, @Nullable HttpHeaders headers, WebSocketHandler handler) {
     return connect(uri.build(), headers, handler);
@@ -63,7 +62,6 @@ public interface WebSocketClient {
    * @param handler the session handler
    * @param uri the URI
    * @return a future that completes when the session is available
-   * @since 5.0
    */
   default Future<WebSocketSession> connect(UriComponents uri, @Nullable HttpHeaders headers, WebSocketHandler handler) {
     return connect(uri.toURI(), headers, handler);
@@ -91,7 +89,6 @@ public interface WebSocketClient {
    * @param handler the session handler
    * @param uri the URI
    * @return a future that completes when the session is available
-   * @since 5.0
    */
   Future<WebSocketSession> connect(URI uri, @Nullable HttpHeaders headers, WebSocketHandler handler);
 

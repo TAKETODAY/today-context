@@ -31,7 +31,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ScheduledTaskRegistrar#addFixedRateTask(IntervalTask)
  * @see ScheduledTaskRegistrar#addFixedDelayTask(IntervalTask)
- * @since 4.0
+ * @since 1.0
  */
 public class IntervalTask extends DelayedTask {
 

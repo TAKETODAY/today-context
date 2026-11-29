@@ -26,7 +26,7 @@ import infra.core.conversion.Converter;
  * Converts a String to a Character.
  *
  * @author Keith Donald
- * @since 3.0
+ * @since 1.0
  */
 final class StringToCharacterConverter implements Converter<String, Character> {
 

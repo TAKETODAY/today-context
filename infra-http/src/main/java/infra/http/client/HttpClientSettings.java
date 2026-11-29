@@ -37,7 +37,7 @@ import infra.core.ssl.SslBundle;
  * @param inetAddressFilter the optional filter restricting allowed remote addresses
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @Nullable HttpRedirects redirects,
         @Nullable Duration connectTimeout, @Nullable Duration readTimeout, @Nullable SslBundle sslBundle,
@@ -66,7 +66,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param connectTimeout the new connect timeout setting
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings withConnectTimeout(@Nullable Duration connectTimeout) {
     return new HttpClientSettings(cookieHandling, this.redirects, connectTimeout, this.readTimeout, this.sslBundle,
@@ -79,7 +78,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param readTimeout the new read timeout setting
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings withReadTimeout(@Nullable Duration readTimeout) {
     return new HttpClientSettings(cookieHandling, this.redirects, this.connectTimeout, readTimeout, this.sslBundle,
@@ -93,7 +91,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    * @param connectTimeout the new connect timeout setting
    * @param readTimeout the new read timeout setting
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings withTimeouts(@Nullable Duration connectTimeout, @Nullable Duration readTimeout) {
     return new HttpClientSettings(cookieHandling, this.redirects, connectTimeout, readTimeout, this.sslBundle,
@@ -106,7 +103,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param sslBundle the new SSL bundle setting
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings withSslBundle(@Nullable SslBundle sslBundle) {
     return new HttpClientSettings(cookieHandling, this.redirects, this.connectTimeout, this.readTimeout, sslBundle,
@@ -118,7 +114,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param redirects the new redirects setting
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings withRedirects(@Nullable HttpRedirects redirects) {
     return new HttpClientSettings(cookieHandling, redirects, this.connectTimeout, this.readTimeout, this.sslBundle,
@@ -131,7 +126,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param cookieHandling the new cookie handling setting
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings withCookieHandling(@Nullable HttpCookieHandling cookieHandling) {
     return new HttpClientSettings(cookieHandling, this.redirects, this.connectTimeout, this.readTimeout,
@@ -143,7 +137,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param inetAddressFilter the filter to use or {@code null} for no filtering
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings withInetAddressFilter(@Nullable InetAddressFilter inetAddressFilter) {
     return new HttpClientSettings(this.cookieHandling, this.redirects, this.connectTimeout, this.readTimeout,
@@ -156,7 +149,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param other the settings to be used to obtain values not present in this instance
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public HttpClientSettings orElse(@Nullable HttpClientSettings other) {
     if (other == null) {
@@ -177,7 +169,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    *
    * @param sslBundle the SSL bundle setting
    * @return a new {@link HttpClientSettings} instance
-   * @since 5.0
    */
   public static HttpClientSettings ofSslBundle(@Nullable SslBundle sslBundle) {
     return defaults().withSslBundle(sslBundle);
@@ -187,7 +178,6 @@ public record HttpClientSettings(@Nullable HttpCookieHandling cookieHandling, @N
    * Use defaults settings, which can differ depending on the implementation.
    *
    * @return default settings
-   * @since 5.0
    */
   public static HttpClientSettings defaults() {
     return defaults;

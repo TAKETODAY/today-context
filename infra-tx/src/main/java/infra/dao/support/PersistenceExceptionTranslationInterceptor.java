@@ -43,7 +43,7 @@ import infra.util.ReflectionUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see PersistenceExceptionTranslator
- * @since 2.0
+ * @since 1.0
  */
 public class PersistenceExceptionTranslationInterceptor
         implements MethodInterceptor, BeanFactoryAware, InitializingBean {

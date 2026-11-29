@@ -35,7 +35,7 @@ import infra.web.server.ForwardedRequestHeaders;
  * {@link PropertyMapper} adapters for shared {@link WebProperties} used by web servers.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public final class ServerPropertyAdapters {
 

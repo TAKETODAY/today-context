@@ -857,7 +857,7 @@ class ReflectiveAspectJAdvisorFactoryTests {
  * the type pattern to apply the introduction to.
  *
  * @author Rod Johnson
- * @since 2.0
+ * @since 1.0
  */
 @Aspect
 abstract class AbstractMakeModifiable {
@@ -943,7 +943,7 @@ abstract class AbstractMakeModifiable {
  * Adds a declare parents pointcut.
  *
  * @author Rod Johnson
- * @since 2.0
+ * @since 1.0
  */
 @Aspect
 class MakeITestBeanModifiable extends AbstractMakeModifiable {
@@ -958,7 +958,7 @@ class MakeITestBeanModifiable extends AbstractMakeModifiable {
  * Adds a declare parents pointcut - spr5307
  *
  * @author Andy Clement
- * @since 3.0
+ * @since 1.0
  */
 @Aspect
 class MakeAnnotatedTypeModifiable extends AbstractMakeModifiable {

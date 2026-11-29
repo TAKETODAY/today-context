@@ -22,7 +22,7 @@ package infra.beans;
  * {@link InvalidPropertyException}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2018-08-05 10:08
+ * @since 1.0
  */
 public class NoSuchPropertyException extends InvalidPropertyException {
 

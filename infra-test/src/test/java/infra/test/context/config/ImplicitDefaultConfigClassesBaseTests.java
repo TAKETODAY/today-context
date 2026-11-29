@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Base tests for detection of implicit configuration classes.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 class ImplicitDefaultConfigClassesBaseTests {

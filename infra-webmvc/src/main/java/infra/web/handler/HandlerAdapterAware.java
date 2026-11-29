@@ -25,7 +25,7 @@ import infra.web.HandlerAdapter;
  * configuration or initialization process.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/7 23:15
+ * @since 1.0
  */
 public interface HandlerAdapterAware {
 

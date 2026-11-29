@@ -27,7 +27,7 @@ import infra.jmx.JmxException;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MBeanClientInterceptor
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanConnectFailureException extends JmxException {
 

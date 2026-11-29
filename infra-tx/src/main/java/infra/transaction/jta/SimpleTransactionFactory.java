@@ -36,7 +36,7 @@ import jakarta.transaction.TransactionManager;
  * @see TransactionManager#setTransactionTimeout(int)
  * @see TransactionManager#begin()
  * @see TransactionManager#getTransaction()
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleTransactionFactory implements TransactionFactory {
 

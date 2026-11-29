@@ -42,7 +42,7 @@ import infra.persistence.sql.LogicalOperator;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.persistence.annotation.GroupExpression
  * @see Node
- * @since 5.0
+ * @since 1.0
  */
 final class GroupExpressionParser {
 
@@ -243,7 +243,7 @@ final class GroupExpressionParser {
    * reference or a nested, parenthesized group.
    *
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   sealed interface Node permits Literal, Group, Not {
   }
@@ -253,7 +253,7 @@ final class GroupExpressionParser {
    *
    * @param name the property name
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   record Literal(String name) implements Node {
   }
@@ -263,7 +263,7 @@ final class GroupExpressionParser {
    *
    * @param operand the node to negate
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   record Not(Node operand) implements Node {
   }
@@ -279,7 +279,7 @@ final class GroupExpressionParser {
    * @param children the ordered children, never empty
    * @param parenthesized whether the source text parenthesized the group
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   record Group(LogicalOperator connector, List<Node> children, boolean parenthesized) implements Node {
 

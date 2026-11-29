@@ -50,7 +50,7 @@ import infra.core.io.ResourceLoader;
  * @param <R> the location type
  * @author Phillip Webb
  * @author Madhura Bhave
- * @since 4.0
+ * @since 1.0
  */
 public interface ConfigDataLocationResolver<R extends ConfigDataResource> {
 

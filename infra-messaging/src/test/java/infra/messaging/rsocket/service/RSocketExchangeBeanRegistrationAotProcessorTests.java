@@ -40,7 +40,7 @@ import static org.mockito.Mockito.mock;
  *
  * @author Sebastien Deleuze
  * @author Olga Maciaszek-Sharma
- * @since 5.0
+ * @since 1.0
  */
 class RSocketExchangeBeanRegistrationAotProcessorTests {
 

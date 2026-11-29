@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  * @see SessionEventDispatcher
  * @see AttributeBindingListener
  * @see SessionAttributeListener
- * @since 4.0 2022/10/30 15:43
+ * @since 1.0
  */
 public abstract class AbstractSession implements Session {
 

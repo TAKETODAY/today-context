@@ -50,7 +50,7 @@ import infra.util.ClassUtils;
  * value to the expected target method parameter type.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractNamedValueMethodArgumentResolver implements SyncHandlerMethodArgumentResolver {
 

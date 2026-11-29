@@ -36,7 +36,7 @@ import infra.web.handler.method.ParameterResolvingStrategies;
  * A {@link WebMvcConfigurer} that delegates to one or more others.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-05-17 17:46
+ * @since 1.0
  */
 public class CompositeWebMvcConfigurer implements WebMvcConfigurer {
 

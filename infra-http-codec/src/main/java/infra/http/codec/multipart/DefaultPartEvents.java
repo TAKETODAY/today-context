@@ -27,7 +27,7 @@ import infra.http.HttpHeaders;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/22 9:13
+ * @since 1.0
  */
 abstract class DefaultPartEvents {
 

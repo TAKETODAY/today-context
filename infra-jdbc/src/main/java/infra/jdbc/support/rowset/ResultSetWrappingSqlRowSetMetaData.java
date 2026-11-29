@@ -35,7 +35,7 @@ import infra.jdbc.InvalidResultSetAccessException;
  * @author Thomas Risberg
  * @author Juergen Hoeller
  * @see ResultSetWrappingSqlRowSet#getMetaData()
- * @since 4.0
+ * @since 1.0
  */
 public class ResultSetWrappingSqlRowSetMetaData implements SqlRowSetMetaData {
 

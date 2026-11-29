@@ -34,7 +34,7 @@ import infra.context.SmartLifecycle;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ExecutorConfigurationSupport
  * @see SimpleAsyncTaskScheduler
- * @since 4.0
+ * @since 1.0
  */
 final class ExecutorLifecycleDelegate implements SmartLifecycle {
 

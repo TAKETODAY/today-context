@@ -26,7 +26,7 @@ import infra.web.util.pattern.PathPattern.MatchingContext;
  * separator of '/' is being used).
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 class SeparatorPathElement extends PathElement {
 

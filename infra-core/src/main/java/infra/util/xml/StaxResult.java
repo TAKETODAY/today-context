@@ -45,7 +45,7 @@ import javax.xml.transform.sax.SAXResult;
  * @see XMLEventWriter
  * @see XMLStreamWriter
  * @see javax.xml.transform.Transformer
- * @since 4.0
+ * @since 1.0
  */
 class StaxResult extends SAXResult {
 

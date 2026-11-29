@@ -39,7 +39,7 @@ import infra.util.CollectionUtils;
  * @see PropertySource
  * @see PropertySources
  * @see AbstractEnvironment
- * @since 4.0
+ * @since 1.0
  */
 public class PropertySourcesPropertyResolver extends TypedPropertyResolver implements IterablePropertyResolver {
 

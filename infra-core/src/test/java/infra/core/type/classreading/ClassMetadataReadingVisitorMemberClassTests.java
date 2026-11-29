@@ -26,7 +26,7 @@ import infra.core.type.ClassMetadata;
 /**
  * @author Chris Beams
  * @see AbstractClassMetadataMemberClassTests
- * @since 4.0
+ * @since 1.0
  */
 class ClassMetadataReadingVisitorMemberClassTests extends AbstractClassMetadataMemberClassTests {
 

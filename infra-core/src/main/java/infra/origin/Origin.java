@@ -38,7 +38,7 @@ import java.util.List;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see OriginProvider
  * @see TextResourceOrigin
- * @since 4.0
+ * @since 1.0
  */
 public interface Origin {
 

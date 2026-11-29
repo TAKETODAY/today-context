@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * Unit tests for {@link ContextLoaderUtils} involving {@link ContextConfigurationAttributes}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class ContextLoaderUtilsConfigurationAttributesTests extends AbstractContextConfigurationUtilsTests {
 
@@ -155,9 +155,6 @@ class ContextLoaderUtilsConfigurationAttributesTests extends AbstractContextConf
     assertClassesFooAttributes(attributesList.get(1));
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveConfigAttributesWithLocationsAndClasses() {
     List<ContextConfigurationAttributes> attributesList = resolveContextConfigurationAttributes(LocationsAndClasses.class);

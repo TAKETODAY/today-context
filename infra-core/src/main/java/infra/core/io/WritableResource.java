@@ -22,7 +22,7 @@ package infra.core.io;
  * Extended interface for a resource that supports writing to it.
  *
  * @author TODAY
- * @since 2.1.6 2019-05-14 20:56
+ * @since 1.0
  */
 public interface WritableResource extends Resource, OutputStreamSource {
 

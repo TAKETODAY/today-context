@@ -34,7 +34,7 @@ import reactor.core.publisher.Operators;
  * @author Arjen Poutsma
  * @author Violeta Georgieva
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 class WriteResultPublisher implements Publisher<Void> {
 

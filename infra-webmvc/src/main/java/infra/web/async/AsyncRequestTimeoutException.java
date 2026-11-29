@@ -34,7 +34,7 @@ import infra.web.ErrorResponse;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 18:10
+ * @since 1.0
  */
 public class AsyncRequestTimeoutException extends RuntimeException implements ErrorResponse {
 

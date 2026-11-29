@@ -38,7 +38,7 @@ import infra.http.client.ClientHttpResponse;
  * including when reading fails.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/9/29 17:39
+ * @since 1.0
  */
 public interface ClientResponse extends ClientHttpResponse {
 

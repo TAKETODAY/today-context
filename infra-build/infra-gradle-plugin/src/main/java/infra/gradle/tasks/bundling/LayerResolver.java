@@ -37,7 +37,7 @@ import infra.app.loader.tools.LibraryCoordinates;
  * @author Paddy Drury
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraZipCopyAction
- * @since 4.0
+ * @since 1.0
  */
 class LayerResolver {
 

@@ -37,7 +37,7 @@ import infra.session.SessionEventDispatcher;
  * @author Mark Fisher
  * @author Sam Brannen
  * @author Vedran Pavic
- * @since 4.0
+ * @since 1.0
  */
 public class MockSession extends AbstractSession {
 

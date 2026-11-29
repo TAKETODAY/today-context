@@ -39,7 +39,7 @@ import infra.transaction.interceptor.TransactionAttributeSource;
  * @see EnableTransactionManagement
  * @see TransactionManagementConfigurationSelector
  * @see AspectJJtaTransactionManagementConfiguration
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

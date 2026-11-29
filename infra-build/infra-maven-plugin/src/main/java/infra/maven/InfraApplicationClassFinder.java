@@ -30,7 +30,7 @@ import java.util.List;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MainClassFinder
- * @since 4.0
+ * @since 1.0
  */
 abstract class InfraApplicationClassFinder {
 

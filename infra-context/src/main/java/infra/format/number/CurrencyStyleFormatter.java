@@ -40,7 +40,7 @@ import java.util.Locale;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setLenient
  * @see #setRoundingMode
- * @since 4.0
+ * @since 1.0
  */
 public class CurrencyStyleFormatter extends AbstractNumberFormatter {
 

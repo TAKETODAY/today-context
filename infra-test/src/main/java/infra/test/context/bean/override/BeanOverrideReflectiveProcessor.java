@@ -33,7 +33,7 @@ import static infra.aot.hint.MemberCategory.INVOKE_DECLARED_CONSTRUCTORS;
  * annotations.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class BeanOverrideReflectiveProcessor implements ReflectiveProcessor {
 

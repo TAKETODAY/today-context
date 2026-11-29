@@ -38,7 +38,7 @@ import infra.util.MimeType;
  * @param <B> the type of body spec (RestTestClient vs WebTestClient specific)
  * @author Rob Worsnop
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractXpathAssertions<B> {
 

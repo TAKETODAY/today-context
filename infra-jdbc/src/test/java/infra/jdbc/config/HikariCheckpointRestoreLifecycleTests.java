@@ -41,7 +41,7 @@ import static org.mockito.Mockito.mock;
  * @author Christoph Strobl
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/13 11:44
+ * @since 1.0
  */
 class HikariCheckpointRestoreLifecycleTests {
 

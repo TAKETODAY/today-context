@@ -35,7 +35,7 @@ import infra.web.Filter;
  *
  * @param <B> the type of the concrete subclass spec
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractMockMvcServerSpec<B extends MockMvcWebTestClient.MockMvcServerSpec<B>>
         implements MockMvcWebTestClient.MockMvcServerSpec<B> {

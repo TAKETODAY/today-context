@@ -31,7 +31,7 @@ import java.nio.file.Path;
  * to be added to HTTP output messages without modifying their structure.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/12 16:21
+ * @since 1.0
  */
 public class DelegatingHttpOutputMessage extends DelegatingHttpMessage implements HttpOutputMessage {
 

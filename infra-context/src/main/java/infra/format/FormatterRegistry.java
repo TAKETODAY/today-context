@@ -27,7 +27,7 @@ import infra.core.conversion.ConverterRegistry;
  *
  * @author Keith Donald
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public interface FormatterRegistry extends ConverterRegistry {
 

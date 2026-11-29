@@ -53,7 +53,7 @@ import infra.jdbc.object.StoredProcedure;
  * @author Juergen Hoeller
  * @see PreparedStatement#setObject(int, Object, int)
  * @see StoredProcedure
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractSqlTypeValue implements SqlTypeValue {
 

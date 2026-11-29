@@ -61,7 +61,7 @@ import infra.util.StringUtils;
  * @author Sam Brannen
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0 2021/9/30 23:33
+ * @since 1.0
  */
 public class YamlProcessor {
 
@@ -318,7 +318,6 @@ public class YamlProcessor {
    * @param emptyValue the value used to represent an empty entry &mdash; for
    * example, {@code null} or an empty {@code String}
    * @return a flattened map
-   * @since 5.0
    */
   protected final Map<String, Object> getFlattenedMap(Map<String, Object> source,
           boolean includeEmpty, @Nullable Object emptyValue) {

@@ -54,7 +54,7 @@ import infra.util.ReflectionUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractAutowireCapableBeanFactory
- * @since 4.0 2022/1/5 18:18
+ * @since 1.0
  */
 abstract class AutowireUtils {
 
@@ -280,7 +280,6 @@ abstract class AutowireUtils {
    * @param beanName the name of the bean to check
    * @return whether the specified bean qualifies as an autowire candidate
    * @see infra.beans.factory.config.BeanDefinition#isAutowireCandidate()
-   * @since 5.0
    */
   public static boolean isAutowireCandidate(ConfigurableBeanFactory beanFactory, String beanName) {
     try {
@@ -299,7 +298,6 @@ abstract class AutowireUtils {
    * @param beanName the name of the bean to check
    * @return whether the specified bean qualifies as a default candidate
    * @see AbstractBeanDefinition#isDefaultCandidate()
-   * @since 5.0
    */
   public static boolean isDefaultCandidate(ConfigurableBeanFactory beanFactory, String beanName) {
     try {

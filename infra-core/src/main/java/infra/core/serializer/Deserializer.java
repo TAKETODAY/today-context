@@ -31,7 +31,7 @@ import java.io.InputStream;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Serializer
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Deserializer<T> {

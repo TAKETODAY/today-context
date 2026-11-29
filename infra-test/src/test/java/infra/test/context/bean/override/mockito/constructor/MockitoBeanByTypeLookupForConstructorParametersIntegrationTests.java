@@ -48,7 +48,7 @@ import static org.mockito.Mockito.when;
  *
  * @author Sam Brannen
  * @see infra.test.context.bean.override.mockito.MockitoBeanByTypeLookupIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoBeanByTypeLookupForConstructorParametersIntegrationTests {

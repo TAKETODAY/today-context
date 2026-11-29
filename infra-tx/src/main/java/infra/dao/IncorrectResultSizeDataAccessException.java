@@ -26,7 +26,7 @@ package infra.dao;
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EmptyResultDataAccessException
- * @since 4.0
+ * @since 1.0
  */
 public class IncorrectResultSizeDataAccessException extends DataRetrievalFailureException {
 

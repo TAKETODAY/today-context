@@ -34,7 +34,7 @@ import infra.util.Assert;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/2/4 12:11
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class StaticMethodMatcherPointcutAdvisor

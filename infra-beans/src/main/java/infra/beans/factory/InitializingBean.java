@@ -31,7 +31,7 @@ package infra.beans.factory;
  * @author Juergen Hoeller
  * @author TODAY <br>
  * @see DisposableBean
- * @since 2018-7-17 22:24:03
+ * @since 1.0
  */
 public interface InitializingBean {
 

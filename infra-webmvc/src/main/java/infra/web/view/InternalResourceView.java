@@ -39,7 +39,7 @@ import static infra.util.StringUtils.prependLeadingSlash;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @see InternalResourceViewResolver
- * @since 4.0
+ * @since 1.0
  */
 public class InternalResourceView extends AbstractUrlBasedView {
 

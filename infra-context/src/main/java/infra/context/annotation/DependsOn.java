@@ -47,7 +47,7 @@ import infra.stereotype.Component;
  * {@code <bean depends-on="..."/>} is respected instead.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

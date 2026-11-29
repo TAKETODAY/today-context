@@ -40,7 +40,7 @@ import infra.aot.hint.RuntimeHints;
  * @author Phillip Webb
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface GenerationContext {
 
@@ -57,7 +57,6 @@ public interface GenerationContext {
    * <p>All generated resources are written at the end of AOT processing.
    *
    * @return the generated resources
-   * @since 5.0
    */
   GeneratedResources getGeneratedResources();
 

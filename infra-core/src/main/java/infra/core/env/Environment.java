@@ -64,7 +64,7 @@ import infra.lang.Constant;
  * @see infra.context.ConfigurableApplicationContext#getEnvironment
  * @see infra.context.ConfigurableApplicationContext#setEnvironment
  * @see infra.context.support.AbstractApplicationContext#createEnvironment
- * @since 4.0
+ * @since 1.0
  */
 public interface Environment extends PropertyResolver {
 

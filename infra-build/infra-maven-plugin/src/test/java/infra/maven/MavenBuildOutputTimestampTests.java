@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/9/24 21:48
+ * @since 1.0
  */
 class MavenBuildOutputTimestampTests {
 

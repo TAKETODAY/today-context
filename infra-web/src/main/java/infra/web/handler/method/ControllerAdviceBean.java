@@ -57,7 +57,7 @@ import infra.web.annotation.ControllerAdvice;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/22 21:45
+ * @since 1.0
  */
 public class ControllerAdviceBean implements Ordered {
 

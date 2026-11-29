@@ -56,7 +56,7 @@ import infra.persistence.sql.LogicalOperator;
  * @see OR
  * @see GroupOR
  * @see Group
- * @since 5.0
+ * @since 1.0
  */
 @Reflective
 @Target({ ElementType.FIELD, ElementType.METHOD, ElementType.ANNOTATION_TYPE })

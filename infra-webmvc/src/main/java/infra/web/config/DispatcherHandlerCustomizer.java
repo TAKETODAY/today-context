@@ -23,7 +23,7 @@ import infra.web.DispatcherHandler;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see DispatcherHandler
- * @since 5.0 2026/1/11 23:02
+ * @since 1.0
  */
 public interface DispatcherHandlerCustomizer<D extends DispatcherHandler> {
 

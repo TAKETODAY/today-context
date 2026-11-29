@@ -64,7 +64,7 @@ import static infra.util.StringUtils.prependLeadingSlash;
  *
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class SendToMethodReturnValueHandler implements HandlerMethodReturnValueHandler {
 
@@ -149,7 +149,6 @@ public class SendToMethodReturnValueHandler implements HandlerMethodReturnValueH
    * {@link Predicate#or(Predicate)}.
    * <p>By default, no headers are propagated if this is not set.
    *
-   * @since 5.0
    */
   public void addHeaderFilter(Predicate<String> filter) {
     Assert.notNull(filter, "'headerFilter' predicate is required");
@@ -159,7 +158,6 @@ public class SendToMethodReturnValueHandler implements HandlerMethodReturnValueH
   /**
    * Return the configured header filter.
    *
-   * @since 5.0
    */
   public @Nullable Predicate<String> getHeaderFilter() {
     return this.headerFilter;

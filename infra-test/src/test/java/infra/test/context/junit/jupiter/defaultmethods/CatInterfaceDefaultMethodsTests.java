@@ -27,7 +27,7 @@ import infra.test.context.junit.jupiter.comics.Cat;
  * with the TestContext Framework and the {@link InfraExtension}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class CatInterfaceDefaultMethodsTests implements GenericComicCharactersInterfaceDefaultMethodsTests<Cat> {
 

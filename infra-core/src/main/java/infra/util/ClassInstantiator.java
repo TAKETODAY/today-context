@@ -51,7 +51,7 @@ package infra.util;
  * that resolves constructor arguments if necessary.</p>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/9/5 15:43
+ * @since 1.0
  */
 public interface ClassInstantiator {
 

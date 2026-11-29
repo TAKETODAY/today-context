@@ -34,7 +34,7 @@ import infra.util.StringUtils;
  * @author Keith Donald
  * @author Juergen Hoeller
  * @see StringUtils#parseLocale
- * @since 3.0
+ * @since 1.0
  */
 final class StringToLocaleConverter implements Converter<String, Locale> {
 

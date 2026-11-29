@@ -58,7 +58,7 @@ import infra.web.util.WebUtils;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/28 10:35
+ * @since 1.0
  */
 public class HttpExchangeMethodArgumentResolver implements ParameterResolvingStrategy {
 

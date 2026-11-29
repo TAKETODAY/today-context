@@ -37,7 +37,7 @@ import infra.util.ReflectionUtils;
  *
  * @param <V> the type of the value held by the {@link Enumerable} enum
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/1 22:15
+ * @since 1.0
  */
 public class EnumerableEnumTypeHandler<V> implements TypeHandler<Enumerable<V>> {
 

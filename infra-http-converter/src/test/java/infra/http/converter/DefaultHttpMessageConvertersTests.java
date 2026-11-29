@@ -49,7 +49,7 @@ import static org.mockito.Mockito.mockStatic;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/1 13:32
+ * @since 1.0
  */
 class DefaultHttpMessageConvertersTests {
 

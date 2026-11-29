@@ -30,7 +30,7 @@ import java.util.Collection;
  * @author Costin Leau
  * @author Sam Brannen
  * @author TODAY
- * @since 2019-01-02 22:44
+ * @since 1.0
  */
 public interface CacheManager {
 
@@ -70,7 +70,6 @@ public interface CacheManager {
    * perform a more exhaustive reset at the actual cache provider level.
    *
    * @see Cache#clear()
-   * @since 5.0
    */
   default void resetCaches() {
     for (String cacheName : getCacheNames()) {

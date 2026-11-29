@@ -36,7 +36,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author Rossen Stoyanchev
  * @author Harry Yang 2021/11/5 11:10
- * @since 4.0
+ * @since 1.0
  */
 public final class Conventions {
 

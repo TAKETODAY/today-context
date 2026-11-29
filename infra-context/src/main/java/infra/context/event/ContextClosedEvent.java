@@ -24,7 +24,7 @@ import infra.context.ApplicationContext;
  * When close {@link ApplicationContext} will publish this event
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-09-10 07:55
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ContextClosedEvent extends ApplicationContextEvent {

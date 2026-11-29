@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleKeyGenerator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SimpleKey implements Serializable {

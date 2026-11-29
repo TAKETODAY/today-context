@@ -96,7 +96,7 @@ import infra.util.ReflectionUtils;
  * @see #instantiate(Object[])
  * @see #doInstantiate(Object[])
  * @see java.lang.reflect.Constructor
- * @since 2020-08-13 19:31
+ * @since 1.0
  */
 public abstract class BeanInstantiator {
 
@@ -192,7 +192,7 @@ public abstract class BeanInstantiator {
     }
   }
 
-  // internal new-instance impl @since 4.0
+  // internal new-instance impl
   protected abstract Object doInstantiate(@Nullable Object @Nullable [] args)
           throws Exception;
 
@@ -595,7 +595,6 @@ public abstract class BeanInstantiator {
    * @return a {@code BeanInstantiator} instance capable of creating objects of the specified
    * target class without invoking its constructor
    * @throws IllegalArgumentException if the provided target class is null
-   * @since 5.0
    */
   public static BeanInstantiator forUnsafe(final Class<?> target) {
     return new UnsafeBeanInstantiator(target);

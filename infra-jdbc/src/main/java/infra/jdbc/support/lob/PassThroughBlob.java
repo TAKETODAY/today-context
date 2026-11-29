@@ -31,7 +31,7 @@ import java.sql.SQLException;
  * Optionally used by {@link DefaultLobHandler}.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 class PassThroughBlob implements Blob {
 

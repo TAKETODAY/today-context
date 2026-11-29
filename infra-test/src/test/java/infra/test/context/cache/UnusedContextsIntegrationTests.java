@@ -55,7 +55,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  *
  * @author Sam Brannen
  * @see TestContext#markApplicationContextUnused()
- * @since 5.0
+ * @since 1.0
  */
 class UnusedContextsIntegrationTests {
 

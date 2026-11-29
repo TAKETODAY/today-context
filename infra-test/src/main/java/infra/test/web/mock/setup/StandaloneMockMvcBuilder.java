@@ -104,7 +104,7 @@ import infra.web.view.ViewReturnValueHandler;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class StandaloneMockMvcBuilder extends AbstractMockMvcBuilder<StandaloneMockMvcBuilder> {
 
@@ -222,7 +222,6 @@ public class StandaloneMockMvcBuilder extends AbstractMockMvcBuilder<StandaloneM
   /**
    * Set the {@link ApiVersionStrategy} to use when mapping requests.
    *
-   * @since 5.0
    */
   public StandaloneMockMvcBuilder setApiVersionStrategy(@Nullable ApiVersionStrategy versionStrategy) {
     this.versionStrategy = versionStrategy;

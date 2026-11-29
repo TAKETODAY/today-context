@@ -64,7 +64,7 @@ import infra.util.ObjectUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CaffeineCache
- * @since 2020-08-15 20:05
+ * @since 1.0
  */
 public class CaffeineCacheManager implements CacheManager {
 
@@ -91,9 +91,6 @@ public class CaffeineCacheManager implements CacheManager {
     this.cacheBuilder = Caffeine.newBuilder();
   }
 
-  /**
-   * @since 4.0
-   */
   public CaffeineCacheManager(Caffeine<Object, Object> cacheBuilder) {
     Assert.notNull(cacheBuilder, "cacheBuilder is required");
     this.cacheBuilder = cacheBuilder;
@@ -199,7 +196,6 @@ public class CaffeineCacheManager implements CacheManager {
    * @see #createAsyncCaffeineCache
    * @see Caffeine#buildAsync(AsyncCacheLoader)
    * @see com.github.benmanes.caffeine.cache.LoadingCache
-   * @since 4.0
    */
   public void setAsyncCacheLoader(AsyncCacheLoader<Object, Object> cacheLoader) {
     if (!ObjectUtils.nullSafeEquals(this.cacheLoader, cacheLoader)) {
@@ -234,7 +230,6 @@ public class CaffeineCacheManager implements CacheManager {
    * @see Cache#retrieve(Object)
    * @see Cache#retrieve(Object, Supplier)
    * @see CacheAspectSupport#IGNORE_REACTIVESTREAMS_PROPERTY_NAME
-   * @since 4.0
    */
   public void setAsyncCacheMode(boolean asyncCacheMode) {
     if (this.asyncCacheMode != asyncCacheMode) {
@@ -283,7 +278,6 @@ public class CaffeineCacheManager implements CacheManager {
    * Reset this cache manager's caches, removing them completely for on-demand
    * re-creation in 'dynamic' mode, or simply clearing their entries otherwise.
    *
-   * @since 5.0
    */
   public void resetCaches() {
     this.cacheMap.values().forEach(Cache::clear);
@@ -297,7 +291,6 @@ public class CaffeineCacheManager implements CacheManager {
    * custom caches as well as dynamically registered caches at runtime.
    *
    * @param name the name of the cache
-   * @since 5.0
    */
   public void removeCache(String name) {
     this.customCacheNames.remove(name);
@@ -340,7 +333,6 @@ public class CaffeineCacheManager implements CacheManager {
    * @param name the name of the cache
    * @param cache the custom Caffeine AsyncCache instance to register
    * @see #adaptCaffeineCache(String, AsyncCache)
-   * @since 4.0
    */
   public void registerCustomCache(String name, AsyncCache<Object, Object> cache) {
     this.customCacheNames.add(name);
@@ -370,7 +362,6 @@ public class CaffeineCacheManager implements CacheManager {
    * @return the Infra CaffeineCache adapter (or a decorator thereof)
    * @see CaffeineCache#CaffeineCache(String, AsyncCache, boolean)
    * @see #isAllowNullValues()
-   * @since 4.0
    */
   protected Cache adaptCaffeineCache(String name, AsyncCache<Object, Object> cache) {
     return new CaffeineCache(name, cache, isAllowNullValues());
@@ -421,7 +412,6 @@ public class CaffeineCacheManager implements CacheManager {
    * @param name the name of the cache
    * @return the Caffeine AsyncCache instance
    * @see #createCaffeineCache
-   * @since 4.0
    */
   protected AsyncCache<Object, Object> createAsyncCaffeineCache(String name) {
     return (this.cacheLoader != null ? this.cacheBuilder.buildAsync(this.cacheLoader) :

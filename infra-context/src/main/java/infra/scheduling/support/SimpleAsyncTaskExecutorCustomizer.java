@@ -27,7 +27,7 @@ import infra.core.task.SimpleAsyncTaskExecutor;
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleAsyncTaskExecutorBuilder
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface SimpleAsyncTaskExecutorCustomizer {

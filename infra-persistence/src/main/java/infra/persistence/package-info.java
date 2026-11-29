@@ -4,7 +4,6 @@
  * This package contains core components and utilities for interacting with relational databases
  * using JDBC, including connection management, statement execution, and result set processing.
  *
- * @since 4.0 2024/4/8 16:41
  */
 @NullMarked
 package infra.persistence;

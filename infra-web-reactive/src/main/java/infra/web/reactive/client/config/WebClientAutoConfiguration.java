@@ -55,7 +55,7 @@ import infra.web.reactive.client.WebClientCustomizer;
  * @author Brian Clozel
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Lazy
 @DisableDIAutoConfiguration(after = { ReactiveHttpClientAutoConfiguration.class, CodecsAutoConfiguration.class })

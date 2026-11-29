@@ -26,7 +26,7 @@ import infra.test.context.support.DefaultBootstrapContext;
  * Collection of test-related utility methods for working with {@link TestContext TestContexts}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TestContextTestUtils {
 

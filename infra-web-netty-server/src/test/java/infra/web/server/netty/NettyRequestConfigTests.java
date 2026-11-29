@@ -35,7 +35,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/11/12 17:07
+ * @since 1.0
  */
 class NettyRequestConfigTests {
 

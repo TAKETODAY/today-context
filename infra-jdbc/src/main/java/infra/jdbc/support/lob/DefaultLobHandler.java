@@ -82,7 +82,7 @@ import infra.logging.LoggerFactory;
  * @see PreparedStatement#setString
  * @see PreparedStatement#setAsciiStream
  * @see PreparedStatement#setCharacterStream
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultLobHandler extends AbstractLobHandler {
 

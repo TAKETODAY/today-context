@@ -33,7 +33,7 @@ import infra.web.annotation.RestController;
  *
  * @author Rob Worsnop
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class MockMvcRestTestClientTests {
 

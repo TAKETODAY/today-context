@@ -46,7 +46,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/1/20 22:36
+ * @since 1.0
  */
 class QueryTests extends AbstractRepositoryManagerTests {
 

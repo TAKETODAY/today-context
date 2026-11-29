@@ -32,7 +32,7 @@ import infra.transaction.TransactionDefinition;
  * to the target instance.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class DelegatingTransactionDefinition implements TransactionDefinition, Serializable {

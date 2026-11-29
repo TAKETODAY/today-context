@@ -52,7 +52,7 @@ import infra.util.ReflectionUtils;
  * @author Phillip Webb
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 class JavaBeanBinder implements DataObjectBinder {

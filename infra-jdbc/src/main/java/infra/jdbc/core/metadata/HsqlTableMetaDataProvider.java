@@ -27,7 +27,7 @@ import java.sql.SQLException;
  * {@code getGeneratedKeys} support.
  *
  * @author Thomas Risberg
- * @since 4.0
+ * @since 1.0
  */
 public class HsqlTableMetaDataProvider extends GenericTableMetaDataProvider {
 

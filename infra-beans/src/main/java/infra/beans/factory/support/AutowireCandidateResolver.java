@@ -34,7 +34,7 @@ import infra.beans.factory.config.DependencyDescriptor;
  * @author Juergen Hoeller
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/22 21:00
+ * @since 1.0
  */
 public interface AutowireCandidateResolver {
 
@@ -85,7 +85,6 @@ public interface AutowireCandidateResolver {
    * @param descriptor the descriptor for the target method parameter or field
    * @return the value suggested (typically an expression String),
    * or {@code null} if none found
-   * @since 4.0
    */
   @Nullable
   default Object getSuggestedValue(DependencyDescriptor descriptor) {

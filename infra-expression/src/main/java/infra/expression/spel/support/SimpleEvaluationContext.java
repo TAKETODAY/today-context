@@ -122,7 +122,7 @@ import infra.util.InfraStrategies;
  * @see StandardEvaluationContext
  * @see StandardTypeConverter
  * @see DataBindingPropertyAccessor
- * @since 4.0
+ * @since 1.0
  */
 public final class SimpleEvaluationContext implements EvaluationContext {
 
@@ -135,7 +135,6 @@ public final class SimpleEvaluationContext implements EvaluationContext {
    * standard {@code DefaultConversionService} to {@link Builder#withConversionService}.
    * Prefer registering dedicated converters via {@link Builder#withConverter}.
    * <p>Can be set as a JVM system property or via {@link InfraStrategies}.
-   * @since 5.0
    */
   public static final String REFLECTIVE_CONVERSION_PROPERTY_NAME = "infra.expression.reflectiveConversion";
 
@@ -332,7 +331,6 @@ public final class SimpleEvaluationContext implements EvaluationContext {
    * By default, expression compilation is not supported in this context.
    *
    * @return whether compilation was explicitly enabled
-   * @since 5.0
    */
   @Override
   public boolean isCompilationSupported() {
@@ -457,7 +455,6 @@ public final class SimpleEvaluationContext implements EvaluationContext {
      * Disable assignment within expressions evaluated by this evaluation context.
      *
      * @see SimpleEvaluationContext#isAssignmentEnabled()
-     * @since 5.0
      */
     public Builder withAssignmentDisabled() {
       this.assignmentEnabled = false;
@@ -469,7 +466,6 @@ public final class SimpleEvaluationContext implements EvaluationContext {
      * Opting in for untrusted expressions removes the guards of interpreted mode.
      *
      * @return this builder
-     * @since 5.0
      */
     public Builder withCompilationSupported() {
       this.compilationSupported = true;
@@ -571,7 +567,6 @@ public final class SimpleEvaluationContext implements EvaluationContext {
      * @param converter the converter to register
      * @return this builder
      * @see SimpleEvaluationContext#REFLECTIVE_CONVERSION_PROPERTY_NAME
-     * @since 5.0
      */
     public <S, T> Builder withConverter(Class<S> sourceType, Class<T> targetType,
             Converter<? super S, ? extends T> converter) {

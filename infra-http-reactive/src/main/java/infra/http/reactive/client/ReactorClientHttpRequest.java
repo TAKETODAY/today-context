@@ -49,7 +49,7 @@ import reactor.netty.http.client.HttpClientRequest;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see reactor.netty.http.client.HttpClient
- * @since 4.0
+ * @since 1.0
  */
 class ReactorClientHttpRequest extends AbstractClientHttpRequest implements ZeroCopyHttpOutputMessage {
 

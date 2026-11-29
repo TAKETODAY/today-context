@@ -64,7 +64,7 @@ import jakarta.enterprise.concurrent.ManagedTask;
  * @see Executors
  * @see DefaultManagedTaskExecutor
  * @see ThreadPoolTaskExecutor
- * @since 4.0
+ * @since 1.0
  */
 public class ConcurrentTaskExecutor implements AsyncTaskExecutor, SchedulingTaskExecutor {
 

@@ -34,7 +34,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/29 17:43
+ * @since 1.0
  */
 class AotMergedContextConfigurationTests {
 

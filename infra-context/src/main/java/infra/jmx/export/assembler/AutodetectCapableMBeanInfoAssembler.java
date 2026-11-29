@@ -30,7 +30,7 @@ import infra.jmx.export.MBeanExporter;
  *
  * @author Rob Harrop
  * @see MBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 public interface AutodetectCapableMBeanInfoAssembler extends MBeanInfoAssembler {
 

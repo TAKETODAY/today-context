@@ -29,7 +29,7 @@ import reactor.core.publisher.Flux;
  * @param <T> the type of elements in the response body
  * @author Rossen Stoyanchev
  * @see EntityExchangeResult
- * @since 4.0
+ * @since 1.0
  */
 public class FluxExchangeResult<T> extends ExchangeResult {
 

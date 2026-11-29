@@ -50,7 +50,7 @@ import reactor.core.publisher.Sinks;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see HttpHandlerConnector
- * @since 4.0
+ * @since 1.0
  */
 class WiretapConnector implements ClientHttpConnector {
 

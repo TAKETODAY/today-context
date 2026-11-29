@@ -29,7 +29,7 @@ import infra.scheduling.annotation.EnableAsync;
  * @see EnableAsync#mode()
  * @see AsyncConfigurationSelector#selectImports
  * @see infra.transaction.annotation.EnableTransactionManagement#mode()
- * @since 4.0
+ * @since 1.0
  */
 public enum AdviceMode {
 

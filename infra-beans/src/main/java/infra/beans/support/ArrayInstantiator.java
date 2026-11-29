@@ -25,7 +25,7 @@ import infra.util.Assert;
 /**
  * @author TODAY 2021/1/29 15:56
  * @see Array#newInstance(Class, int)
- * @since 3.0
+ * @since 1.0
  */
 public class ArrayInstantiator extends BeanInstantiator {
 

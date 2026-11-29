@@ -21,7 +21,7 @@ package infra.test.context.bean.override.example;
  *
  * @author Phillip Webb
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class IntegerExampleGenericService implements ExampleGenericService<Integer> {
 

@@ -18,7 +18,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/31 11:30
+ * @since 1.0
  */
 class WebSessionConfigurationTests {
 

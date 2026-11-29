@@ -41,7 +41,7 @@ import infra.messaging.MessagingException;
  * @author Oleg Zhurakousky
  * @author Gary Russell
  * @see MessageBuilder
- * @since 5.0
+ * @since 1.0
  */
 public class ErrorMessage extends GenericMessage<Throwable> {
 
@@ -91,7 +91,6 @@ public class ErrorMessage extends GenericMessage<Throwable> {
    * @param payload the message payload (never {@code null})
    * @param originalMessage the original message (if present) at the point
    * in the stack where the ErrorMessage was created
-   * @since 5.0
    */
   public ErrorMessage(Throwable payload, Message<?> originalMessage) {
     super(payload);
@@ -106,7 +105,6 @@ public class ErrorMessage extends GenericMessage<Throwable> {
    * @param headers message headers to use for initialization
    * @param originalMessage the original message (if present) at the point
    * in the stack where the ErrorMessage was created
-   * @since 5.0
    */
   public ErrorMessage(Throwable payload, Map<String, Object> headers, Message<?> originalMessage) {
     super(payload, headers);
@@ -122,7 +120,6 @@ public class ErrorMessage extends GenericMessage<Throwable> {
    * @param headers message headers
    * @param originalMessage the original message (if present) at the point
    * in the stack where the ErrorMessage was created
-   * @since 5.0
    */
   public ErrorMessage(Throwable payload, MessageHeaders headers, Message<?> originalMessage) {
     super(payload, headers);
@@ -133,7 +130,6 @@ public class ErrorMessage extends GenericMessage<Throwable> {
    * Return the original message (if available) at the point in the stack
    * where the ErrorMessage was created.
    *
-   * @since 5.0
    */
   public @Nullable Message<?> getOriginalMessage() {
     return this.originalMessage;

@@ -27,7 +27,7 @@ import java.sql.Time;
 /**
  * @author Clinton Begin
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class SqlTimeTypeHandler extends BasicTypeHandler<Time> {
 

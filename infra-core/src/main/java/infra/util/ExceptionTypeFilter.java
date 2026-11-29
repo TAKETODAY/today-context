@@ -28,7 +28,7 @@ import java.util.Collection;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/9 20:40
+ * @since 1.0
  */
 public class ExceptionTypeFilter extends InstanceFilter<Class<? extends Throwable>> {
 
@@ -40,7 +40,6 @@ public class ExceptionTypeFilter extends InstanceFilter<Class<? extends Throwabl
    *
    * @param includes the collection of includes
    * @param excludes the collection of excludes
-   * @since 5.0
    */
   public ExceptionTypeFilter(@Nullable Collection<? extends Class<? extends Throwable>> includes,
           @Nullable Collection<? extends Class<? extends Throwable>> excludes) {
@@ -71,7 +70,6 @@ public class ExceptionTypeFilter extends InstanceFilter<Class<? extends Throwabl
    * @param exception the exception to match against
    * @return {@code true} if this filter matches the supplied exception
    * @see #match(Throwable, boolean)
-   * @since 5.0
    */
   public boolean match(Throwable exception) {
     return match(exception, false);
@@ -87,7 +85,6 @@ public class ExceptionTypeFilter extends InstanceFilter<Class<? extends Throwabl
    * @return {@code true} if this filter matches the supplied exception or one
    * of its nested causes
    * @see InstanceFilter#match(Object)
-   * @since 5.0
    */
   public boolean match(Throwable exception, boolean traverseCauses) {
     return (traverseCauses ? matchTraversingCauses(exception) : match(exception.getClass()));

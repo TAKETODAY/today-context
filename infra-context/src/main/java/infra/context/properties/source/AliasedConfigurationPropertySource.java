@@ -29,7 +29,7 @@ import infra.util.Assert;
  * @author Phillip Webb
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class AliasedConfigurationPropertySource implements ConfigurationPropertySource {
 

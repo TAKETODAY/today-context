@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link ExtensionContextScope#TEST_METHOD}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy(@ContextConfiguration(classes = ContextHierarchyTestMethodScopedExtensionContextNestedTests.ParentConfig.class))

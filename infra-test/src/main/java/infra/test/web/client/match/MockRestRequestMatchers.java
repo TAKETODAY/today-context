@@ -50,7 +50,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  * @author Craig Walls
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public abstract class MockRestRequestMatchers {
 
@@ -183,7 +183,6 @@ public abstract class MockRestRequestMatchers {
   /**
    * Assert that the given request header does not exist.
    *
-   * @since 4.0
    */
   public static RequestMatcher headerDoesNotExist(String name) {
     return request -> {

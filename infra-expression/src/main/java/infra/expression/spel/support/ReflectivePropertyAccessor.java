@@ -60,7 +60,7 @@ import infra.util.StringUtils;
  * @see StandardEvaluationContext
  * @see SimpleEvaluationContext
  * @see DataBindingPropertyAccessor
- * @since 4.0
+ * @since 1.0
  */
 public class ReflectivePropertyAccessor implements PropertyAccessor {
 

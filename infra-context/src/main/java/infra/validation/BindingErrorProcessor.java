@@ -39,7 +39,7 @@ import infra.beans.PropertyAccessException;
  * @see DefaultBindingErrorProcessor
  * @see BindingResult
  * @see BindException
- * @since 4.0
+ * @since 1.0
  */
 public interface BindingErrorProcessor {
 

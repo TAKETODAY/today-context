@@ -23,7 +23,7 @@ import infra.web.config.annotation.ResourceHandlerRegistration;
  *
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/7/23 22:11
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ResourceHandlerRegistrationCustomizer {

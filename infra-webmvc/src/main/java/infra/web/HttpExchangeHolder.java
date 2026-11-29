@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  * {@link ServerHttpExchange} object.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.3.7 2019-03-23 10:29
+ * @since 1.0
  */
 public abstract class HttpExchangeHolder {
 
@@ -82,7 +82,6 @@ public abstract class HttpExchangeHolder {
    * @param exchange the exchange to bind while the task runs
    * @param task the task to wrap
    * @return a runnable that binds the exchange, runs the task, and clears the binding
-   * @since 5.0
    */
   public static Runnable wrap(ServerHttpExchange exchange, Runnable task) {
     return () -> {

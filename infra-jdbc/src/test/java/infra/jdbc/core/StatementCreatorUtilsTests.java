@@ -60,7 +60,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author Juergen Hoeller
- * @since 31.08.2004
+ * @since 1.0
  */
 public class StatementCreatorUtilsTests {
 

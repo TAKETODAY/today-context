@@ -77,7 +77,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @author Yu Xia
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ConfigTreePropertySource extends EnumerablePropertySource<Path> implements OriginLookup<String> {
 

@@ -52,7 +52,7 @@ import infra.util.StringUtils;
  * @see ResourceLoader
  * @see URLEditor
  * @see InputStreamEditor
- * @since 4.0
+ * @since 1.0
  */
 public class FileEditor extends PropertyEditorSupport {
 

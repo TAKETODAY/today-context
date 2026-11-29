@@ -59,7 +59,7 @@ import infra.util.ExceptionUtils;
  * @see JdbcTransactionManager
  * @see infra.transaction.jta.JtaTransactionManager
  * @see infra.transaction.support.TransactionSynchronizationManager
- * @since 2018-11-06 20:37
+ * @since 1.0
  */
 public abstract class DataSourceUtils {
 
@@ -292,7 +292,6 @@ public abstract class DataSourceUtils {
    * @see #prepareConnectionForTransaction
    * @see Connection#setTransactionIsolation
    * @see Connection#setReadOnly
-   * @since 4.0
    */
   public static void resetConnectionAfterTransaction(Connection con, @Nullable Integer previousIsolationLevel, boolean resetReadOnly) {
     Assert.notNull(con, "No Connection specified");

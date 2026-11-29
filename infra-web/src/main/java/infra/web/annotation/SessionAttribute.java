@@ -39,7 +39,7 @@ import infra.core.annotation.AliasFor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RequestMapping
  * @see RequestAttribute
- * @since 2018-08-21 20:19
+ * @since 1.0
  */
 @Documented
 @RequestParam

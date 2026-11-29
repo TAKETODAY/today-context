@@ -41,7 +41,7 @@ import static org.mockito.BDDMockito.given;
  *
  * @author Sam Brannen
  * @author Andy Wilkinson
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 public class MockitoBeanAndAsyncInterfaceMethodIntegrationTests {

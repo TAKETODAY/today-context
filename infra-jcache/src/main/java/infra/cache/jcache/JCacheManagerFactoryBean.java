@@ -41,7 +41,7 @@ import infra.beans.factory.InitializingBean;
  * @author Juergen Hoeller
  * @see javax.cache.Caching#getCachingProvider()
  * @see javax.cache.spi.CachingProvider#getCacheManager()
- * @since 4.0
+ * @since 1.0
  */
 public class JCacheManagerFactoryBean
         implements FactoryBean<CacheManager>, BeanClassLoaderAware, InitializingBean, DisposableBean {

@@ -41,7 +41,7 @@ import infra.web.bind.WebDataBinder;
  * @see #setValidator(Validator)
  * @see #setConversionService(ConversionService)
  * @see #setPropertyEditorRegistrar
- * @since 4.0 2022/4/8 22:52
+ * @since 1.0
  */
 public class ConfigurableWebBindingInitializer implements WebBindingInitializer {
 

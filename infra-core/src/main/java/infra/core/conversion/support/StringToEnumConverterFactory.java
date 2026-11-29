@@ -32,7 +32,7 @@ import infra.util.StringUtils;
  *
  * @author Keith Donald
  * @author Stephane Nicoll
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 final class StringToEnumConverterFactory implements ConverterFactory<String, Enum>, ConditionalConverter {

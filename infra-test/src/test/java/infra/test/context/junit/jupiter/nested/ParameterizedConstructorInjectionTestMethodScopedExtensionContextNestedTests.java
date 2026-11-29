@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * which tests {@link ParameterizedClass @ParameterizedClass} support.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig(ParameterizedConstructorInjectionTestMethodScopedExtensionContextNestedTests.TopLevelConfig.class)
 @NestedTestConfiguration(OVERRIDE) // since INHERIT is now the global default

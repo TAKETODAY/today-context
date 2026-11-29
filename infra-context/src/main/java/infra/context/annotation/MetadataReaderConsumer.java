@@ -28,7 +28,7 @@ import infra.core.type.classreading.MetadataReaderFactory;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MetadataReader
- * @since 4.0 2021/12/18 15:19
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MetadataReaderConsumer {

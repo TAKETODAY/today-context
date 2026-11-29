@@ -71,7 +71,7 @@ import jakarta.enterprise.concurrent.ManagedScheduledExecutorService;
  * @see Executors
  * @see DefaultManagedTaskScheduler
  * @see ThreadPoolTaskScheduler
- * @since 4.0
+ * @since 1.0
  */
 public class ConcurrentTaskScheduler extends ConcurrentTaskExecutor implements TaskScheduler {
 

@@ -32,7 +32,7 @@ import infra.stereotype.Component;
  * @author Brian Clozel
  * @author Taeik Lim
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Lazy
 @DisableDIAutoConfiguration

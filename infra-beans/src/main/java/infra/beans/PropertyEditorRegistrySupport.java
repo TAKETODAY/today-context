@@ -93,7 +93,7 @@ import infra.util.ClassUtils;
  * @see java.beans.PropertyEditorManager
  * @see java.beans.PropertyEditorSupport#setAsText
  * @see java.beans.PropertyEditorSupport#setValue
- * @since 4.0 2022/2/17 17:40
+ * @since 1.0
  */
 public class PropertyEditorRegistrySupport implements PropertyEditorRegistry {
 
@@ -103,7 +103,6 @@ public class PropertyEditorRegistrySupport implements PropertyEditorRegistry {
    * resulting exponential blowup in the number of generated stripped paths for
    * property paths with a large number of {@code [key]} segments.
    *
-   * @since 5.0
    */
   private static final int MAX_STRIPPED_PROPERTY_PATH_DEPTH = 8;
 
@@ -198,7 +197,6 @@ public class PropertyEditorRegistrySupport implements PropertyEditorRegistry {
    *
    * @param registrar the registrar to call when default editors are actually needed
    * @see #overrideDefaultEditor
-   * @since 5.0
    */
   public void setDefaultEditorRegistrar(PropertyEditorRegistrar registrar) {
     this.defaultEditorRegistrar = registrar;

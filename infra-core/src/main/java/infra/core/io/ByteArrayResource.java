@@ -42,7 +42,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.io.ByteArrayInputStream
  * @see InputStreamResource
- * @since 3.0 2021/3/7 11:16
+ * @since 1.0
  */
 public class ByteArrayResource extends AbstractResource {
 

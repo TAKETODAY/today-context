@@ -35,7 +35,7 @@ import infra.core.ResolvableType;
  * @author Juergen Hoeller
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/27 15:47
+ * @since 1.0
  */
 public class SourceFilteringListener implements GenericApplicationListener {
 

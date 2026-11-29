@@ -99,7 +99,7 @@ import infra.bytecode.tree.analysis.Value;
  * @param <V> type of the {@link Value} used for the analysis.
  * @author Eric Bruneton
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/24 10:28
+ * @since 1.0
  */
 class CheckFrameAnalyzer<V extends Value> extends Analyzer<V> {
 

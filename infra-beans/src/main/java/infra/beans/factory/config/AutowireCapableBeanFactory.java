@@ -245,7 +245,6 @@ public interface AutowireCapableBeanFactory extends BeanFactory {
    * @see #initializeBean
    * @see #applyBeanPostProcessorsBeforeInitialization
    * @see #applyBeanPostProcessorsAfterInitialization
-   * @since 4.0
    */
   Object autowire(Class<?> beanClass, int autowireMode) throws BeansException;
 
@@ -294,7 +293,6 @@ public interface AutowireCapableBeanFactory extends BeanFactory {
    * @see #AUTOWIRE_BY_NAME
    * @see #AUTOWIRE_BY_TYPE
    * @see #AUTOWIRE_NO
-   * @since 4.0
    */
   default void autowireBeanProperties(Object existingBean, int autowireMode) throws BeansException {
     autowireBeanProperties(existingBean, autowireMode, false);
@@ -445,7 +443,6 @@ public interface AutowireCapableBeanFactory extends BeanFactory {
    * @throws NoUniqueBeanDefinitionException if more than one matching bean was found
    * @throws BeansException if the bean could not be created
    * @see #getBean(Class)
-   * @since 4.0
    */
   <T> NamedBeanHolder<T> resolveNamedBean(Class<T> requiredType) throws BeansException;
 
@@ -458,7 +455,6 @@ public interface AutowireCapableBeanFactory extends BeanFactory {
    * @param descriptor the descriptor of the dependency to resolve
    * @return whether the bean should be considered as autowire candidate
    * @throws NoSuchBeanDefinitionException if there is no bean with the given name
-   * @since 4.0
    */
   boolean isAutowireCandidate(String beanName, DependencyDescriptor descriptor)
           throws NoSuchBeanDefinitionException;
@@ -476,7 +472,6 @@ public interface AutowireCapableBeanFactory extends BeanFactory {
    * @throws NoSuchBeanDefinitionException if there is no bean with the specified name
    * @throws BeansException if the bean could not be created
    * @see #getBean(String, Class)
-   * @since 4.0
    */
   Object resolveBeanByName(String name, DependencyDescriptor descriptor) throws BeansException;
 
@@ -490,7 +485,6 @@ public interface AutowireCapableBeanFactory extends BeanFactory {
    * @throws NoUniqueBeanDefinitionException if more than one matching bean was found
    * @throws BeansException if dependency resolution failed for any other reason
    * @see #resolveDependency(DependencyDescriptor, String, Set, TypeConverter)
-   * @since 4.0
    */
   @Nullable
   Object resolveDependency(DependencyDescriptor descriptor, @Nullable String requestingBeanName) throws BeansException;
@@ -508,7 +502,6 @@ public interface AutowireCapableBeanFactory extends BeanFactory {
    * @throws NoUniqueBeanDefinitionException if more than one matching bean was found
    * @throws BeansException if dependency resolution failed for any other reason
    * @see DependencyDescriptor
-   * @since 4.0
    */
   @Nullable
   Object resolveDependency(DependencyDescriptor descriptor, @Nullable String requestingBeanName,

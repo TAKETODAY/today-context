@@ -20,7 +20,7 @@ package infra.messaging.simp.stomp;
  * Raised when the connection for a STOMP session is lost rather than closed.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ConnectionLostException extends RuntimeException {

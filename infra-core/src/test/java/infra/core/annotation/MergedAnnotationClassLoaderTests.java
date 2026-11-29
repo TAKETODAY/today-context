@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * used.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class MergedAnnotationClassLoaderTests {
 

@@ -34,7 +34,7 @@ import infra.core.type.AnnotationMetadata;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableAspectJAutoProxy
- * @since 4.0 2022/3/9 21:52
+ * @since 1.0
  */
 class AspectJAutoProxyRegistrar implements ImportBeanDefinitionRegistrar {
 

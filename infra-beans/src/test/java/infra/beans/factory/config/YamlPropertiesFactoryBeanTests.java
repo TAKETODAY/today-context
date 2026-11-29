@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/5/24 14:45
+ * @since 1.0
  */
 class YamlPropertiesFactoryBeanTests {
 

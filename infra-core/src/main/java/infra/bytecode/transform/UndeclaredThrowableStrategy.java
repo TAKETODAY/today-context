@@ -33,7 +33,7 @@ import infra.bytecode.proxy.Enhancer;
  * in an alternative exception of your choice.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes" })
 public class UndeclaredThrowableStrategy extends DefaultGeneratorStrategy {

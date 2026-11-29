@@ -44,7 +44,7 @@ import infra.beans.factory.support.AbstractBeanFactory;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractBeanFactory#preInstantiateSingletons()
- * @since 4.0 2021/3/9 12:03
+ * @since 1.0
  */
 public interface SmartInitializingSingleton {
 

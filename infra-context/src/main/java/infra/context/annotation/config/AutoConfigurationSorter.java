@@ -47,7 +47,7 @@ import infra.util.Assert;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 11:54
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 class AutoConfigurationSorter {

@@ -40,7 +40,7 @@ import infra.stereotype.Component;
  *
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.TYPE)

@@ -33,7 +33,7 @@ import infra.util.MapCache;
  * @see EntityMetadata
  * @see DefaultEntityMetadataFactory
  * @see IllegalEntityException
- * @since 4.0 2022/8/16 23:28
+ * @since 1.0
  */
 public abstract class EntityMetadataFactory {
 

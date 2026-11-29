@@ -77,7 +77,7 @@ import infra.scheduling.support.CronTrigger;
  * @see EnableScheduling
  * @see ScheduledAnnotationBeanPostProcessor
  * @see Schedules
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.METHOD, ElementType.ANNOTATION_TYPE })
 @Retention(RetentionPolicy.RUNTIME)

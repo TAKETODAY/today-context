@@ -46,7 +46,7 @@ import infra.context.annotation.Configuration;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EnableCaching
- * @since 4.0
+ * @since 1.0
  */
 public interface CachingConfigurer {
 

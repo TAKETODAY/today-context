@@ -33,7 +33,7 @@ import jakarta.validation.ConstraintValidatorFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AutowireCapableBeanFactory#createBean(Class)
  * @see infra.context.ApplicationContext#getAutowireCapableBeanFactory()
- * @since 4.0
+ * @since 1.0
  */
 public class InfraConstraintValidatorFactory implements ConstraintValidatorFactory {
 
@@ -59,7 +59,6 @@ public class InfraConstraintValidatorFactory implements ConstraintValidatorFacto
    * @param factory the default ConstraintValidatorFactory
    * as exposed by the validation provider (for creating provider-internal validator
    * implementations which might not be publicly accessible in a module path setup)
-   * @since 5.0
    */
   public InfraConstraintValidatorFactory(AutowireCapableBeanFactory beanFactory, ConstraintValidatorFactory factory) {
     Assert.notNull(beanFactory, "BeanFactory is required");

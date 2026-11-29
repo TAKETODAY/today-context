@@ -108,7 +108,7 @@ abstract class ConstructorInjectedOverrides {
  * Simple bean used to check constructor dependency checking.
  *
  * @author Juergen Hoeller
- * @since 09.11.2003
+ * @since 1.0
  */
 @SuppressWarnings({ "serial", "unused" })
 class DerivedConstructorDependenciesBean extends ConstructorDependenciesBean {
@@ -493,7 +493,7 @@ abstract class SerializableMethodReplacerCandidate extends MethodReplaceCandidat
 
 /**
  * @author Juergen Hoeller
- * @since 23.10.2004
+ * @since 1.0
  */
 class SingleSimpleTypeConstructorBean {
 

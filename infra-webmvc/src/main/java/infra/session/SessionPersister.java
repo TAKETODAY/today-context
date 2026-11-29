@@ -28,7 +28,7 @@ import java.io.IOException;
  * server or context restarts.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/26 23:04
+ * @since 1.0
  */
 public interface SessionPersister {
 

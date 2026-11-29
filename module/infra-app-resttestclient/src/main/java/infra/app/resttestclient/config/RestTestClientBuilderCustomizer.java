@@ -26,7 +26,7 @@ import infra.test.web.mock.client.RestTestClient;
  * {@link RestTestClient} is created.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RestTestClientBuilderCustomizer {

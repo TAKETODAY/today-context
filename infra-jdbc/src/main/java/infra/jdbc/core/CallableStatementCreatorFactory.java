@@ -77,7 +77,6 @@ public class CallableStatementCreatorFactory {
   /**
    * Return the SQL call string.
    *
-   * @since 4.0
    */
   public final String getCallString() {
     return this.callString;

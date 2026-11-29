@@ -29,7 +29,7 @@ import javax.sql.DataSource;
  * @author Stephane Nicoll
  * @author Artsiom Yudovin
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface DataSourcePoolMetadata {
 

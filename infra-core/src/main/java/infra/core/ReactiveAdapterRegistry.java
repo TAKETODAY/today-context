@@ -63,7 +63,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Sebastien Deleuze
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReactiveAdapterRegistry {
 
@@ -286,7 +286,6 @@ public class ReactiveAdapterRegistry {
               source -> JdkFlowAdapter.flowPublisherToFlux((Flow.Publisher<?>) source),
               JdkFlowAdapter::publisherToFlowPublisher);
 
-      // @since 5.0
       registry.registerReactiveType(ReactiveTypeDescriptor.nonDeferredAsyncValue(Future.class, Future::ok),
               source -> FutureMono.of((Future<?>) source),
               PublisherFuture::of);

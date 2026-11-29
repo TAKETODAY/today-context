@@ -32,7 +32,7 @@ import infra.transaction.TransactionException;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionOperations {
 
@@ -63,7 +63,6 @@ public interface TransactionOperations {
    * @throws TransactionException in case of initialization, rollback, or system errors
    * @throws RuntimeException if thrown by the TransactionCallback
    * @see #executeWithoutResult(TransactionCallbackWithoutResult)
-   * @since 4.0
    */
   <T extends @Nullable Object> T execute(TransactionCallback<T> action, @Nullable TransactionDefinition config)
           throws TransactionException;
@@ -82,7 +81,6 @@ public interface TransactionOperations {
    * @throws RuntimeException if thrown by the Runnable
    * @see #execute(TransactionCallback)
    * @see TransactionCallbackWithoutResult
-   * @since 4.0
    */
   default void executeWithoutResult(TransactionCallbackWithoutResult action) throws TransactionException {
     execute(action);
@@ -102,7 +100,6 @@ public interface TransactionOperations {
    * @throws RuntimeException if thrown by the Runnable
    * @see #execute(TransactionCallback)
    * @see TransactionCallbackWithoutResult
-   * @since 4.0
    */
   default void executeWithoutResult(TransactionCallbackWithoutResult action, @Nullable TransactionDefinition config)
           throws TransactionException {
@@ -122,7 +119,6 @@ public interface TransactionOperations {
    * @see infra.transaction.TransactionDefinition#PROPAGATION_SUPPORTS
    * @see AbstractPlatformTransactionManager#SYNCHRONIZATION_NEVER
    * @see TransactionTemplate
-   * @since 4.0
    */
   static TransactionOperations withoutTransaction() {
     return WithoutTransactionOperations.INSTANCE;

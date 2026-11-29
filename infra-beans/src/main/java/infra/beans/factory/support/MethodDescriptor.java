@@ -33,7 +33,7 @@ import infra.util.ClassUtils;
  * @param parameterTypes the types of parameters accepted by the method
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 record MethodDescriptor(Class<?> declaringClass, String methodName, Class<?>... parameterTypes) {
 

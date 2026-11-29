@@ -24,7 +24,7 @@ package infra.beans.factory;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/6 22:37
+ * @since 1.0
  */
 public class BeanIsAbstractException extends BeanCreationException {
 

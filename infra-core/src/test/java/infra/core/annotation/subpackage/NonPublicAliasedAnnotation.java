@@ -27,7 +27,7 @@ import infra.core.annotation.AliasFor;
  * Non-public mock of {@code infra.web.annotation.RequestMapping}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @interface NonPublicAliasedAnnotation {

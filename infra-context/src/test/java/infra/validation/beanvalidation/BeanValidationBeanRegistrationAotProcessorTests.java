@@ -61,7 +61,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/24 17:27
+ * @since 1.0
  */
 class BeanValidationBeanRegistrationAotProcessorTests {
 

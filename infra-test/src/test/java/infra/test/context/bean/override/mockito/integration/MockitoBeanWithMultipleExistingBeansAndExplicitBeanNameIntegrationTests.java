@@ -43,7 +43,7 @@ import static org.mockito.BDDMockito.then;
  * @author Phillip Webb
  * @see MockitoBeanWithMultipleExistingBeansAndExplicitQualifierIntegrationTests
  * @see MockitoBeanWithMultipleExistingBeansAndOnePrimaryIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoBeanWithMultipleExistingBeansAndExplicitBeanNameIntegrationTests {

@@ -58,7 +58,7 @@ import infra.util.Assert;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NoRollbackRuleAttribute
- * @since 4.0
+ * @since 1.0
  */
 public class RollbackRuleAttribute implements Serializable {
 
@@ -76,7 +76,6 @@ public class RollbackRuleAttribute implements Serializable {
    * The {@linkplain RollbackRuleAttribute rollback rule} for all
    * {@link Exception Exceptions}, including checked exceptions.
    *
-   * @since 5.0
    */
   public static final RollbackRuleAttribute ROLLBACK_ON_ALL_EXCEPTIONS =
           new RollbackRuleAttribute(Exception.class);

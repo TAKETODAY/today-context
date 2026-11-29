@@ -24,7 +24,7 @@ import infra.core.style.ToStringBuilder;
  * @param pageNumber the current page
  * @param pageSize the number of items of that page
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/4/10 11:34
+ * @since 1.0
  */
 record SimplePageable(int pageNumber, int pageSize) implements Pageable {
 

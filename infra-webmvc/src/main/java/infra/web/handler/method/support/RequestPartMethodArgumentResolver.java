@@ -66,7 +66,7 @@ import infra.web.server.NotMultipartRequestException;
  * @author Brian Clozel
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/28 15:32
+ * @since 1.0
  */
 public class RequestPartMethodArgumentResolver extends AbstractMessageConverterMethodArgumentResolver {
 

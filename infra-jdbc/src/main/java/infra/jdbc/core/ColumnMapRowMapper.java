@@ -45,7 +45,7 @@ import infra.util.LinkedCaseInsensitiveMap;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JdbcTemplate#queryForList(String)
  * @see JdbcTemplate#queryForMap(String)
- * @since 4.0
+ * @since 1.0
  */
 public class ColumnMapRowMapper implements RowMapper<Map<String, Object>> {
 

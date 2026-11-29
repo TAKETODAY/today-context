@@ -24,7 +24,7 @@ import java.util.function.Function;
  * use Function
  *
  * @author TODAY 2021/5/28 22:19
- * @since 3.0.2
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 final class FunctionInstantiator extends BeanInstantiator {

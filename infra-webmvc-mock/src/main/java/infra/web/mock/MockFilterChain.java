@@ -43,7 +43,7 @@ import infra.web.mock.api.MockHandler;
  * @author Juergen Hoeller
  * @author Rob Winch
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class MockFilterChain implements FilterChain {
 
@@ -62,9 +62,6 @@ public class MockFilterChain implements FilterChain {
     this.filters = Collections.emptyList();
   }
 
-  /**
-   * @since 4.0
-   */
   public MockFilterChain(MockHandler mockHandler) {
     this.filters = initFilterList(mockHandler);
   }
@@ -72,7 +69,6 @@ public class MockFilterChain implements FilterChain {
   /**
    * @param mockHandler the {@link MockHandler} to invoke in this {@link FilterChain}
    * @param filters the {@link Filter}'s to invoke in this {@link FilterChain}
-   * @since 4.0
    */
   public MockFilterChain(MockHandler mockHandler, Filter... filters) {
     Assert.notNull(filters, "filters cannot be null");

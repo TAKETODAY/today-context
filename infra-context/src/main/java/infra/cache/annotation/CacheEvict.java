@@ -44,7 +44,7 @@ import infra.core.annotation.AliasFor;
  * @author Stephane Nicoll
  * @author Sam Brannen
  * @see CacheConfig
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
@@ -66,7 +66,6 @@ public @interface CacheEvict {
    *
    * @see #value
    * @see CacheConfig#cacheNames
-   * @since 4.0
    */
   @AliasFor("value")
   String[] cacheNames() default {};

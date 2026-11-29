@@ -25,7 +25,7 @@ import ch.qos.logback.core.model.NamedModel;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraProfileAction
  * @see InfraProfileModelHandler
- * @since 4.0
+ * @since 1.0
  */
 class InfraProfileModel extends NamedModel {
 

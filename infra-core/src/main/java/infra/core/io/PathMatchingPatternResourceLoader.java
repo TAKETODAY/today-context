@@ -204,7 +204,7 @@ import infra.util.StringUtils;
  * @see ResourceLoader#getResource(String)
  * @see AntPathMatcher
  * @see ClassLoader#getResources(String)
- * @since 2.1.7 2019-12-05 12:51
+ * @since 1.0
  */
 public class PathMatchingPatternResourceLoader implements PatternResourceLoader {
 
@@ -214,7 +214,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
    * {@link Set} of {@linkplain ModuleFinder#ofSystem() system module} names.
    *
    * @see #isNotSystemModule
-   * @since 4.0
    */
   private static final Set<String> systemModuleNames =
           NativeDetector.inNativeImage() ? Collections.emptySet() :
@@ -226,7 +225,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
    * is not a {@linkplain ModuleFinder#ofSystem() system module}.
    *
    * @see #systemModuleNames
-   * @since 4.0
    */
   private static final Predicate<ResolvedModule> isNotSystemModule =
           Predicate.not(resolvedModule -> systemModuleNames.contains(resolvedModule.name()));
@@ -292,7 +290,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
    * @see JarURLConnection#setUseCaches
    * @see UrlResource#setUseCaches
    * @see #clearCache()
-   * @since 5.0
    */
   public void setUseCaches(boolean useCaches) {
     this.useCaches = useCaches;
@@ -304,7 +301,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
     return resourceLoader.getClassLoader();
   }
 
-  /** @since 4.0 */
   public ResourceLoader getRootLoader() {
     return resourceLoader;
   }
@@ -387,7 +383,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
   /**
    * Clear the local resource cache, removing all cached classpath/jar structures.
    *
-   * @since 5.0
    */
   public void clearCache() {
     this.rootDirCache.clear();
@@ -781,7 +776,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
    * @return the resolved resource (may be identical to the supplied resource)
    * @throws IOException in case of resolution failure
    * @see #findPathMatchingResources(String, SmartResourceConsumer)
-   * @since 5.0
    */
   protected Resource resolveRootDirResource(Resource original) throws IOException {
     return original;
@@ -813,7 +807,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
    * @param subPattern the sub pattern to match (below the root directory)
    * @throws IOException in case of I/O errors
    * @see java.net.JarURLConnection
-   * @since 4.0
    */
   protected void doFindPathMatchingJarResources(Resource rootDirResource,
           URL rootDirURL, String subPattern, SmartResourceConsumer consumer) throws IOException {
@@ -1066,7 +1059,6 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
    * @see ModuleFinder#ofSystem()
    * @see ModuleReader
    * @see PathMatcher#match(String, String)
-   * @since 4.0
    */
   protected void findAllModulePathResources(String locationPattern, SmartResourceConsumer consumer) throws IOException {
     // Skip scanning the module path when running in a native image.

@@ -30,7 +30,7 @@ import infra.messaging.simp.SimpMessageHeaderAccessor;
  * Resolver for arguments of type {@link Principal}, including {@code Optional<Principal>}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class PrincipalMethodArgumentResolver implements HandlerMethodArgumentResolver {
 

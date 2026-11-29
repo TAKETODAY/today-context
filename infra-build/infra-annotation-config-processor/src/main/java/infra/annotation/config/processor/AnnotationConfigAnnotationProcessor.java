@@ -55,7 +55,7 @@ import javax.tools.StandardLocation;
  * @author Phillip Webb
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SupportedAnnotationTypes({
         "infra.context.condition.ConditionalOnClass",

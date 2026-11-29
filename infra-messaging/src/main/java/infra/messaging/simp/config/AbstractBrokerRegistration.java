@@ -34,7 +34,7 @@ import infra.messaging.simp.broker.AbstractBrokerMessageHandler;
  * Base class for message broker registration classes.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractBrokerRegistration {
 

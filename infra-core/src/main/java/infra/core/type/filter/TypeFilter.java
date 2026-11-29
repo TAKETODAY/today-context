@@ -30,7 +30,7 @@ import infra.core.type.classreading.MetadataReaderFactory;
  * @author Costin Leau
  * @author Juergen Hoeller
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TypeFilter {

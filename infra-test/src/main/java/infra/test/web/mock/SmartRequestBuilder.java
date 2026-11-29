@@ -28,7 +28,7 @@ import infra.web.mock.MockRequest;
  * as a separate step from the {@link #buildRequest} method.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public interface SmartRequestBuilder extends RequestBuilder {
 

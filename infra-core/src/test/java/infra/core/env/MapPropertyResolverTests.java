@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/24 19:08
+ * @since 1.0
  */
 class MapPropertyResolverTests {
 

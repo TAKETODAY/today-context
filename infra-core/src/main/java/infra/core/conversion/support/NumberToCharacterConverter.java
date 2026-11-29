@@ -32,7 +32,7 @@ import infra.core.conversion.Converter;
  * @see Float
  * @see Double
  * @see java.math.BigDecimal
- * @since 3.0
+ * @since 1.0
  */
 final class NumberToCharacterConverter implements Converter<Number, Character> {
 

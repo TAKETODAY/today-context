@@ -25,7 +25,7 @@ import infra.web.util.pattern.PathMatchInfo;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/28 22:11
+ * @since 1.0
  */
 public class MockPathMatchInfo extends PathMatchInfo {
 

@@ -50,7 +50,7 @@ import infra.core.NamedThreadLocal;
  * @author TODAY 2021/2/1 20:41
  * @see ThreadLocalTargetSourceStats
  * @see DisposableBean#destroy()
- * @since 3.0
+ * @since 1.0
  */
 public class ThreadLocalTargetSource extends AbstractPrototypeTargetSource implements ThreadLocalTargetSourceStats, DisposableBean {
 

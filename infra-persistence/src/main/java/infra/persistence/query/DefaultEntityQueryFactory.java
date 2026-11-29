@@ -41,7 +41,7 @@ import infra.util.InfraStrategies;
  * {@link #addNormalizer(ValueNormalizer)}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/4/10 16:53
+ * @since 1.0
  */
 final class DefaultEntityQueryFactory implements EntityQueryFactory {
 

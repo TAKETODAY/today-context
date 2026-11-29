@@ -36,7 +36,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see DefaultTransactionAttribute
  * @see RuleBasedTransactionAttribute
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionAttribute extends TransactionDefinition {
 

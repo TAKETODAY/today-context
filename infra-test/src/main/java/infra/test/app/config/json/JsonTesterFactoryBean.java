@@ -32,7 +32,7 @@ import infra.util.ReflectionUtils;
  * @param <T> the object type
  * @param <M> the marshaller type
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public final class JsonTesterFactoryBean<T, M> implements FactoryBean<T> {
 

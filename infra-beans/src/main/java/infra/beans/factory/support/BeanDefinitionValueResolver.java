@@ -64,7 +64,7 @@ import infra.util.StringUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractAutowireCapableBeanFactory
- * @since 4.0 2021/12/25 13:47
+ * @since 1.0
  */
 public class BeanDefinitionValueResolver {
 

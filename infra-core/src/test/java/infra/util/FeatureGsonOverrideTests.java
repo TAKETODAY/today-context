@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Tests for {@link Feature} when Gson is added to the classpath.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ClassPathOverrides("com.google.code.gson:gson:2.14.0")
 class FeatureGsonOverrideTests {

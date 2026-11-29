@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @author Rick Evans
  * @see BeansDtdResolver
  * @see PluggableSchemaResolver
- * @since 4.0
+ * @since 1.0
  */
 public class DelegatingEntityResolver implements EntityResolver {
 

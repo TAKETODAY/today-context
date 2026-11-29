@@ -55,7 +55,7 @@ import infra.util.ObjectUtils;
  * @see OffsetTime#parse(CharSequence, DateTimeFormatter)
  * @see YearMonth#parse(CharSequence, DateTimeFormatter)
  * @see MonthDay#parse(CharSequence, DateTimeFormatter)
- * @since 4.0
+ * @since 1.0
  */
 public final class TemporalAccessorParser implements Parser<TemporalAccessor> {
 

@@ -40,7 +40,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #forProperty(String, Class)
  * @see #forField(String, Class)
- * @since 4.0 2022/2/17 17:43
+ * @since 1.0
  */
 public abstract class PropertyMatches {
 

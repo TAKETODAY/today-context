@@ -44,7 +44,7 @@ import infra.beans.factory.support.AbstractBeanDefinition;
  * @author Tyler Van Gorder
  * @author Philip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/29 17:53
+ * @since 1.0
  */
 @FunctionalInterface
 public interface LazyInitializationExcludeFilter {

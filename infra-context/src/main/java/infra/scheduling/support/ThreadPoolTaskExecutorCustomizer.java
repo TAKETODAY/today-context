@@ -26,7 +26,7 @@ import infra.scheduling.concurrent.ThreadPoolTaskExecutor;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ThreadPoolTaskExecutorBuilder
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ThreadPoolTaskExecutorCustomizer {

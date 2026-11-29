@@ -63,7 +63,7 @@ import infra.transaction.TransactionSystemException;
  * @see #executeWithoutResult
  * @see #setTransactionManager
  * @see PlatformTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionTemplate extends DefaultTransactionDefinition implements TransactionOperations, InitializingBean {
 

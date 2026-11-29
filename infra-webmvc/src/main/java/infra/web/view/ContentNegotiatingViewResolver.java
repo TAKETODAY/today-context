@@ -81,7 +81,7 @@ import infra.web.util.UriUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ViewResolver
  * @see BeanNameViewResolver
- * @since 4.0
+ * @since 1.0
  */
 public class ContentNegotiatingViewResolver extends ApplicationObjectSupport implements ViewResolver, Ordered, InitializingBean {
 

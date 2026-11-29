@@ -36,7 +36,7 @@ import static infra.test.web.mock.setup.MockMvcBuilders.standaloneSetup;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/9/16 22:09
+ * @since 1.0
  */
 @ClassPathExclusions("jackson-dataformat-xml*")
 class HandlerInterceptorTests {

@@ -72,7 +72,7 @@ import infra.web.util.UriComponentsBuilder;
  * @author Mengqi Xu
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://tools.ietf.org/html/rfc7239">https://tools.ietf.org/html/rfc7239</a>
- * @since 5.0
+ * @since 1.0
  */
 public class ForwardedHeaderFilter implements Filter {
 

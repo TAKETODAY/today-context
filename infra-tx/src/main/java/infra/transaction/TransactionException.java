@@ -27,7 +27,7 @@ import infra.core.NestedRuntimeException;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Rod Johnson
- * @since 2018-11-06 22:46
+ * @since 1.0
  */
 public abstract class TransactionException extends NestedRuntimeException {
 

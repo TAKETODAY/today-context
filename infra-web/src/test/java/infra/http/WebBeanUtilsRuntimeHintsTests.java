@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Sebastien Deleuze
  * @see infra.beans.BeanUtilsRuntimeHintsTests
- * @since 4.0
+ * @since 1.0
  */
 class WebBeanUtilsRuntimeHintsTests {
 

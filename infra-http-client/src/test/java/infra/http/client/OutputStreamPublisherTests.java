@@ -46,7 +46,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/1 19:59
+ * @since 1.0
  */
 class OutputStreamPublisherTests {
 

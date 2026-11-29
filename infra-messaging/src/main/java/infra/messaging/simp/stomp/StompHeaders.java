@@ -53,7 +53,7 @@ import infra.util.StringUtils;
  * @author Rossen Stoyanchev
  * @see <a href="https://stomp.github.io/stomp-specification-1.2.html#Frames_and_Headers">
  * https://stomp.github.io/stomp-specification-1.2.html#Frames_and_Headers</a>
- * @since 5.0
+ * @since 1.0
  */
 public class StompHeaders implements MultiValueMap<String, String>, Serializable {
 
@@ -200,7 +200,6 @@ public class StompHeaders implements MultiValueMap<String, String>, Serializable
    * Set the accept-version header. Must be one of "1.1", "1.2", or both.
    * Applies to the CONNECT frame.
    *
-   * @since 5.0
    */
   public void setAcceptVersion(String @Nullable ... acceptVersions) {
     if (ObjectUtils.isEmpty(acceptVersions)) {
@@ -216,7 +215,6 @@ public class StompHeaders implements MultiValueMap<String, String>, Serializable
   /**
    * Get the accept-version header.
    *
-   * @since 5.0
    */
   public String @Nullable [] getAcceptVersion() {
     String value = getFirst(ACCEPT_VERSION);

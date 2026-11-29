@@ -27,7 +27,7 @@ import infra.util.ReflectionUtils;
  * Fast invocation of bean's getter method {@link java.lang.reflect.Method Method}
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2020-08-13 19:46
+ * @since 1.0
  */
 public interface GetterMethod {
 
@@ -46,7 +46,6 @@ public interface GetterMethod {
    *
    * @return the read method, or {@code null} if not available
    * @throws ReflectionException if there's an error accessing the method
-   * @since 3.0
    */
   @Nullable
   default Method getReadMethod() {

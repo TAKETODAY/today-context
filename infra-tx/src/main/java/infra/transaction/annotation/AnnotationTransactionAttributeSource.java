@@ -55,7 +55,7 @@ import infra.util.CollectionUtils;
  * @see TransactionalAnnotationParser
  * @see infra.transaction.interceptor.TransactionInterceptor#setTransactionAttributeSource
  * @see infra.transaction.interceptor.TransactionProxyFactoryBean#setTransactionAttributeSource
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AnnotationTransactionAttributeSource
@@ -146,7 +146,6 @@ public class AnnotationTransactionAttributeSource
    * @see EnableTransactionManagement#rollbackOn()
    * @see Transactional#rollbackFor()
    * @see Transactional#noRollbackFor()
-   * @since 5.0
    */
   public void addDefaultRollbackRule(RollbackRuleAttribute rollbackRule) {
     if (this.defaultRollbackRules == null) {

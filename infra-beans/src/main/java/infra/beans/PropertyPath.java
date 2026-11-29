@@ -53,7 +53,7 @@ import infra.util.Assert;
  *
  * @author Brian Clozel
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public final class PropertyPath {
 
@@ -122,7 +122,6 @@ public final class PropertyPath {
    * @return the canonical form of {@code path}, or {@code path} unchanged
    * (or an empty string, if {@code path} is {@code null}) if it is not a
    * well-formed property path
-   * @since 5.0
    */
   public static String canonicalNameOrOriginal(@Nullable String path) {
     if (path == null) {

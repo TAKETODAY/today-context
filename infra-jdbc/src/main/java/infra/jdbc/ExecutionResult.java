@@ -36,7 +36,7 @@ import infra.transaction.UnexpectedRollbackException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JdbcConnection
  * @see QueryProducer
- * @since 4.0 2023/1/17 11:26
+ * @since 1.0
  */
 public abstract class ExecutionResult implements QueryProducer {
 

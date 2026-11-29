@@ -35,7 +35,7 @@ import infra.util.ClassUtils;
  * order to expose their singleton management facility in a uniform manner.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.0.1 2018-11-14 19:47
+ * @since 1.0
  */
 public interface SingletonBeanRegistry {
 
@@ -72,7 +72,6 @@ public interface SingletonBeanRegistry {
    *
    * @param bean bean instance
    * @see BeanDefinitionBuilder#defaultBeanName(Class)
-   * @since 2.1.2
    */
   void registerSingleton(Object bean);
 
@@ -84,7 +83,6 @@ public interface SingletonBeanRegistry {
    * @param singletonConsumer a callback for reacting to the availability of the freshly
    * registered/created singleton instance (intended for follow-up steps before the bean is
    * actively used by other callers, not for modifying the given singleton instance itself)
-   * @since 4.0
    */
   void addSingletonCallback(String beanName, Consumer<Object> singletonConsumer);
 
@@ -122,7 +120,6 @@ public interface SingletonBeanRegistry {
    * @see #registerSingleton
    * @see BeanDefinitionRegistry#getBeanDefinitionCount
    * @see BeanFactory#getBeanDefinitionCount
-   * @since 4.0
    */
   int getSingletonCount();
 
@@ -138,7 +135,6 @@ public interface SingletonBeanRegistry {
    * @see #registerSingleton
    * @see BeanDefinitionRegistry#getBeanDefinitionNames
    * @see BeanFactory#getBeanDefinitionNames
-   * @since 4.0
    */
   String[] getSingletonNames();
 

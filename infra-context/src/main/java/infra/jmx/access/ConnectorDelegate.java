@@ -37,7 +37,7 @@ import infra.logging.LoggerFactory;
  * Internal helper class for managing a JMX connector.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 class ConnectorDelegate {
 

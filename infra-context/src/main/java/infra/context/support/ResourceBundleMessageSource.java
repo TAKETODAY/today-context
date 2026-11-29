@@ -79,7 +79,7 @@ import infra.util.ClassUtils;
  * @see ReloadableResourceBundleMessageSource
  * @see java.util.ResourceBundle
  * @see java.text.MessageFormat
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceBundleMessageSource extends AbstractResourceBasedMessageSource implements BeanClassLoaderAware {
 

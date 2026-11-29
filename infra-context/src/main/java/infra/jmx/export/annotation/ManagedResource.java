@@ -40,7 +40,7 @@ import infra.core.annotation.AliasFor;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @see infra.jmx.export.metadata.ManagedResource
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

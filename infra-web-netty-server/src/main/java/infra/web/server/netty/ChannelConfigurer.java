@@ -23,7 +23,7 @@ import io.netty.channel.ChannelInitializer;
  * Configure netty channel when {@link ChannelInitializer#initChannel(Channel)}
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/6/5 17:27
+ * @since 1.0
  */
 public interface ChannelConfigurer {
 

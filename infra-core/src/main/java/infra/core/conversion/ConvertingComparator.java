@@ -35,7 +35,7 @@ import infra.util.comparator.Comparators;
  * @param <S> the source type
  * @param <T> the target type
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class ConvertingComparator<S, T> implements Comparator<S> {
 

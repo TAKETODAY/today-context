@@ -38,7 +38,7 @@ import infra.dao.support.PersistenceExceptionTranslator;
  * @author Juergen Hoeller
  * @see infra.dao.DataAccessException
  * @see infra.dao.support.PersistenceExceptionTranslator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class PersistenceExceptionTranslationAdvisor extends AbstractPointcutAdvisor {

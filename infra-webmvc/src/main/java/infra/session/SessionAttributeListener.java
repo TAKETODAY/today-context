@@ -25,7 +25,7 @@ import java.util.EventListener;
  * changes to the attribute lists of sessions within this web application.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/30 14:37
+ * @since 1.0
  */
 public interface SessionAttributeListener extends EventListener {
 

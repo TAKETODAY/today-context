@@ -40,7 +40,7 @@ import infra.lang.Constant;
  * @see RequestMapping
  * @see RequestParam
  * @see RequestHeader
- * @since 2018-07-01 14:10:04
+ * @since 1.0
  */
 @Documented
 @RequestParam
@@ -57,7 +57,6 @@ public @interface CookieValue {
   /**
    * The name of the cookie to bind to.
    *
-   * @since 4.0
    */
   @AliasFor(annotation = RequestParam.class, attribute = "name")
   String name() default "";

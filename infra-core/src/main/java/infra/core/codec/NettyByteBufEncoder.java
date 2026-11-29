@@ -36,7 +36,7 @@ import reactor.core.publisher.Flux;
  *
  * @author Vladislav Kisel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class NettyByteBufEncoder extends AbstractEncoder<ByteBuf> {
 

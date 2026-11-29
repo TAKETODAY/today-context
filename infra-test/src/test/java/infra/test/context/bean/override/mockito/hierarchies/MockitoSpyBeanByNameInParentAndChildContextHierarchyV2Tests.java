@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Sam Brannen
  * @see MockitoSpyBeanByNameInParentAndChildContextHierarchyTests
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy({

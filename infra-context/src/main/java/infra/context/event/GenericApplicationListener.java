@@ -39,7 +39,7 @@ import infra.core.ResolvableType;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SmartApplicationListener
  * @see GenericApplicationListenerAdapter
- * @since 4.0
+ * @since 1.0
  */
 public interface GenericApplicationListener extends SmartApplicationListener {
 

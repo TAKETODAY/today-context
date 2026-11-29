@@ -28,7 +28,7 @@ import infra.test.context.env.ExplicitPropertiesFileInClasspathTestPropertySourc
  * referenced using a relative path within a parent package.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 // Since ExplicitPropertiesFileTestPropertySourceTests is disabled in AOT mode, this class must be also.
 @DisabledInAotMode

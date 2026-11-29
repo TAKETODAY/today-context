@@ -36,7 +36,7 @@ import reactor.core.publisher.Mono;
  * Previously resolved method parameters are cached for faster lookups.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class HandlerMethodArgumentResolverComposite implements HandlerMethodArgumentResolver {
 

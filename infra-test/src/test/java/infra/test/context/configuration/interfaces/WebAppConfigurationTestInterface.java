@@ -24,7 +24,7 @@ import infra.test.context.web.WebAppConfiguration;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @WebAppConfiguration
 @ContextConfiguration(classes = WebAppConfigurationTestInterface.Config.class)

@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
  * @author Stephane Nicoll
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/27 11:33
+ * @since 1.0
  */
 class ExponentialBackOffTests {
 

@@ -62,7 +62,7 @@ import infra.util.Assert;
  * @author Stephane Nicoll
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class HttpComponentsClientHttpRequestFactory implements ClientHttpRequestFactory, DisposableBean {
 
@@ -196,7 +196,6 @@ public class HttpComponentsClientHttpRequestFactory implements ClientHttpRequest
    *
    * @param readTimeout the timeout value in milliseconds
    * @see RequestConfig#getResponseTimeout()
-   * @since 5.0
    */
   public void setReadTimeout(int readTimeout) {
     Assert.isTrue(readTimeout >= 0, "Timeout must be a non-negative value");
@@ -212,7 +211,6 @@ public class HttpComponentsClientHttpRequestFactory implements ClientHttpRequest
    * @param readTimeout the timeout as a {@code Duration}; must be 0 or at
    * least one millisecond
    * @see RequestConfig#getResponseTimeout()
-   * @since 5.0
    */
   public void setReadTimeout(Duration readTimeout) {
     Assert.notNull(readTimeout, "ReadTimeout is required");

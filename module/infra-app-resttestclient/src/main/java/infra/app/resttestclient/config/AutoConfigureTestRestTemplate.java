@@ -33,7 +33,7 @@ import infra.context.annotation.config.ImportAutoConfiguration;
  * {@link TestRestTemplate}.
  *
  * @author Andy Wilkinson
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

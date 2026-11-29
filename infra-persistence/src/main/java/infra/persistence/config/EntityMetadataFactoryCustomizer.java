@@ -6,7 +6,7 @@ import infra.persistence.DefaultEntityMetadataFactory;
  * Customizer for {@link DefaultEntityMetadataFactory}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/29 16:29
+ * @since 1.0
  */
 public interface EntityMetadataFactoryCustomizer {
 

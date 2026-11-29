@@ -47,7 +47,7 @@ import static infra.http.client.HttpComponentsHttpClientBuilder.createConnection
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author Scott Frederick
- * @since 5.0
+ * @since 1.0
  */
 public final class HttpComponentsHttpAsyncClientBuilder {
 
@@ -164,7 +164,6 @@ public final class HttpComponentsHttpAsyncClientBuilder {
    *
    * @param dnsResolver the DNS resolver to use
    * @return a new {@link HttpComponentsHttpAsyncClientBuilder} instance
-   * @since 5.0
    */
   public HttpComponentsHttpAsyncClientBuilder withDnsResolver(DnsResolver dnsResolver) {
     Assert.notNull(dnsResolver, "DnsResolver is required");

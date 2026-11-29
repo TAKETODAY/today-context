@@ -36,7 +36,7 @@ import reactor.core.publisher.Operators;
  * is not cancelled.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 1.0 2025/8/3 11:34
+ * @since 1.0
  */
 public abstract class FutureMono<T> extends Mono<T> {
 

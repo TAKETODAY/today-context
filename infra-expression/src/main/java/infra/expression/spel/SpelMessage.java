@@ -37,7 +37,7 @@ import java.text.MessageFormat;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public enum SpelMessage {
 
@@ -285,19 +285,15 @@ public enum SpelMessage {
   NEGATIVE_REPEATED_TEXT_COUNT(Kind.ERROR, 1081,
           "Repeat count ''{0}'' must not be negative"),
 
-  /** @since 5.0 */
   UNSUPPORTED_CHARACTER(Kind.ERROR, 1082,
           "Unsupported character ''{0}'' ({1}) encountered in expression"),
 
-  /** @since 5.0 */
   EXCEPTION_DURING_INDEX_READ(Kind.ERROR, 1083,
           "A problem occurred while attempting to read index ''{0}'' in ''{1}''"),
 
-  /** @since 5.0 */
   EXCEPTION_DURING_INDEX_WRITE(Kind.ERROR, 1084,
           "A problem occurred while attempting to write index ''{0}'' in ''{1}''"),
 
-  /** @since 5.0 */
   MAX_OPERATIONS_EXCEEDED(Kind.ERROR, 1085,
           "SpEL expression evaluation exceeded the threshold of ''{0}'' operations"),
 

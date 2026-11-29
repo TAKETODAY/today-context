@@ -32,7 +32,7 @@ import infra.util.Assert;
  *
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.7 2020-02-22 12:47
+ * @since 1.0
  */
 public interface AttributeAccessor {
 
@@ -101,7 +101,6 @@ public interface AttributeAccessor {
    * Return an {@link Iterable} of the names of all attributes.
    *
    * @return an iterable over the attribute names
-   * @since 4.0
    */
   default Iterable<String> attributeNames() {
     return Arrays.asList(getAttributeNames());
@@ -111,7 +110,6 @@ public interface AttributeAccessor {
    * Return {@code true} if this accessor has any attributes.
    *
    * @return {@code true} if at least one attribute exists, {@code false} otherwise
-   * @since 4.0
    */
   boolean hasAttributes();
 
@@ -122,7 +120,6 @@ public interface AttributeAccessor {
    * held by this accessor. Use with caution to avoid unintended side effects.
    *
    * @return the mutable map of attributes
-   * @since 3.0
    */
   Map<String, @Nullable Object> getAttributes();
 
@@ -144,7 +141,6 @@ public interface AttributeAccessor {
    * @throws IllegalStateException If computeFunction returns {@code null}
    * @see #getAttribute(String)
    * @see #setAttribute(String, Object)
-   * @since 3.0
    */
   @SuppressWarnings("unchecked")
   default <T> T computeAttribute(String name, Function<String, @Nullable T> computeFunction) {
@@ -169,7 +165,6 @@ public interface AttributeAccessor {
    * in this accessor.
    *
    * @param source the source accessor to copy attributes from
-   * @since 3.0
    */
   void copyAttributeFrom(AttributeAccessor source);
 

@@ -61,7 +61,7 @@ import infra.stereotype.Repository;
  * @see Repository
  * @see infra.dao.DataAccessException
  * @see infra.dao.support.PersistenceExceptionTranslator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class PersistenceExceptionTranslationPostProcessor extends AbstractBeanFactoryAwareAdvisingPostProcessor {

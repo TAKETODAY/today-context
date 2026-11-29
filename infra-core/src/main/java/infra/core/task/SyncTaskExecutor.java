@@ -40,7 +40,7 @@ import infra.util.ConcurrencyThrottleSupport;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see SimpleAsyncTaskExecutor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SyncTaskExecutor extends ConcurrencyThrottleSupport implements TaskExecutor, Serializable {
@@ -56,7 +56,6 @@ public class SyncTaskExecutor extends ConcurrencyThrottleSupport implements Task
    * be accepted. Switch this to {@code true} for immediate rejection instead.
    *
    * @see #setConcurrencyLimit
-   * @since 5.0
    */
   public void setRejectTasksWhenLimitReached(boolean rejectTasksWhenLimitReached) {
     this.rejectTasksWhenLimitReached = rejectTasksWhenLimitReached;
@@ -92,7 +91,6 @@ public class SyncTaskExecutor extends ConcurrencyThrottleSupport implements Task
    * @param <V> the returned value type, if any
    * @param <E> the exception propagated, if any
    * @throws E if propagated from the given {@code TaskCallback}
-   * @since 5.0
    */
   public <V extends @Nullable Object, E extends Exception> V execute(TaskCallback<V, E> task) throws E {
     Assert.notNull(task, "Task is required");

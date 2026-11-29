@@ -61,7 +61,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/20 9:42
+ * @since 1.0
  */
 class ModelAttributeMethodProcessorTests {
 

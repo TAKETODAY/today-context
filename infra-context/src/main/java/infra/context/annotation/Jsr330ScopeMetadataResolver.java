@@ -40,7 +40,7 @@ import infra.beans.factory.config.BeanDefinition;
  * @see #resolveScopeName
  * @see ClassPathBeanDefinitionScanner#setScopeMetadataResolver
  * @see AnnotatedBeanDefinitionReader#setScopeMetadataResolver
- * @since 4.0
+ * @since 1.0
  */
 public class Jsr330ScopeMetadataResolver implements ScopeMetadataResolver {
 

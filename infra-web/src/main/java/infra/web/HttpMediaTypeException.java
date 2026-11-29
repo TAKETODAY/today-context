@@ -33,7 +33,7 @@ import infra.lang.Unmodifiable;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/22 20:03
+ * @since 1.0
  */
 public abstract class HttpMediaTypeException extends NestedRuntimeException implements ErrorResponse {
 
@@ -53,7 +53,6 @@ public abstract class HttpMediaTypeException extends NestedRuntimeException impl
    * through a {@link infra.context.MessageSource}
    * @param messageDetailArguments the arguments to make available when
    * resolving the problem "detail" through a {@code MessageSource}
-   * @since 5.0
    */
   protected HttpMediaTypeException(@Nullable String message, Collection<MediaType> supportedMediaTypes,
           @Nullable String messageDetailCode, Object @Nullable [] messageDetailArguments) {

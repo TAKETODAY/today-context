@@ -38,7 +38,7 @@ package infra.util;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.3
+ * @since 1.0
  */
 public enum DataUnit {
 

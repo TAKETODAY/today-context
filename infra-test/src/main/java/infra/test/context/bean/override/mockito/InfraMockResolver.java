@@ -38,7 +38,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Andy Wilkinson
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class InfraMockResolver implements MockResolver {
 
@@ -89,7 +89,6 @@ public class InfraMockResolver implements MockResolver {
    * @param beanName the name of the bean to spy on
    * @param bean the bean to spy on
    * @see #getUltimateTargetObject(Object)
-   * @since 5.0
    */
   static void rejectUnsupportedSpyTarget(String beanName, Object bean) throws IllegalStateException {
     if (isPresent(Feature.AOP)) {

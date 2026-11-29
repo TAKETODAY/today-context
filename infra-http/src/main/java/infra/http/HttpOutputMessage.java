@@ -38,7 +38,7 @@ import infra.util.StreamUtils;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface HttpOutputMessage extends HttpMessage {
 
@@ -64,7 +64,6 @@ public interface HttpOutputMessage extends HttpMessage {
    *
    * @param length a long specifying the length of the content being returned to the
    * client; sets the Content-Length header
-   * @since 5.0
    */
   default void setContentLength(long length) {
     getHeaders().setContentLength(length);
@@ -80,7 +79,6 @@ public interface HttpOutputMessage extends HttpMessage {
    * it should be encoded according to RFC 2047
    * (<a href="http://www.ietf.org/rfc/rfc2047.txt">RFC 2047</a>)
    * @see HttpHeaders#setOrRemove
-   * @since 5.0
    */
   default void setHeader(String name, @Nullable String value) {
     getHeaders().setOrRemove(name, value);
@@ -89,7 +87,6 @@ public interface HttpOutputMessage extends HttpMessage {
   /**
    * merge headers to response http-headers
    *
-   * @since 5.0
    */
   default void setHeaders(@Nullable HttpHeaders headers) {
     getHeaders().setAll(headers);
@@ -103,7 +100,6 @@ public interface HttpOutputMessage extends HttpMessage {
    * it should be encoded according to RFC 2047
    * (<a href="http://www.ietf.org/rfc/rfc2047.txt">RFC 2047</a>)
    * @see HttpHeaders#add(String, String)
-   * @since 5.0
    */
   default void addHeader(String name, @Nullable String value) {
     getHeaders().add(name, value);
@@ -112,7 +108,6 @@ public interface HttpOutputMessage extends HttpMessage {
   /**
    * merge headers to response http-headers
    *
-   * @since 5.0
    */
   default void addHeaders(@Nullable HttpHeaders headers) {
     getHeaders().addAll(headers);
@@ -122,7 +117,6 @@ public interface HttpOutputMessage extends HttpMessage {
    * Removes the header with the specified name from the response headers.
    *
    * @param name the name of the header to be removed
-   * @since 5.0
    */
   default boolean removeHeader(String name) {
     return getHeaders().remove(name) != null;

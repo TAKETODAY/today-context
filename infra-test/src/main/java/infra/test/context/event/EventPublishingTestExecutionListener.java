@@ -107,7 +107,7 @@ import infra.test.context.support.AbstractTestExecutionListener;
  * @see AfterTestExecution @AfterTestExecution
  * @see AfterTestMethod @AfterTestMethod
  * @see AfterTestClass @AfterTestClass
- * @since 4.0
+ * @since 1.0
  */
 public class EventPublishingTestExecutionListener extends AbstractTestExecutionListener {
 

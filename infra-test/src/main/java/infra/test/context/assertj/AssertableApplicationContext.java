@@ -34,7 +34,7 @@ import infra.context.ConfigurableApplicationContext;
  * @author Phillip Webb
  * @see ApplicationContextRunner
  * @see ApplicationContext
- * @since 4.0
+ * @since 1.0
  */
 public interface AssertableApplicationContext
         extends ApplicationContextAssertProvider<ConfigurableApplicationContext>, ConfigurableApplicationContext {

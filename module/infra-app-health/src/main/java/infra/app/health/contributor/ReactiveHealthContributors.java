@@ -32,7 +32,7 @@ import reactor.core.scheduler.Schedulers;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public interface ReactiveHealthContributors extends Iterable<ReactiveHealthContributors.Entry> {
 

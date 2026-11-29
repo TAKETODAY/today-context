@@ -55,7 +55,7 @@ import infra.core.conversion.support.GenericConversionService;
  * @author Juergen Hoeller
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/13 10:53
+ * @since 1.0
  */
 public class ConversionServiceFactoryBean implements FactoryBean<ConversionService>, InitializingBean {
 

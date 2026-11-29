@@ -26,7 +26,7 @@ import infra.util.Assert;
  * capable of resolving arguments based on the registered resolvers.
  *
  * @author TODAY
- * @since 3.0.1
+ * @since 1.0
  */
 public class RegistryHandlerParameterFactory extends HandlerParameterFactory {
 

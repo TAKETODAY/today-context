@@ -30,7 +30,7 @@ import infra.persistence.platform.Platform;
  * and the right-hand side (value or expression) to form a simple SQL condition.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class ComparisonRestriction implements Restriction {
 

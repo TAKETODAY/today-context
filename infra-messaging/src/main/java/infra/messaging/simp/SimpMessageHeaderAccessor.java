@@ -42,7 +42,7 @@ import infra.util.CollectionUtils;
  * and at the end if necessary call {@link #toMap()} to obtain the updated headers.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class SimpMessageHeaderAccessor extends NativeMessageHeaderAccessor {
 
@@ -189,7 +189,6 @@ public class SimpMessageHeaderAccessor extends NativeMessageHeaderAccessor {
    * token-based authentications through an interceptor.
    *
    * @param callback the callback to invoke
-   * @since 5.0
    */
   public void setUserChangeCallback(Consumer<Principal> callback) {
     Assert.notNull(callback, "'callback' is required");

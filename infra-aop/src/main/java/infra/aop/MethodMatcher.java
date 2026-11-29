@@ -62,7 +62,7 @@ import infra.util.Assert;
  * @author TODAY 2019-10-20 22:43
  * @see Pointcut
  * @see ClassFilter
- * @since 3.0
+ * @since 1.0
  */
 public interface MethodMatcher {
 
@@ -163,7 +163,6 @@ public interface MethodMatcher {
    *
    * @param methodMatcher the {@link MethodMatcher} to negate
    * @return a matcher that represents the logical negation of the specified matcher
-   * @since 4.0
    */
   static MethodMatcher negate(MethodMatcher methodMatcher) {
     Assert.notNull(methodMatcher, "MethodMatcher is required");

@@ -59,7 +59,7 @@ import static infra.web.socket.handler.ExceptionWebSocketHandler.tryCloseWithErr
  * delegating request handling to the service executor, and managing WebSocket frames.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-07-04 21:50
+ * @since 1.0
  */
 public class HttpTrafficHandler extends ChannelInboundHandlerAdapter {
 

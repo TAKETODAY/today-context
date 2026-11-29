@@ -20,7 +20,7 @@ package infra.messaging.handler.annotation;
  * Common annotation value constants.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface ValueConstants {
 

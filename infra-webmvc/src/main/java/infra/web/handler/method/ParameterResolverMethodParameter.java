@@ -26,7 +26,7 @@ import infra.web.ServerHttpExchange;
  * <p>This class caches the resolved strategy to avoid repeated lookups for the same parameter.
  *
  * @author TODAY 2020/9/26 20:06
- * @since 3.0
+ * @since 1.0
  */
 final class ParameterResolverMethodParameter extends HandlerParameter {
 

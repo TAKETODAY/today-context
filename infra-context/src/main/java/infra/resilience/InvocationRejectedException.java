@@ -34,7 +34,7 @@ import java.util.concurrent.RejectedExecutionException;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.resilience.annotation.ConcurrencyLimit.ThrottlePolicy#REJECT
  * @see infra.core.task.TaskRejectedException
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class InvocationRejectedException extends RejectedExecutionException {

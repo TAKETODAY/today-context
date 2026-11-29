@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class CustomObjectProviderTests {
 

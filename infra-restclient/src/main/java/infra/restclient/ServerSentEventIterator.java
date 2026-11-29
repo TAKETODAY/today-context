@@ -60,7 +60,7 @@ import infra.http.client.ClientHttpResponse;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class ServerSentEventIterator<T extends @Nullable Object> implements Iterator<ServerSentEvent<T>>, Closeable {
 

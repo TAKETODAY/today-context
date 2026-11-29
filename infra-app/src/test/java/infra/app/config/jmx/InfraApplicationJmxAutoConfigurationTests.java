@@ -45,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/9/23 21:04
+ * @since 1.0
  */
 class InfraApplicationJmxAutoConfigurationTests {
 

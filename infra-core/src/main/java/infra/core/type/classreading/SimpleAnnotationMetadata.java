@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  *
  * @author Phillip Webb
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 final class SimpleAnnotationMetadata implements AnnotationMetadata {
 

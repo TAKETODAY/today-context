@@ -76,7 +76,7 @@ import java.lang.annotation.Target;
  * @see <a href="https://github.com/JetBrains/java-annotations/blob/master/src/jvmMain/java/org/jetbrains/annotations/Contract.java">org.jetbrains.annotations.Contract</a>
  * @see <a href="https://github.com/uber/NullAway/wiki/Configuration#custom-contract-annotations">
  * NullAway custom contract annotations</a>
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.METHOD)

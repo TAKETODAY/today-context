@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author Keith Donald
  * @author Juergen Hoeller
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TemplateAwareExpressionParser implements ExpressionParser {
 

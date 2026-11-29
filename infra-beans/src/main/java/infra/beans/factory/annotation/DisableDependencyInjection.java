@@ -25,7 +25,7 @@ import java.lang.annotation.Target;
  * Disable dependency-injection
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/23 22:06</a>
- * @since 4.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.TYPE, ElementType.METHOD })

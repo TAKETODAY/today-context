@@ -36,7 +36,7 @@ import infra.core.AttributeAccessor;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/19 21:31
+ * @since 1.0
  */
 public abstract class AbstractWebScope implements Scope {
 

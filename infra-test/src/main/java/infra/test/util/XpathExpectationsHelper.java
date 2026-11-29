@@ -47,7 +47,7 @@ import infra.util.xml.SimpleNamespaceContext;
  * A helper class for applying assertions via XPath expressions.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class XpathExpectationsHelper {
 
@@ -106,7 +106,6 @@ public class XpathExpectationsHelper {
    * Parse the content, evaluate the XPath expression as a {@link NodeList},
    * and assert it with the given {@code Matcher<NodeList>}.
    *
-   * @since 4.0
    */
   public void assertNodeList(byte[] content, @Nullable String encoding, Matcher<? super NodeList> matcher)
           throws Exception {
@@ -223,7 +222,6 @@ public class XpathExpectationsHelper {
    * @param targetClass the target class, one of Number, String, Boolean,
    * org.w3c.Node, or NodeList
    * @throws Exception if content parsing or expression evaluation fails
-   * @since 4.0
    */
   @Nullable
   public <T> T evaluateXpath(byte[] content, @Nullable String encoding, Class<T> targetClass) throws Exception {

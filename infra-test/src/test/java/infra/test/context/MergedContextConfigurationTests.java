@@ -43,7 +43,7 @@ import static org.mockito.Mockito.mock;
  *
  * @author Sam Brannen
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class MergedContextConfigurationTests {
 
@@ -206,9 +206,6 @@ class MergedContextConfigurationTests {
     assertThat(mergedConfig2.hashCode()).isNotEqualTo(mergedConfig1.hashCode());
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void hashCodeWithSameParent() {
     MergedContextConfiguration parent = new MergedContextConfiguration(getClass(), new String[] { "foo", "bar}" },
@@ -221,9 +218,6 @@ class MergedContextConfigurationTests {
     assertThat(mergedConfig2).hasSameHashCodeAs(mergedConfig1);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void hashCodeWithDifferentParents() {
     MergedContextConfiguration parent1 = new MergedContextConfiguration(getClass(), new String[] { "foo", "bar}" },
@@ -404,9 +398,6 @@ class MergedContextConfigurationTests {
     assertThat(mergedConfig1).isNotEqualTo(mergedConfig2);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void equalsWithSameContextCustomizers() {
     Set<ContextCustomizer> customizers = Collections.singleton(mock(ContextCustomizer.class));
@@ -417,9 +408,6 @@ class MergedContextConfigurationTests {
     assertThat(mergedConfig2).isEqualTo(mergedConfig1);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void equalsWithDifferentContextCustomizers() {
     Set<ContextCustomizer> customizers1 = Collections.singleton(mock(ContextCustomizer.class));
@@ -433,9 +421,6 @@ class MergedContextConfigurationTests {
     assertThat(mergedConfig1).isNotEqualTo(mergedConfig2);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void equalsWithSameParent() {
     MergedContextConfiguration parent = new MergedContextConfiguration(getClass(), new String[] { "foo", "bar}" },
@@ -449,9 +434,6 @@ class MergedContextConfigurationTests {
     assertThat(mergedConfig1).isEqualTo(mergedConfig2);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void equalsWithDifferentParents() {
     MergedContextConfiguration parent1 = new MergedContextConfiguration(getClass(), new String[] { "foo", "bar}" },

@@ -63,7 +63,7 @@ import infra.util.StringUtils;
  * @see DatabaseInitializerDetector
  * @see DependsOnDatabaseInitializationDetector
  * @see DependsOnDatabaseInitialization
- * @since 5.0
+ * @since 1.0
  */
 public class DatabaseInitializationDependencyConfigurer implements ImportBeanDefinitionRegistrar {
 

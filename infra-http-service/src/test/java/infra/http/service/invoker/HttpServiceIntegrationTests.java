@@ -49,7 +49,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/9/28 22:27
+ * @since 1.0
  */
 @DisabledIfInContinuousIntegration
 class HttpServiceIntegrationTests {

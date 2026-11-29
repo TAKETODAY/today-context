@@ -27,7 +27,7 @@ import infra.context.ConfigurableApplicationContext;
  * Application context related test utilities.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ApplicationContextTestUtils {
 

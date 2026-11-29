@@ -39,7 +39,7 @@ import infra.web.ReturnValueHandler;
  * @see ReturnValueHandler
  * @see ReturnValueHandler#supportsHandler(Object)
  * @see ReturnValueHandler#supportsReturnValue(Object)
- * @since 4.0 2022/4/24 22:26
+ * @since 1.0
  */
 public interface SmartReturnValueHandler extends ReturnValueHandler {
 

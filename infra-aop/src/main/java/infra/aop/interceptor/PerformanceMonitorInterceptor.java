@@ -35,7 +35,7 @@ import infra.util.StopWatch;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see StopWatch
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class PerformanceMonitorInterceptor extends AbstractMonitoringInterceptor {

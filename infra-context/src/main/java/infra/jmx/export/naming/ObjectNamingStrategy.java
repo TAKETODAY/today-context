@@ -34,7 +34,7 @@ import infra.jmx.export.MBeanExporter;
  * @author Rob Harrop
  * @see MBeanExporter
  * @see ObjectName
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ObjectNamingStrategy {

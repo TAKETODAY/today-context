@@ -28,7 +28,7 @@ import infra.core.ssl.jks.JksSslStoreBundle;
  * @author Scott Frederick
  * @author Phillip Webb
  * @see JksSslStoreBundle
- * @since 4.0
+ * @since 1.0
  */
 public class JksSslBundleProperties extends SslBundleProperties {
 

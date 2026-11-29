@@ -55,7 +55,7 @@ import static org.mockito.Mockito.when;
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Chengang Guan
- * @since 4.0 2023/8/9 14:09
+ * @since 1.0
  */
 class LazyConnectionDataSourceProxyTests {
 

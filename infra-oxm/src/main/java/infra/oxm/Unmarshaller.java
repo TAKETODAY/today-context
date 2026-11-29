@@ -28,7 +28,7 @@ import javax.xml.transform.Source;
  *
  * @author Arjen Poutsma
  * @see Marshaller
- * @since 4.0
+ * @since 1.0
  */
 public interface Unmarshaller {
 

@@ -28,7 +28,7 @@ package infra.core.io.buffer;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DataBufferLimitException extends IllegalStateException {
@@ -40,7 +40,6 @@ public class DataBufferLimitException extends IllegalStateException {
   /**
    * Create an instance with a message and a cause, e.g. {@link OutOfMemoryError}.
    *
-   * @since 5.0
    */
   public DataBufferLimitException(String message, Throwable cause) {
     super(message, cause);

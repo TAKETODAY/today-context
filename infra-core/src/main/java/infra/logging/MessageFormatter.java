@@ -94,7 +94,7 @@ import infra.lang.Contract;
  * @author Ceki G&uuml;lc&uuml;
  * @author Joern Huxhorn
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2019-11-11 21:40
+ * @since 1.0
  */
 public final class MessageFormatter {
 

@@ -47,7 +47,7 @@ import infra.util.NumberUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JdbcTemplate#queryForList(String, Class)
  * @see JdbcTemplate#queryForObject(String, Class)
- * @since 4.0
+ * @since 1.0
  */
 public class SingleColumnRowMapper<T extends @Nullable Object> implements RowMapper<T> {
 
@@ -79,7 +79,6 @@ public class SingleColumnRowMapper<T extends @Nullable Object> implements RowMap
    *
    * @param requiredType the type that each result object is expected to match
    * @param conversionService a {@link ConversionService} for converting a fetched value
-   * @since 5.0
    */
   public SingleColumnRowMapper(Class<T> requiredType, @Nullable ConversionService conversionService) {
     if (requiredType != Object.class) {
@@ -102,7 +101,6 @@ public class SingleColumnRowMapper<T extends @Nullable Object> implements RowMap
    * <p>Default is the {@link DefaultConversionService}.
    *
    * @see DefaultConversionService#getSharedInstance
-   * @since 4.0
    */
   public void setConversionService(@Nullable ConversionService conversionService) {
     this.conversionService = conversionService;
@@ -235,7 +233,6 @@ public class SingleColumnRowMapper<T extends @Nullable Object> implements RowMap
    *
    * @param requiredType the type that each result object is expected to match
    * @see #forClass(Class, ConversionService)
-   * @since 4.0
    */
   public static <T extends @Nullable Object> SingleColumnRowMapper<T> forClass(Class<T> requiredType) {
     return new SingleColumnRowMapper<>(requiredType);
@@ -249,7 +246,6 @@ public class SingleColumnRowMapper<T extends @Nullable Object> implements RowMap
    * fetched value, or {@code null} for none
    * @see #forClass(Class)
    * @see #setConversionService
-   * @since 4.0
    */
   public static <T extends @Nullable Object> SingleColumnRowMapper<T> forClass(Class<T> requiredType, @Nullable ConversionService conversionService) {
     SingleColumnRowMapper<T> rowMapper = forClass(requiredType);

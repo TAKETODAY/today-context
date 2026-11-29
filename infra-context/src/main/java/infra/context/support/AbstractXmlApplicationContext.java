@@ -46,7 +46,7 @@ import infra.core.io.Resource;
  * @see #getConfigResources
  * @see #getConfigLocations
  * @see XmlBeanDefinitionReader
- * @since 4.0 2022/3/6 22:03
+ * @since 1.0
  */
 public abstract class AbstractXmlApplicationContext extends AbstractRefreshableConfigApplicationContext {
 

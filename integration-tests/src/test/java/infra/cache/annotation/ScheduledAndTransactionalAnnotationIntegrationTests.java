@@ -53,7 +53,7 @@ import static org.mockito.Mockito.mock;
  *
  * @author Chris Beams
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("resource")
 class ScheduledAndTransactionalAnnotationIntegrationTests {

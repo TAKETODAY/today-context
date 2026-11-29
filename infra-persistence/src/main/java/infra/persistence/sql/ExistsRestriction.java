@@ -26,7 +26,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Restrictions#exists(CharSequence)
  * @see Restrictions#notExists(CharSequence)
- * @since 5.0
+ * @since 1.0
  */
 final class ExistsRestriction implements Restriction {
 

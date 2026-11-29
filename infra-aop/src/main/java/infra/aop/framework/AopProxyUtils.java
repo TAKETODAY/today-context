@@ -56,7 +56,7 @@ import infra.util.ReflectionUtils;
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 21:49
  * @see AopUtils
- * @since 3.0
+ * @since 1.0
  */
 public abstract class AopProxyUtils {
 
@@ -89,7 +89,6 @@ public abstract class AopProxyUtils {
    * or the original candidate if not a proxy or not an existing singleton target
    * @see Advised#getTargetSource()
    * @see SingletonTargetSource#getTarget()
-   * @since 5.0
    */
   public static Object ultimateSingletonTarget(Object candidate) {
     Object current = candidate;
@@ -153,7 +152,6 @@ public abstract class AopProxyUtils {
    * @see DecoratingProxy
    * @see infra.aot.hint.RuntimeHints#proxies()
    * @see infra.aot.hint.ProxyHints#registerJdkProxy(Class...)
-   * @since 4.0
    */
   public static Class<?>[] completeJdkProxyInterfaces(Class<?>... userInterfaces) {
     ArrayList<Class<?>> completedInterfaces = new ArrayList<>(userInterfaces.length + 3);
@@ -180,7 +178,6 @@ public abstract class AopProxyUtils {
    * @return the complete set of interfaces to proxy
    * @see StandardProxy
    * @see Advised
-   * @since 3.0
    */
   public static Class<?>[] completeProxiedInterfaces(AdvisedSupport advised) {
     return completeProxiedInterfaces(advised, false);
@@ -198,7 +195,6 @@ public abstract class AopProxyUtils {
    * @see StandardProxy
    * @see Advised
    * @see DecoratingProxy
-   * @since 3.0
    */
   public static Class<?>[] completeProxiedInterfaces(AdvisedSupport advised, boolean decoratingProxy) {
     Class<?>[] specifiedInterfaces = advised.getProxiedInterfaces();
@@ -299,7 +295,6 @@ public abstract class AopProxyUtils {
    * @param proxyClass the proxy class to instantiate
    * @return a new instance of the proxy class
    * @throws BeanInstantiationException if the instantiation process fails
-   * @since 5.0
    */
   public static Object instantiateProxyClass(Class<?> proxyClass) {
     Constructor<?> constructor = ReflectionUtils.getConstructorIfAvailable(proxyClass);
@@ -323,7 +318,6 @@ public abstract class AopProxyUtils {
    * (i.e. {@link InitializingBean}, {@link DisposableBean},
    * {@link Closeable}/{@link AutoCloseable}, or an {@link Aware} sub-interface).
    *
-   * @since 5.0
    */
   static boolean isConfigurationCallbackInterface(Class<?> ifc) {
     return InitializingBean.class == ifc || DisposableBean.class == ifc ||

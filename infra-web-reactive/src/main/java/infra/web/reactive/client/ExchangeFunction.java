@@ -38,7 +38,7 @@ import reactor.core.publisher.Mono;
  * }</pre>
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ExchangeFunction {

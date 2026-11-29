@@ -29,7 +29,7 @@ import infra.test.context.support.AbstractTestExecutionListener;
  * created via {@link EasyMockBean @EasyMockBean}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class EasyMockResetTestExecutionListener extends AbstractTestExecutionListener {
 

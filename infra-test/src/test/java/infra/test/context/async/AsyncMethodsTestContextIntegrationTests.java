@@ -35,7 +35,7 @@ import infra.test.context.junit.jupiter.JUnitConfig;
  * <a href="https://github.com/spring-projects/spring-framework/issues/23571">gh-23571</a>.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig
 @Disabled("Only meant to be executed manually")

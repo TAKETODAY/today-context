@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/19 20:32
+ * @since 1.0
  */
 @Execution(ExecutionMode.SAME_THREAD)
 class PropertyPlaceholderConfigurerTests {

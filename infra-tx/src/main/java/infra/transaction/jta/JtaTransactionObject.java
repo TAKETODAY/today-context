@@ -34,7 +34,7 @@ import jakarta.transaction.UserTransaction;
  * @author Juergen Hoeller
  * @see JtaTransactionManager
  * @see UserTransaction
- * @since 4.0
+ * @since 1.0
  */
 public class JtaTransactionObject implements SmartTransactionObject {
 

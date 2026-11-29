@@ -32,7 +32,7 @@ import infra.util.Assert;
  * <p>Subclasses can override individual methods to customize response behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/9 14:57
+ * @since 1.0
  */
 public class DelegatingClientHttpResponse extends DelegatingHttpMessage implements ClientHttpResponse {
 

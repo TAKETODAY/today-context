@@ -39,7 +39,7 @@ import static org.mockito.BDDMockito.then;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/5/2 21:17
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 class DefaultPropertiesPropertySourceTests {

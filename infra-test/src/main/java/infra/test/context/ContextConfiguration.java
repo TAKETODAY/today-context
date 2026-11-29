@@ -107,7 +107,7 @@ import infra.test.context.web.WebDelegatingSmartContextLoader;
  * @see ContextConfigurationAttributes
  * @see MergedContextConfiguration
  * @see infra.context.ApplicationContext ApplicationContext
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
@@ -121,7 +121,6 @@ public @interface ContextConfiguration {
    * {@link #locations}, but it may be used instead of {@link #locations}.
    *
    * @see #inheritLocations
-   * @since 4.0
    */
   @AliasFor("locations")
   String[] value() default {};

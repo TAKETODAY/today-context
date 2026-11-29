@@ -20,7 +20,7 @@ package infra.test.context.bean.override.example;
  * Example service implementation for tests.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public class SimpleExampleService extends RealExampleService {
 

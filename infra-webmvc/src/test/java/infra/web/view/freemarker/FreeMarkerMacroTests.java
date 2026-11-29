@@ -56,7 +56,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * @author Darren Davison
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 25.01.2005
+ * @since 1.0
  */
 class FreeMarkerMacroTests {
 

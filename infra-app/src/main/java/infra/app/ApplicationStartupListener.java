@@ -48,7 +48,7 @@ import infra.util.InfraStrategies;
  * @author Andy Wilkinson
  * @author Chris Bono
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 20:02
+ * @since 1.0
  */
 public interface ApplicationStartupListener {
 

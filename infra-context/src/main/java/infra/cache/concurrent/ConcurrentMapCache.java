@@ -55,7 +55,7 @@ import infra.util.function.ThrowingFunction;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConcurrentMapCacheManager
- * @since 2019-12-17 12:29
+ * @since 1.0
  */
 public class ConcurrentMapCache extends AbstractValueAdaptingCache {
 
@@ -111,7 +111,6 @@ public class ConcurrentMapCache extends AbstractValueAdaptingCache {
    * (adapting them to an internal null holder value)
    * @param serialization the {@link SerializationDelegate} to use
    * to serialize cache entry or {@code null} to store the reference
-   * @since 4.0
    */
   protected ConcurrentMapCache(String name, ConcurrentMap<Object, Object> store,
           boolean allowNullValues, @Nullable SerializationDelegate serialization) {
@@ -129,7 +128,6 @@ public class ConcurrentMapCache extends AbstractValueAdaptingCache {
    * a reference ({@code false}, default). If store by value is enabled, each
    * entry in the cache must be serializable.
    *
-   * @since 4.0
    */
   public final boolean isStoreByValue() {
     return (this.serialization != null);

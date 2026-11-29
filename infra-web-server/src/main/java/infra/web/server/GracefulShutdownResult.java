@@ -25,7 +25,7 @@ package infra.web.server;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see GracefulShutdownCallback
  * @see WebServer#shutdownGracefully(GracefulShutdownCallback)
- * @since 4.0
+ * @since 1.0
  */
 public enum GracefulShutdownResult {
 

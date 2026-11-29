@@ -31,7 +31,7 @@ import infra.context.ApplicationEvent;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.context.ApplicationContext#publishEvent
- * @since 4.0 2022/4/15 13:16
+ * @since 1.0
  */
 public class RequestHandledEvent extends ApplicationEvent {
 

@@ -54,7 +54,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/28 21:59
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 class DefaultErrorViewResolverTests {

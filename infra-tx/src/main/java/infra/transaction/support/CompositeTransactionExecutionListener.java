@@ -32,7 +32,7 @@ import infra.transaction.TransactionExecutionListener;
  * Composite TransactionExecutionListener
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/23 15:32
+ * @since 1.0
  */
 class CompositeTransactionExecutionListener implements TransactionExecutionListener, Serializable {
 

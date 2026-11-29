@@ -48,7 +48,7 @@ import static org.mockito.Mockito.mock;
  * </ul>
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class FrameworkExtensionTests {
 

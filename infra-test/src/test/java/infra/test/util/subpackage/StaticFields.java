@@ -22,7 +22,7 @@ package infra.test.util.subpackage;
  * Simple class with static fields; intended for use in unit tests.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class StaticFields {
 

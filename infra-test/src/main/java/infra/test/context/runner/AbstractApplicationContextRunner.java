@@ -108,7 +108,7 @@ import infra.util.CollectionUtils;
  * @see WebApplicationContextRunner
  * @see ReactiveWebApplicationContextRunner
  * @see ApplicationContextAssert
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public abstract class AbstractApplicationContextRunner<

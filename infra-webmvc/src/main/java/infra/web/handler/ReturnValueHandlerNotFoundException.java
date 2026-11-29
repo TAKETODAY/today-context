@@ -25,7 +25,7 @@ import infra.web.WebConfigurationException;
  * For {@link ReturnValueHandler} not found
  *
  * @author TODAY 2021/4/26 22:18
- * @since 3.0
+ * @since 1.0
  */
 public class ReturnValueHandlerNotFoundException extends WebConfigurationException {
 

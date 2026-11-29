@@ -45,7 +45,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Sam Brannen
  * @see InferredDataSourceTransactionalSqlScriptsTests
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig
 @DirtiesContext

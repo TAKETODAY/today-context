@@ -54,7 +54,7 @@ import infra.util.CollectionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConversionService#canConvert(TypeDescriptor, TypeDescriptor)
  * @see ConversionService#convert(Object, TypeDescriptor, TypeDescriptor)
- * @since 3.0 2021/3/22 20:37
+ * @since 1.0
  */
 public class TypeDescriptor implements Serializable {
 
@@ -120,7 +120,6 @@ public class TypeDescriptor implements Serializable {
    * @param resolvableType the resolvable type
    * @param type the backing type (or {@code null} if it should get resolved)
    * @param annotated annotated-element
-   * @since 4.0
    */
   public TypeDescriptor(ResolvableType resolvableType, @Nullable Class<?> type, @Nullable AnnotatedElement annotated) {
     this.resolvableType = resolvableType;
@@ -139,7 +138,6 @@ public class TypeDescriptor implements Serializable {
    * constructor parameter, method parameter, or method return value.
    *
    * @param methodParameter the method parameter
-   * @since 4.0
    */
   public TypeDescriptor(MethodParameter methodParameter) {
     this.resolvableType = ResolvableType.forMethodParameter(methodParameter);
@@ -862,7 +860,6 @@ public class TypeDescriptor implements Serializable {
    * @throws IllegalArgumentException if the nesting level of the input
    * {@link MethodParameter} argument is not 1, or if the types up to the
    * specified nesting level are not of collection, array, or map types
-   * @since 4.0
    */
   @Nullable
   public static TypeDescriptor nested(MethodParameter methodParameter, int nestingLevel) {

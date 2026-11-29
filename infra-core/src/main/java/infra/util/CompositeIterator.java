@@ -36,7 +36,7 @@ import java.util.NoSuchElementException;
  * @author Juergen Hoeller
  * @author Yanming Zhou
  * @author TODAY 2021/10/1 14:48
- * @since 4.0
+ * @since 1.0
  */
 public class CompositeIterator<E extends @Nullable Object> implements Iterator<E> {
 

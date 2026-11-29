@@ -29,7 +29,7 @@ import infra.core.AttributeAccessor;
  * @param imageName the container image name or {@code null} if the image name is not yet
  * known
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public record ContainerImageMetadata(@Nullable String imageName) {
 

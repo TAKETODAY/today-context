@@ -36,7 +36,7 @@ import infra.web.server.WebServer;
  * from a contained {@link GenericWebServerFactory} bean.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/3 16:52
+ * @since 1.0
  */
 public class GenericWebServerApplicationContext extends GenericApplicationContext implements ConfigurableWebServerApplicationContext {
 

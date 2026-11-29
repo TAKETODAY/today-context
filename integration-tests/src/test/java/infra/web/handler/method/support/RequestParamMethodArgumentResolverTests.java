@@ -54,7 +54,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/12 10:43
+ * @since 1.0
  */
 class RequestParamMethodArgumentResolverTests {
 

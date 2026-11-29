@@ -43,7 +43,7 @@ import infra.util.StringUtils;
  * @author Rick Evans
  * @see Character
  * @see BeanWrapperImpl
- * @since 4.0
+ * @since 1.0
  */
 public class CharacterEditor extends PropertyEditorSupport {
 

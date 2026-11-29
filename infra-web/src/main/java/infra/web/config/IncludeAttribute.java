@@ -22,7 +22,7 @@ package infra.web.config;
  * Include error attributes options.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/19 14:29
+ * @since 1.0
  */
 public enum IncludeAttribute {
 

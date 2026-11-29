@@ -37,7 +37,7 @@ import infra.http.ProblemDetail;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/7/14 9:58
+ * @since 1.0
  */
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public interface ProblemDetailJacksonMixin {

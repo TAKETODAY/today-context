@@ -37,7 +37,7 @@ import infra.web.ServerHttpExchange;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BasicErrorController
  * @see ServerHttpExchange#sendError
- * @since 4.0 2023/7/27 18:01
+ * @since 1.0
  */
 public interface SendErrorHandler {
 

@@ -42,7 +42,7 @@ import infra.logging.LoggerFactory;
  *
  * @author Simon Baslé
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class BeanOverrideRegistry {
 
@@ -128,7 +128,6 @@ class BeanOverrideRegistry {
    * @return the bean instance, or {@code null} if the provided handler is not
    * registered in this registry or a parent registry
    * @see #registerBeanOverrideHandler(BeanOverrideHandler, String)
-   * @since 5.0
    */
   @Nullable Object getBeanForHandler(BeanOverrideHandler handler, Class<?> requiredType) {
     String beanName = this.handlerToBeanNameMap.get(handler);

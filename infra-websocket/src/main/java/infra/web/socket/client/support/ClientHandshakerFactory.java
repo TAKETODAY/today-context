@@ -25,7 +25,7 @@ import io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/1/7 11:05
+ * @since 1.0
  */
 public interface ClientHandshakerFactory {
 

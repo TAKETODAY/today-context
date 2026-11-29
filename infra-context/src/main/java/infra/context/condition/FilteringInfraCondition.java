@@ -40,7 +40,7 @@ import infra.util.CollectionUtils;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 16:07
+ * @since 1.0
  */
 public abstract class FilteringInfraCondition extends InfraCondition
         implements AutoConfigurationImportFilter, BeanFactoryAware, BeanClassLoaderAware {

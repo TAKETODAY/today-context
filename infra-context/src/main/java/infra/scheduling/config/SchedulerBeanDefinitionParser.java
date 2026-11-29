@@ -30,7 +30,7 @@ import infra.util.StringUtils;
  *
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 22:05
+ * @since 1.0
  */
 public class SchedulerBeanDefinitionParser extends AbstractSingleBeanDefinitionParser {
 

@@ -79,7 +79,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MethodValidationPostProcessor
  * @see ExecutableValidator
- * @since 4.0
+ * @since 1.0
  */
 public class MethodValidationInterceptor extends OrderedSupport implements MethodInterceptor {
 

@@ -37,7 +37,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @author Rick Evans
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class FailFastProblemReporter implements ProblemReporter {
 

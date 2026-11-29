@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Qimiao Chen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/9/30 22:40
+ * @since 1.0
  */
 public class DefaultAliasRegistry implements AliasRegistry {
 

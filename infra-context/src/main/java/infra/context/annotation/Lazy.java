@@ -66,7 +66,7 @@ import infra.stereotype.Component;
  * @see Primary
  * @see Configuration
  * @see Component
- * @since 3.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD, ElementType.CONSTRUCTOR, ElementType.PARAMETER, ElementType.FIELD })
 @Retention(RetentionPolicy.RUNTIME)

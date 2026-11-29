@@ -30,7 +30,7 @@ import infra.cache.Cache;
  *
  * @author Costin Leau
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/9 20:48
+ * @since 1.0
  */
 public class SimpleValueWrapper implements Cache.ValueWrapper {
 

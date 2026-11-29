@@ -41,7 +41,7 @@ import infra.util.ObjectUtils;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2021/3/21 15:49
+ * @since 1.0
  */
 public class PropertyValue extends BeanMetadataAttributeAccessor implements Serializable, BeanMetadataElement {
 
@@ -80,7 +80,6 @@ public class PropertyValue extends BeanMetadataAttributeAccessor implements Seri
    * Copy constructor.
    *
    * @param original the PropertyValue to copy (never {@code null})
-   * @since 4.0
    */
   public PropertyValue(PropertyValue original) {
     Assert.notNull(original, "Original is required");
@@ -101,7 +100,6 @@ public class PropertyValue extends BeanMetadataAttributeAccessor implements Seri
    *
    * @param original the PropertyValue to link to (never {@code null})
    * @param newValue the new value to apply
-   * @since 4.0
    */
   public PropertyValue(PropertyValue original, @Nullable Object newValue) {
     Assert.notNull(original, "Original is required");
@@ -118,7 +116,6 @@ public class PropertyValue extends BeanMetadataAttributeAccessor implements Seri
    * Set whether this is an optional value, that is, to be ignored
    * when no corresponding property exists on the target class.
    *
-   * @since 4.0
    */
   public void setOptional(boolean optional) {
     this.optional = optional;
@@ -128,7 +125,6 @@ public class PropertyValue extends BeanMetadataAttributeAccessor implements Seri
    * Return whether this is an optional value, that is, to be ignored
    * when no corresponding property exists on the target class.
    *
-   * @since 4.0
    */
   public boolean isOptional() {
     return this.optional;
@@ -138,7 +134,6 @@ public class PropertyValue extends BeanMetadataAttributeAccessor implements Seri
    * Return whether this holder contains a converted value already ({@code true}),
    * or whether the value still needs to be converted ({@code false}).
    *
-   * @since 4.0
    */
   public synchronized boolean isConverted() {
     return this.converted;
@@ -148,7 +143,6 @@ public class PropertyValue extends BeanMetadataAttributeAccessor implements Seri
    * Set the converted value of this property value,
    * after processed type conversion.
    *
-   * @since 4.0
    */
   public synchronized void setConvertedValue(@Nullable Object value) {
     this.converted = true;
@@ -159,7 +153,6 @@ public class PropertyValue extends BeanMetadataAttributeAccessor implements Seri
    * Return the converted value of this property value,
    * after processed type conversion.
    *
-   * @since 4.0
    */
   public synchronized @Nullable Object getConvertedValue() {
     return this.convertedValue;

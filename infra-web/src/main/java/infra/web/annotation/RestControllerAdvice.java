@@ -46,7 +46,7 @@ import infra.core.annotation.AliasFor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RestController
  * @see ControllerAdvice
- * @since 2.3.7 2019-06-18 14:27
+ * @since 1.0
  */
 @Documented
 @ResponseBody
@@ -58,7 +58,6 @@ public @interface RestControllerAdvice {
   /**
    * Alias for {@link ControllerAdvice#name}.
    *
-   * @since 4.0
    */
   @AliasFor(annotation = ControllerAdvice.class)
   String[] name() default {};

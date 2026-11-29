@@ -32,7 +32,7 @@ import java.time.Period;
  * @author Eddú Meléndez
  * @author Edson Chávez
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.FIELD, ElementType.PARAMETER })
 @Retention(RetentionPolicy.RUNTIME)

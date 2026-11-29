@@ -45,7 +45,7 @@ import static org.mockito.Mockito.verify;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ExtendWith(GzipSupport.class)
 public class CssLinkResourceTransformerTests {

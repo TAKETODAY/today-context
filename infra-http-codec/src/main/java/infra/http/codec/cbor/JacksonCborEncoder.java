@@ -43,7 +43,7 @@ import tools.jackson.dataformat.cbor.CBORMapper;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see JacksonCborDecoder
- * @since 5.0
+ * @since 1.0
  */
 public class JacksonCborEncoder extends AbstractJacksonEncoder<CBORMapper> {
 

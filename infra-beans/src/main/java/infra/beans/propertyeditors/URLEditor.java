@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @see ResourceLoader
  * @see FileEditor
  * @see InputStreamEditor
- * @since 4.0
+ * @since 1.0
  */
 public class URLEditor extends PropertyEditorSupport {
 

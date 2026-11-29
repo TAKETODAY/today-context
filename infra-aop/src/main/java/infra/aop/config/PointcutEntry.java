@@ -24,7 +24,7 @@ import infra.beans.factory.parsing.ParseState;
  * {@link ParseState} entry representing a pointcut.
  *
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 public class PointcutEntry implements ParseState.Entry {
 

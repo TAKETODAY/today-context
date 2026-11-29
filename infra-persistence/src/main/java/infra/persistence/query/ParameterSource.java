@@ -39,7 +39,7 @@ import infra.persistence.EntityMetadata;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see QueryStatement
  * @see QueryCondition
- * @since 5.0
+ * @since 1.0
  */
 public interface ParameterSource {
 

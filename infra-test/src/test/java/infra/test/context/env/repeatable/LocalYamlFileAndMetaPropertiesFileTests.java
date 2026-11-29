@@ -27,7 +27,7 @@ import infra.test.context.env.YamlTestProperties;
  * that the local file is YAML.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @YamlTestProperties("local.yaml")
 @MetaFileTestProperty

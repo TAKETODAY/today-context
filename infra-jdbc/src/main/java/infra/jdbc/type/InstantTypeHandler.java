@@ -44,7 +44,7 @@ import java.time.OffsetDateTime;
  * @author Tomas Rohovsky
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see OffsetDateTime
- * @since 4.0
+ * @since 1.0
  */
 public class InstantTypeHandler extends BasicTypeHandler<Instant> {
 

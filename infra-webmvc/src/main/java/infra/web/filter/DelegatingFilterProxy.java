@@ -48,7 +48,7 @@ import infra.web.ServerHttpExchange;
  * @see #setTargetBeanName
  * @see #DelegatingFilterProxy(Filter)
  * @see #DelegatingFilterProxy(String, ApplicationContext)
- * @since 5.0
+ * @since 1.0
  */
 public class DelegatingFilterProxy extends GenericFilterBean implements ApplicationContextAware {
 

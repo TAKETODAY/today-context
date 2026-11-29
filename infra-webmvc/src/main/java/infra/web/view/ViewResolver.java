@@ -36,7 +36,7 @@ import java.util.Locale;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ContentNegotiatingViewResolver
  * @see BeanNameViewResolver
- * @since 4.0 2022/1/29 11:12
+ * @since 1.0
  */
 public interface ViewResolver {
 

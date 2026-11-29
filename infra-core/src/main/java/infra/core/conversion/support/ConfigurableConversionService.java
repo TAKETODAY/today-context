@@ -38,7 +38,7 @@ import infra.core.env.ConfigurablePropertyResolver;
  * @see ConfigurablePropertyResolver#getConversionService()
  * @see ConfigurableEnvironment
  * @see infra.context.ConfigurableApplicationContext#getEnvironment()
- * @since 3.0 2021/3/21 17:57
+ * @since 1.0
  */
 public interface ConfigurableConversionService extends ConversionService, ConverterRegistry {
 

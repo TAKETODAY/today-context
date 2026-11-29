@@ -33,7 +33,7 @@ import infra.messaging.MessageHandler;
  * @see Message
  * @see MessageChannel
  * @see MessageHandler
- * @since 5.0
+ * @since 1.0
  */
 public interface ExecutorChannelInterceptor extends ChannelInterceptor {
 

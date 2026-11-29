@@ -27,7 +27,7 @@ import infra.http.converter.HttpMessageConverter;
  * Delegate to abstract JSON type conversion in AssertJ support classes.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface JsonConverterDelegate {
 

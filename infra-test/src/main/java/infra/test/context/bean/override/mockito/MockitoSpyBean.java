@@ -136,7 +136,7 @@ import infra.test.context.bean.override.BeanOverride;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.test.context.bean.override.mockito.MockitoBean @MockitoBean
  * @see infra.test.context.bean.override.convention.TestBean @TestBean
- * @since 5.0
+ * @since 1.0
  */
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)

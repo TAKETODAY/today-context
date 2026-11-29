@@ -28,7 +28,7 @@ import infra.scheduling.concurrent.ThreadPoolTaskExecutor;
  *
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class TaskExecutorRegistration {
 
@@ -129,7 +129,6 @@ public class TaskExecutorRegistration {
    *
    * @return {@code true} if the task executor was provided, {@code false} if
    * it has been created internally
-   * @since 5.0
    */
   protected boolean isExternallyDefined() {
     return this.externallyDefined;

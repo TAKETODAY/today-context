@@ -27,7 +27,7 @@ import infra.context.ApplicationContext;
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Application#exit(ApplicationContext, ExitCodeGenerator...)
- * @since 4.0 2022/1/16 20:36
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ExitCodeGenerator {

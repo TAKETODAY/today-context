@@ -40,7 +40,7 @@ import infra.jdbc.support.rowset.SqlRowSet;
  * @see SqlRowSet
  * @see JdbcTemplate#queryForRowSet(String)
  * @see CachedRowSet
- * @since 4.0
+ * @since 1.0
  */
 public class SqlRowSetResultSetExtractor implements ResultSetExtractor<SqlRowSet> {
 

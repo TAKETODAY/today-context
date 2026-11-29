@@ -37,7 +37,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/5/8 10:37
+ * @since 1.0
  */
 class CustomValidatorBeanTests {
 

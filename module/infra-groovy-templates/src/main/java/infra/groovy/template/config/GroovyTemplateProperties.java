@@ -49,7 +49,7 @@ import infra.web.view.AbstractTemplateViewResolver;
  * @author Dave Syer
  * @author Marten Deinum
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ConfigurationProperties("groovy.template")
 public class GroovyTemplateProperties implements InitializingBean, ApplicationContextAware {
@@ -202,7 +202,6 @@ public class GroovyTemplateProperties implements InitializingBean, ApplicationCo
    * Return whether automatic message exposure is enabled.
    *
    * @return whether to expose messages
-   * @since 5.0
    */
   public boolean isExposeMessages() {
     return this.exposeMessages;
@@ -212,7 +211,6 @@ public class GroovyTemplateProperties implements InitializingBean, ApplicationCo
    * Set whether to expose the rendering-specific message accessor.
    *
    * @param exposeMessages whether to expose messages
-   * @since 5.0
    */
   public void setExposeMessages(boolean exposeMessages) {
     this.exposeMessages = exposeMessages;
@@ -221,7 +219,6 @@ public class GroovyTemplateProperties implements InitializingBean, ApplicationCo
   /**
    * Return whether automatic binding exposure is enabled.
    *
-   * @since 5.0
    */
   public boolean isExposeBindings() {
     return this.exposeBindings;
@@ -231,7 +228,6 @@ public class GroovyTemplateProperties implements InitializingBean, ApplicationCo
    * Set whether to expose rendering-specific bindings.
    *
    * @param exposeBindings whether to expose bindings
-   * @since 5.0
    */
   public void setExposeBindings(boolean exposeBindings) {
     this.exposeBindings = exposeBindings;

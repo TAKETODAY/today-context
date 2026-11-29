@@ -52,7 +52,7 @@ import infra.scheduling.support.CronTrigger;
  * @see TaskExecutor
  * @see java.util.concurrent.ScheduledExecutorService
  * @see ThreadPoolTaskScheduler
- * @since 4.0
+ * @since 1.0
  */
 public interface TaskScheduler {
 

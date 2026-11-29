@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThatException;
  * @author Chris Beams
  * @see infra.beans.factory.xml.XmlBeanFactoryTests#withDuplicateName
  * @see infra.beans.factory.xml.XmlBeanFactoryTests#withDuplicateNameInAlias
- * @since 4.0
+ * @since 1.0
  */
 class DuplicateBeanIdTests {
 

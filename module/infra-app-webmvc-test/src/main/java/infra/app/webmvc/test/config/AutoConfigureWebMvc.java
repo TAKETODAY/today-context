@@ -36,7 +36,7 @@ import infra.context.annotation.config.ImportAutoConfiguration;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @see WebMvcTest
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

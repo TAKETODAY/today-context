@@ -31,7 +31,7 @@ import java.lang.instrument.ClassFileTransformer;
  * @author Costin Leau
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ClassFileTransformer
- * @since 4.0
+ * @since 1.0
  */
 public interface LoadTimeWeaver {
 

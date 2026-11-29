@@ -37,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/21 23:24
+ * @since 1.0
  */
 class DeferredResultReturnValueHandlerTests {
 

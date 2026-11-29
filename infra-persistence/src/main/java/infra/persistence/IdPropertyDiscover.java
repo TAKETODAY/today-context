@@ -54,7 +54,7 @@ import infra.util.Assert;
  * developers to define custom rules for identifying ID properties in a bean.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/16 21:48
+ * @since 1.0
  */
 public interface IdPropertyDiscover {
 

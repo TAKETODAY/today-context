@@ -27,7 +27,7 @@ import java.lang.annotation.Annotation;
  * @param <A> the annotation type
  * @author Phillip Webb
  * @see MergedAnnotationSelectors
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MergedAnnotationSelector<A extends Annotation> {

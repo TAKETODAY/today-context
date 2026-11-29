@@ -25,7 +25,7 @@ package infra.aop.target;
  * @author Rod Johnson
  * @author Rob Harrop
  * @author TODAY 2021/2/1 21:19
- * @since 3.0
+ * @since 1.0
  */
 public interface Refreshable {
 

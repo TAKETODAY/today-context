@@ -36,7 +36,7 @@ import infra.core.env.Environment;
  *
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public interface BeanRegistry {
 
@@ -157,7 +157,6 @@ public interface BeanRegistry {
    * Determine whether a bean of the given name is already registered.
    *
    * @param name the name of the bean
-   * @since 5.0
    */
   boolean containsBean(String name);
 
@@ -165,7 +164,6 @@ public interface BeanRegistry {
    * Determine whether a bean of the given type is already registered.
    *
    * @param beanType the type of the bean
-   * @since 5.0
    */
   boolean containsBean(Class<?> beanType);
 
@@ -174,7 +172,6 @@ public interface BeanRegistry {
    * already registered.
    *
    * @param beanType the generics-containing type of the bean
-   * @since 5.0
    */
   <T> boolean containsBean(ParameterizedTypeReference<T> beanType);
 

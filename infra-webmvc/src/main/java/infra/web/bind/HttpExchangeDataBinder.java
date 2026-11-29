@@ -83,14 +83,13 @@ import infra.web.multipart.Part;
  * @see #setRequiredFields
  * @see #setFieldMarkerPrefix
  * @see #setFieldDefaultPrefix
- * @since 4.0 2022/3/2 16:28
+ * @since 1.0
  */
 public class HttpExchangeDataBinder extends WebDataBinder {
 
   private static final Set<String> FILTERED_HEADER_NAMES = Set.of("accept", "authorization", "connection",
           "cookie", "from", "host", "origin", "priority", "range", "referer", "upgrade");
 
-  // @since 5.0
   private Predicate<String> headerPredicate = name -> !FILTERED_HEADER_NAMES.contains(name.toLowerCase(Locale.ROOT));
 
   /**
@@ -120,7 +119,6 @@ public class HttpExchangeDataBinder extends WebDataBinder {
    * Multiple predicates are combined with {@code AND}.
    *
    * @param predicate the predicate to add
-   * @since 5.0
    */
   public void addHeaderPredicate(Predicate<String> predicate) {
     this.headerPredicate = this.headerPredicate.and(predicate);
@@ -133,7 +131,6 @@ public class HttpExchangeDataBinder extends WebDataBinder {
    * "Priority" header.
    *
    * @param predicate the predicate to add
-   * @since 5.0
    */
   public void setHeaderPredicate(Predicate<String> predicate) {
     Assert.notNull(predicate, "header predicate is required");

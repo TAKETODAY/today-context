@@ -107,9 +107,6 @@ public abstract class CollectionUtils {
     return collection == null || collection.isEmpty();
   }
 
-  /**
-   * @since 4.0
-   */
   @Contract("null -> false")
   public static boolean isNotEmpty(@Nullable Collection<?> collection) {
     return collection != null && !collection.isEmpty();
@@ -127,9 +124,6 @@ public abstract class CollectionUtils {
     return map == null || map.isEmpty();
   }
 
-  /**
-   * @since 4.0
-   */
   @Contract("null -> false")
   public static boolean isNotEmpty(@Nullable Map<?, ?> map) {
     return map != null && !map.isEmpty();
@@ -165,7 +159,6 @@ public abstract class CollectionUtils {
    * @param elements the expected number of elements (with a corresponding
    * capacity to be derived so that no resize/rehash operations are needed)
    * @see #newHashMap(int)
-   * @since 4.0
    */
   @SafeVarargs
   @SuppressWarnings("NullAway")
@@ -184,7 +177,6 @@ public abstract class CollectionUtils {
    * @param elements elements array
    * @param <E> Element type
    * @return ArrayLost of input elements
-   * @since 4.0
    */
   @SafeVarargs
   @SuppressWarnings("NullAway")
@@ -207,7 +199,6 @@ public abstract class CollectionUtils {
    *
    * @param collectionType the collection type to check
    * @return {@code true} if the type is <em>approximable</em>
-   * @since 3.0
    */
   public static boolean isApproximableCollectionType(@Nullable Class<?> collectionType) {
     return collectionType != null &&
@@ -236,7 +227,6 @@ public abstract class CollectionUtils {
    * @see java.util.EnumSet
    * @see java.util.TreeSet
    * @see java.util.LinkedHashSet
-   * @since 3.0
    */
   @SuppressWarnings({ "rawtypes", "unchecked", "cast" })
   public static <E> Collection<E> createApproximateCollection(Object collection, int capacity) {
@@ -269,7 +259,6 @@ public abstract class CollectionUtils {
    * @return a new collection instance
    * @throws IllegalArgumentException if the supplied {@code collectionType} is {@code null} or of type
    * {@link EnumSet}
-   * @since 3.0
    */
   public static <E> Collection<E> createCollection(Class<?> collectionType) {
     return createCollection(collectionType, null, 0);
@@ -286,7 +275,6 @@ public abstract class CollectionUtils {
    * @return a new collection instance
    * @throws IllegalArgumentException if the supplied {@code collectionType} is {@code null} or of type
    * {@link EnumSet}
-   * @since 3.0
    */
   public static <E> Collection<E> createCollection(Class<?> collectionType, int capacity) {
     return createCollection(collectionType, null, capacity);
@@ -315,7 +303,6 @@ public abstract class CollectionUtils {
    * @see java.util.ArrayList
    * @see java.util.TreeSet
    * @see java.util.EnumSet
-   * @since 3.0
    */
   @SuppressWarnings({ "unchecked", "cast" })
   public static <E> Collection<E> createCollection(Class<?> collectionType, @Nullable Class<?> elementType, int capacity) {
@@ -363,7 +350,6 @@ public abstract class CollectionUtils {
    *
    * @param mapType the map type to check
    * @return {@code true} if the type is <em>approximable</em>
-   * @since 3.0
    */
   public static boolean isApproximableMapType(@Nullable Class<?> mapType) {
     return mapType != null &&
@@ -390,7 +376,6 @@ public abstract class CollectionUtils {
    * @see java.util.EnumMap
    * @see java.util.TreeMap
    * @see java.util.LinkedHashMap
-   * @since 3.0
    */
   public static <K, V> Map<K, V> createApproximateMap(@Nullable Object map) {
     return createApproximateMap(map, 0);
@@ -414,7 +399,6 @@ public abstract class CollectionUtils {
    * @see java.util.EnumMap
    * @see java.util.TreeMap
    * @see java.util.LinkedHashMap
-   * @since 3.0
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public static <K, V> Map<K, V> createApproximateMap(@Nullable Object map, int capacity) {
@@ -444,7 +428,6 @@ public abstract class CollectionUtils {
    * @return a new map instance
    * @throws IllegalArgumentException if the supplied {@code mapType} is {@code null} or of type
    * {@link EnumMap}
-   * @since 3.0
    */
   public static <K, V> Map<K, V> createMap(Class<?> mapType) {
     return createMap(mapType, null, 0);
@@ -461,7 +444,6 @@ public abstract class CollectionUtils {
    * @return a new map instance
    * @throws IllegalArgumentException if the supplied {@code mapType} is {@code null} or of type
    * {@link EnumMap}
-   * @since 3.0
    */
   public static <K, V> Map<K, V> createMap(Class<?> mapType, int capacity) {
     return createMap(mapType, null, capacity);
@@ -490,7 +472,6 @@ public abstract class CollectionUtils {
    * @see java.util.TreeMap
    * @see LinkedMultiValueMap
    * @see java.util.EnumMap
-   * @since 3.0
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public static <K, V> Map<K, V> createMap(Class<?> mapType, @Nullable Class<?> keyType, int capacity) {
@@ -537,7 +518,6 @@ public abstract class CollectionUtils {
    * @return a new {@code Properties} instance
    * @see #createSortedProperties(boolean)
    * @see #createSortedProperties(Properties, boolean)
-   * @since 3.0
    */
   public static Properties createStringAdaptingProperties() {
     final class StringAdaptingProperties extends SortedProperties {
@@ -572,7 +552,6 @@ public abstract class CollectionUtils {
    * @return a new {@code Properties} instance
    * @see #createStringAdaptingProperties()
    * @see #createSortedProperties(Properties, boolean)
-   * @since 3.0
    */
   public static Properties createSortedProperties(boolean omitComments) {
     return new SortedProperties(omitComments);
@@ -598,7 +577,6 @@ public abstract class CollectionUtils {
    * @return a new {@code Properties} instance
    * @see #createStringAdaptingProperties()
    * @see #createSortedProperties(boolean)
-   * @since 3.0
    */
   public static Properties createSortedProperties(Properties properties, boolean omitComments) {
     return new SortedProperties(properties, omitComments);
@@ -610,7 +588,6 @@ public abstract class CollectionUtils {
    * @param enumType the enum type, never {@code null}
    * @return the given type as subtype of {@link Enum}
    * @throws IllegalArgumentException if the given type is not a subtype of {@link Enum}
-   * @since 3.0
    */
   @SuppressWarnings("rawtypes")
   private static Class<? extends Enum> asEnumType(Class<?> enumType) {
@@ -632,7 +609,6 @@ public abstract class CollectionUtils {
    * @throws NullPointerException if the specified element is null and this list does not permit null
    * elements
    * @see List#set(int, Object)
-   * @since 3.0
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public static void setValue(final List list, final int index, final Object element) {
@@ -655,7 +631,6 @@ public abstract class CollectionUtils {
    * @param index index of the element to return
    * @return the element at the specified position in this list
    * @see List#get(int)
-   * @since 4.0
    */
   @Nullable
   @Contract("null -> null")
@@ -673,7 +648,6 @@ public abstract class CollectionUtils {
    * @param index index of the element to return
    * @return the element at the specified position in this list
    * @see List#get(int)
-   * @since 4.0
    */
   @Nullable
   @Contract("null -> null")
@@ -708,7 +682,6 @@ public abstract class CollectionUtils {
    * @throws IllegalArgumentException if some property of a value in
    * <tt>elements</tt> prevents it from being added to <tt>c</tt>
    * @see Collection#add(Object)
-   * @since 4.0
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public static void addAll(Collection c, @Nullable Object @Nullable [] elements) {
@@ -733,7 +706,6 @@ public abstract class CollectionUtils {
    * @throws IllegalArgumentException if some property of a value in
    * <tt>elements</tt> prevents it from being added to <tt>c</tt>
    * @see Collection#add(Object)
-   * @since 4.0
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public static void addAll(Collection c, @Nullable Enumeration values) {
@@ -768,7 +740,6 @@ public abstract class CollectionUtils {
    * @throws IllegalArgumentException if some property of a value in
    * <tt>elements</tt> prevents it from being added to <tt>c</tt>
    * @see Collection#addAll(Collection)
-   * @since 4.0
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public static void addAll(Collection c, @Nullable Collection elements) {
@@ -803,9 +774,6 @@ public abstract class CollectionUtils {
     }
   }
 
-  /**
-   * @since 4.0
-   */
   public static <T> void iterate(@Nullable Enumeration<T> enumeration, Consumer<T> consumer) {
     if (enumeration != null) {
       while (enumeration.hasMoreElements()) {
@@ -814,9 +782,6 @@ public abstract class CollectionUtils {
     }
   }
 
-  /**
-   * @since 4.0
-   */
   public static <T> void iterate(@Nullable Iterator<T> iterator, Consumer<T> consumer) {
     if (iterator != null) {
       while (iterator.hasNext()) {
@@ -831,7 +796,6 @@ public abstract class CollectionUtils {
    * the storage of an <tt>ArrayList</tt> instance.
    *
    * @see ArrayList#trimToSize()
-   * @since 4.0
    */
   public static void trimToSize(@Nullable Object list) {
     if (list instanceof ArrayList) {
@@ -845,7 +809,6 @@ public abstract class CollectionUtils {
   /**
    * reverse source map key-value to target map value-key
    *
-   * @since 4.0
    */
   public static <K, V> void reverse(Map<K, V> source, Map<V, K> target) {
     for (Map.Entry<K, V> entry : source.entrySet()) {
@@ -860,7 +823,6 @@ public abstract class CollectionUtils {
    * should be removed
    * @see Predicate#negate()
    * @see Collection#removeIf(Predicate)
-   * @since 4.0
    */
   public static <T> void filter(Collection<T> collection, Predicate<? super @Nullable T> predicate) {
     collection.removeIf(predicate.negate());
@@ -870,7 +832,6 @@ public abstract class CollectionUtils {
    * remove the elements of this collection that is {@code null}.
    *
    * @see Collection#removeIf(Predicate)
-   * @since 4.0
    */
   public static <T> void removeNullElements(Collection<T> collection) {
     filter(collection, Objects::nonNull);
@@ -883,7 +844,6 @@ public abstract class CollectionUtils {
    * @param transformer transformer
    * @param <T> value type
    * @param <R> transformed value type
-   * @since 4.0
    */
   public static <T, R> List<R> transform(Collection<? extends T> c, final Function<T, R> transformer) {
     final ArrayList<R> result = new ArrayList<>(c.size());
@@ -921,7 +881,6 @@ public abstract class CollectionUtils {
    * @see java.util.Queue
    * @see LinkedHashMap#keySet()
    * @see java.util.LinkedHashSet
-   * @since 4.0
    */
   @Nullable
   @Contract("null -> null")
@@ -947,7 +906,6 @@ public abstract class CollectionUtils {
    *
    * @param list the List to check (may be {@code null} or empty)
    * @return the first element, or {@code null} if none
-   * @since 4.0
    */
   @Nullable
   @Contract("null -> null")
@@ -960,7 +918,6 @@ public abstract class CollectionUtils {
    *
    * @param array the array to check (may be {@code null} or empty)
    * @return the first element, or {@code null} if none
-   * @since 4.0
    */
   @Nullable
   @Contract("null -> null")
@@ -973,7 +930,6 @@ public abstract class CollectionUtils {
    *
    * @param list the List to check (may be {@code null} or empty)
    * @return the last element, or {@code null} if none
-   * @since 4.0
    */
   @Nullable
   @Contract("null -> null")
@@ -989,7 +945,6 @@ public abstract class CollectionUtils {
    *
    * @param array the array to check (may be {@code null} or empty)
    * @return the last element, or {@code null} if none
-   * @since 4.0
    */
 
   @Contract("null -> null")
@@ -1009,7 +964,6 @@ public abstract class CollectionUtils {
    * @see SortedSet
    * @see LinkedHashMap#keySet()
    * @see java.util.LinkedHashSet
-   * @since 4.0
    */
 
   @Contract("null -> null")
@@ -1036,7 +990,6 @@ public abstract class CollectionUtils {
    * returned will be a different instance than the array given.
    *
    * @see List#toArray(Object[])
-   * @since 4.0
    */
   public static <A, E extends A> A[] toArray(@Nullable Enumeration<E> enumeration, A[] array) {
     if (enumeration != null) {
@@ -1055,7 +1008,6 @@ public abstract class CollectionUtils {
    * returned will be a different instance than the array given.
    *
    * @see List#toArray(Object[])
-   * @since 4.0
    */
   public static <A, E extends A> A[] toArray(@Nullable Iterator<E> iterator, A[] array) {
     if (iterator != null) {
@@ -1073,15 +1025,11 @@ public abstract class CollectionUtils {
    *
    * @param enumeration the original {@code Enumeration}
    * @return the adapted {@code Iterator}
-   * @since 4.0
    */
   public static <E> Iterator<E> toIterator(@Nullable Enumeration<E> enumeration) {
     return enumeration != null ? enumeration.asIterator() : Collections.emptyIterator();
   }
 
-  /**
-   * @since 4.0
-   */
   public static <E> Iterator<E> singletonIterator(final E e) {
     return new SingletonIterator<>(e);
   }
@@ -1098,7 +1046,6 @@ public abstract class CollectionUtils {
    * @param expectedSize the expected number of elements (with a corresponding
    * capacity to be derived so that no resize/rehash operations are needed)
    * @see #newLinkedHashMap(int)
-   * @since 4.0
    */
   public static <K, V> HashMap<K, V> newHashMap(int expectedSize) {
     return new HashMap<>(computeInitialCapacity(expectedSize), DEFAULT_LOAD_FACTOR);
@@ -1112,7 +1059,6 @@ public abstract class CollectionUtils {
    * @param expectedSize the expected number of elements (with a corresponding
    * capacity to be derived so that no resize/rehash operations are needed)
    * @see #newHashMap(int)
-   * @since 4.0
    */
   public static <K, V> LinkedHashMap<K, V> newLinkedHashMap(int expectedSize) {
     return new LinkedHashMap<>(computeInitialCapacity(expectedSize), DEFAULT_LOAD_FACTOR);
@@ -1126,7 +1072,6 @@ public abstract class CollectionUtils {
    * @param expectedSize the expected number of elements (with a corresponding
    * capacity to be derived so that no resize/rehash operations are needed)
    * @see #newLinkedHashSet(int)
-   * @since 5.0
    */
   public static <E> HashSet<E> newHashSet(int expectedSize) {
     return new HashSet<>(computeInitialCapacity(expectedSize), DEFAULT_LOAD_FACTOR);
@@ -1140,7 +1085,6 @@ public abstract class CollectionUtils {
    * @param expectedSize the expected number of elements (with a corresponding
    * capacity to be derived so that no resize/rehash operations are needed)
    * @see #newHashSet(int)
-   * @since 5.0
    */
   public static <E> LinkedHashSet<E> newLinkedHashSet(int expectedSize) {
     return new LinkedHashSet<>(computeInitialCapacity(expectedSize), DEFAULT_LOAD_FACTOR);
@@ -1162,7 +1106,6 @@ public abstract class CollectionUtils {
    * @return the converted List result
    * @see ObjectUtils#toObjectArray(Object)
    * @see Arrays#asList(Object[])
-   * @since 4.0
    */
   public static List<?> arrayToList(@Nullable Object source) {
     Object[] objectArray = ObjectUtils.toObjectArray(source);
@@ -1174,7 +1117,6 @@ public abstract class CollectionUtils {
    *
    * @param array the array to merge (may be {@code null})
    * @param collection the target Collection to merge the array into
-   * @since 4.0
    */
   @SuppressWarnings("unchecked")
   public static <E> void mergeArrayIntoCollection(@Nullable Object array, Collection<E> collection) {
@@ -1192,7 +1134,6 @@ public abstract class CollectionUtils {
    *
    * @param props the Properties instance to merge (may be {@code null})
    * @param map the target Map to merge the properties into
-   * @since 4.0
    */
   @SuppressWarnings("unchecked")
   public static <K, V> void mergePropertiesIntoMap(@Nullable Properties props, Map<K, V> map) {
@@ -1215,7 +1156,6 @@ public abstract class CollectionUtils {
    * @param iterator the Iterator to check
    * @param element the element to look for
    * @return {@code true} if found, {@code false} otherwise
-   * @since 4.0
    */
   public static boolean contains(@Nullable Iterator<?> iterator, Object element) {
     if (iterator != null) {
@@ -1235,7 +1175,6 @@ public abstract class CollectionUtils {
    * @param enumeration the Enumeration to check
    * @param element the element to look for
    * @return {@code true} if found, {@code false} otherwise
-   * @since 4.0
    */
   public static boolean contains(@Nullable Enumeration<?> enumeration, Object element) {
     if (enumeration != null) {
@@ -1255,7 +1194,6 @@ public abstract class CollectionUtils {
    * @param iterable the Iterable to check
    * @param element the element to look for
    * @return {@code true} if found, {@code false} otherwise
-   * @since 4.0
    */
   public static boolean contains(@Nullable Iterable<?> iterable, Object element) {
     if (iterable != null) {
@@ -1279,7 +1217,6 @@ public abstract class CollectionUtils {
    * @param collection the Collection to check
    * @param element the element to look for
    * @return {@code true} if found, {@code false} otherwise
-   * @since 4.0
    */
   public static boolean containsInstance(@Nullable Collection<?> collection, Object element) {
     if (collection != null) {
@@ -1299,7 +1236,6 @@ public abstract class CollectionUtils {
    * @param source the source Collection
    * @param candidates the candidates to search for
    * @return whether any of the candidates has been found
-   * @since 4.0
    */
   public static boolean containsAny(Collection<?> source, Collection<?> candidates) {
     return findFirstMatch(source, candidates) != null;
@@ -1314,7 +1250,6 @@ public abstract class CollectionUtils {
    * @param source the source Collection
    * @param candidates the candidates to search for
    * @return the first present object, or {@code null} if not found
-   * @since 4.0
    */
   @Nullable
   public static <E> E findFirstMatch(Collection<?> source, Collection<E> candidates) {
@@ -1335,7 +1270,6 @@ public abstract class CollectionUtils {
    * @param collection the Collection to check
    * @return {@code true} if the collection contains a single reference or
    * multiple references to the same instance, {@code false} otherwise
-   * @since 4.0
    */
   public static boolean hasUniqueObject(Collection<?> collection) {
     if (isEmpty(collection)) {
@@ -1362,7 +1296,6 @@ public abstract class CollectionUtils {
    * @param type the type to look for
    * @return a value of the given type found if there is a clear match,
    * or {@code null} if none or more than one such value found
-   * @since 4.0
    */
   @SuppressWarnings("unchecked")
   @Nullable
@@ -1392,7 +1325,6 @@ public abstract class CollectionUtils {
    * @param types the types to look for, in prioritized order
    * @return a value of one of the given types found if there is a clear match,
    * or {@code null} if none or more than one such value found
-   * @since 4.0
    */
   @Nullable
   public static Object findValueOfType(Collection<?> collection, Class<?>[] types) {

@@ -38,7 +38,7 @@ import infra.web.ServerHttpExchange;
  * @author Rossen Stoyanchev
  * @author TODAY
  * @see <a href="https://www.w3.org/TR/cors/">CORS W3C recommendation</a>
- * @since 2019-12-23 21:01
+ * @since 1.0
  */
 public interface CorsProcessor {
 

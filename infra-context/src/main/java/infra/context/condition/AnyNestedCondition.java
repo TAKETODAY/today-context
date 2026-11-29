@@ -53,7 +53,7 @@ import infra.core.Ordered;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 17:59
+ * @since 1.0
  */
 public abstract class AnyNestedCondition extends AbstractNestedCondition implements Ordered {
 

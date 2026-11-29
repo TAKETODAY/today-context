@@ -27,7 +27,7 @@ import infra.util.Assert;
  * @author Phillip Webb
  * @see #foreground(int)
  * @see #background(int)
- * @since 4.0
+ * @since 1.0
  */
 public final class Ansi8BitColor implements AnsiElement {
 

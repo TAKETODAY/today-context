@@ -33,7 +33,7 @@ import infra.web.cors.CorsConfiguration;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CorsConfiguration
  * @see CorsRegistry
- * @since 4.0 2022/2/15 17:27
+ * @since 1.0
  */
 public class CorsRegistration {
 

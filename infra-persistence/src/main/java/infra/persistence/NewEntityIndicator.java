@@ -26,7 +26,7 @@ import infra.persistence.annotation.Transient;
  * to decide whether to perform an INSERT or UPDATE operation.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/2/3 14:21
+ * @since 1.0
  */
 public interface NewEntityIndicator {
 

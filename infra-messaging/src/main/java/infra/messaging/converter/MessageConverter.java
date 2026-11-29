@@ -28,7 +28,7 @@ import infra.messaging.MessageHeaders;
  *
  * @author Mark Fisher
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface MessageConverter {
 

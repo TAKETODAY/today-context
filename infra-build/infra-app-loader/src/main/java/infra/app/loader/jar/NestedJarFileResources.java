@@ -42,7 +42,7 @@ import infra.app.loader.zip.ZipContent.Kind;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class NestedJarFileResources implements Runnable {
 

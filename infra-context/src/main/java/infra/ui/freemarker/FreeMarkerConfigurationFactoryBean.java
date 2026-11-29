@@ -52,7 +52,7 @@ import infra.context.ResourceLoaderAware;
  * @see #setFreemarkerSettings
  * @see #setTemplateLoaderPath
  * @see infra.web.view.freemarker.FreeMarkerConfigurer
- * @since 4.0 2022/2/5 13:03
+ * @since 1.0
  */
 public class FreeMarkerConfigurationFactoryBean extends FreeMarkerConfigurationFactory
         implements FactoryBean<Configuration>, InitializingBean, ResourceLoaderAware {

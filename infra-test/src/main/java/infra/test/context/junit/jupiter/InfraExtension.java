@@ -89,7 +89,7 @@ import infra.util.StringUtils;
  * @see JUnitConfig
  * @see JUnitWebConfig
  * @see TestContextManager
- * @since 4.0
+ * @since 1.0
  */
 public class InfraExtension implements BeforeAllCallback, AfterAllCallback, TestInstancePostProcessor,
         BeforeEachCallback, AfterEachCallback, BeforeTestExecutionCallback, AfterTestExecutionCallback, ParameterResolver {

@@ -40,7 +40,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/27 15:36
+ * @since 1.0
  */
 public class ErrorsMethodArgumentResolver implements ParameterResolvingStrategy {
 

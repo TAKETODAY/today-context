@@ -32,7 +32,7 @@ import infra.util.ReflectionUtils;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/11/26 12:38
+ * @since 1.0
  */
 class ClearCachesStartupListener implements ApplicationStartupListener {
 

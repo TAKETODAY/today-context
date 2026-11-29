@@ -29,7 +29,7 @@ import tools.jackson.dataformat.smile.SmileMapper;
  *
  * @author Sebastien Deleuze
  * @see JacksonSmileEncoder
- * @since 5.0
+ * @since 1.0
  */
 public class JacksonSmileDecoder extends AbstractJacksonDecoder<SmileMapper> {
 

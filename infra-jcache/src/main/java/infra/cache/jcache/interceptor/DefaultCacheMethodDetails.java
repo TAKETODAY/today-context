@@ -32,7 +32,7 @@ import javax.cache.annotation.CacheMethodDetails;
  *
  * @param <A> the annotation type
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class DefaultCacheMethodDetails<A extends Annotation> implements CacheMethodDetails<A> {
 

@@ -63,7 +63,7 @@ import infra.test.context.transaction.TransactionalTestExecutionListener;
  * @author Sam Brannen
  * @author Tadaya Tsuyukubo
  * @see Sql
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
@@ -174,7 +174,6 @@ public @interface SqlConfig {
    *
    * @see ScriptUtils#DEFAULT_COMMENT_PREFIXES
    * @see #commentPrefix
-   * @since 4.0
    */
   String[] commentPrefixes() default {};
 

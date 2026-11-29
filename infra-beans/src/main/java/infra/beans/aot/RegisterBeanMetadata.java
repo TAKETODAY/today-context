@@ -94,7 +94,7 @@ import infra.core.annotation.AliasFor;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see BeanMetadataReflectiveProcessor
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD, ElementType.ANNOTATION_TYPE })
 @Retention(RetentionPolicy.RUNTIME)
@@ -170,7 +170,6 @@ public @interface RegisterBeanMetadata {
    * <p>Default is {@code false}, meaning the current class is included.
    *
    * @return {@code true} to exclude the annotated class itself, {@code false} to include it
-   * @since 5.0
    */
   boolean excludeSelf() default false;
 

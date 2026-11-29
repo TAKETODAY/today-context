@@ -40,7 +40,7 @@ import java.lang.reflect.Method;
  * @see StandardMethodMetadata
  * @see AnnotationMetadata#getAnnotatedMethods
  * @see AnnotatedTypeMetadata
- * @since 4.0
+ * @since 1.0
  */
 public interface MethodMetadata extends AnnotatedTypeMetadata {
 
@@ -90,7 +90,6 @@ public interface MethodMetadata extends AnnotatedTypeMetadata {
    *
    * @param method the method to introspect
    * @return a new {@link MethodMetadata} instance
-   * @since 5.0
    */
   static MethodMetadata introspect(Method method) {
     return new StandardMethodMetadata(method, true);

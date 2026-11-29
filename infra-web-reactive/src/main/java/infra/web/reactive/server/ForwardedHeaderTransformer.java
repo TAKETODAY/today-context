@@ -45,7 +45,7 @@ import infra.web.util.ForwardedHeaderUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://tools.ietf.org/html/rfc7239">https://tools.ietf.org/html/rfc7239</a>
- * @since 4.0 2022/10/21 12:19
+ * @since 1.0
  */
 public class ForwardedHeaderTransformer implements Function<ServerHttpRequest, ServerHttpRequest> {
 
@@ -62,7 +62,6 @@ public class ForwardedHeaderTransformer implements Function<ServerHttpRequest, S
    *
    * @param useStandardHeader whether to use the standard "Forwarded" header
    * (true), or the "X-Forwarded-*" alternative headers (false).
-   * @since 5.0
    */
   public ForwardedHeaderTransformer(boolean useStandardHeader) {
     this.useStandardHeader = useStandardHeader;
@@ -72,7 +71,6 @@ public class ForwardedHeaderTransformer implements Function<ServerHttpRequest, S
    * Enable use of "X-Forwarded-Prefix" to determine the context path.
    * <p>By default, this is set to "false" in which case the header is ignored.
    *
-   * @since 5.0
    */
   public void setUseForwardedPrefix(boolean useForwardedPrefix) {
     this.useForwardedPrefix = useForwardedPrefix;

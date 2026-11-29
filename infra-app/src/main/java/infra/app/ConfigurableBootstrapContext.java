@@ -27,7 +27,7 @@ package infra.app;
  * @see BootstrapRegistry
  * @see BootstrapContext
  * @see DefaultBootstrapContext
- * @since 4.0 2022/3/29 10:50
+ * @since 1.0
  */
 public interface ConfigurableBootstrapContext extends BootstrapRegistry, BootstrapContext {
 

@@ -34,7 +34,7 @@ import infra.web.mock.api.Cookie;
  *
  * @author Brian Clozel
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class CookieMapAssert extends AbstractMapAssert<CookieMapAssert, Map<String, Cookie>, String, Cookie> {
 

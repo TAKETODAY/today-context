@@ -54,7 +54,7 @@ import infra.util.Assert;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.persistence.support.DefaultVersionIncrementStrategy
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface VersionIncrementStrategy {

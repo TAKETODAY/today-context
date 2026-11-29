@@ -29,7 +29,7 @@ import infra.aot.hint.RuntimeHintsRegistrar;
  *
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/29 12:48
+ * @since 1.0
  */
 class JavaMailMimeTypesRuntimeHints implements RuntimeHintsRegistrar {
 

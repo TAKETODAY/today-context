@@ -36,7 +36,7 @@ import infra.core.type.AnnotatedTypeMetadata;
  * @author Eneias Silva
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/4 13:32
+ * @since 1.0
  */
 public class OnPropertyListCondition extends InfraCondition {
 

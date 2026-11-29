@@ -34,7 +34,7 @@ import infra.scheduling.annotation.EnableAsync;
  * @author Chris Beams
  * @see LoadTimeWeavingConfiguration
  * @see EnableLoadTimeWeaving
- * @since 4.0
+ * @since 1.0
  */
 public interface LoadTimeWeavingConfigurer {
 

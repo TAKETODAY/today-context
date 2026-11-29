@@ -39,7 +39,7 @@ import infra.transaction.TransactionExecution;
  * @see infra.transaction.annotation.Transactional
  * @see infra.context.ApplicationListener
  * @see infra.context.event.EventListener
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MethodRollbackEvent extends MethodFailureEvent {

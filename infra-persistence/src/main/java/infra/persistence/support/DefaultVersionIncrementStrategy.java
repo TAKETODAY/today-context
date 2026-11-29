@@ -57,7 +57,7 @@ import infra.util.Assert;
  * <p>Instances are immutable and therefore thread-safe.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/5/6 10:19
+ * @since 1.0
  */
 public class DefaultVersionIncrementStrategy implements VersionIncrementStrategy {
 

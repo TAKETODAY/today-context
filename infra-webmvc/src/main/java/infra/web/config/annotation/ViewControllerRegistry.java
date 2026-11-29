@@ -54,7 +54,7 @@ import infra.web.handler.SimpleUrlHandlerMapping;
  * @author Rossen Stoyanchev
  * @author Keith Donald
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/18 22:20
+ * @since 1.0
  */
 public class ViewControllerRegistry extends ApplicationObjectSupport {
 
@@ -68,7 +68,7 @@ public class ViewControllerRegistry extends ApplicationObjectSupport {
 
   public static final String ATTR_NAME = "name";
 
-  /** resource location @since 2.3.7 */
+  /** resource location */
   public static final String ATTR_PREFIX = "prefix";
 
   public static final String ATTR_SUFFIX = "suffix";
@@ -76,11 +76,10 @@ public class ViewControllerRegistry extends ApplicationObjectSupport {
   /**
    * The resoure's content type
    *
-   * @since 2.3.3
    */
   public static final String ATTR_CONTENT_TYPE = "content-type";
   public static final String ATTR_TYPE = "type";
-  /** The response status @since 2.3.7 */
+  /** The response status */
   public static final String ATTR_STATUS = "status";
 
   public static final String ELEMENT_ACTION = "action";
@@ -294,7 +293,6 @@ public class ViewControllerRegistry extends ApplicationObjectSupport {
    * Start configuration
    *
    * @param controller the controller element
-   * @since 2.3.7
    */
   protected void configController(Element controller) {
     Assert.notNull(controller, "'controller' element can't be null");
@@ -309,7 +307,6 @@ public class ViewControllerRegistry extends ApplicationObjectSupport {
       Node node = nl.item(i);
       if (node instanceof Element) {
         String nodeName = node.getNodeName();
-        // @since 2.3.3
         if (nodeName.equals(ELEMENT_ACTION)) {// <action/>
           processAction(prefix, suffix, (Element) node);
         }
@@ -354,7 +351,6 @@ public class ViewControllerRegistry extends ApplicationObjectSupport {
 
       registration.setViewName(resource);
 
-      // @since 2.3.3
 
       if (StringUtils.isNotEmpty(contentType)) {
         registration.setContentType(contentType);
@@ -362,7 +358,6 @@ public class ViewControllerRegistry extends ApplicationObjectSupport {
     }
   }
 
-  /** @since 3.0.3 */
   @SuppressWarnings("NullAway")
   protected String resolveEmbeddedVariables(String expression) {
     return embeddedValueResolver.resolveStringValue(expression);

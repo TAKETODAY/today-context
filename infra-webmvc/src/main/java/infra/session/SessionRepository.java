@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Session
- * @since 2019-09-28 10:26
+ * @since 1.0
  */
 public interface SessionRepository {
 
@@ -41,7 +41,6 @@ public interface SessionRepository {
    *
    * @return the newly created session instance
    * @see #saveOrUpdate(Session)
-   * @since 4.0
    */
   Session createSession();
 
@@ -56,7 +55,6 @@ public interface SessionRepository {
    * @return the newly created session instance
    * @throws IllegalArgumentException if the id is {@code null} or empty
    * @see #saveOrUpdate(Session)
-   * @since 4.0
    */
   Session createSession(String id);
 
@@ -100,7 +98,6 @@ public interface SessionRepository {
    *
    * @param session the session instance to save or update; must not be {@code null}
    * @throws IllegalArgumentException if the session is {@code null}
-   * @since 5.0
    */
   void saveOrUpdate(Session session);
 
@@ -109,7 +106,6 @@ public interface SessionRepository {
    *
    * @param id the session id to check
    * @return {@code true} if the session exists, {@code false} otherwise
-   * @since 4.0
    */
   boolean contains(String id);
 
@@ -117,7 +113,6 @@ public interface SessionRepository {
    * Return the number of active sessions.
    *
    * @return the count of sessions
-   * @since 4.0
    */
   int getSessionCount();
 
@@ -125,7 +120,6 @@ public interface SessionRepository {
    * Return all active session identifiers.
    *
    * @return an array of session ids
-   * @since 4.0
    */
   String[] getIdentifiers();
 
@@ -136,7 +130,6 @@ public interface SessionRepository {
    * that this update is persisted if the session is stored in an external store.
    *
    * @param session the session whose last accessed time needs to be updated
-   * @since 4.0
    */
   void updateLastAccessTime(Session session);
 

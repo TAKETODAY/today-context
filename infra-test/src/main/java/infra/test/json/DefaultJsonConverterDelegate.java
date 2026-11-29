@@ -42,7 +42,7 @@ import infra.util.function.SingletonSupplier;
  *
  * @author Stephane Nicoll
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 final class DefaultJsonConverterDelegate implements JsonConverterDelegate {
 

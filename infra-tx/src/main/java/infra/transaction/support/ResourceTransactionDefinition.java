@@ -26,7 +26,7 @@ import infra.transaction.TransactionDefinition;
  *
  * @author Juergen Hoeller
  * @see ResourceTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public interface ResourceTransactionDefinition extends TransactionDefinition {
 

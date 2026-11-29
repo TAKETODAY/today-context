@@ -33,7 +33,7 @@ import infra.core.type.classreading.MetadataReader;
  * @see StandardClassMetadata
  * @see MetadataReader#getClassMetadata()
  * @see AnnotationMetadata
- * @since 4.0
+ * @since 1.0
  */
 public interface ClassMetadata {
 

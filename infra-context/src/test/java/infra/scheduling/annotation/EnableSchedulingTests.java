@@ -62,7 +62,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Chris Beams
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class EnableSchedulingTests {
 

@@ -43,7 +43,7 @@ import java.util.concurrent.Executor;
  * <p>Subclasses can override individual methods to customize behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DelegatingConnection implements Connection {
 

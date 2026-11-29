@@ -36,7 +36,7 @@ import java.util.concurrent.Executor;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Executor
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TaskExecutor extends Executor {

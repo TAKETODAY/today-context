@@ -49,7 +49,7 @@ import io.rsocket.metadata.WellKnownMimeType;
  * methods to specify other metadata mime types of interest to extract.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class DefaultMetadataExtractor implements MetadataExtractor, MetadataExtractorRegistry {
 

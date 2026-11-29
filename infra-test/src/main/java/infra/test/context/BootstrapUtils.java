@@ -48,7 +48,7 @@ import infra.util.ClassUtils;
  * @see BootstrapWith
  * @see BootstrapContext
  * @see TestContextBootstrapper
- * @since 4.0
+ * @since 1.0
  */
 public abstract class BootstrapUtils {
 

@@ -29,7 +29,7 @@ import java.util.function.Function;
  * @author Guirong Hu
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see CompositeReactiveHealthContributor
- * @since 5.0
+ * @since 1.0
  */
 public non-sealed interface CompositeHealthContributor extends HealthContributor, HealthContributors {
 

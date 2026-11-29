@@ -50,7 +50,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Reflective
  * @see RegisterReflection
- * @since 5.0
+ * @since 1.0
  */
 public class ReflectiveProcessorAotContributionBuilder {
 

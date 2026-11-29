@@ -35,7 +35,7 @@ import java.lang.annotation.Target;
  * @author Rob Harrop
  * @see ManagedOperationParameters#value
  * @see infra.jmx.export.metadata.ManagedOperationParameter
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

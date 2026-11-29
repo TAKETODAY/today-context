@@ -96,7 +96,7 @@ import infra.web.view.AbstractTemplateView;
  * @see #setConfiguration
  * @see FreeMarkerConfig
  * @see FreeMarkerConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public class FreeMarkerView extends AbstractTemplateView {
 
@@ -137,7 +137,6 @@ public class FreeMarkerView extends AbstractTemplateView {
    * <p>See {@link #setEncoding(String)} for details.
    *
    * @see java.nio.charset.StandardCharsets
-   * @since 5.0
    */
   public void setCharset(@Nullable Charset charset) {
     this.encoding = (charset != null ? charset.name() : null);
@@ -186,7 +185,6 @@ public class FreeMarkerView extends AbstractTemplateView {
   /**
    * Set the {@link Locale}
    *
-   * @since 5.0
    */
   public void setLocale(@Nullable Locale locale) {
     this.locale = locale;
@@ -462,7 +460,7 @@ public class FreeMarkerView extends AbstractTemplateView {
    * Message accessor adapting template sequences for older FreeMarker object wrappers.
    * Message lookup and formatting remain delegated to MessageSourceAccessor.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public static class FreeMarkerMessages extends MessageSourceAccessor {
 

@@ -79,7 +79,7 @@ import infra.web.multipart.Part;
  * @author Chris Beams
  * @author Sam Brannen
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 public class MockRequest extends DefaultAttributeAccessor {
 
@@ -682,7 +682,6 @@ public class MockRequest extends DefaultAttributeAccessor {
    * any existing locales.
    *
    * @see #addPreferredLocale
-   * @since 4.0
    */
   public void setPreferredLocales(List<Locale> locales) {
     Assert.notEmpty(locales, "Locale list must not be empty");

@@ -70,7 +70,7 @@ import infra.web.util.WebUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #handleException(Exception, ServerHttpExchange)
  * @see SimpleHandlerExceptionHandler
- * @since 4.0 2022/3/2 18:12
+ * @since 1.0
  */
 public class ResponseEntityExceptionHandler implements MessageSourceAware {
 
@@ -338,7 +338,6 @@ public class ResponseEntityExceptionHandler implements MessageSourceAware {
    * @param request the current request
    * @return a {@code ResponseEntity} for the response to use, possibly
    * {@code null} when the response is already committed
-   * @since 5.0
    */
   protected @Nullable ResponseEntity<@Nullable Object> handleHandlerMethodValidationException(
           HandlerMethodValidationException ex, HttpHeaders headers, HttpStatusCode status, ServerHttpExchange request) {
@@ -356,7 +355,6 @@ public class ResponseEntityExceptionHandler implements MessageSourceAware {
    * @param request the current request
    * @return a {@code ResponseEntity} for the response to use, possibly
    * {@code null} when the response is already committed
-   * @since 4.0
    */
   protected @Nullable ResponseEntity<@Nullable Object> handleHandlerNotFoundException(
           HandlerNotFoundException ex, HttpHeaders headers, HttpStatusCode status, ServerHttpExchange request) {
@@ -536,7 +534,6 @@ public class ResponseEntityExceptionHandler implements MessageSourceAware {
    * @param request the current request
    * @return a {@code ResponseEntity} for the response to use, possibly
    * {@code null} when the response is already committed
-   * @since 5.0
    */
   protected @Nullable ResponseEntity<@Nullable Object> handleMethodValidationException(
           MethodValidationException ex, HttpHeaders headers, HttpStatusCode status, ServerHttpExchange request) {
@@ -592,7 +589,6 @@ public class ResponseEntityExceptionHandler implements MessageSourceAware {
    * @param detailMessageArguments the arguments to go with the detailMessageCode
    * @param request the current request
    * @return the created {@code ProblemDetail} instance
-   * @since 5.0
    */
   protected ProblemDetail createProblemDetail(Exception ex, HttpStatusCode status, String defaultDetail,
           @Nullable String detailMessageCode, Object @Nullable [] detailMessageArguments, ServerHttpExchange request) {

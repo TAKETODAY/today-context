@@ -39,7 +39,7 @@ import infra.logging.LoggerFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FreeMarkerConfigurationFactory#setTemplateLoaderPath
  * @see freemarker.template.Configuration#setDirectoryForTemplateLoading
- * @since 4.0 2022/2/5 13:03
+ * @since 1.0
  */
 public class InfraTemplateLoader implements TemplateLoader {
 

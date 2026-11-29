@@ -58,7 +58,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConfigurableEnvironment
  * @see PlaceholderConfigurerSupport
- * @since 4.0 2021/12/12 14:39
+ * @since 1.0
  */
 public class PropertySourcesPlaceholderConfigurer extends PlaceholderConfigurerSupport implements EnvironmentAware {
 
@@ -211,7 +211,7 @@ public class PropertySourcesPlaceholderConfigurer extends PlaceholderConfigurerS
    * {@link ConfigurableEnvironment#getPropertySources() PropertySources} in a
    * {@link ConfigurableEnvironment}.
    *
-   * @since 5.0
+   * @since 1.0
    */
   private static class ConfigurableEnvironmentPropertySource extends PropertySource<ConfigurableEnvironment> {
 
@@ -268,7 +268,7 @@ public class PropertySourcesPlaceholderConfigurer extends PlaceholderConfigurerS
    * <p>Should never apply in a regular scenario, since the {@code Environment}
    * in an {@code ApplicationContext} should always be a {@link ConfigurableEnvironment}.
    *
-   * @since 5.0
+   * @since 1.0
    */
   private static class FallbackEnvironmentPropertySource extends PropertySource<Environment> {
 

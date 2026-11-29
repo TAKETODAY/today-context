@@ -43,7 +43,7 @@ import infra.web.view.ModelAndView;
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ErrorAttributes
- * @since 4.0 2023/1/14 15:49
+ * @since 1.0
  */
 public abstract class AbstractErrorController implements ErrorController {
 

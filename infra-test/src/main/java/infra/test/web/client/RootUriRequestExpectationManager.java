@@ -52,7 +52,7 @@ import infra.web.util.UriTemplateHandler;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>32
  * @see #bindTo(RestTemplate)
  * @see #forRestTemplate(RestTemplate, RequestExpectationManager)
- * @since 4.0
+ * @since 1.0
  */
 public class RootUriRequestExpectationManager implements RequestExpectationManager {
 

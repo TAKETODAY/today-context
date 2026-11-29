@@ -45,7 +45,7 @@ import infra.lang.Constant;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Like
  * @see PrefixLike
- * @since 4.0 2024/2/24 23:53
+ * @since 1.0
  */
 @Like
 @Reflective

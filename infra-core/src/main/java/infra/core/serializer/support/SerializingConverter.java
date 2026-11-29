@@ -30,7 +30,7 @@ import infra.util.Assert;
  *
  * @author Gary Russell
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 public class SerializingConverter implements Converter<Object, byte[]> {
 

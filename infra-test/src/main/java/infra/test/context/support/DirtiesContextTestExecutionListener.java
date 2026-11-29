@@ -46,7 +46,7 @@ import infra.test.context.TestExecutionListeners;
  * @author Sam Brannen
  * @see DirtiesContext
  * @see DirtiesContextBeforeModesTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 public class DirtiesContextTestExecutionListener extends AbstractDirtiesContextTestExecutionListener {
 

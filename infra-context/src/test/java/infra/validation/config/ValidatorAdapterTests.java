@@ -45,7 +45,7 @@ import static org.mockito.Mockito.never;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/23 21:25
+ * @since 1.0
  */
 class ValidatorAdapterTests {
 

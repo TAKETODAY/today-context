@@ -43,7 +43,7 @@ import infra.util.function.ThrowingSupplier;
  * and {@link Future#flatMap(ThrowingFunction)}
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 final class Futures {
@@ -52,9 +52,6 @@ final class Futures {
 
   private static final PassThrough<?> PASS_THROUGH = new PassThrough<>();
 
-  /**
-   * @since 5.0
-   */
   static final CompleteFuture okFuture = new CompleteFuture(Future.defaultScheduler, null, null);
 
   public static final FutureContextListener propagateCancel =
@@ -154,9 +151,6 @@ final class Futures {
     return promise;
   }
 
-  /**
-   * @since 5.0
-   */
   public static <V extends @Nullable Object> Future<V> switchIfCancelled(Future<V> future, ThrowingSupplier<V> cancelledMapper) {
     if (future.isFailure() || future.isSuccess()) {
       return future;
@@ -171,9 +165,6 @@ final class Futures {
     return promise;
   }
 
-  /**
-   * @since 5.0
-   */
   public static <V extends @Nullable Object> Future<V> switchIfCancelled(Future<V> future, Supplier<Future<V>> cancelledMapper) {
     if (future.isFailure() || future.isSuccess()) {
       return future;
@@ -354,7 +345,6 @@ final class Futures {
    * @param scheduler The executor service to enforce the timeout.
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public static <V> Future<V> timeout(Future<V> delegate, long timeout, TimeUnit unit, Scheduler scheduler) {
     return timeout(delegate, timeout, unit, scheduler, future -> future.tryFailure(
@@ -373,7 +363,6 @@ final class Futures {
    * @param scheduler The executor service to enforce the timeout.
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public static <V extends @Nullable Object> Future<V> timeout(Future<V> delegate, long timeout,
           TimeUnit unit, Scheduler scheduler, FutureListener<Promise<V>> timeoutListener) {
@@ -660,7 +649,7 @@ final class Futures {
 
   /**
    * @param <V> value type
-   * @since 5.0
+   * @since 1.0
    */
   static class ErrorResume<V extends @Nullable Object> implements FutureListener<Future<V>> {
 
@@ -706,7 +695,7 @@ final class Futures {
 
   /**
    * @param <T> value type
-   * @since 5.0
+   * @since 1.0
    */
   private static final class CancelMapper<T extends @Nullable Object> implements FutureListener<Future<T>> {
 
@@ -744,7 +733,7 @@ final class Futures {
 
   /**
    * @param <T> value type
-   * @since 5.0
+   * @since 1.0
    */
   private static final class CancelFlatMapper<T extends @Nullable Object> implements FutureListener<Future<T>> {
 

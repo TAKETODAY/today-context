@@ -33,7 +33,7 @@ import infra.core.annotation.AliasFor;
  * Annotation used to exclude entries from the classpath.
  *
  * @author Andy Wilkinson
- * @since 4.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.TYPE, ElementType.METHOD })

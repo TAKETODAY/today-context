@@ -43,7 +43,7 @@ import infra.stereotype.Component;
  * @author Josh Long
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableAspectJAutoProxy
- * @since 4.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration
 @ConditionalOnBooleanProperty(name = "infra.aop.auto", matchIfMissing = true)

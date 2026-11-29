@@ -29,7 +29,7 @@ import infra.scheduling.Trigger;
  * @author Chris Beams
  * @see ScheduledTaskRegistrar#addTriggerTask(TriggerTask)
  * @see TaskScheduler#schedule(Runnable, Trigger)
- * @since 4.0
+ * @since 1.0
  */
 public class TriggerTask extends Task {
 

@@ -49,7 +49,7 @@ import infra.util.MultiValueMap;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ErrorResponseException
  * @see ResponseEntity#of(ProblemDetail)
- * @since 4.0 2022/3/2 13:34
+ * @since 1.0
  */
 public interface ErrorResponse extends HttpStatusProvider {
 
@@ -87,7 +87,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * and therefore must be an encoded URI String.
    * <p>By default this is initialized via {@link #getDefaultTypeMessageCode(Class)}.
    *
-   * @since 5.0
    */
   default String getTypeMessageCode() {
     return getDefaultTypeMessageCode(getClass());
@@ -98,7 +97,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * through a {@link MessageSource}.
    * <p>By default this is initialized via {@link #getDefaultTitleMessageCode(Class)}.
    *
-   * @since 5.0
    */
   default String getTitleMessageCode() {
     return getDefaultTitleMessageCode(getClass());
@@ -110,7 +108,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * <p>By default this is initialized via
    * {@link #getDefaultDetailMessageCode(Class, String)}.
    *
-   * @since 5.0
    */
   default String getDetailMessageCode() {
     return getDefaultDetailMessageCode(getClass(), null);
@@ -122,7 +119,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * through a {@link MessageSource}. The arguments are expanded
    * into placeholders of the message value, e.g. "Invalid content type {0}".
    *
-   * @since 5.0
    */
   default Object @Nullable [] getDetailMessageArguments() {
     return null;
@@ -137,7 +133,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    *
    * @param messageSource the {@code MessageSource} to use for the lookup
    * @param locale the {@code Locale} to use for the lookup
-   * @since 5.0
    */
   default Object @Nullable [] getDetailMessageArguments(MessageSource messageSource, Locale locale) {
     return getDetailMessageArguments();
@@ -151,7 +146,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    *
    * @param messageSource the {@code MessageSource} to use for the lookup
    * @param locale the {@code Locale} to use for the lookup
-   * @since 5.0
    */
   default ProblemDetail updateAndGetBody(@Nullable MessageSource messageSource, Locale locale) {
     ProblemDetail body = getBody();
@@ -179,7 +173,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * @param exceptionType the exception type associated with the problem
    * @return {@code "problemDetail.type."} followed by the fully qualified
    * {@link Class#getName() class name}
-   * @since 5.0
    */
   static String getDefaultTypeMessageCode(Class<?> exceptionType) {
     return "problemDetail.type." + exceptionType.getName();
@@ -191,7 +184,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * @param exceptionType the exception type associated with the problem
    * @return {@code "problemDetail.title."} followed by the fully qualified
    * {@link Class#getName() class name}
-   * @since 5.0
    */
   static String getDefaultTitleMessageCode(Class<?> exceptionType) {
     return "problemDetail.title." + exceptionType.getName();
@@ -205,7 +197,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * error message with different arguments
    * @return {@code "problemDetail."} followed by the fully qualified
    * {@link Class#getName() class name} and an optional suffix
-   * @since 5.0
    */
   static String getDefaultDetailMessageCode(Class<?> exceptionType, @Nullable String suffix) {
     return "problemDetail." + exceptionType.getName() + (suffix != null ? "." + suffix : "");
@@ -215,7 +206,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * Static factory method to build an instance via
    * {@link #builder(Throwable, HttpStatusCode, String)}.
    *
-   * @since 5.0
    */
   static ErrorResponse create(Throwable ex, HttpStatusCode statusCode, String detail) {
     return builder(ex, statusCode, detail).build();
@@ -232,7 +222,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * @param detail the default value for the
    * {@link ProblemDetail#setDetail(String) detail} field, unless overridden
    * by a {@link MessageSource} lookup with {@link #getDetailMessageCode()}
-   * @since 5.0
    */
   static Builder builder(Throwable ex, HttpStatusCode statusCode, String detail) {
     return builder(ex, ProblemDetail.forStatusAndDetail(statusCode, detail));
@@ -242,7 +231,6 @@ public interface ErrorResponse extends HttpStatusProvider {
    * Variant of {@link #builder(Throwable, HttpStatusCode, String)} for use
    * with a custom {@link ProblemDetail} instance.
    *
-   * @since 5.0
    */
   static Builder builder(Throwable ex, ProblemDetail problemDetail) {
     return new DefaultErrorResponseBuilder(ex, problemDetail);
@@ -251,7 +239,7 @@ public interface ErrorResponse extends HttpStatusProvider {
   /**
    * Builder for an {@code ErrorResponse}.
    *
-   * @since 5.0
+   * @since 1.0
    */
   interface Builder {
 
@@ -389,7 +377,7 @@ public interface ErrorResponse extends HttpStatusProvider {
    *
    * @author Rossen Stoyanchev
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   interface Interceptor {
 
@@ -409,7 +397,6 @@ public interface ErrorResponse extends HttpStatusProvider {
      * @param detail the problem detail to render
      * @param errorResponse the originating response, if any
      * @param request the current HTTP request
-     * @since 5.0
      */
     default void handleError(ProblemDetail detail, @Nullable ErrorResponse errorResponse,
             infra.http.HttpRequest request) {

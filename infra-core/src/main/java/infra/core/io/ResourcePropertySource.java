@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Resource
  * @see EncodedResource
- * @since 4.0 2021/10/28 17:35
+ * @since 1.0
  */
 public class ResourcePropertySource extends PropertiesPropertySource {
 

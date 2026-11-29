@@ -38,7 +38,7 @@ import infra.util.ObjectUtils;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataSizeUnit
- * @since 4.0
+ * @since 1.0
  */
 final class StringToDataSizeConverter implements GenericConverter {
 

@@ -40,7 +40,7 @@ import infra.transaction.ReactiveTransaction;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractReactiveTransactionManager
  * @see #getTransaction
- * @since 4.0
+ * @since 1.0
  */
 public class GenericReactiveTransaction implements ReactiveTransaction {
 

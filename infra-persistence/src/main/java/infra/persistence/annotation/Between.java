@@ -45,7 +45,7 @@ import infra.lang.Constant;
  * @see infra.persistence.query.Range
  * @see Column
  * @see In
- * @since 5.0
+ * @since 1.0
  */
 @Column
 @Reflective

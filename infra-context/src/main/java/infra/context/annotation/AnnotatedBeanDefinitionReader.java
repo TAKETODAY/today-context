@@ -51,7 +51,7 @@ import infra.util.ObjectUtils;
  * @author Sam Brannen
  * @author Phillip Webb
  * @author TODAY 2021/10/1 16:46
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotatedBeanDefinitionReader extends BeanDefinitionCustomizers {
 

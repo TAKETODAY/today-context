@@ -31,7 +31,7 @@ import infra.util.Assert;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Restriction
- * @since 5.0
+ * @since 1.0
  */
 final class LogicalRestriction implements Restriction {
 

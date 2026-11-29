@@ -33,7 +33,7 @@ import infra.web.util.pattern.PatternParseException.PatternMessage;
  * @author Andy Clement
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class InternalPathPatternParser {
 

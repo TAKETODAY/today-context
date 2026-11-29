@@ -24,7 +24,7 @@ import java.util.HexFormat;
  * Utility to encode URL strings.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public final class UrlEncoder {
 

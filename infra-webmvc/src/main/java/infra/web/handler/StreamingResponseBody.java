@@ -42,7 +42,7 @@ import infra.web.handler.method.RequestMappingHandlerAdapter;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/9 12:07
+ * @since 1.0
  */
 @FunctionalInterface
 public interface StreamingResponseBody {

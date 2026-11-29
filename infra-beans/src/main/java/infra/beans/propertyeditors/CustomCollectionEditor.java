@@ -45,7 +45,7 @@ import infra.util.ReflectionUtils;
  * @see java.util.Set
  * @see SortedSet
  * @see List
- * @since 4.0
+ * @since 1.0
  */
 public class CustomCollectionEditor extends PropertyEditorSupport {
 

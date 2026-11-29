@@ -41,7 +41,7 @@ import infra.util.ObjectUtils;
  * @author Juergen Hoeller
  * @see NotificationListenerBean
  * @see NotificationListenerRegistrar
- * @since 4.0
+ * @since 1.0
  */
 public class NotificationListenerHolder {
 

@@ -34,7 +34,7 @@ import infra.web.mock.MockRequest;
  * @author Rossen Stoyanchev
  * @author Rob Winch
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MockRequestCustomizer {

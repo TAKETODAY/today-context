@@ -15,7 +15,7 @@ import java.lang.annotation.Target;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see RequiredBy
- * @since 5.0 2026/3/24 23:27
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

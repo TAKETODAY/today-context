@@ -29,7 +29,7 @@ import infra.core.io.Resource;
  * @author Stephane Nicoll
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class GenericReactiveWebApplicationContext extends GenericApplicationContext
         implements ConfigurableReactiveWebApplicationContext {

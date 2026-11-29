@@ -49,7 +49,7 @@ import infra.util.Assert;
  * @author Thiago Hirata
  * @author Guirong Hu
  * @author Moritz Halbritter
- * @since 4.0
+ * @since 1.0
  */
 class OriginTrackedPropertiesLoader {
 

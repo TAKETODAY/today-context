@@ -30,7 +30,7 @@ import infra.util.Assert;
  *
  * @param <T> the content type
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public final class ObjectContent<T> implements AssertProvider<ObjectContentAssert<T>> {
 

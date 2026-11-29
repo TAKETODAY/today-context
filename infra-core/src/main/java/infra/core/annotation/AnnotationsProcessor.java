@@ -30,7 +30,7 @@ import java.lang.annotation.Annotation;
  * @author Phillip Webb
  * @see AnnotationsScanner
  * @see TypeMappedAnnotations
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 interface AnnotationsProcessor<C, R> {

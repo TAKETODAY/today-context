@@ -33,7 +33,7 @@ import java.util.Locale;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setLenient
- * @since 4.0
+ * @since 1.0
  */
 public class PercentStyleFormatter extends AbstractNumberFormatter {
 

@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Rick Evans
  * @author Chris Beams
  * @see infra.transaction.interceptor.TransactionProxyFactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionAttributeSourceTests {
 

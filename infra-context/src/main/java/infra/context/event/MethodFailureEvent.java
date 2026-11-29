@@ -31,7 +31,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EventPublicationInterceptor
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MethodFailureEvent extends ApplicationEvent {

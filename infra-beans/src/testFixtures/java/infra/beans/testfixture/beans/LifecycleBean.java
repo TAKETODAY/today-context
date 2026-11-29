@@ -32,7 +32,7 @@ import infra.beans.factory.InitializingBean;
  * @author Rod Johnson
  * @author Colin Sampaleanu
  * @author Chris Beams
- * @since 12.03.2003
+ * @since 1.0
  */
 public class LifecycleBean implements BeanNameAware, BeanFactoryAware, InitializingBean, DisposableBean {
 

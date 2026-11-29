@@ -39,7 +39,7 @@ import infra.util.Assert;
  * @see #hasValue(String)
  * @see #getValue(String)
  * @see #getParameterNames()
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractSqlParameterSource implements SqlParameterSource {
 

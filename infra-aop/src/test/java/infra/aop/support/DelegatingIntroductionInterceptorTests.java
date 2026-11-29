@@ -44,7 +44,7 @@ import static org.mockito.Mockito.mock;
 /**
  * @author Rod Johnson
  * @author Chris Beams
- * @since 13.05.2003
+ * @since 1.0
  */
 public class DelegatingIntroductionInterceptorTests {
 

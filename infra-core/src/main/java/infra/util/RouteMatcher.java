@@ -33,7 +33,7 @@ import java.util.Map;
  *
  * @author Rossen Stoyanchev
  * @see PathMatcher
- * @since 4.0
+ * @since 1.0
  */
 public interface RouteMatcher {
 

@@ -42,7 +42,7 @@ import infra.app.loader.tools.BuildPropertiesWriter.ProjectDetails;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @DisableCachingByDefault(because = "Not worth caching")
 public abstract class BuildInfo extends DefaultTask {

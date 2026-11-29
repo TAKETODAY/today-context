@@ -29,7 +29,7 @@ import infra.beans.testfixture.beans.TestBean;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/6/20 12:57
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ConstructorDependenciesBean implements Serializable {

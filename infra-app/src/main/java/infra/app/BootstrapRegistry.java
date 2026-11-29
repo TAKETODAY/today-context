@@ -47,7 +47,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BootstrapContext
  * @see ConfigurableBootstrapContext
- * @since 4.0 2022/3/29 10:43
+ * @since 1.0
  */
 public interface BootstrapRegistry {
 

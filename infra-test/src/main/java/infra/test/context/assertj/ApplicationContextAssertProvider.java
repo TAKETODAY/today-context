@@ -51,7 +51,7 @@ import infra.util.ObjectUtils;
  * @see AssertableApplicationContext
  * @see AssertableReactiveWebApplicationContext
  * @see ApplicationContextAssert
- * @since 4.0
+ * @since 1.0
  */
 public interface ApplicationContextAssertProvider<C extends ApplicationContext>
         extends ApplicationContext, AssertProvider<ApplicationContextAssert<C>>, Closeable {

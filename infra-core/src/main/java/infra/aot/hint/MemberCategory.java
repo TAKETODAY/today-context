@@ -30,7 +30,7 @@ import java.lang.reflect.Method;
  * @author Sebastien Deleuze
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public enum MemberCategory {
 
@@ -39,7 +39,6 @@ public enum MemberCategory {
    *
    * @see Field#get(Object)
    * @see Field#set(Object, Object)
-   * @since 5.0
    */
   ACCESS_PUBLIC_FIELDS,
 
@@ -51,7 +50,6 @@ public enum MemberCategory {
    * @see Class#getDeclaredFields()
    * @see Field#get(Object)
    * @see Field#set(Object, Object)
-   * @since 5.0
    */
   ACCESS_DECLARED_FIELDS,
 

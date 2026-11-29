@@ -62,7 +62,7 @@ import infra.util.StringUtils;
  * @author Sam Brannen
  * @author Juergen Hoeller
  * @see ReflectionUtils
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ReflectionTestUtils {
 

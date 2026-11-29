@@ -45,7 +45,7 @@ import infra.persistence.sql.Restriction;
  * @see Restriction
  * @see PropertyCondition
  * @see ConditionGroup
- * @since 5.0
+ * @since 1.0
  */
 public interface Condition extends Restriction {
 

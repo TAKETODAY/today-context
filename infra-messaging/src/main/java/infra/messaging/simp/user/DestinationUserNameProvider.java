@@ -23,7 +23,7 @@ package infra.messaging.simp.user;
  *
  * @author Rossen Stoyanchev
  * @see UserDestinationResolver
- * @since 5.0
+ * @since 1.0
  */
 public interface DestinationUserNameProvider {
 

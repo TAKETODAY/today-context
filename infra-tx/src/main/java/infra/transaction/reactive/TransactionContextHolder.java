@@ -30,7 +30,7 @@ import infra.transaction.NoTransactionException;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see TransactionContext
- * @since 4.0
+ * @since 1.0
  */
 final class TransactionContextHolder {
 

@@ -71,7 +71,7 @@ import infra.web.util.TimeoutUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #forChunkedTransferEncoding()
- * @since 4.0 2022/4/8 23:54
+ * @since 1.0
  */
 public class ResponseBodyEmitter {
 
@@ -93,7 +93,6 @@ public class ResponseBodyEmitter {
   /**
    * Guards access to write operations on the response.
    *
-   * @since 5.0
    */
   protected final ReentrantLock writeLock = new ReentrantLock();
 
@@ -117,7 +116,6 @@ public class ResponseBodyEmitter {
    *
    * @param timeout the timeout value
    * @param contentType response content-type header
-   * @since 5.0
    */
   protected ResponseBodyEmitter(@Nullable Duration timeout, @Nullable MediaType contentType) {
     TimeoutUtils.validate(timeout);
@@ -391,7 +389,6 @@ public class ResponseBodyEmitter {
   /**
    * Create ResponseBodyEmitter in chunked Transfer-Encoding without timeout
    *
-   * @since 5.0
    */
   public static ResponseBodyEmitter forChunkedTransferEncoding() {
     return new ResponseBodyEmitter(null, null);
@@ -416,7 +413,6 @@ public class ResponseBodyEmitter {
    * timeout depends on the default of the underlying server.
    *
    * @param contentType response content-type header
-   * @since 5.0
    */
   public static ResponseBodyEmitter forChunkedTransferEncoding(@Nullable MediaType contentType) {
     return new ResponseBodyEmitter(null, contentType);
@@ -430,7 +426,6 @@ public class ResponseBodyEmitter {
    *
    * @param timeout the timeout value
    * @param contentType response content-type header
-   * @since 5.0
    */
   public static ResponseBodyEmitter forChunkedTransferEncoding(@Nullable Duration timeout, @Nullable MediaType contentType) {
     return new ResponseBodyEmitter(timeout, contentType);
@@ -439,7 +434,6 @@ public class ResponseBodyEmitter {
   /**
    * Create a new SseEmitter instance.
    *
-   * @since 5.0
    */
   public static SseEmitter forServerSentEvents() {
     return new SseEmitter(null, null);
@@ -452,7 +446,6 @@ public class ResponseBodyEmitter {
    * charset depends on the default of the underlying server.
    *
    * @param charset response character set
-   * @since 5.0
    */
   public static SseEmitter forServerSentEvents(@Nullable Charset charset) {
     return new SseEmitter(null, charset);
@@ -466,7 +459,6 @@ public class ResponseBodyEmitter {
    *
    * @param timeout the timeout value
    * @param charset response character set
-   * @since 5.0
    */
   public static SseEmitter forServerSentEvents(@Nullable Duration timeout, @Nullable Charset charset) {
     return new SseEmitter(timeout, charset);

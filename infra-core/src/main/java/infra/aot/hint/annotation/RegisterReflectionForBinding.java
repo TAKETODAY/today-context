@@ -75,7 +75,7 @@ import infra.core.annotation.AliasFor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.aot.hint.BindingReflectionHintsRegistrar
  * @see RegisterReflection @RegisterReflection
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

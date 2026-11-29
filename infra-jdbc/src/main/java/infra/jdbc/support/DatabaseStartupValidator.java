@@ -43,7 +43,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @author Marten Deinum
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DatabaseStartupValidator implements InitializingBean {
 

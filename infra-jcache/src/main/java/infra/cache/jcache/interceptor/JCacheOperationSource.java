@@ -31,7 +31,7 @@ import infra.cache.interceptor.CacheOperationSource;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CacheOperationSource
- * @since 4.0
+ * @since 1.0
  */
 public interface JCacheOperationSource {
 

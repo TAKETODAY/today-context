@@ -59,7 +59,7 @@ import infra.core.annotation.AliasFor;
  * @see ActiveProfilesResolver
  * @see infra.context.ApplicationContext
  * @see Profile
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
@@ -88,7 +88,6 @@ public @interface ActiveProfiles {
    * bean definition profiles programmatically.
    *
    * @see ActiveProfilesResolver
-   * @since 4.0
    */
   Class<? extends ActiveProfilesResolver> resolver() default ActiveProfilesResolver.class;
 

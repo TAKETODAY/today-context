@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author TODAY 2021/2/2 13:00
  * @see AnnotationClassFilter
  * @see AnnotationMethodMatcher
- * @since 3.0
+ * @since 1.0
  */
 public class AnnotationMatchingPointcut implements Pointcut {
 

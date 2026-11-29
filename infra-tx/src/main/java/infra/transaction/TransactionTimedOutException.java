@@ -45,7 +45,7 @@ package infra.transaction;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.sql.Statement#setQueryTimeout
  * @see java.sql.SQLException
- * @since 2019-11-09 17:07
+ * @since 1.0
  */
 public class TransactionTimedOutException extends TransactionException {
 

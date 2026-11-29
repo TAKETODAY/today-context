@@ -40,7 +40,7 @@ import static org.easymock.EasyMock.reset;
  * Integration tests for {@link EasyMockBean @EasyMockBean}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestExecutionListeners(listeners = EasyMockResetTestExecutionListener.class, mergeMode = MERGE_WITH_DEFAULTS)

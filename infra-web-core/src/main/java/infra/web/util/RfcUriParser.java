@@ -34,7 +34,7 @@ import infra.util.StringUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://www.rfc-editor.org/info/rfc3986">RFC 3986</a>
- * @since 5.0
+ * @since 1.0
  */
 abstract class RfcUriParser {
 

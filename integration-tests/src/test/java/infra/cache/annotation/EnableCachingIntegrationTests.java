@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * Integration tests for the @EnableCaching annotation.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("resource")
 class EnableCachingIntegrationTests {

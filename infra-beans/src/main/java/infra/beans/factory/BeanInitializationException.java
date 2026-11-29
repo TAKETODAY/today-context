@@ -32,7 +32,7 @@ import infra.beans.FatalBeanException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanFactoryAware#setBeanFactory
  * @see InitializingBean#afterPropertiesSet
- * @since 2020-02-18 19:10
+ * @since 1.0
  */
 public class BeanInitializationException extends FatalBeanException {
 

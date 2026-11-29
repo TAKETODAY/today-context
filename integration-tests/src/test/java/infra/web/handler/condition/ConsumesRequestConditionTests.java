@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Arjen Poutsma
- * @since 4.0 2022/3/31 12:40
+ * @since 1.0
  */
 public class ConsumesRequestConditionTests {
 

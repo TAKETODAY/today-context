@@ -30,7 +30,7 @@ import infra.persistence.sql.SimpleSelect;
  * resolving {@link OrderSpec} from entity
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/20 17:03
+ * @since 1.0
  */
 public final class NoConditionsQuery extends SimpleSelectQueryStatement implements QueryCondition, DebugDescriptive {
 

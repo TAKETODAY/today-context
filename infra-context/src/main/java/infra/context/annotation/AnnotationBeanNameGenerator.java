@@ -75,7 +75,7 @@ import infra.util.StringUtils;
  * @see Service#value()
  * @see jakarta.inject.Named#value()
  * @see FullyQualifiedAnnotationBeanNameGenerator
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotationBeanNameGenerator implements BeanNameGenerator {
 

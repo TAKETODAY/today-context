@@ -35,7 +35,7 @@ import org.jspecify.annotations.Nullable;
  * @author Dave Syer
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class LaunchedClassLoader extends JarUrlClassLoader {
 

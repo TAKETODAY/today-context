@@ -29,7 +29,7 @@ import infra.context.annotation.Conditional;
  * {@link Conditional} that only matches when the specified resources are exits
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-06-18 15:07
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Conditional(OnResourceCondition.class)

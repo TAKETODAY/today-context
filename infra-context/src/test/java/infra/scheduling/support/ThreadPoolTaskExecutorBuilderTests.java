@@ -35,7 +35,7 @@ import static org.mockito.Mockito.spy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/13 12:47
+ * @since 1.0
  */
 class ThreadPoolTaskExecutorBuilderTests {
 

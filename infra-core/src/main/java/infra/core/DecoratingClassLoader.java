@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0 2021/9/11 12:10
+ * @since 1.0
  */
 public abstract class DecoratingClassLoader extends ClassLoader {
 

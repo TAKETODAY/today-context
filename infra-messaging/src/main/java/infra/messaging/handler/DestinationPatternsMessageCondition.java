@@ -40,7 +40,7 @@ import infra.util.StringUtils;
  * against one or more patterns through a {@link RouteMatcher}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class DestinationPatternsMessageCondition
         extends AbstractMessageCondition<DestinationPatternsMessageCondition> {
@@ -80,7 +80,6 @@ public class DestinationPatternsMessageCondition
    *
    * @param patterns the URL patterns to match to, or if 0 then always match
    * @param routeMatcher the {@code RouteMatcher} to use
-   * @since 5.0
    */
   public DestinationPatternsMessageCondition(String[] patterns, RouteMatcher routeMatcher) {
     this(Collections.unmodifiableSet(prependLeadingSlash(patterns, routeMatcher)), routeMatcher);

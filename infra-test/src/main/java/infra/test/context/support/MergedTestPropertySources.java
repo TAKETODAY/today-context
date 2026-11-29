@@ -36,7 +36,7 @@ import infra.test.context.TestPropertySource;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TestPropertySource
- * @since 4.0
+ * @since 1.0
  */
 class MergedTestPropertySources {
 

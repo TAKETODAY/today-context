@@ -35,7 +35,7 @@ import infra.messaging.MessageHeaders;
  *
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class CompositeMessageConverter implements SmartMessageConverter {
 

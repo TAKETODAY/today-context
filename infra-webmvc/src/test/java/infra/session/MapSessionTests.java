@@ -38,7 +38,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/10/5 23:16
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 class MapSessionTests {

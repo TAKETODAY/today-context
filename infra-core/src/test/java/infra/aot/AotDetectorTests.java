@@ -29,7 +29,7 @@ import static org.mockito.Mockito.mockStatic;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/18 17:52
+ * @since 1.0
  */
 class AotDetectorTests {
 

@@ -34,7 +34,7 @@ import infra.test.context.junit.jupiter.comics.Dog;
  * Platform, simply run {@link SpringJUnitJupiterTestSuite} as a JUnit 4 test.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class GenericsAndNestedTests {
 

@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * @author Andy Clement
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ExpressionException extends RuntimeException {
@@ -163,7 +163,6 @@ public class ExpressionException extends RuntimeException {
    * Return the exception simple message without including the expression
    * that caused the failure.
    *
-   * @since 4.0
    */
   @SuppressWarnings("NullAway") // Dataflow analysis limitation
   public String getSimpleMessage() {

@@ -46,7 +46,7 @@ import infra.util.PatternMatchUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see #isMatch
  * @see NameMatchTransactionAttributeSource
- * @since 4.0
+ * @since 1.0
  */
 public class MethodMapTransactionAttributeSource
         implements TransactionAttributeSource, EmbeddedValueResolverAware, BeanClassLoaderAware, InitializingBean {

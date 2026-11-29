@@ -47,7 +47,7 @@ import reactor.core.publisher.Mono;
  * @author Julien Eyraud
  * @author Rossen Stoyanchev
  * @see <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html">HttpClient</a>
- * @since 4.0
+ * @since 1.0
  */
 public class JdkClientHttpConnector implements ClientHttpConnector {
 
@@ -105,7 +105,6 @@ public class JdkClientHttpConnector implements ClientHttpConnector {
    * <p>Default is the system's default timeout.
    *
    * @see java.net.http.HttpRequest.Builder#timeout
-   * @since 5.0
    */
   public void setReadTimeout(Duration readTimeout) {
     Assert.notNull(readTimeout, "readTimeout is required");
@@ -119,7 +118,6 @@ public class JdkClientHttpConnector implements ClientHttpConnector {
    * additionally the sameSite attribute is parsed and set.
    *
    * @param parser the parser to use
-   * @since 5.0
    */
   public void setCookieParser(ResponseCookie.Parser parser) {
     Assert.notNull(parser, "ResponseCookie parser is required");

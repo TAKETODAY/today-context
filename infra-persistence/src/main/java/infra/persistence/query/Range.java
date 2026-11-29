@@ -26,7 +26,7 @@ import infra.persistence.annotation.Between;
  * @param upper the upper bound, inclusive
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Between
- * @since 5.0
+ * @since 1.0
  */
 public record Range(Object lower, Object upper) {
 

@@ -40,7 +40,7 @@ import reactor.netty.transport.ClientTransport.ResolvedAddressSelector;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class ReactorClientHttpConnectorBuilder
         extends AbstractClientHttpConnectorBuilder<ReactorClientHttpConnector> {
@@ -130,7 +130,6 @@ public final class ReactorClientHttpConnectorBuilder
    *
    * @param resolvedAddressSelector the resolved address selector to use
    * @return a new {@link ReactorClientHttpConnectorBuilder} instance
-   * @since 5.0
    */
   public ReactorClientHttpConnectorBuilder withResolvedAddressSelector(
           ResolvedAddressSelector<? super HttpClientConfig> resolvedAddressSelector) {

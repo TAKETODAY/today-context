@@ -58,7 +58,7 @@ import infra.util.ReflectionUtils;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 final class SerializableTypeWrapper {
 
@@ -251,7 +251,7 @@ final class SerializableTypeWrapper {
   /**
    * {@link TypeProvider} for {@link Type Types} obtained from a {@link MethodParameter}.
    *
-   * @since 4.0
+   * @since 1.0
    */
   static class MethodParameterTypeProvider implements TypeProvider {
     @Serial

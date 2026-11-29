@@ -50,7 +50,7 @@ import infra.http.service.annotation.HttpExchange;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Container
  * @see AbstractHttpServiceRegistrar
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

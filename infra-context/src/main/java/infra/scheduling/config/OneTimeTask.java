@@ -26,7 +26,7 @@ import java.time.Duration;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ScheduledTaskRegistrar#addOneTimeTask(DelayedTask)
- * @since 4.0
+ * @since 1.0
  */
 public class OneTimeTask extends DelayedTask {
 

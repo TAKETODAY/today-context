@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/12/2 16:48
+ * @since 1.0
  */
 @ExtendWith(OutputCaptureExtension.class)
 class ErrorHandlerTests {

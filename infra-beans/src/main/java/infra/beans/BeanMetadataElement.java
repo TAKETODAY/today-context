@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  * that carry a configuration source object.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanMetadataElement {
 

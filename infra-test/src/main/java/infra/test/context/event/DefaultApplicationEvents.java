@@ -30,7 +30,7 @@ import infra.context.PayloadApplicationEvent;
  *
  * @author Oliver Drotbohm
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class DefaultApplicationEvents implements ApplicationEvents {
 

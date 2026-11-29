@@ -55,7 +55,7 @@ import static org.junit.platform.testkit.engine.TestExecutionResultConditions.me
  * lifecycle callbacks are called.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class FailingBeforeAndAfterMethodsInfraExtensionTests {
 

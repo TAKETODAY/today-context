@@ -36,7 +36,7 @@ import java.util.function.Supplier;
  * <p>Implementations can track the "execution time" or other metrics for steps.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public interface StartupStep extends AutoCloseable {
 

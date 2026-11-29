@@ -35,7 +35,7 @@ import infra.util.StringUtils;
  * @see ConfigurationPropertyName
  * @see OriginTrackedValue
  * @see #getConfigurationProperty(ConfigurationPropertyName)
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ConfigurationPropertySource {

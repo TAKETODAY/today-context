@@ -41,7 +41,7 @@ import infra.dao.DataAccessException;
  * @see JdbcTemplate#execute(ConnectionCallback)
  * @see JdbcTemplate#query
  * @see JdbcTemplate#update
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ConnectionCallback<T extends @Nullable Object> {

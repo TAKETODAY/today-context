@@ -28,7 +28,7 @@ import java.lang.annotation.Target;
  * overridden directly by a subclass in a different package.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class PackagePrivateMethodSuperclass {
   @Marker

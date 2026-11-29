@@ -53,7 +53,7 @@ import infra.util.Assert;
  * @author Scott Frederick
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class LayeredSpec {
 
@@ -288,7 +288,7 @@ public abstract class LayeredSpec {
   /**
    * Spec that controls the dependencies that should be part of a particular layer.
    *
-   * @since 4.0
+   * @since 1.0
    */
   public static class DependenciesIntoLayerSpec extends IntoLayerSpec {
 

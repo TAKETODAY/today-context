@@ -33,7 +33,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConfigurableBeanFactory#preInstantiateSingletons()
- * @since 5.0
+ * @since 1.0
  */
 public interface BeanFactoryInitializer<F extends BeanFactory> {
 

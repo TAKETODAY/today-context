@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @see ReturnValueHandler
  * @see ServerHttpExchange
- * @since 2019-12-21 17:37
+ * @since 1.0
  */
 @FunctionalInterface
 public interface HttpRequestHandler {

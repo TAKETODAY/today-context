@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @param <F> the file type
  * @author Phillip Webb
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public class DynamicFileAssert<A extends DynamicFileAssert<A, F>, F extends DynamicFile>
         extends AbstractAssert<A, F> {

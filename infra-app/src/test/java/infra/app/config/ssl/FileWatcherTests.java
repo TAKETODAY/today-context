@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/22 12:44
+ * @since 1.0
  */
 class FileWatcherTests {
 

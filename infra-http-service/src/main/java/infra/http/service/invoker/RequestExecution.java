@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * @param <T> the type of request values, must extend {@link HttpRequestValues}
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see RequestExecutionFactory
- * @since 5.0 2026/1/17 22:40
+ * @since 1.0
  */
 public interface RequestExecution<T extends HttpRequestValues> {
 

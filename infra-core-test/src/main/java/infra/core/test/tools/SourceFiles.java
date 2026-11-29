@@ -31,7 +31,7 @@ import infra.util.ClassUtils;
  * An immutable collection of {@link SourceFile} instances.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public final class SourceFiles implements Iterable<SourceFile> {
 

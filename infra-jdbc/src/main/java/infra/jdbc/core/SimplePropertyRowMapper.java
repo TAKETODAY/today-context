@@ -80,7 +80,7 @@ import infra.util.ReflectionUtils;
  * @see BeanPropertyRowMapper
  * @see JdbcClient.StatementSpec#query(Class)
  * @see SimplePropertySqlParameterSource
- * @since 4.0
+ * @since 1.0
  */
 public class SimplePropertyRowMapper<T extends @Nullable Object> implements RowMapper<T> {
 

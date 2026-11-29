@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Sam Brannen
  * @author Phillip Webb
  * @see MockitoBeanAndContextHierarchyParentIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @ContextHierarchy(@ContextConfiguration)
 @DisabledInAotMode("@ContextHierarchy is not supported in AOT")

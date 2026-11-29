@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Tests for {@link Feature} when {@code infra-app} is absent from the classpath.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ClassPathExclusions("infra-app-*.jar")
 class FeatureAppExclusionTests {

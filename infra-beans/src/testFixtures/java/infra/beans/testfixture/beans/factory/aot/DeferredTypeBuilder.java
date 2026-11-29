@@ -30,7 +30,7 @@ import infra.util.Assert;
  * another consumer that is set at a later point.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class DeferredTypeBuilder implements Consumer<TypeSpec.Builder> {
 

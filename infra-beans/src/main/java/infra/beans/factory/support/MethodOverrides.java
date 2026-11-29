@@ -35,7 +35,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MethodOverride
- * @since 4.0 2022/3/7 12:42
+ * @since 1.0
  */
 public class MethodOverrides {
 

@@ -37,7 +37,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DriverManagerDataSource
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractDataSource implements DataSource {
 

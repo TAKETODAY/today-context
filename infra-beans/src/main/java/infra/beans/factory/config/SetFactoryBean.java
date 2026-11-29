@@ -35,7 +35,7 @@ import infra.core.ResolvableType;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ListFactoryBean
  * @see MapFactoryBean
- * @since 4.0 2021/11/30 13:56
+ * @since 1.0
  */
 public class SetFactoryBean extends AbstractFactoryBean<Set<Object>> {
 

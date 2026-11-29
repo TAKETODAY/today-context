@@ -30,7 +30,7 @@ import infra.aop.PointcutAdvisor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setAdvice
  * @see DefaultPointcutAdvisor
- * @since 4.0 2022/1/9 23:05
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractGenericPointcutAdvisor extends AbstractPointcutAdvisor {

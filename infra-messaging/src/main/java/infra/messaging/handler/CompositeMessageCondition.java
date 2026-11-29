@@ -33,7 +33,7 @@ import infra.messaging.Message;
  * composite contains the same number, type, and order of message conditions.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class CompositeMessageCondition implements MessageCondition<CompositeMessageCondition> {
 

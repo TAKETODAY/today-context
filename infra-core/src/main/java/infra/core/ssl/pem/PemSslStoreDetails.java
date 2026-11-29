@@ -43,7 +43,7 @@ import infra.util.StringUtils;
  * @author Scott Frederick
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public record PemSslStoreDetails(@Nullable String type, @Nullable String alias, @Nullable String password,
         @Nullable String certificates, @Nullable String privateKey, @Nullable String privateKeyPassword) {

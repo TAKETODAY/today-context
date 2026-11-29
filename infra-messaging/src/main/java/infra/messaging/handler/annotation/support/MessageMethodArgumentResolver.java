@@ -40,7 +40,7 @@ import infra.util.StringUtils;
  * @author Rossen Stoyanchev
  * @author Stephane Nicoll
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class MessageMethodArgumentResolver implements HandlerMethodArgumentResolver {
 
@@ -57,7 +57,6 @@ public class MessageMethodArgumentResolver implements HandlerMethodArgumentResol
    * Create a resolver instance with the given {@link MessageConverter}.
    *
    * @param converter the MessageConverter to use (may be {@code null})
-   * @since 5.0
    */
   public MessageMethodArgumentResolver(@Nullable MessageConverter converter) {
     this.converter = converter;
@@ -105,7 +104,6 @@ public class MessageMethodArgumentResolver implements HandlerMethodArgumentResol
    * @param parameter the target method parameter
    * @param message the message being processed
    * @return the target type to use
-   * @since 5.0
    */
   protected Class<?> getPayloadType(MethodParameter parameter, Message<?> message) {
     Type genericParamType = parameter.getGenericParameterType();

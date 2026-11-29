@@ -43,7 +43,7 @@ import infra.util.function.ThrowingFunction;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CacheManager
  * @see Cacheable
- * @since 2019-02-27 17:11
+ * @since 1.0
  */
 public interface Cache {
 
@@ -91,7 +91,6 @@ public interface Cache {
    * @throws IllegalStateException if a cache entry has been found
    * but failed to match the specified type
    * @see #get(Object)
-   * @since 4.0
    */
   @Nullable
   <T> T get(Object key, @Nullable Class<T> type);
@@ -111,7 +110,6 @@ public interface Cache {
    * @return the value to which this cache maps the specified key
    * @throws ValueRetrievalException if the {@code valueLoader} throws an exception
    * @see #get(Object)
-   * @since 5.0
    */
   @Nullable
   <K, V> V get(K key, ThrowingFunction<? super K, ? extends V> valueLoader);
@@ -217,7 +215,6 @@ public interface Cache {
    * mapping for that key prior to this call. Returning {@code null} is therefore
    * an indicator that the given {@code value} has been associated with the key.
    * @see #put(Object, Object)
-   * @since 4.0
    */
   @Nullable
   default ValueWrapper putIfAbsent(Object key, @Nullable Object value) {
@@ -255,7 +252,6 @@ public interface Cache {
    * this key before, {@code false} if it did not (or if prior presence
    * could not be determined)
    * @see #evict(Object)
-   * @since 4.0
    */
   default boolean evictIfPresent(Object key) {
     evict(key);
@@ -281,7 +277,6 @@ public interface Cache {
    * {@code false} if it did not (or if prior presence of entries could
    * not be determined)
    * @see #clear()
-   * @since 4.0
    */
   default boolean invalidate() {
     clear();

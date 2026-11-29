@@ -34,7 +34,7 @@ import io.rsocket.util.DefaultPayload;
  * and vice versa.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class PayloadUtils {
 

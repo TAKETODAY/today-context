@@ -31,7 +31,7 @@ import java.io.OutputStream;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Deserializer
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Serializer<T> {
@@ -54,7 +54,6 @@ public interface Serializer<T> {
    * @param object the object to serialize
    * @return the resulting byte array
    * @throws IOException in case of serialization failure
-   * @since 4.0
    */
   default byte[] serializeToByteArray(T object) throws IOException {
     ByteArrayOutputStream out = new ByteArrayOutputStream(1024);

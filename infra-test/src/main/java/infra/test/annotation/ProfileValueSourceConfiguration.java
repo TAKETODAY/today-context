@@ -38,7 +38,7 @@ import java.lang.annotation.Target;
  * @see ProfileValueSource
  * @see IfProfileValue
  * @see ProfileValueUtils
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

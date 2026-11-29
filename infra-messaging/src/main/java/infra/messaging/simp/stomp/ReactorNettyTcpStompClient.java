@@ -29,7 +29,7 @@ import infra.messaging.tcp.reactor.ReactorNettyTcpClient;
  * A STOMP over TCP client, configurable with {@link ReactorNettyTcpClient}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class ReactorNettyTcpStompClient extends StompClientSupport {
 
@@ -74,7 +74,6 @@ public class ReactorNettyTcpStompClient extends StompClientSupport {
    *
    * @param handler the handler for the STOMP session
    * @return a CompletableFuture for access to the session when ready for use
-   * @since 5.0
    */
   public CompletableFuture<StompSession> connectAsync(StompSessionHandler handler) {
     return connectAsync(null, handler);

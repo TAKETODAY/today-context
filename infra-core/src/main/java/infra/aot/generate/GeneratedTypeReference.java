@@ -29,7 +29,7 @@ import infra.util.Assert;
  * A {@link TypeReference} for a generated {@linkplain ClassName type}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public final class GeneratedTypeReference extends AbstractTypeReference {
 

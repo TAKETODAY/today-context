@@ -29,7 +29,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Class#getResource(String)
  * @see ClassPathResource#ClassPathResource(String, Class)
- * @since 4.0 2021/12/30 21:46
+ * @since 1.0
  */
 public class ClassRelativeResourceLoader extends DefaultResourceLoader {
 

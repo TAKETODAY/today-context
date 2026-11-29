@@ -26,7 +26,7 @@ import infra.web.config.annotation.WebMvcConfigurer;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @EnableWebMvc

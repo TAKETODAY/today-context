@@ -22,7 +22,7 @@ package infra.jmx.export.metadata;
  * Base class for all JMX metadata classes.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractJmxAttribute {
 

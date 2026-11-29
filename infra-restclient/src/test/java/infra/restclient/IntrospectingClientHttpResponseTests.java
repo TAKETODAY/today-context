@@ -40,7 +40,7 @@ import static org.mockito.Mockito.mock;
  * Unit tests for {@link IntrospectingClientHttpResponse}.
  *
  * @author Yin-Jui Liao
- * @since 4.0
+ * @since 1.0
  */
 class IntrospectingClientHttpResponseTests {
 

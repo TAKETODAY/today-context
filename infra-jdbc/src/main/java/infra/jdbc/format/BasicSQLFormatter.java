@@ -22,7 +22,7 @@ import infra.util.InfraStrategies;
  * @author Gavin King
  * @author Steve Ebersole
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/12 19:20
+ * @since 1.0
  */
 public class BasicSQLFormatter implements SQLFormatter {
 

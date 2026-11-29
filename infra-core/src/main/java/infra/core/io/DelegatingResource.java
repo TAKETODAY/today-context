@@ -40,7 +40,7 @@ import infra.util.function.IOConsumer;
  * <p>Subclasses can override individual methods to customize resource behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 9:06
+ * @since 1.0
  */
 public class DelegatingResource implements Resource {
 

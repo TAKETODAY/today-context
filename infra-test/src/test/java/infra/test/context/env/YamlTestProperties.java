@@ -28,7 +28,7 @@ import infra.test.context.TestPropertySource;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

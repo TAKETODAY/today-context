@@ -29,7 +29,7 @@ import infra.core.OrderedSupport;
  *
  * @author Rod Johnson
  * @author TODAY 2021/2/1 18:33
- * @since 3.0
+ * @since 1.0
  */
 public abstract class StaticMethodMatcher extends OrderedSupport implements MethodMatcher {
 

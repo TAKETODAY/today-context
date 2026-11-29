@@ -22,7 +22,7 @@ package infra.messaging.core;
  *
  * @param <D> the destination type
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface DestinationResolver<D> {

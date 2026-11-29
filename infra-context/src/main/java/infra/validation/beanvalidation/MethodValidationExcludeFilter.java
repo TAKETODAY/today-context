@@ -29,7 +29,7 @@ import infra.core.annotation.MergedAnnotations.SearchStrategy;
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FilteredMethodValidationPostProcessor
- * @since 4.0
+ * @since 1.0
  */
 public interface MethodValidationExcludeFilter {
 

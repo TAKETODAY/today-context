@@ -47,7 +47,7 @@ import infra.util.Assert;
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinitionReaderUtils
- * @since 4.0 2022/3/6 22:20
+ * @since 1.0
  */
 public abstract class AbstractBeanDefinitionReader implements BeanDefinitionReader, EnvironmentCapable {
 

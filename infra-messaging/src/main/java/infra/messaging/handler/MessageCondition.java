@@ -29,7 +29,7 @@ import infra.messaging.Message;
  *
  * @param <T> the kind of condition that this condition can be combined with or compared to
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface MessageCondition<T> {
 

@@ -26,7 +26,7 @@ import infra.messaging.Message;
  * implementations that support only asynchronous (Future-like) return values.
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractAsyncReturnValueHandler implements AsyncHandlerMethodReturnValueHandler {
 

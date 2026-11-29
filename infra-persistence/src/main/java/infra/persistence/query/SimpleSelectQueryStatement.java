@@ -36,7 +36,7 @@ import infra.persistence.sql.SimpleSelect;
  * {@link #renderInternal(EntityMetadata, SimpleSelect)}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/28 22:19
+ * @since 1.0
  */
 public abstract class SimpleSelectQueryStatement implements QueryStatement {
 

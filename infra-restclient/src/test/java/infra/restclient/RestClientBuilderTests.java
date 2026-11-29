@@ -49,7 +49,7 @@ import static org.assertj.core.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/1/21 20:43
+ * @since 1.0
  */
 class RestClientBuilderTests {
 

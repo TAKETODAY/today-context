@@ -41,7 +41,7 @@ import static org.mockito.Mockito.times;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/22 13:26
+ * @since 1.0
  */
 class SslPropertiesBundleRegistrarTests {
 

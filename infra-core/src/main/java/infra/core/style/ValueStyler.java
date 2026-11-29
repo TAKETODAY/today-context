@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  * according to conventions.
  *
  * @author Keith Donald
- * @since 4.0
+ * @since 1.0
  */
 public interface ValueStyler {
 

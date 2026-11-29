@@ -123,7 +123,6 @@ public final class JdbcConnection implements Closeable, QueryProducer {
    * @return a query associated with this wrapper
    * @throws InvalidDataAccessApiUsageException if this wrapper is closed
    * @see DataSource#getConnection()
-   * @since 4.0
    */
   @Override
   public Query createQuery(String queryText) {
@@ -139,7 +138,6 @@ public final class JdbcConnection implements Closeable, QueryProducer {
    * @return a query associated with this wrapper
    * @throws InvalidDataAccessApiUsageException if this wrapper is closed
    * @see DataSource#getConnection()
-   * @since 4.0
    */
   @Override
   public Query createQuery(String queryText, boolean returnGeneratedKeys) {
@@ -155,7 +153,6 @@ public final class JdbcConnection implements Closeable, QueryProducer {
    * @return a query associated with this wrapper
    * @throws InvalidDataAccessApiUsageException if this wrapper is closed
    * @see DataSource#getConnection()
-   * @since 4.0
    */
   public Query createQuery(String queryText, String... columnNames) {
     assertOpen();

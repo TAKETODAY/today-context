@@ -35,7 +35,7 @@ import infra.util.InfraStrategies;
  * @author Dave Syer
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface PropertySourceLoader {
 
@@ -70,7 +70,6 @@ public interface PropertySourceLoader {
    * @param encoding the encoding of the resource, or {@code null} for the default
    * @return the loaded property sources
    * @throws IOException if the source cannot be loaded
-   * @since 5.0
    */
   default List<PropertySource<?>> load(String name, Resource resource, @Nullable Charset encoding)
           throws IOException {

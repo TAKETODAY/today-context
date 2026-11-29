@@ -49,7 +49,7 @@ import infra.util.StringUtils;
  * @see Validator#validateObject(Object)
  * @see BeanPropertyBindingResult
  * @see DirectFieldBindingResult
- * @since 4.0 2023/8/6 21:00
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SimpleErrors implements Errors, Serializable {

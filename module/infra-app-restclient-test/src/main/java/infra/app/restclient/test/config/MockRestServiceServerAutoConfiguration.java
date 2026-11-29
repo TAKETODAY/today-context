@@ -48,7 +48,7 @@ import infra.restclient.RestTemplate;
  * @author Phillip Webb
  * @author Scott Frederick
  * @see AutoConfigureMockRestServiceServer
- * @since 5.0
+ * @since 1.0
  */
 @AutoConfiguration
 @ConditionalOnClass(MockServerRestTemplateCustomizer.class)

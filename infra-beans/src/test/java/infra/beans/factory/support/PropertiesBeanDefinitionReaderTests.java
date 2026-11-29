@@ -48,7 +48,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/19 18:35
+ * @since 1.0
  */
 class PropertiesBeanDefinitionReaderTests {
 

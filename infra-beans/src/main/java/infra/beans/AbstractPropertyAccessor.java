@@ -38,7 +38,7 @@ import infra.util.CollectionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getPropertyValue
  * @see #setPropertyValue
- * @since 4.0 2022/2/17 17:42
+ * @since 1.0
  */
 public abstract class AbstractPropertyAccessor extends TypeConverterSupport implements ConfigurablePropertyAccessor {
 

@@ -46,7 +46,7 @@ import infra.util.Assert;
  * @see #setDataSource
  * @see #getJdbcTemplate
  * @see JdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public abstract class JdbcDataAccessObjectSupport extends DataAccessObjectSupport {
 

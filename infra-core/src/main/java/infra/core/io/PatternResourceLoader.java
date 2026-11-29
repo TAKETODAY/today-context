@@ -56,7 +56,7 @@ import infra.util.ResourceUtils;
  * @see ResourceLoader
  * @see infra.context.ApplicationContext
  * @see infra.context.ResourceLoaderAware
- * @since 4.0 2021/10/7 17:26
+ * @since 1.0
  */
 public interface PatternResourceLoader extends ResourceLoader {
 
@@ -105,7 +105,6 @@ public interface PatternResourceLoader extends ResourceLoader {
    *
    * @param locationPattern the location pattern to resolve
    * @throws IOException in case of I/O errors
-   * @since 5.0
    */
   void scan(String locationPattern, SmartResourceConsumer consumer) throws IOException;
 

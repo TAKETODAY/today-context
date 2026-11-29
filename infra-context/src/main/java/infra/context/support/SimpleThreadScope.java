@@ -53,7 +53,7 @@ import infra.logging.LoggerFactory;
  * @author Arjen Poutsma
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.7 2020-04-02 21:09
+ * @since 1.0
  */
 public class SimpleThreadScope implements Scope {
   private static final Logger logger = LoggerFactory.getLogger(SimpleThreadScope.class);

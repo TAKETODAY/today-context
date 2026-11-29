@@ -38,7 +38,7 @@ import infra.stereotype.Component;
  * @see ConfigurationClass
  * @see ConfigurationClassParser
  * @see ConfigurationClassBeanDefinitionReader
- * @since 4.0
+ * @since 1.0
  */
 final class ComponentMethod {
 

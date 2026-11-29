@@ -31,7 +31,7 @@ import infra.util.InfraStrategies;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ContextLoadException
- * @since 4.0 2023/6/15 21:13
+ * @since 1.0
  */
 public interface ApplicationContextFailureProcessor {
 

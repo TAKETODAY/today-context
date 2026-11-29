@@ -29,7 +29,7 @@ import java.util.StringJoiner;
  *
  * @param <T> the kind of condition that this condition can be combined with or compared to
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMessageCondition<T extends AbstractMessageCondition<T>> implements MessageCondition<T> {
 

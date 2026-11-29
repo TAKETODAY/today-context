@@ -38,7 +38,7 @@ import infra.lang.Contract;
  * @author Rob Harrop
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 21:16
+ * @since 1.0
  */
 public abstract class ScopedProxyUtils {
 

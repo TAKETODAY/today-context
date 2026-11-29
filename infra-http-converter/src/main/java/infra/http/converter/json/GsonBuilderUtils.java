@@ -37,7 +37,7 @@ import java.util.Base64;
  * @author Roy Clarkson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see GsonFactoryBean#setBase64EncodeByteArrays
- * @since 4.0
+ * @since 1.0
  */
 public abstract class GsonBuilderUtils {
 

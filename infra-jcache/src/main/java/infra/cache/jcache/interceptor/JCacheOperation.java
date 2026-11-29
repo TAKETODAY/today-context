@@ -37,7 +37,7 @@ import infra.cache.interceptor.CacheResolver;
  * @param <A> the type of the JSR-107 annotation
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface JCacheOperation<A extends Annotation> extends BasicOperation, CacheMethodDetails<A> {
 

@@ -44,7 +44,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  *
  * @author Sam Brannen
  * @author Tadaya Tsuyukubo
- * @since 4.0
+ * @since 1.0
  */
 @TestMethodOrder(MethodOrderer.MethodName.class)
 class ContextHierarchyDirtiesContextTests {

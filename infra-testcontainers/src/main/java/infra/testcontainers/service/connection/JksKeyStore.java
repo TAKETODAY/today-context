@@ -32,7 +32,7 @@ import infra.core.ssl.jks.JksSslStoreBundle;
  * supported {@link ServiceConnection @ServiceConnection}.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.FIELD, ElementType.METHOD, ElementType.ANNOTATION_TYPE })

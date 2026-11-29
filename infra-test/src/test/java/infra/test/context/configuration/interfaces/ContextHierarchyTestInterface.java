@@ -24,7 +24,7 @@ import infra.test.context.hierarchies.standard.SingleTestClassWithTwoLevelContex
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ContextHierarchy({
         @ContextConfiguration(classes = SingleTestClassWithTwoLevelContextHierarchyTests.ParentConfig.class),

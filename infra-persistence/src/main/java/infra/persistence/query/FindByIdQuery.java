@@ -27,7 +27,7 @@ import infra.persistence.sql.SimpleSelect;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/19 19:31
+ * @since 1.0
  */
 public class FindByIdQuery extends SimpleSelectQueryStatement implements QueryStatement, DebugDescriptive {
   private final Object id;

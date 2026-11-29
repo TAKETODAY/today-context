@@ -40,7 +40,7 @@ import infra.util.NumberUtils;
  * @see Double
  * @see java.math.BigDecimal
  * @see NumberUtils
- * @since 3.0
+ * @since 1.0
  */
 final class StringToNumberConverterFactory implements ConverterFactory<String, Number> {
 

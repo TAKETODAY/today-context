@@ -467,9 +467,6 @@ class MockResponseTests {
     assertThat(response.getStatus()).isEqualTo(404);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void setCookieHeader() {
     response.setHeader(SET_COOKIE, "SESSION=123; Path=/; Secure; HttpOnly; SameSite=Lax");
@@ -482,9 +479,6 @@ class MockResponseTests {
     assertPrimarySessionCookie("999");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void setCookieHeaderWithMaxAgeAndExpiresAttributes() {
     String expiryDate = "Tue, 8 Oct 2019 19:50:00 GMT";
@@ -499,9 +493,6 @@ class MockResponseTests {
     assertThat(mockCookie.getExpires()).isEqualTo(ZonedDateTime.parse(expiryDate, DateTimeFormatter.RFC_1123_DATE_TIME));
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void setCookieHeaderWithZeroExpiresAttribute() {
     String cookieValue = "SESSION=123; Path=/; Max-Age=100; Expires=0";
@@ -526,9 +517,6 @@ class MockResponseTests {
     assertCookieValues("123", "999");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void addCookieHeaderWithMaxAgeAndExpiresAttributes() {
     String expiryDate = "Tue, 8 Oct 2019 19:50:00 GMT";
@@ -543,9 +531,6 @@ class MockResponseTests {
     assertThat(mockCookie.getExpires()).isEqualTo(ZonedDateTime.parse(expiryDate, DateTimeFormatter.RFC_1123_DATE_TIME));
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void addCookieHeaderWithMaxAgeAndZeroExpiresAttributes() {
     String cookieValue = "SESSION=123; Path=/; Max-Age=100; Expires=0";
@@ -557,9 +542,6 @@ class MockResponseTests {
     assertThat(header).startsWith("SESSION=123; Path=/; Max-Age=100; Expires=");
   }
 
-  /**
-   * @since 4.04
-   */
   @Test
   void addCookieHeaderWithExpiresAttributeWithoutMaxAgeAttribute() {
     String expiryDate = "Tue, 8 Oct 2019 19:50:00 GMT";

@@ -46,7 +46,7 @@ import infra.core.annotation.AnnotationUtils;
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanFactoryUtils
- * @since 4.0 2022/3/8 17:31
+ * @since 1.0
  */
 public abstract class BeanFactoryAnnotationUtils {
 
@@ -177,7 +177,6 @@ public abstract class BeanFactoryAnnotationUtils {
    *
    * @param annotatedElement the class, method or parameter to introspect
    * @return the associated qualifier value, or {@code null} if none
-   * @since 4.0
    */
   @Nullable
   public static String getQualifierValue(AnnotatedElement annotatedElement) {

@@ -33,7 +33,7 @@ import static org.mockito.Mockito.verify;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 08.07.2003
+ * @since 1.0
  */
 public class JndiTemplateTests {
 

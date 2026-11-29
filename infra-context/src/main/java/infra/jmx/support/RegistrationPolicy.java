@@ -24,7 +24,7 @@ package infra.jmx.support;
  *
  * @author Phillip Webb
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public enum RegistrationPolicy {
 

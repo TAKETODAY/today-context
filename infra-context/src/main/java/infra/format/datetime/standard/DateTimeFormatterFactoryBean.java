@@ -36,7 +36,7 @@ import infra.beans.factory.InitializingBean;
  * @see #setDateStyle
  * @see #setTimeStyle
  * @see DateTimeFormatterFactory
- * @since 4.0
+ * @since 1.0
  */
 public class DateTimeFormatterFactoryBean extends DateTimeFormatterFactory
         implements FactoryBean<DateTimeFormatter>, InitializingBean {

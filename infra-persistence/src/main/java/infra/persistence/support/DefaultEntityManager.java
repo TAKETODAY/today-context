@@ -125,7 +125,7 @@ import infra.util.Assert;
  * interactions, providing a consistent API for entity management.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/10 22:28
+ * @since 1.0
  */
 public class DefaultEntityManager implements EntityManager {
 
@@ -274,7 +274,6 @@ public class DefaultEntityManager implements EntityManager {
    * entityManager.getEntityQueryFactories().addFactory(myFactory);
    * }</pre>
    *
-   * @since 5.0
    */
   public EntityQueryFactories getEntityQueryFactories() {
     return entityQueryFactories;
@@ -286,7 +285,6 @@ public class DefaultEntityManager implements EntityManager {
    * {@link EntityQueryFactories} is restored.
    *
    * @param entityQueryFactories the factories to use, or {@code null} to use the default
-   * @since 5.0
    */
   public void setEntityQueryFactories(@Nullable EntityQueryFactories entityQueryFactories) {
     if (entityQueryFactories == null) {
@@ -339,7 +337,6 @@ public class DefaultEntityManager implements EntityManager {
    * and {@link BatchExecutionListener batch persist
    * listeners}. Listener mutations are picked up by the dispatcher immediately.
    *
-   * @since 5.0
    */
   public EntityEventRegistry getEntityEventRegistry() {
     return entityEventRegistry;
@@ -350,7 +347,6 @@ public class DefaultEntityManager implements EntityManager {
    * {@link DefaultEntityEventRegistry} is restored.
    *
    * @param entityEventRegistry the registry to use, or {@code null} to use the default
-   * @since 5.0
    */
   public void setEntityEventRegistry(@Nullable EntityEventRegistry entityEventRegistry) {
     if (entityEventRegistry == null) {
@@ -394,7 +390,6 @@ public class DefaultEntityManager implements EntityManager {
    * Return the resolver for configuring application-generated IDs.
    *
    * @return the ID generator resolver
-   * @since 5.0
    */
   public IdGeneratorResolver getIdGeneratorResolver() {
     return idGeneratorResolver;
@@ -405,7 +400,6 @@ public class DefaultEntityManager implements EntityManager {
    * The supplied resolver's lifecycle remains managed by its owner.
    *
    * @param idGeneratorResolver the ID generator resolver
-   * @since 5.0
    */
   public void setIdGeneratorResolver(IdGeneratorResolver idGeneratorResolver) {
     Assert.notNull(idGeneratorResolver, "idGeneratorResolver is required");

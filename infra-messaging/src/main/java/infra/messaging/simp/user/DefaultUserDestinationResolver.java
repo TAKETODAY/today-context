@@ -51,7 +51,7 @@ import infra.util.StringUtils;
  *
  * @author Rossen Stoyanchev
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public class DefaultUserDestinationResolver implements UserDestinationResolver {
 
@@ -111,7 +111,6 @@ public class DefaultUserDestinationResolver implements UserDestinationResolver {
    * if the configured destinations do not have a leading slash.
    *
    * @param remove whether to remove the leading slash
-   * @since 5.0
    */
   public void setRemoveLeadingSlash(boolean remove) {
     this.removeLeadingSlash = remove;
@@ -120,7 +119,6 @@ public class DefaultUserDestinationResolver implements UserDestinationResolver {
   /**
    * Whether to remove the leading slash from target destinations.
    *
-   * @since 5.0
    */
   public boolean isRemoveLeadingSlash() {
     return this.removeLeadingSlash;

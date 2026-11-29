@@ -47,7 +47,7 @@ import infra.util.Assert;
  * @see Converter
  * @see ConverterFactory
  * @see ConditionalConverter
- * @since 4.0
+ * @since 1.0
  */
 public interface GenericConverter {
 

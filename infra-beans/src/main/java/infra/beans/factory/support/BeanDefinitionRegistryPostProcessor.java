@@ -32,7 +32,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.context.annotation.ConfigurationClassPostProcessor
- * @since 4.0 2021/12/8 15:00
+ * @since 1.0
  */
 public interface BeanDefinitionRegistryPostProcessor extends BeanFactoryPostProcessor {
 

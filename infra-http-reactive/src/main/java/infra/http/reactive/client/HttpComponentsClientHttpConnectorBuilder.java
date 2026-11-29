@@ -43,7 +43,7 @@ import infra.util.ClassUtils;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class HttpComponentsClientHttpConnectorBuilder
         extends AbstractClientHttpConnectorBuilder<HttpComponentsClientHttpConnector> {
@@ -159,7 +159,6 @@ public final class HttpComponentsClientHttpConnectorBuilder
    *
    * @param dnsResolver the DNS resolver to use
    * @return a new {@link HttpComponentsClientHttpConnectorBuilder} instance
-   * @since 5.0
    */
   public HttpComponentsClientHttpConnectorBuilder withDnsResolver(DnsResolver dnsResolver) {
     return new HttpComponentsClientHttpConnectorBuilder(getCustomizers(),

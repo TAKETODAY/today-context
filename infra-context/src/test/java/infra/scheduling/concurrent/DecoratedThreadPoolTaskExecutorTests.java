@@ -24,7 +24,7 @@ import infra.scheduling.support.TaskUtils;
 
 /**
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 class DecoratedThreadPoolTaskExecutorTests extends AbstractSchedulingTaskExecutorTests {
 

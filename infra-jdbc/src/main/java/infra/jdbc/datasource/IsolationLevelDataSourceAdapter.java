@@ -54,7 +54,7 @@ import infra.transaction.support.TransactionSynchronizationManager;
  * @see #setIsolationLevelName
  * @see #setUsername
  * @see #setPassword
- * @since 4.0
+ * @since 1.0
  */
 public class IsolationLevelDataSourceAdapter extends UserCredentialsDataSourceAdapter {
 

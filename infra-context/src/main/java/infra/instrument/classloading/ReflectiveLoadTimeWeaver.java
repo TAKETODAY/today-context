@@ -64,7 +64,7 @@ import infra.util.ReflectionUtils;
  * @see #addTransformer(ClassFileTransformer)
  * @see #getThrowawayClassLoader()
  * @see SimpleThrowawayClassLoader
- * @since 4.0
+ * @since 1.0
  */
 public class ReflectiveLoadTimeWeaver implements LoadTimeWeaver {
 

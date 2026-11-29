@@ -42,7 +42,7 @@ import infra.util.CollectionUtils;
  * @author Stephane Nicoll
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleAsyncTaskSchedulerBuilder {
 
@@ -130,7 +130,6 @@ public class SimpleAsyncTaskSchedulerBuilder {
    *
    * @param taskDecorator the task decorator to set
    * @return a new builder instance
-   * @since 5.0
    */
   public SimpleAsyncTaskSchedulerBuilder taskDecorator(@Nullable TaskDecorator taskDecorator) {
     return new SimpleAsyncTaskSchedulerBuilder(threadNamePrefix, concurrencyLimit, virtualThreads,

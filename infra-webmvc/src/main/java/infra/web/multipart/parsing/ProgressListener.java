@@ -23,7 +23,7 @@ package infra.web.multipart.parsing;
  * Receives progress information. May be used to display a progress bar.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ProgressListener {

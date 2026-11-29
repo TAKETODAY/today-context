@@ -44,7 +44,7 @@ import javax.xml.transform.sax.SAXSource;
  * @see XMLEventReader
  * @see XMLStreamReader
  * @see javax.xml.transform.Transformer
- * @since 4.0
+ * @since 1.0
  */
 class StaxSource extends SAXSource {
 

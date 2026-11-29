@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link TestPropertySource @TestPropertySource} as a repeatable annotation.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextConfiguration

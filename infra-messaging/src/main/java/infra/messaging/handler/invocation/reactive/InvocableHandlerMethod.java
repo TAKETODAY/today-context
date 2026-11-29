@@ -41,7 +41,7 @@ import reactor.core.publisher.Mono;
  * {@link HandlerMethodArgumentResolver}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class InvocableHandlerMethod extends HandlerMethod {
 

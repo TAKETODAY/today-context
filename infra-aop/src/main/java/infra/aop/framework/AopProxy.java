@@ -33,7 +33,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 20:24
  * @see DefaultAopProxyFactory
- * @since 3.0
+ * @since 1.0
  */
 public interface AopProxy {
 
@@ -68,7 +68,6 @@ public interface AopProxy {
    * @param classLoader the class loader to create the proxy class with
    * (or {@code null} for the low-level proxy facility's default)
    * @return the proxy class
-   * @since 4.0
    */
   Class<?> getProxyClass(@Nullable ClassLoader classLoader);
 

@@ -40,7 +40,7 @@ import infra.aot.hint.annotation.Reflective;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see OrderBy
  * @see infra.persistence.sql.OrderSpecSource
- * @since 5.0 2026/9/18 22:08
+ * @since 1.0
  */
 @Reflective
 @Target({ ElementType.TYPE })

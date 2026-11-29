@@ -44,7 +44,7 @@ import infra.web.multipart.Part;
  * @author Juergen Hoeller
  * @author Eric Crampton
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 17:04
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MockMultipartFile implements Part {

@@ -41,7 +41,7 @@ import infra.util.StringUtils;
  * @author Arjen Poutsma
  * @author Violeta Georgieva
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractListenerWriteProcessor<T> implements Processor<T, Void> {
 
@@ -269,7 +269,6 @@ public abstract class AbstractListenerWriteProcessor<T> implements Processor<T, 
    * the process of being written when the error took place.
    *
    * @param data the data to be released
-   * @since 4.0
    */
   protected abstract void discardData(T data);
 

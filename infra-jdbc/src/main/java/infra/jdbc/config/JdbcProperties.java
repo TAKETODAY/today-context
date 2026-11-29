@@ -32,7 +32,7 @@ import infra.format.annotation.DurationUnit;
  * @author Kazuki Shimizu
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/23 17:55
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "jdbc")
 public class JdbcProperties {

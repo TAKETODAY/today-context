@@ -61,7 +61,7 @@ import infra.util.StringUtils;
  * @see BeanProperty
  * @see StringUtils#camelCaseToUnderscore(String)
  * @see Column
- * @since 4.0 2022/8/16 22:03
+ * @since 1.0
  */
 public interface ColumnNameDiscover {
 

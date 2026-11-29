@@ -27,7 +27,7 @@ import infra.util.Assert;
  * Expression language AST node that represents an integer literal.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class IntLiteral extends Literal {
 

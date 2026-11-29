@@ -37,7 +37,7 @@ import static org.mockito.BDDMockito.given;
  * within the same test suite.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy({

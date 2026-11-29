@@ -38,7 +38,7 @@ import infra.beans.testfixture.beans.TestBean;
  *
  * @author Rod Johnson
  * @author Chris Beams
- * @since 10.03.2003
+ * @since 1.0
  */
 public class DummyFactory
 		implements FactoryBean<Object>, BeanNameAware, BeanFactoryAware, InitializingBean, DisposableBean {

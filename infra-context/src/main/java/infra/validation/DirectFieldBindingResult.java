@@ -37,7 +37,7 @@ import infra.util.Assert;
  * @see DataBinder#getBindingResult()
  * @see DataBinder#initDirectFieldAccess()
  * @see BeanPropertyBindingResult
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DirectFieldBindingResult extends AbstractPropertyBindingResult {
@@ -82,7 +82,6 @@ public class DirectFieldBindingResult extends AbstractPropertyBindingResult {
    * @param objectName the name of the target object
    * @param autoGrowNestedPaths whether to "auto-grow" a nested path that contains a null value
    * @param autoGrowCollectionLimit the limit for array and collection auto-growing
-   * @since 5.0
    */
   public DirectFieldBindingResult(@Nullable Object target, String objectName,
           boolean autoGrowNestedPaths, int autoGrowCollectionLimit) {
@@ -98,7 +97,6 @@ public class DirectFieldBindingResult extends AbstractPropertyBindingResult {
    * @param autoGrowNestedPaths whether to auto-grow null nested paths
    * @param autoGrowCollectionLimit the collection auto-growing limit
    * @param maxNestedPathDepth the non-negative maximum nesting depth
-   * @since 5.0
    */
   public DirectFieldBindingResult(@Nullable Object target, String objectName,
           boolean autoGrowNestedPaths, int autoGrowCollectionLimit, int maxNestedPathDepth) {

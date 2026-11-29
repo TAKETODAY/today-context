@@ -30,7 +30,7 @@ import infra.context.ConfigurableApplicationContext;
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationReadyEvent
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ApplicationFailedEvent extends ApplicationStartupEvent {

@@ -44,7 +44,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/11 21:06
+ * @since 1.0
  */
 class ControllerAdviceBeanTests {
 

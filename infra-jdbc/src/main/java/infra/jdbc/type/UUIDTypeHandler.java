@@ -28,7 +28,7 @@ import infra.util.StringUtils;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2021/1/6 16:52
+ * @since 1.0
  */
 public class UUIDTypeHandler extends BasicTypeHandler<UUID> {
 

@@ -27,7 +27,7 @@ import infra.util.Assert;
  *
  * @author Stephane Nicoll
  * @author Sebastien Deleuze
- * @since 4.0
+ * @since 1.0
  */
 final class ReflectionTypeReference extends AbstractTypeReference {
 

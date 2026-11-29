@@ -46,7 +46,7 @@ import static org.mockito.Mockito.verify;
  * @author Sam Brannen
  * @author Phillip Webb
  * @see MockitoSpyBeanAndInfraAopProxyIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 class MockitoBeanAndInfraAopProxyIntegrationTests {

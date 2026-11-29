@@ -62,7 +62,7 @@ import infra.util.Assert;
  * @see RowMapper
  * @see JdbcTemplate
  * @see MappingSqlQuery
- * @since 4.0
+ * @since 1.0
  */
 public class RowMapperResultSetExtractor<T extends @Nullable Object> implements ResultSetExtractor<List<T>> {
 

@@ -55,7 +55,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractBeanFactoryTargetSource
  * @see AbstractBeanFactory
- * @since 4.0 2021/12/13 22:24
+ * @since 1.0
  */
 public abstract class AbstractBeanFactoryTargetSourceCreator implements TargetSourceCreator, BeanFactoryAware, DisposableBean {
 

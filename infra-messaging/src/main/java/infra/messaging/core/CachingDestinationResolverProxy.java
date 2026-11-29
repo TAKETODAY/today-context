@@ -39,7 +39,7 @@ import infra.util.Assert;
  * @author Agim Emruli
  * @author Juergen Hoeller
  * @see DestinationResolver#resolveDestination
- * @since 5.0
+ * @since 1.0
  */
 public class CachingDestinationResolverProxy<D> implements DestinationResolver<D>, InitializingBean {
 

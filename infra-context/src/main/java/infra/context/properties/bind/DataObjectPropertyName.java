@@ -25,7 +25,7 @@ package infra.context.properties.bind;
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataObjectBinder
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DataObjectPropertyName {
 

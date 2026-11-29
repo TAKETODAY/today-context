@@ -39,7 +39,7 @@ import javax.inject.Inject;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://github.com/melix/mrjar-gradle-plugin">original project</a>
- * @since 5.0
+ * @since 1.0
  */
 public class MultiReleaseJarPlugin implements Plugin<Project> {
 

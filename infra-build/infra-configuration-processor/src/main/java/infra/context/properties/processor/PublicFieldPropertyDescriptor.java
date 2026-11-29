@@ -31,7 +31,7 @@ import infra.context.properties.processor.metadata.ItemDeprecation;
  * for public field
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/3/13 23:35
+ * @since 1.0
  */
 class PublicFieldPropertyDescriptor extends PropertyDescriptor {
 

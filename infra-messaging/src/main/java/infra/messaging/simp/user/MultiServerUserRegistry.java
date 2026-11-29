@@ -47,7 +47,7 @@ import infra.util.ObjectUtils;
  * registry when updates are received.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MultiServerUserRegistry implements SimpUserRegistry, SmartApplicationListener {

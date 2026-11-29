@@ -65,7 +65,7 @@ import infra.web.server.Ssl;
  * @author Florian Storz
  * @author Michael Weidmann
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "server", ignoreUnknownFields = true)
 public class ServerProperties {
@@ -89,7 +89,6 @@ public class ServerProperties {
    * <p>
    * Defaults to {@code false}, meaning platform threads are used by default.
    *
-   * @since 5.0
    */
   public boolean useVirtualThreads = false;
 
@@ -144,7 +143,7 @@ public class ServerProperties {
    * Properties to be used in configuring a {@link infra.web.multipart.MultipartParser}.
    *
    * @see infra.web.multipart.parsing.DefaultMultipartParser
-   * @since 5.0
+   * @since 1.0
    */
   public static class Multipart {
 

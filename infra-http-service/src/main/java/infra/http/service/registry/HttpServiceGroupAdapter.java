@@ -27,7 +27,7 @@ import infra.http.service.invoker.HttpServiceProxyFactory;
  * @param <CB> the type of client builder, i.e. {@code RestClient} or {@code WebClient} builder.
  * @author Rossen Stoyanchev
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public interface HttpServiceGroupAdapter<CB> {
 

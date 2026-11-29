@@ -63,7 +63,7 @@ import infra.stereotype.Component;
  * another auto-configuration, make sure that the one using this condition runs after.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/25 21:32</a>
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

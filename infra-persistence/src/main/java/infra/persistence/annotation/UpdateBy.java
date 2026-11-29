@@ -60,7 +60,7 @@ import infra.persistence.EntityManager;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EntityManager#update
- * @since 4.0 2024/4/11 10:43
+ * @since 1.0
  */
 @Documented
 @Reflective

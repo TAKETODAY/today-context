@@ -54,7 +54,7 @@ import infra.util.CollectionUtils;
  * @see #setMappingLocation
  * @see #setMappingLocations
  * @see MBeanExporter#setBeans
- * @since 4.0
+ * @since 1.0
  */
 public class KeyNamingStrategy implements ObjectNamingStrategy, InitializingBean {
 

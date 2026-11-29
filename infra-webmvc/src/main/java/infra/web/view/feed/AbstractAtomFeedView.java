@@ -45,7 +45,7 @@ import infra.web.ServerHttpExchange;
  * @see #buildFeedMetadata
  * @see #buildFeedEntries
  * @see <a href="https://www.atomenabled.org/developers/syndication/">Atom Syndication Format</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractAtomFeedView extends AbstractFeedView<Feed> {
 

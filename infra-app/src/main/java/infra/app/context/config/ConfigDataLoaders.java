@@ -39,7 +39,7 @@ import infra.util.InfraStrategies.ArgumentResolver;
  *
  * @author Phillip Webb
  * @author Madhura Bhave
- * @since 4.0
+ * @since 1.0
  */
 class ConfigDataLoaders {
 

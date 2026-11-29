@@ -53,7 +53,7 @@ import infra.transaction.TransactionManager;
  * @see Primary
  * @see PlatformTransactionManager
  * @see infra.transaction.ReactiveTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionManagementConfigurer {
 

@@ -38,7 +38,7 @@ import infra.messaging.MessageHeaders;
  * @author Sam Brannen
  * @see GenericMessage
  * @see ErrorMessage
- * @since 5.0
+ * @since 1.0
  */
 public final class MessageBuilder<T> {
 
@@ -201,7 +201,6 @@ public final class MessageBuilder<T> {
    * @param payload the payload to use (never {@code null})
    * @param messageHeaders the headers to use (never {@code null})
    * @return the created message
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public static <T> Message<T> createMessage(T payload, MessageHeaders messageHeaders) {

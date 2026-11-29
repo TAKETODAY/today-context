@@ -73,7 +73,7 @@ import infra.core.YamlProcessor;
  * @author Dave Syer
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/30 14:11
+ * @since 1.0
  */
 public class YamlMapFactoryBean extends YamlProcessor implements FactoryBean<Map<String, Object>>, InitializingBean {
 

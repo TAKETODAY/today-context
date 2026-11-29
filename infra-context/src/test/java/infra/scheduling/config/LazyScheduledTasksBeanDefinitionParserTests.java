@@ -25,7 +25,7 @@ import infra.context.support.GenericXmlApplicationContext;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 22:00
+ * @since 1.0
  */
 public class LazyScheduledTasksBeanDefinitionParserTests {
 

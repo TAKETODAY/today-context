@@ -41,7 +41,7 @@ import infra.web.reactive.client.config.WebClientAutoConfiguration;
  * @author Olga Maciaszek-Sharma
  * @author Rossen Stoyanchev
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(after = { ReactiveHttpClientAutoConfiguration.class, WebClientAutoConfiguration.class })
 @ConditionalOnClass(WebClientAdapter.class)

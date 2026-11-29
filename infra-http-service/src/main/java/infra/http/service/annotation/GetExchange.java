@@ -31,7 +31,7 @@ import infra.core.annotation.AliasFor;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
@@ -66,7 +66,6 @@ public @interface GetExchange {
   /**
    * Alias for {@link HttpExchange#version()}.
    *
-   * @since 5.0
    */
   @AliasFor(annotation = HttpExchange.class)
   String version() default "";

@@ -25,7 +25,7 @@ import infra.messaging.Message;
  * a given collection of delegate {@link MessagePostProcessor} instances.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public class CompositeMessagePostProcessor implements MessagePostProcessor {
 

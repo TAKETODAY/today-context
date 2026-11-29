@@ -29,7 +29,7 @@ import java.util.List;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface HttpMessage {
 
@@ -45,7 +45,6 @@ public interface HttpMessage {
    * name.
    *
    * @param name the header name
-   * @since 5.0
    */
   default boolean containsHeader(String name) {
     return getHeaders().contains(name);
@@ -57,7 +56,6 @@ public interface HttpMessage {
    *
    * @param headerName the header name
    * @param value the value expected to be in the list of values
-   * @since 5.0
    */
   default boolean containsHeaderValue(String headerName, String value) {
     return getHeaders().contains(headerName, value);
@@ -68,7 +66,6 @@ public interface HttpMessage {
    *
    * @param name the header name
    * @return the first header value, or {@code null} if none
-   * @since 5.0
    */
   default @Nullable String getHeader(String name) {
     return getHeaders().getFirst(name);
@@ -82,7 +79,6 @@ public interface HttpMessage {
    * @param name the header name
    * @return all header values, or an empty list if none
    * @see HttpHeaders#getOrEmpty(String)
-   * @since 5.0
    */
   default List<String> getHeaders(String name) {
     return getHeaders().getOrEmpty(name);
@@ -92,7 +88,6 @@ public interface HttpMessage {
    * Return the header names for this message.
    *
    * @return a collection of header names
-   * @since 5.0
    */
   default Collection<String> getHeaderNames() {
     return getHeaders().names();
@@ -104,7 +99,6 @@ public interface HttpMessage {
    * @return the content type, or {@code null} if not defined
    * @throws InvalidMediaTypeException if the media type value cannot be parsed
    * @see HttpHeaders#getContentType()
-   * @since 5.0
    */
   default @Nullable MediaType getContentType() {
     return getHeaders().getContentType();
@@ -115,7 +109,6 @@ public interface HttpMessage {
    *
    * @return the content type as a string, or {@code null} if not defined
    * @see HttpHeaders#getContentType()
-   * @since 5.0
    */
   default @Nullable String getContentTypeAsString() {
     return getHeaders().getContentTypeAsString();
@@ -127,7 +120,6 @@ public interface HttpMessage {
    * @return the content length, or -1 if not defined
    * @see HttpHeaders#getContentLength()
    * @see HttpHeaders#setContentLength(long)
-   * @since 5.0
    */
   default long getContentLength() {
     return getHeaders().getContentLength();

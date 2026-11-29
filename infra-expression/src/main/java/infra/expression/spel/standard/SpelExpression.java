@@ -60,7 +60,7 @@ import infra.util.Assert;
  * @author Andy Clement
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class SpelExpression implements Expression {
 

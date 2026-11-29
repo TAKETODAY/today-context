@@ -61,7 +61,7 @@ import reactor.util.retry.Retry;
  * @param <P> the type of payload for in and outbound messages
  * @author Rossen Stoyanchev
  * @author Stephane Maldini
- * @since 5.0
+ * @since 1.0
  */
 public class ReactorNettyTcpClient<P> implements TcpOperations<P> {
 
@@ -120,7 +120,6 @@ public class ReactorNettyTcpClient<P> implements TcpOperations<P> {
    * @param clientConfigurer the configurer function
    * @param codec for encoding and decoding the input/output byte streams
    * @see StompReactorNettyCodec
-   * @since 5.0
    */
   public ReactorNettyTcpClient(Function<TcpClient, TcpClient> clientConfigurer, ReactorNettyCodec<P> codec) {
     Assert.notNull(codec, "ReactorNettyCodec is required");
@@ -159,7 +158,6 @@ public class ReactorNettyTcpClient<P> implements TcpOperations<P> {
    * Set an alternative logger to use than the one based on the class name.
    *
    * @param logger the logger to use
-   * @since 5.0
    */
   public void setLogger(Logger logger) {
     this.logger = logger;
@@ -168,7 +166,6 @@ public class ReactorNettyTcpClient<P> implements TcpOperations<P> {
   /**
    * Return the currently configured Logger.
    *
-   * @since 5.0
    */
   public Logger getLogger() {
     return logger;

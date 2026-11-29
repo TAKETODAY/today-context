@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @param throwable the exception thrown from the task execution, if any.
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public record TaskExecutionOutcome(@Nullable Instant executionTime, Status status, @Nullable Throwable throwable) {
 

@@ -35,7 +35,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.http.codec.ServerSentEventHttpMessageWriter
  * @see <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Server-Sent Events</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class ServerSentEvent<T extends @Nullable Object> {
 
@@ -98,7 +98,6 @@ public final class ServerSentEvent<T extends @Nullable Object> {
    * Return a StringBuilder with the id, event, retry, and comment fields fully
    * serialized, and also appending "data: " if there is data.
    *
-   * @since 5.0
    */
   public String format() {
     StringBuilder sb = new StringBuilder();

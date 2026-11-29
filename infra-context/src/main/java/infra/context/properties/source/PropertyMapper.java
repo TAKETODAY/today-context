@@ -40,7 +40,7 @@ import infra.core.env.PropertySource;
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultConfigurationPropertySource
- * @since 4.0
+ * @since 1.0
  */
 interface PropertyMapper {
 

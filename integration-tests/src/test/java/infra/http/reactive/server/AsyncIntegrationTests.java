@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author Stephane Maldini
- * @since 4.0
+ * @since 1.0
  */
 @Order(Integer.MAX_VALUE)
 @DisabledIfInContinuousIntegration(disabledReason = "server port error")

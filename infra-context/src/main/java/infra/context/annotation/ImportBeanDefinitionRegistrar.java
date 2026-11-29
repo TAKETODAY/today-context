@@ -80,7 +80,7 @@ import infra.core.type.classreading.MetadataReaderFactory;
  * @see Import
  * @see ImportSelector
  * @see Configuration
- * @since 2019-10-01 19:08
+ * @since 1.0
  */
 public interface ImportBeanDefinitionRegistrar {
 
@@ -117,7 +117,6 @@ public interface ImportBeanDefinitionRegistrar {
    * component-scan naming strategy is {@link AnnotationBeanNameGenerator#INSTANCE}).
    * @see ConfigurationClassPostProcessor#IMPORT_BEAN_NAME_GENERATOR
    * @see ConfigurationClassPostProcessor#setBeanNameGenerator
-   * @since 5.0
    */
   default void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BootstrapContext context,
           BeanNameGenerator importBeanNameGenerator) {

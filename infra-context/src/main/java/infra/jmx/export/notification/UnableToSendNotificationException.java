@@ -29,7 +29,7 @@ import infra.jmx.JmxException;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NotificationPublisher
- * @since 4.0
+ * @since 1.0
  */
 public class UnableToSendNotificationException extends JmxException {
 

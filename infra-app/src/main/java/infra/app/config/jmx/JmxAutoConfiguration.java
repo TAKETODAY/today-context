@@ -50,7 +50,7 @@ import infra.util.StringUtils;
  * @author Madhura Bhave
  * @author Artsiom Yudovin
  * @author Scott Frederick
- * @since 4.0 2022/10/9 18:35
+ * @since 1.0
  */
 @DisableDIAutoConfiguration
 @ConditionalOnClass({ MBeanExporter.class })

@@ -40,7 +40,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinition#getPropertyValues
  * @see PropertyValues#add
- * @since 4.0
+ * @since 1.0
  */
 public class TypedStringValue implements BeanMetadataElement, Comparable<TypedStringValue> {
 

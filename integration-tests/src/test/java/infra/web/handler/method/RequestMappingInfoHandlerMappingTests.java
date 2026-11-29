@@ -62,7 +62,7 @@ import static org.assertj.core.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/9 20:00
+ * @since 1.0
  */
 class RequestMappingInfoHandlerMappingTests {
   static final String HandlerMatchingMetadataKey = "HandlerMatchingMetadata";

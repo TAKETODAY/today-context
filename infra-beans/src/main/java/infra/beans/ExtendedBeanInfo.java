@@ -78,7 +78,7 @@ import infra.util.ObjectUtils;
  * @see #ExtendedBeanInfo(BeanInfo)
  * @see ExtendedBeanInfoFactory
  * @see CachedIntrospectionResults
- * @since 4.0 2022/2/23 11:27
+ * @since 1.0
  */
 class ExtendedBeanInfo implements BeanInfo {
 

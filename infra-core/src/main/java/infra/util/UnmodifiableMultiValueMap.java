@@ -46,7 +46,7 @@ import java.util.stream.StreamSupport;
  * @param <V> the value element type
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/16 15:37</a>
- * @since 4.0
+ * @since 1.0
  */
 final class UnmodifiableMultiValueMap<K, V> implements MultiValueMap<K, V>, Serializable {
 

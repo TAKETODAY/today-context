@@ -33,7 +33,7 @@ import java.util.Objects;
  * precisely identifying a method.
  *
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 public final class MethodReference {
 

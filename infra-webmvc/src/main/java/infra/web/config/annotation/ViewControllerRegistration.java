@@ -36,7 +36,7 @@ import infra.web.view.DefaultRequestToViewNameTranslator;
  * @author Rossen Stoyanchev
  * @author Keith Donald
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/18 22:21
+ * @since 1.0
  */
 public class ViewControllerRegistration {
 

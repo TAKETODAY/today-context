@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Conventions#getVariableName
- * @since 4.0 2022/4/8 22:58
+ * @since 1.0
  */
 public class ModelMap extends LinkedHashMap<String, @Nullable Object> implements Model {
 

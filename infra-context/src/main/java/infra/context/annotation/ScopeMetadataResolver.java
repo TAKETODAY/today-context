@@ -26,7 +26,7 @@ import infra.beans.factory.config.BeanDefinition;
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Scope
- * @since 4.0 2021/10/26 15:56
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ScopeMetadataResolver {

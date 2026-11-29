@@ -23,7 +23,7 @@ import infra.beans.BeanProperty;
  *
  * @param <T> the type of the property
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/1/23 14:54
+ * @since 1.0
  */
 public interface SmartTypeHandler<T> extends TypeHandler<T> {
 

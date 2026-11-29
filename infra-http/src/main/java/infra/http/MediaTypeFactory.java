@@ -41,7 +41,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/15 14:33
+ * @since 1.0
  */
 public abstract class MediaTypeFactory {
 

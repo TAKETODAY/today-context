@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link InfraExtension} in a JUnit Jupiter environment.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestConstructor(autowireMode = ALL)

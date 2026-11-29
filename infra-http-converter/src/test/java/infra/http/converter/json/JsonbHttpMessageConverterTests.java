@@ -45,7 +45,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * Integration tests for the JSON Binding API, running against Apache Johnzon.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class JsonbHttpMessageConverterTests {
 

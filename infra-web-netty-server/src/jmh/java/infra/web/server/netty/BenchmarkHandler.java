@@ -27,7 +27,7 @@ import infra.web.ServerHttpExchange;
  * Minimal dispatcher shared by the HTTP/1.1 and HTTP/2 benchmarks.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class BenchmarkHandler extends DispatcherHandler {
 

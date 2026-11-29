@@ -33,7 +33,7 @@ import infra.http.reactive.server.ServerHttpResponse;
  * @param <M> the type of {@link ReactiveHttpInputMessage} this extractor can be applied to
  * @author Arjen Poutsma
  * @see BodyExtractors
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BodyExtractor<T, M extends ReactiveHttpInputMessage> {

@@ -35,7 +35,7 @@ import infra.core.ResolvableType;
  * @see BeanFactory#getBean(String)
  * @see BeanFactory#getBean(Class)
  * @see NoUniqueBeanDefinitionException
- * @since 2018-07-3 20:24:18
+ * @since 1.0
  */
 public class NoSuchBeanDefinitionException extends BeansException {
 
@@ -73,7 +73,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
    *
    * @param name the name of the missing bean
    * @param message detailed message describing the problem
-   * @since 4.0
    */
   public NoSuchBeanDefinitionException(@Nullable String name, String message) {
     super("No bean named '%s' available: %s".formatted(name, message));
@@ -85,7 +84,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
    * Create a new {@code NoSuchBeanDefinitionException}.
    *
    * @param type required type of the missing bean
-   * @since 4.0
    */
   public NoSuchBeanDefinitionException(Class<?> type) {
     this(ResolvableType.forClass(type));
@@ -96,7 +94,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
    *
    * @param type required type of the missing bean
    * @param message detailed message describing the problem
-   * @since 4.0
    */
   public NoSuchBeanDefinitionException(Class<?> type, String message) {
     this(ResolvableType.forClass(type), message);
@@ -106,7 +103,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
    * Create a new {@code NoSuchBeanDefinitionException}.
    *
    * @param type full type declaration of the missing bean
-   * @since 4.0
    */
   public NoSuchBeanDefinitionException(ResolvableType type) {
     super("No qualifying bean of type '%s' available".formatted(type));
@@ -119,7 +115,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
    *
    * @param type full type declaration of the missing bean
    * @param message detailed message describing the problem
-   * @since 4.0
    */
   public NoSuchBeanDefinitionException(ResolvableType type, String message) {
     super("No qualifying bean of type '%s' available: %s".formatted(type, message));
@@ -130,7 +125,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
   /**
    * Return the name of the missing bean, if it was a lookup <em>by name</em> that failed.
    *
-   * @since 4.0
    */
   @Nullable
   public String getBeanName() {
@@ -141,7 +135,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
    * Return the required type of the missing bean, if it was a lookup <em>by type</em>
    * that failed.
    *
-   * @since 4.0
    */
   @Nullable
   public Class<?> getBeanType() {
@@ -152,7 +145,6 @@ public class NoSuchBeanDefinitionException extends BeansException {
    * Return the required {@link ResolvableType} of the missing bean, if it was a lookup
    * <em>by type</em> that failed.
    *
-   * @since 4.0
    */
   @Nullable
   public ResolvableType getResolvableType() {

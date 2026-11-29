@@ -51,7 +51,7 @@ import java.util.concurrent.TimeUnit;
  * @see #stop()
  * @see #shortSummary()
  * @see #prettyPrint()
- * @since 3.0
+ * @since 1.0
  */
 public class StopWatch {
 

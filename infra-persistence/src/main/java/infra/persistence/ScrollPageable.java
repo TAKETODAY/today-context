@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @param position the position at which to resume scrolling, or {@code null} to start
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ScrollPosition
- * @since 5.0
+ * @since 1.0
  */
 public record ScrollPageable(int pageSize, @Nullable ScrollPosition position) {
 

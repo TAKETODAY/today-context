@@ -159,7 +159,7 @@ import infra.transaction.PlatformTransactionManager;
  * @see TransactionManagementConfigurationSelector
  * @see ProxyTransactionManagementConfiguration
  * @see infra.transaction.aspectj.AspectJTransactionManagementConfiguration
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.TYPE)
@@ -224,7 +224,6 @@ public @interface EnableTransactionManagement {
    * @see Transactional#noRollbackFor()
    * @see jakarta.transaction.Transactional#rollbackOn()
    * @see jakarta.transaction.Transactional#dontRollbackOn()
-   * @since 5.0
    */
   RollbackOn rollbackOn() default RollbackOn.RUNTIME_EXCEPTIONS;
 

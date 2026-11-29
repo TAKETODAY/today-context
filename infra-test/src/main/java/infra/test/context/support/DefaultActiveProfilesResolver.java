@@ -43,7 +43,7 @@ import infra.test.context.TestContextAnnotationUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ActiveProfiles
  * @see ActiveProfilesResolver
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultActiveProfilesResolver implements ActiveProfilesResolver {
 

@@ -32,7 +32,7 @@ import java.util.TimeZone;
  * @author Juergen Hoeller
  * @author Nicholas Williams
  * @see LocaleContextHolder#getTimeZone()
- * @since 4.0
+ * @since 1.0
  */
 public interface TimeZoneAwareLocaleContext extends LocaleContext {
 

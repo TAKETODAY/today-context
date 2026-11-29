@@ -40,7 +40,7 @@ import infra.test.context.ContextConfigurationAttributes;
  *
  * @author Sam Brannen
  * @see ContextConfiguration#initializers
- * @since 4.0
+ * @since 1.0
  */
 abstract class ApplicationContextInitializerUtils {
 
@@ -61,7 +61,6 @@ abstract class ApplicationContextInitializerUtils {
    * (i.e., as if we were traversing up the class hierarchy)
    * @return the set of merged context initializer classes, including those from
    * superclasses if appropriate (never {@code null})
-   * @since 4.0
    */
   static Set<Class<? extends ApplicationContextInitializer>> resolveInitializerClasses(
           List<ContextConfigurationAttributes> configAttributesList) {

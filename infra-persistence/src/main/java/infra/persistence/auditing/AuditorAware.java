@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  * @param <T> the auditor type; the auditor or selected property values must be
  * compatible with the annotated entity properties
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface AuditorAware<T> {

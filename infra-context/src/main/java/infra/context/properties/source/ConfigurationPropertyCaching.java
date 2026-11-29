@@ -30,7 +30,7 @@ import infra.util.Assert;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ConfigurationPropertyCaching {
 
@@ -62,7 +62,6 @@ public interface ConfigurationPropertyCaching {
    * returned {@link CacheOverride} should be closed to restore previous cache settings.
    *
    * @return a {@link CacheOverride}
-   * @since 5.0
    */
   CacheOverride override();
 
@@ -130,7 +129,7 @@ public interface ConfigurationPropertyCaching {
    * {@link AutoCloseable} used to control a
    * {@link ConfigurationPropertyCaching#override() cache override}.
    *
-   * @since 5.0
+   * @since 1.0
    */
   interface CacheOverride extends AutoCloseable {
 

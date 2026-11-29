@@ -68,7 +68,7 @@ import infra.util.StreamIterable;
  * </ul>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/16 22:47
+ * @since 1.0
  */
 public interface EntityManager {
 
@@ -474,7 +474,6 @@ public interface EntityManager {
    * report an exact count
    * @throws DataAccessException on update failure
    * @see #updateById(Iterable, PropertyUpdateStrategy)
-   * @since 5.0
    */
   default int updateById(Iterable<?> entities) throws DataAccessException {
     return updateById(entities, null);
@@ -508,7 +507,6 @@ public interface EntityManager {
    * {@link java.sql.Statement#SUCCESS_NO_INFO} if any JDBC batch result cannot
    * report an exact count
    * @throws DataAccessException on SQL, validation, or optimistic-lock failure
-   * @since 5.0
    */
   int updateById(Iterable<?> entities, @Nullable PropertyUpdateStrategy strategy)
           throws DataAccessException;
@@ -539,7 +537,6 @@ public interface EntityManager {
    * @see #persist(Object)
    * @see #update(Object)
    * @see NewEntityIndicator
-   * @since 5.0
    */
   int saveOrUpdate(Object entity) throws DataAccessException;
 
@@ -577,7 +574,6 @@ public interface EntityManager {
    * @see #persist(Object, PropertyUpdateStrategy)
    * @see #update(Object, PropertyUpdateStrategy)
    * @see NewEntityIndicator
-   * @since 5.0
    */
   int saveOrUpdate(Object entity, @Nullable PropertyUpdateStrategy strategy)
           throws DataAccessException;
@@ -660,7 +656,6 @@ public interface EntityManager {
    * table will be truncated. Must not be null.
    * @throws DataAccessException if there is any issue accessing or modifying the data
    * in the database during the truncate operation.
-   * @since 5.0
    */
   void truncate(Class<?> entityClass) throws DataAccessException;
 
@@ -740,7 +735,6 @@ public interface EntityManager {
    * @return the first matching entity of type T, or null if no match is found
    * @throws DataAccessException if there is any issue accessing the data store during
    * the search operation
-   * @since 5.0
    */
   @Nullable
   <T> T findFirst(Class<T> entityClass) throws DataAccessException;
@@ -1588,7 +1582,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the requested slice
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   default <T> Slice<T> slice(Class<T> entityClass, @Nullable Pageable pageable) throws DataAccessException {
     return slice(entityClass, null, pageable);
@@ -1603,7 +1596,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the requested slice
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   <T> Slice<T> slice(Class<T> entityClass, Object example, @Nullable Pageable pageable)
           throws DataAccessException;
@@ -1616,7 +1608,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the requested slice
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   default <T> Slice<T> slice(T example, @Nullable Pageable pageable) throws DataAccessException {
@@ -1635,7 +1626,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the requested slice
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   <T> Slice<T> slice(Class<T> entityClass, @Nullable QueryCondition condition, @Nullable Pageable pageable)
           throws DataAccessException;
@@ -1649,7 +1639,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the window at the requested position
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   default <T> Scroll<T> scroll(Class<T> entityClass, ScrollPageable pageable) throws DataAccessException {
     return scroll(entityClass, null, pageable);
@@ -1676,7 +1665,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the window at the requested position
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   <T> Scroll<T> scroll(Class<T> entityClass, @Nullable QueryCondition condition, ScrollPageable pageable)
           throws DataAccessException;
@@ -1695,7 +1683,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the window at the requested position
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   default <T> Scroll<T> scroll(T example, ScrollPageable pageable) throws DataAccessException {
@@ -1718,7 +1705,6 @@ public interface EntityManager {
    * @param <T> the entity type
    * @return the window at the requested position
    * @throws DataAccessException on data access errors
-   * @since 5.0
    */
   <T> Scroll<T> scroll(Class<T> entityClass, Object example, ScrollPageable pageable)
           throws DataAccessException;

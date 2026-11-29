@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Unit tests covering the extensibility of {@link AbstractEnvironment}.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 class CustomEnvironmentTests {
 

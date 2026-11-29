@@ -48,7 +48,7 @@ import infra.app.loader.net.util.UrlDecoder;
  * @author Andy Wilkinson
  * @author Rostyslav Dudka
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class JarUrlConnection extends java.net.JarURLConnection {
 

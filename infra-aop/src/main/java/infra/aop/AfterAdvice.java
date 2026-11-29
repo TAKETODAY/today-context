@@ -27,7 +27,7 @@ import org.aopalliance.aop.Advice;
  * @author Juergen Hoeller
  * @author TODAY
  * @see BeforeAdvice
- * @since 2018-11-11 16:19
+ * @since 1.0
  */
 public interface AfterAdvice extends Advice {
 

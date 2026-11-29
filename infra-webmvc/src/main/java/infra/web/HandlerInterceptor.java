@@ -49,7 +49,7 @@ import infra.web.handler.method.HandlerMethod;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see HandlerMethod#resolve(Object)
  * @see InterceptorChain
- * @since 2018-06-25 20:06:11
+ * @since 1.0
  */
 public interface HandlerInterceptor {
 

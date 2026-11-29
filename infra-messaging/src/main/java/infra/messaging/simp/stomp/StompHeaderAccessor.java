@@ -59,7 +59,7 @@ import infra.util.StringUtils;
  * depending on whether a message is sent to a client or the message broker.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class StompHeaderAccessor extends SimpMessageHeaderAccessor {
 

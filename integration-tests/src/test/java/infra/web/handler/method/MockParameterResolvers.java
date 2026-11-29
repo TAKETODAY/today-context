@@ -34,7 +34,7 @@ import infra.web.mock.api.Cookie;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-07-12 18:04
+ * @since 1.0
  */
 public class MockParameterResolvers {
 

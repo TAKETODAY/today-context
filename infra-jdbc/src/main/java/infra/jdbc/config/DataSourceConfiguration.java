@@ -49,7 +49,7 @@ import oracle.ucp.jdbc.PoolDataSourceImpl;
  * @author Stephane Nicoll
  * @author Fabio Grassi
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/23 18:03
+ * @since 1.0
  */
 abstract class DataSourceConfiguration {
 

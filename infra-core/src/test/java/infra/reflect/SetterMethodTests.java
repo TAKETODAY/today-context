@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/9/27 16:04
+ * @since 1.0
  */
 class SetterMethodTests {
 

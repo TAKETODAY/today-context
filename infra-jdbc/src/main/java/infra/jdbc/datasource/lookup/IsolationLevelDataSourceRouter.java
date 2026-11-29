@@ -99,7 +99,7 @@ import infra.transaction.support.TransactionSynchronizationManager;
  * @see infra.transaction.TransactionDefinition#ISOLATION_REPEATABLE_READ
  * @see infra.transaction.TransactionDefinition#ISOLATION_SERIALIZABLE
  * @see infra.transaction.jta.JtaTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public class IsolationLevelDataSourceRouter extends AbstractRoutingDataSource {
 

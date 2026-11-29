@@ -41,7 +41,7 @@ import java.sql.SQLException;
  * @author Thomas Risberg
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see JdbcTemplate#batchUpdate(String, java.util.Collection, int, ParameterizedPreparedStatementSetter)
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ParameterizedPreparedStatementSetter<T extends @Nullable Object> {

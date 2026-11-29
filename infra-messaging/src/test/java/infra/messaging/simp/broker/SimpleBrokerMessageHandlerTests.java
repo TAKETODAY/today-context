@@ -57,7 +57,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
  * Tests for {@link SimpleBrokerMessageHandler}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 @SuppressWarnings("unchecked")

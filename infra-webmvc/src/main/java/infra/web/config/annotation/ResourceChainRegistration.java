@@ -42,7 +42,7 @@ import infra.web.resource.WebJarsResourceResolver;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/15 17:04
+ * @since 1.0
  */
 public class ResourceChainRegistration {
 

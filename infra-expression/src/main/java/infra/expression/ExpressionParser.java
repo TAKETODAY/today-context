@@ -24,7 +24,7 @@ package infra.expression;
  *
  * @author Keith Donald
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public interface ExpressionParser {
 

@@ -119,7 +119,7 @@ import infra.aop.framework.AopContext;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see org.aspectj.lang.annotation.Aspect
- * @since 4.0 2022/3/9 21:52
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

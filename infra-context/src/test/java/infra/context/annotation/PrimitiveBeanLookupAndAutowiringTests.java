@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * wrapper types, whereas the latter does not.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public class PrimitiveBeanLookupAndAutowiringTests {
 

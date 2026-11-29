@@ -45,7 +45,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanFactory
  * @see LazySingletonAspectInstanceFactoryDecorator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class BeanFactoryAspectInstanceFactory implements MetadataAwareAspectInstanceFactory, Serializable {

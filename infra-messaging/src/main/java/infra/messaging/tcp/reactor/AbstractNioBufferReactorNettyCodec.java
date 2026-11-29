@@ -29,7 +29,7 @@ import io.netty.buffer.ByteBuf;
  *
  * @param <P> the message payload type
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractNioBufferReactorNettyCodec<P> implements ReactorNettyCodec<P> {
 

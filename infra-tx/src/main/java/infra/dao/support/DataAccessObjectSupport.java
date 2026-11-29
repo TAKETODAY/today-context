@@ -32,7 +32,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.jdbc.core.support.JdbcDataAccessObjectSupport
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DataAccessObjectSupport implements InitializingBean {
 

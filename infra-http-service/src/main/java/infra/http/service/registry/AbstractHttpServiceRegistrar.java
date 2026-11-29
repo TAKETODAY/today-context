@@ -80,7 +80,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ImportHttpServices
  * @see HttpServiceProxyRegistryFactoryBean
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractHttpServiceRegistrar implements
         ImportBeanDefinitionRegistrar, EnvironmentAware, ResourceLoaderAware, BeanFactoryAware, BeanClassLoaderAware {

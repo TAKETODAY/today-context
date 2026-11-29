@@ -34,7 +34,7 @@ import infra.lang.NullValue;
  * @param <V> The type of cached values
  * @param <P> The type of additional parameter used during value computation
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/1/27 23:02
+ * @since 1.0
  */
 public class MapCache<K, V extends @Nullable Object, P extends @Nullable Object> {
 

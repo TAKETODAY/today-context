@@ -34,7 +34,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @author Juergen Hoeller
  * @author TODAY 2021/9/28 21:21
  * @see ConfigurableBeanFactory#setParentBeanFactory
- * @since 4.0
+ * @since 1.0
  */
 public interface HierarchicalBeanFactory extends BeanFactory {
 

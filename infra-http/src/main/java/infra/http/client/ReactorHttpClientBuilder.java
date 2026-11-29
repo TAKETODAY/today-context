@@ -111,7 +111,6 @@ public final class ReactorHttpClientBuilder {
    *
    * @param resolvedAddressSelector the resolved address selector to use
    * @return a new {@link ReactorHttpClientBuilder} instance
-   * @since 5.0
    */
   public ReactorHttpClientBuilder withResolvedAddressSelector(
           ResolvedAddressSelector<? super HttpClientConfig> resolvedAddressSelector) {

@@ -52,7 +52,7 @@ import infra.util.StringUtils;
  * @author Thomas Risberg
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class JdbcUtils {
   private static final Logger log = LoggerFactory.getLogger(JdbcUtils.class);
@@ -452,7 +452,6 @@ public abstract class JdbcUtils {
    * @param sqlType the SQL type to resolve
    * @return the corresponding constant name in {@link Types}
    * (e.g. "VARCHAR"/"NUMERIC"), or {@code null} if not resolvable
-   * @since 4.0
    */
   @Nullable
   public static String resolveTypeName(int sqlType) {
@@ -488,7 +487,6 @@ public abstract class JdbcUtils {
    * @param start the start index, inclusive
    * @param end the end index, exclusive
    * @return whether the range is quoted
-   * @since 5.0
    */
   public static boolean isQuotedIdentifier(String name, int start, int end) {
     if (end - start < 3) {
@@ -506,7 +504,6 @@ public abstract class JdbcUtils {
    *
    * @param name the identifier text
    * @return the bare identifier name
-   * @since 5.0
    */
   public static String unquoteIdentifier(String name) {
     return isQuotedIdentifier(name, 0, name.length()) ? name.substring(1, name.length() - 1) : name;

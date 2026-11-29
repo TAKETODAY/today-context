@@ -121,7 +121,7 @@ import infra.transaction.TransactionDefinition;
  * @see infra.transaction.interceptor.TransactionAttribute
  * @see infra.transaction.interceptor.DefaultTransactionAttribute
  * @see infra.transaction.interceptor.RuleBasedTransactionAttribute
- * @since 4.0
+ * @since 1.0
  */
 @Inherited
 @Documented

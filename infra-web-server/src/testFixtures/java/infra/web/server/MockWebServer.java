@@ -2,7 +2,7 @@ package infra.web.server;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/13 16:25
+ * @since 1.0
  */
 public class MockWebServer implements WebServer {
 

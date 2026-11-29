@@ -71,7 +71,7 @@ import infra.web.util.UriTemplateHandler;
  * @author Scott Frederick
  * @author Yanming Zhou
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class RestTemplateBuilder {
 
@@ -162,7 +162,6 @@ public class RestTemplateBuilder {
    *
    * @param baseURI the base URI
    * @return a new builder instance
-   * @since 5.0
    */
   public RestTemplateBuilder baseURI(String baseURI) {
     return new RestTemplateBuilder(this.clientSettings, this.detectRequestFactory,
@@ -517,7 +516,6 @@ public class RestTemplateBuilder {
    *
    * @param cookieHandling the cookie handling strategy
    * @return a new builder instance.
-   * @since 5.0
    */
   public RestTemplateBuilder cookieHandling(HttpCookieHandling cookieHandling) {
     return new RestTemplateBuilder(this.clientSettings.withCookieHandling(cookieHandling),

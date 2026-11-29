@@ -29,7 +29,7 @@ import infra.web.client.ApiVersionInserter;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ConfigurationPropertiesSource
 public class ApiVersionProperties {

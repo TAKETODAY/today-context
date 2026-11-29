@@ -89,7 +89,7 @@ import infra.web.handler.SimpleNotFoundHandler;
  * @author Brian Clozel
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceHttpRequestHandler extends WebContentGenerator
         implements HttpRequestHandler, EmbeddedValueResolverAware, InitializingBean, CorsConfigurationSource {
@@ -387,7 +387,6 @@ public class ResourceHttpRequestHandler extends WebContentGenerator
    * @param notFoundHandler the handler to use when a resource is not found, can be null in which case
    * the default {@link SimpleNotFoundHandler#sharedInstance} will be used
    * @see SimpleNotFoundHandler#sharedInstance
-   * @since 4.0
    */
   public void setNotFoundHandler(@Nullable NotFoundHandler notFoundHandler) {
     this.notFoundHandler = notFoundHandler == null ? NotFoundHandler.sharedInstance : notFoundHandler;

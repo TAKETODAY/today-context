@@ -34,7 +34,7 @@ import infra.util.Assert;
  * the {@link infra.core.io.buffer.DataBufferFactory} for the session.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/12/13 22:32
+ * @since 1.0
  */
 public class WebSocketMessage {
 

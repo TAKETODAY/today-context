@@ -29,7 +29,7 @@ import infra.core.annotation.AliasFor;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
@@ -45,7 +45,6 @@ public @interface Header {
   /**
    * The name of the request header to bind to.
    *
-   * @since 5.0
    */
   @AliasFor("value")
   String name() default "";

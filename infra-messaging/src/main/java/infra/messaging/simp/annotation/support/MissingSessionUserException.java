@@ -23,7 +23,7 @@ import infra.messaging.MessagingException;
  * {@link MessagingException} thrown when a session is missing.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MissingSessionUserException extends MessagingException {

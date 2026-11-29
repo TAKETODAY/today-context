@@ -52,7 +52,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/15 14:06
+ * @since 1.0
  */
 class RequestHeaderMethodArgumentResolverTests {
 

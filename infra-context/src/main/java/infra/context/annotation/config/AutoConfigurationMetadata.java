@@ -35,7 +35,7 @@ import infra.util.StringUtils;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 02:48
+ * @since 1.0
  */
 public class AutoConfigurationMetadata {
 

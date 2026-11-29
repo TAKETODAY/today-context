@@ -31,7 +31,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ExceptionDepthComparator implements Comparator<Class<? extends Throwable>> {
 

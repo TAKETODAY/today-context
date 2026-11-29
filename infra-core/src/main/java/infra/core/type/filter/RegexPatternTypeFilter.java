@@ -28,7 +28,7 @@ import infra.util.Assert;
  *
  * @author Mark Fisher
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class RegexPatternTypeFilter extends AbstractClassTestingTypeFilter {
 

@@ -48,7 +48,7 @@ import infra.logging.LoggerFactory;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/23 10:59
+ * @since 1.0
  */
 class ScopedProxyBeanRegistrationAotProcessor implements BeanRegistrationAotProcessor {
 

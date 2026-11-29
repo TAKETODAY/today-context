@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.*;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/2/17 18:19
+ * @since 1.0
  */
 class ValidationAnnotationUtilsTests {
 

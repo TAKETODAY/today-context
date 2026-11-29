@@ -55,7 +55,7 @@ import infra.lang.Version;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraJar
  * @see InfraWar
- * @since 4.0
+ * @since 1.0
  */
 class InfraArchiveSupport {
 

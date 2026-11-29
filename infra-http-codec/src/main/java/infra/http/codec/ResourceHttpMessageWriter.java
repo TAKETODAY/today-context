@@ -69,7 +69,7 @@ import reactor.core.scheduler.Schedulers;
  * @see ResourceEncoder
  * @see ResourceRegionEncoder
  * @see HttpRange
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
 

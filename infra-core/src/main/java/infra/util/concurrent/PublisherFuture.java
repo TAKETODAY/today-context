@@ -35,7 +35,7 @@ import infra.util.Assert;
  * future with {@code null}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/8/13 21:13
+ * @since 1.0
  */
 public final class PublisherFuture<T extends @Nullable Object> extends AbstractFuture<T> implements Subscriber<T> {
 

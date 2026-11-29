@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LoggingSystemProperties
- * @since 4.0
+ * @since 1.0
  */
 public enum LoggingSystemProperty {
 
@@ -93,14 +93,12 @@ public enum LoggingSystemProperty {
   /**
    * Logging system property for the console structured logging format.
    *
-   * @since 5.0
    */
   CONSOLE_STRUCTURED_FORMAT("CONSOLE_LOG_STRUCTURED_FORMAT", "logging.structured.format.console"),
 
   /**
    * Logging system property for the file structured logging format.
    *
-   * @since 5.0
    */
   FILE_STRUCTURED_FORMAT("FILE_LOG_STRUCTURED_FORMAT", "logging.structured.format.file"),
 

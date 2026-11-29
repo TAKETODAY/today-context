@@ -39,7 +39,7 @@ import infra.aot.hint.annotation.Reflective;
  *
  * @author Juergen Hoeller
  * @see Scheduled
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.METHOD, ElementType.ANNOTATION_TYPE })
 @Retention(RetentionPolicy.RUNTIME)

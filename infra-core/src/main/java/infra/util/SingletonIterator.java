@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 /**
  * @param <E> element type
  * @author TODAY 2021/10/6 17:30
- * @since 4.0
+ * @since 1.0
  */
 public final class SingletonIterator<E> implements Iterator<E> {
 

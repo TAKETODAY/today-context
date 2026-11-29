@@ -64,7 +64,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/9 20:36
+ * @since 1.0
  */
 class TransactionalEventPublisherTests {
 

@@ -34,7 +34,7 @@ import java.util.jar.Manifest;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JarLauncher
  * @see WarLauncher
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ExecutableArchiveLauncher extends Launcher {
 

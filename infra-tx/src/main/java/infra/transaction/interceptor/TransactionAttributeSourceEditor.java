@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionAttributeEditor
- * @since 4.0 2022/3/7 15:33
+ * @since 1.0
  */
 public class TransactionAttributeSourceEditor extends PropertyEditorSupport {
 

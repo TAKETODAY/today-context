@@ -66,7 +66,7 @@ import static org.mockito.Mockito.mock;
  *
  * @author Chris Beams
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public class EnableAsyncTests {
 

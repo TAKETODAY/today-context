@@ -46,7 +46,7 @@ import infra.web.util.WebUtils;
  * @see ViewResolver
  * @see ViewRef
  * @see ModelAndView
- * @since 4.0 2022/2/9 20:34
+ * @since 1.0
  */
 public class ViewReturnValueHandler implements SmartReturnValueHandler {
 

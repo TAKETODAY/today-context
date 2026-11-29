@@ -42,7 +42,7 @@ import static org.mockito.Mockito.when;
  * a bean is only mocked "by type" in the child.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy({

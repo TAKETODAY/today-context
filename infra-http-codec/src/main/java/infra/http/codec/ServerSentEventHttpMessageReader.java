@@ -46,7 +46,7 @@ import reactor.core.publisher.Mono;
  * @author Sebastien Deleuze
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ServerSentEventHttpMessageReader implements HttpMessageReader<Object> {
 

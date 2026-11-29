@@ -25,7 +25,7 @@ import java.util.Set;
  * Represents a connected user.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface SimpUser {
 
@@ -39,7 +39,6 @@ public interface SimpUser {
    * user information is available unless the user is connected to a different
    * server in a multi-server user registry scenario.
    *
-   * @since 5.0
    */
   @Nullable Principal getPrincipal();
 

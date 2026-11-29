@@ -41,7 +41,7 @@ import infra.util.StringUtils;
  * @see SpelExpressionParser#SpelExpressionParser(SpelParserConfiguration)
  * @see #withDefaults()
  * @see #builder()
- * @since 4.0
+ * @since 1.0
  */
 public class SpelParserConfiguration {
 
@@ -248,7 +248,6 @@ public class SpelParserConfiguration {
    *
    * @see #DEFAULT_MAX_OPERATIONS
    * @see Builder#maximumOperations(int)
-   * @since 5.0
    */
   public int getMaximumOperations() {
     return this.maximumOperations;
@@ -305,7 +304,6 @@ public class SpelParserConfiguration {
    *
    * @return a configuration with default settings
    * @see #builder()
-   * @since 5.0
    */
   public static SpelParserConfiguration withDefaults() {
     return builder().build();
@@ -317,7 +315,6 @@ public class SpelParserConfiguration {
    *
    * @return a new configuration builder
    * @see #withDefaults()
-   * @since 5.0
    */
   public static Builder builder() {
     return new Builder();
@@ -331,7 +328,7 @@ public class SpelParserConfiguration {
    * auto-growth defaults to {@value #DEFAULT_MAX_AUTO_GROW_SIZE}.
    *
    * @see SpelParserConfiguration#builder()
-   * @since 5.0
+   * @since 1.0
    */
   public static final class Builder {
 

@@ -29,7 +29,7 @@ import infra.util.ClassUtils;
  * @author Mark Fisher
  * @author Ramnivas Laddad
  * @author TODAY
- * @since 4.0
+ * @since 1.0
  */
 public class AssignableTypeFilter extends AbstractTypeHierarchyTraversingFilter {
 

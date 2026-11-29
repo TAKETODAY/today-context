@@ -56,7 +56,7 @@ import infra.util.function.IOConsumer;
  * @see ClassPathResource
  * @see ByteArrayResource
  * @see InputStreamResource
- * @since 2.1.6 2019-05-14 19:55
+ * @since 1.0
  */
 public interface Resource extends InputStreamSource {
 
@@ -102,7 +102,6 @@ public interface Resource extends InputStreamSource {
    *
    * @throws IOException if the resource cannot be resolved as URI,
    * i.e. if the resource is not available as a descriptor
-   * @since 2.1.7
    */
   URI getURI() throws IOException;
 
@@ -124,7 +123,6 @@ public interface Resource extends InputStreamSource {
    *
    * @throws java.io.FileNotFoundException if the resource cannot be resolved as a file
    * @throws IOException in case of general resolution/reading failures
-   * @since 5.0
    */
   default Path getFilePath() throws IOException {
     return getFile().toPath();
@@ -137,7 +135,6 @@ public interface Resource extends InputStreamSource {
    * @throws java.io.FileNotFoundException if the resource cannot be resolved as
    * absolute file path, i.e. if the resource is not available in a file system
    * @throws IOException in case of general resolution/reading failures
-   * @since 4.0
    */
   default byte[] getContentAsByteArray() throws IOException {
     return FileCopyUtils.copyToByteArray(getInputStream());
@@ -152,7 +149,6 @@ public interface Resource extends InputStreamSource {
    * @throws java.io.FileNotFoundException if the resource cannot be resolved as
    * absolute file path, i.e. if the resource is not available in a file system
    * @throws IOException in case of general resolution/reading failures
-   * @since 4.0
    */
   default String getContentAsString(Charset charset) throws IOException {
     return FileCopyUtils.copyToString(new InputStreamReader(getInputStream(), charset));
@@ -165,7 +161,6 @@ public interface Resource extends InputStreamSource {
    * @throws java.io.FileNotFoundException if the resource cannot be resolved as
    * absolute file path, i.e. if the resource is not available in a file system
    * @throws IOException in case of general resolution/reading failures
-   * @since 5.0
    */
   default String getContentAsString() throws IOException {
     return getContentAsString(StandardCharsets.UTF_8);
@@ -184,7 +179,6 @@ public interface Resource extends InputStreamSource {
    * @throws IOException in case of general resolution/reading failures
    * @see #getInputStream()
    * @see PatternResourceLoader#CLASSPATH_ALL_URL_PREFIX
-   * @since 5.0
    */
   default void consumeContent(IOConsumer<InputStream> consumer) throws IOException {
     try (InputStream inputStream = getInputStream()) {
@@ -233,7 +227,6 @@ public interface Resource extends InputStreamSource {
    * <p>This is conservatively {@code false} by default.
    *
    * @see #getFile()
-   * @since 4.0
    */
   default boolean isFile() {
     return false;

@@ -29,7 +29,7 @@ import java.sql.Driver;
  * @author Keith Donald
  * @author Sam Brannen
  * @see DataSourceFactory
- * @since 4.0
+ * @since 1.0
  */
 public interface ConnectionProperties {
 

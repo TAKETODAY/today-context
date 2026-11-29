@@ -27,7 +27,7 @@ import infra.test.web.reactive.server.WebTestClient.Builder;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2.2
+ * @since 1.0
  */
 @FunctionalInterface
 public interface WebTestClientBuilderCustomizer {

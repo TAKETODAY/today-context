@@ -25,7 +25,7 @@ import infra.web.multipart.Part;
  * Default implementation of {@link infra.web.multipart.MultipartRequest}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/28 21:39
+ * @since 1.0
  */
 final class DefaultMultipartRequest extends AbstractMultipartRequest {
 

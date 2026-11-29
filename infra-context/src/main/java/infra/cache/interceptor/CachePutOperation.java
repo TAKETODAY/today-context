@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @author Phillip Webb
  * @author Marcin Kamionowski
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class CachePutOperation extends CacheOperation {
 
@@ -37,7 +37,6 @@ public class CachePutOperation extends CacheOperation {
   /**
    * Create a new {@link CachePutOperation} instance from the given builder.
    *
-   * @since 4.0
    */
   public CachePutOperation(Builder b) {
     super(b);
@@ -52,7 +51,7 @@ public class CachePutOperation extends CacheOperation {
   /**
    * A builder that can be used to create a {@link CachePutOperation}.
    *
-   * @since 4.0
+   * @since 1.0
    */
   public static class Builder extends CacheOperation.Builder {
 

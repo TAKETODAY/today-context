@@ -65,7 +65,7 @@ import infra.web.multipart.MultipartRequest;
  * {@link ServerHttpExchange} instance that will handle the delegated calls.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/2/28 12:53
+ * @since 1.0
  */
 public abstract class AbstractDelegatingServerHttpExchange implements ServerHttpExchange {
 

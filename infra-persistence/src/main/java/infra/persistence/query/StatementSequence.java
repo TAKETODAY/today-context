@@ -72,7 +72,7 @@ import infra.persistence.platform.Platform;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Platform
- * @since 4.0 2024/2/21 22:45
+ * @since 1.0
  */
 public interface StatementSequence {
 

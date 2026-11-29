@@ -42,7 +42,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ServerHttpExchange#setTrailerFields(Trailer...)
  * @see <a href="https://datatracker.ietf.org/doc/html/rfc9110#section-6.5">RFC 9110, Section 6.5</a>
- * @since 5.0
+ * @since 1.0
  */
 public record Trailer(String name, Supplier<@Nullable String> supplier) {
 

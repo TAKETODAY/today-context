@@ -78,7 +78,7 @@ import static infra.jdbc.test.config.AutoConfigureTestDatabase.Replace;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AutoConfigureTestDatabase
- * @since 5.0
+ * @since 1.0
  */
 @AutoConfiguration(before = DataSourceAutoConfiguration.class)
 public final class TestDatabaseAutoConfiguration {

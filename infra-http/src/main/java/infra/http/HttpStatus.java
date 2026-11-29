@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * @see HttpStatus.Series
  * @see <a href="https://www.iana.org/assignments/http-status-codes">HTTP Status Code Registry</a>
  * @see <a href="https://en.wikipedia.org/wiki/List_of_HTTP_status_codes">List of HTTP status codes - Wikipedia</a>
- * @since 3.0
+ * @since 1.0
  */
 public enum HttpStatus implements HttpStatusCode {
 
@@ -286,7 +286,6 @@ public enum HttpStatus implements HttpStatusCode {
    *
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-6.5.11">
    * HTTP/1.1: Semantics and Content, section 6.5.11</a>
-   * @since 4.0
    */
   PAYLOAD_TOO_LARGE(413, Series.CLIENT_ERROR, "Payload Too Large"),
   /**
@@ -303,7 +302,6 @@ public enum HttpStatus implements HttpStatusCode {
    *
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-6.5.12">
    * HTTP/1.1: Semantics and Content, section 6.5.12</a>
-   * @since 4.0
    */
   URI_TOO_LONG(414, Series.CLIENT_ERROR, "URI Too Long"),
   /**

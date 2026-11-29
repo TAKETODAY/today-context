@@ -79,7 +79,7 @@ import infra.web.view.ViewReturnValueHandler;
  * @author Brian Clozel
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/23 12:30
+ * @since 1.0
  */
 public abstract class AbstractMessageConverterMethodProcessor extends AbstractMessageConverterMethodArgumentResolver implements ReturnValueHandler {
 
@@ -110,7 +110,6 @@ public abstract class AbstractMessageConverterMethodProcessor extends AbstractMe
    * RFD exploits.
    *
    * @see #addContentDispositionHeader(ServerHttpExchange, Object)
-   * @since 5.0
    */
   private static final boolean preventRFDExploits = InfraStrategies.getFlag("infra.web.prevent-RFD-exploits", true);
 
@@ -154,7 +153,6 @@ public abstract class AbstractMessageConverterMethodProcessor extends AbstractMe
    * with additional list of {@link ErrorResponse.Interceptor}s for return
    * value handling.
    *
-   * @since 5.0
    */
   protected AbstractMessageConverterMethodProcessor(List<HttpMessageConverter<?>> converters, @Nullable ContentNegotiationManager manager,
           @Nullable List<Object> requestResponseBodyAdvice, @Nullable List<ErrorResponse.Interceptor> interceptors) {
@@ -174,7 +172,6 @@ public abstract class AbstractMessageConverterMethodProcessor extends AbstractMe
    * Configure a resolver for problem detail views when the client prefers HTML.
    *
    * @param resolver the resolver, or {@code null} to use message converters
-   * @since 5.0
    */
   public void setErrorResponseViewResolver(@Nullable ErrorResponseViewResolver resolver) {
     this.errorResponseViewResolver = resolver;
@@ -183,7 +180,6 @@ public abstract class AbstractMessageConverterMethodProcessor extends AbstractMe
   /**
    * Return the configured problem detail view resolver, if any.
    *
-   * @since 5.0
    */
   public @Nullable ErrorResponseViewResolver getErrorResponseViewResolver() {
     return this.errorResponseViewResolver;
@@ -193,7 +189,6 @@ public abstract class AbstractMessageConverterMethodProcessor extends AbstractMe
    * Configure the handler used to render resolved problem detail views.
    *
    * @param handler the view rendering handler
-   * @since 5.0
    */
   public void setViewReturnValueHandler(ViewReturnValueHandler handler) {
     this.viewReturnValueHandler = handler;
@@ -212,7 +207,6 @@ public abstract class AbstractMessageConverterMethodProcessor extends AbstractMe
    * @param context the current HTTP request and response context
    * @return whether the problem detail was rendered as a view
    * @throws Exception if resolving or rendering the view fails
-   * @since 5.0
    */
   protected boolean resolveErrorView(ProblemDetail detail, @Nullable ErrorResponse errorResponse,
           HttpStatusCode status, ServerHttpExchange context) throws Exception {
@@ -534,7 +528,6 @@ public abstract class AbstractMessageConverterMethodProcessor extends AbstractMe
    * @param detail the problem detail to render
    * @param errorResponse the originating response, if any
    * @param request the current request
-   * @since 5.0
    */
   protected void invokeErrorResponseInterceptors(ProblemDetail detail, @Nullable ErrorResponse errorResponse, HttpRequest request) {
     if (errorResponseInterceptors != null) {

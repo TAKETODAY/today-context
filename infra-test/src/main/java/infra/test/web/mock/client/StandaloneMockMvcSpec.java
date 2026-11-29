@@ -46,7 +46,7 @@ import infra.web.view.ViewResolver;
  * {@link MockMvcWebTestClient.ControllerSpec}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 class StandaloneMockMvcSpec extends AbstractMockMvcServerSpec<MockMvcWebTestClient.ControllerSpec>
         implements MockMvcWebTestClient.ControllerSpec {

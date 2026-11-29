@@ -50,7 +50,7 @@ import infra.util.ReflectionUtils;
  * @author Phillip Webb
  * @author Eddú Meléndez
  * @see AutoConfigureJsonTesters
- * @since 5.0
+ * @since 1.0
  */
 @AutoConfiguration
 @ConditionalOnJsonTesters

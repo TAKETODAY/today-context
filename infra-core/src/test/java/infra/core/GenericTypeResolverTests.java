@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author TODAY 2021/3/8 19:29
- * @since 3.0
+ * @since 1.0
  */
 class GenericTypeResolverTests {
 

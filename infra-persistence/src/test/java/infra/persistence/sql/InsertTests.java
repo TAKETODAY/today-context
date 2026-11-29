@@ -23,7 +23,7 @@ import infra.persistence.platform.Platform;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * @since 1.7.1 2024/4/8 16:29
+ * @since 1.0
  */
 class InsertTests {
 

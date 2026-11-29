@@ -33,12 +33,12 @@ import infra.web.util.WebUtils;
 
 /**
  * @author TODAY 2020/12/8 23:07
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public abstract class MockUtils {
 
-  /** Name suffixes in case of image buttons.  @since 4.0 */
+  /** Name suffixes in case of image buttons. */
   public static final String[] SUBMIT_IMAGE_SUFFIXES = { ".x", ".y" };
 
   /**
@@ -90,9 +90,6 @@ public abstract class MockUtils {
     return request.getApplicationContext();
   }
 
-  /**
-   * @since 4.0
-   */
   public static boolean isPostForm(MockRequest request) {
     String contentType = request.getContentType();
     return contentType != null

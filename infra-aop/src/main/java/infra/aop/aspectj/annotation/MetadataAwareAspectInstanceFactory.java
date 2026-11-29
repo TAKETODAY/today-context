@@ -30,7 +30,7 @@ import infra.aop.aspectj.AspectInstanceFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AspectMetadata
  * @see org.aspectj.lang.reflect.AjType
- * @since 4.0
+ * @since 1.0
  */
 public interface MetadataAwareAspectInstanceFactory extends AspectInstanceFactory {
 

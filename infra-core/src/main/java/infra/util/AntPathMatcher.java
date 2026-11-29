@@ -78,7 +78,7 @@ import infra.lang.Constant;
  * @author Rossen Stoyanchev
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.7 2019-03-26 10:20
+ * @since 1.0
  */
 public class AntPathMatcher implements PathMatcher {
 
@@ -117,7 +117,6 @@ public class AntPathMatcher implements PathMatcher {
    * A convenient, alternative constructor to use with a custom path separator.
    *
    * @param pathSeparator the path separator to use, must not be {@code null}.
-   * @since 4.0
    */
   public AntPathMatcher(String pathSeparator) {
     Assert.notNull(pathSeparator, "'pathSeparator' is required");
@@ -165,7 +164,6 @@ public class AntPathMatcher implements PathMatcher {
    * are coming in, with little chance for encountering a recurring pattern.
    *
    * @see #getStringMatcher(String)
-   * @since 4.0
    */
   public void setCachePatterns(boolean cachePatterns) {
     this.cachePatterns = cachePatterns;

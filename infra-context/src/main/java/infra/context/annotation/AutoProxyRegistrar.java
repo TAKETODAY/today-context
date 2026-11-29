@@ -38,7 +38,7 @@ import infra.logging.LoggerFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableCaching
  * @see infra.transaction.annotation.EnableTransactionManagement
- * @since 4.0 2022/1/11 23:38
+ * @since 1.0
  */
 public class AutoProxyRegistrar implements ImportBeanDefinitionRegistrar {
 

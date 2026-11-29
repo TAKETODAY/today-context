@@ -55,7 +55,7 @@ import static org.mockito.Mockito.verify;
 /**
  * @author Juergen Hoeller
  * @author Yanming Zhou
- * @since 6.1
+ * @since 1.0
  */
 class JdbcClientIndexedParameterTests {
 

@@ -50,7 +50,7 @@ import infra.test.context.TestExecutionListeners;
  * @see RecordApplicationEvents
  * @see ApplicationEventsTestExecutionListener
  * @see infra.context.ApplicationEvent
- * @since 4.0
+ * @since 1.0
  */
 public interface ApplicationEvents {
 

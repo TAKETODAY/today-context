@@ -47,7 +47,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/4/8 11:24
+ * @since 1.0
  */
 class MarshallingHttpMessageConverterTests {
 

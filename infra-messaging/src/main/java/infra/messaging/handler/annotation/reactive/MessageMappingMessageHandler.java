@@ -79,7 +79,7 @@ import reactor.core.publisher.Mono;
  *
  * @author Rossen Stoyanchev
  * @see AbstractEncoderMethodReturnValueHandler
- * @since 5.0
+ * @since 1.0
  */
 public class MessageMappingMessageHandler extends AbstractMethodMessageHandler<CompositeMessageCondition>
         implements EmbeddedValueResolverAware {
@@ -155,7 +155,6 @@ public class MessageMappingMessageHandler extends AbstractMethodMessageHandler<C
    *
    * @return the RouteMatcher (never {@code null})
    * @throws IllegalStateException in case of no RouteMatcher set
-   * @since 5.0
    */
   protected RouteMatcher obtainRouteMatcher() {
     RouteMatcher routeMatcher = getRouteMatcher();
@@ -206,7 +205,6 @@ public class MessageMappingMessageHandler extends AbstractMethodMessageHandler<C
    * </pre>
    *
    * @param bean the bean to check for {@code @MessageExceptionHandler} methods
-   * @since 5.0
    */
   public void registerMessagingAdvice(MessagingAdviceBean bean) {
     Class<?> type = bean.getBeanType();

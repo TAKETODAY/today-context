@@ -39,7 +39,7 @@ import infra.util.CollectionUtils;
  * @param <O> the operation type
  * @param <A> the annotation type
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 abstract class AbstractCacheInterceptor<O extends AbstractJCacheOperation<A>, A extends Annotation>

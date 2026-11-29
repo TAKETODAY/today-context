@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * of type 'Subtype' but was actually of type 'Supertype$MockitoMock$XHb7Aspo'
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 public class MockitoBeanSuperAndSubtypeIntegrationTests {

@@ -38,7 +38,7 @@ import infra.core.io.EncodedResource;
  * @author Dave Syer
  * @author Phillip Webb
  * @author Madhura Bhave
- * @since 4.0
+ * @since 1.0
  */
 public class PropertiesPropertySourceLoader implements PropertySourceLoader {
 

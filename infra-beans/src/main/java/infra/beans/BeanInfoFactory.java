@@ -48,7 +48,7 @@ import infra.util.InfraStrategies;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CachedIntrospectionResults
  * @see InfraStrategies
- * @since 4.0 2022/2/23 11:25
+ * @since 1.0
  */
 public interface BeanInfoFactory {
 

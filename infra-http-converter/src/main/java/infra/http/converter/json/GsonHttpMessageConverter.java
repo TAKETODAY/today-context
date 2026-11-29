@@ -46,7 +46,7 @@ import infra.util.Assert;
  * @see com.google.gson.Gson
  * @see com.google.gson.GsonBuilder
  * @see #setGson
- * @since 4.0
+ * @since 1.0
  */
 public class GsonHttpMessageConverter extends AbstractJsonHttpMessageConverter {
 

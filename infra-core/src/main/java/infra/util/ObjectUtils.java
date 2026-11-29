@@ -54,7 +54,7 @@ import infra.lang.Contract;
  * @see ClassUtils
  * @see CollectionUtils
  * @see StringUtils
- * @since 2019-08-23 00:16
+ * @since 1.0
  */
 public abstract class ObjectUtils {
 
@@ -77,7 +77,6 @@ public abstract class ObjectUtils {
    * @see java.lang.Exception
    * @see java.lang.RuntimeException
    * @see java.lang.Error
-   * @since 4.0
    */
   public static boolean isCheckedException(Throwable ex) {
     return !(ex instanceof RuntimeException || ex instanceof Error);
@@ -90,7 +89,6 @@ public abstract class ObjectUtils {
    * @param ex the exception to check
    * @param declaredExceptions the exception types declared in the throws clause
    * @return whether the given exception is compatible
-   * @since 4.0
    */
   public static boolean isCompatibleWithThrowsClause(Throwable ex, Class<?> @Nullable ... declaredExceptions) {
     if (!isCheckedException(ex)) {
@@ -111,7 +109,6 @@ public abstract class ObjectUtils {
    * either an Object array or a primitive array.
    *
    * @param obj the object to check
-   * @since 3.0
    */
   @Contract("null -> false")
   public static boolean isArray(@Nullable Object obj) {
@@ -193,7 +190,6 @@ public abstract class ObjectUtils {
    * @param obj the candidate object
    * @return either the value held within the {@code Optional}, {@code null}
    * if the {@code Optional} is empty, or simply the given object as-is
-   * @since 3.0
    */
   @Nullable
   public static Object unwrapOptional(@Nullable Object obj) {
@@ -219,7 +215,7 @@ public abstract class ObjectUtils {
    */
   public static Object toArrayObject(String[] source, Class<?> targetClass) {
 
-    // @since 2.1.6 fix: String[].class can't be resolve
+    // fix: String[].class can't be resolve
     if (String[].class == targetClass) {
       return source;
     }
@@ -296,7 +292,7 @@ public abstract class ObjectUtils {
         newInstance[j] = Double.valueOf(source[j]);
       return newInstance;
     }
-    // fix @since 2.1.6
+    // fix
     if (targetClass.isArray()) {
       targetClass = targetClass.getComponentType();
     }
@@ -319,7 +315,6 @@ public abstract class ObjectUtils {
    * in which case the return value will always be {@code false})
    * @param element the element to check for
    * @return whether the element has been found in the given array
-   * @since 3.0
    */
   public static boolean containsElement(@Nullable Object @Nullable [] array, @Nullable Object element) {
     if (array != null) {
@@ -339,7 +334,6 @@ public abstract class ObjectUtils {
    * @param enumValues the enum values to check, typically obtained via {@code MyEnum.values()}
    * @param constant the constant name to find (must not be null or empty string)
    * @return whether the constant has been found in the given array
-   * @since 4.0
    */
   public static boolean containsConstant(Enum<?>[] enumValues, String constant) {
     return containsConstant(enumValues, constant, false);
@@ -352,7 +346,6 @@ public abstract class ObjectUtils {
    * @param constant the constant name to find (must not be null or empty string)
    * @param caseSensitive whether case is significant in determining a match
    * @return whether the constant has been found in the given array
-   * @since 4.0
    */
   public static boolean containsConstant(Enum<?>[] enumValues, String constant, boolean caseSensitive) {
     for (Enum<?> candidate : enumValues) {
@@ -391,7 +384,6 @@ public abstract class ObjectUtils {
    * @param array the array to append to (can be {@code null})
    * @param obj the object to append
    * @return the new array (of the same component type; never {@code null})
-   * @since 3.0
    */
   public static <A, O extends A> A[] addObjectToArray(A @Nullable [] array, O obj) {
     return addObjectToArray(array, obj, (array != null ? array.length : 0));
@@ -405,7 +397,6 @@ public abstract class ObjectUtils {
    * @param obj the object to append
    * @param position the position at which to add the object
    * @return the new array (of the same component type; never {@code null})
-   * @since 4.0
    */
   public static <A, O extends A> A[] addObjectToArray(A @Nullable [] array, O obj, int position) {
     Class<?> componentType = Object.class;
@@ -435,7 +426,6 @@ public abstract class ObjectUtils {
    * @param source the (potentially primitive) array
    * @return the corresponding object array (never {@code null})
    * @throws IllegalArgumentException if the parameter is not an array
-   * @since 3.0
    */
   public static Object[] toObjectArray(@Nullable Object source) {
     if (source instanceof Object[]) {
@@ -541,7 +531,6 @@ public abstract class ObjectUtils {
    *
    * @param elements the elements to be hashed
    * @return a hash value of the elements
-   * @since 4.0
    */
   public static int nullSafeHash(@Nullable Object @Nullable ... elements) {
     if (elements == null) {
@@ -971,7 +960,6 @@ public abstract class ObjectUtils {
    * @see #nullSafeToString(Object)
    * @see StringUtils#truncate(CharSequence)
    * @see ClassUtils#isSimpleValueType(Class)
-   * @since 4.0
    */
   public static String nullSafeConciseToString(@Nullable Object obj) {
     if (obj == null) {

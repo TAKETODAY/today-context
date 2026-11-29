@@ -23,7 +23,7 @@ import org.junit.platform.suite.api.Suite;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Suite
 @SelectPackages("infra.test.context.aot.samples.basic")

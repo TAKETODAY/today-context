@@ -33,7 +33,7 @@ import infra.core.io.ResourceLoader;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleMetadataReaderFactory
  * @see CachingMetadataReaderFactory
- * @since 4.0
+ * @since 1.0
  */
 public interface MetadataReaderFactory {
 
@@ -61,7 +61,6 @@ public interface MetadataReaderFactory {
    * Return the ResourceLoader that this MetadataReaderFactory has been
    * constructed with.
    *
-   * @since 5.0
    */
   ResourceLoader getResourceLoader();
 
@@ -70,7 +69,6 @@ public interface MetadataReaderFactory {
    * for the current JVM.
    *
    * @return a new factory instance
-   * @since 5.0
    */
   static MetadataReaderFactory create() {
     return MetadataReaderFactoryDelegate.create();
@@ -81,7 +79,6 @@ public interface MetadataReaderFactory {
    * for the current JVM.
    *
    * @return a new factory instance
-   * @since 5.0
    */
   static MetadataReaderFactory create(@Nullable ResourceLoader resourceLoader) {
     return MetadataReaderFactoryDelegate.create(resourceLoader);
@@ -92,7 +89,6 @@ public interface MetadataReaderFactory {
    * for the current JVM.
    *
    * @return a new factory instance
-   * @since 5.0
    */
   static MetadataReaderFactory create(@Nullable ClassLoader classLoader) {
     return MetadataReaderFactoryDelegate.create(classLoader);

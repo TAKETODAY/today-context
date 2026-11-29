@@ -29,7 +29,7 @@ import infra.util.Assert;
  *
  * @author Yanming Zhou
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 final class IntegerToEnumConverterFactory implements ConverterFactory<Integer, Enum>, ConditionalConverter {

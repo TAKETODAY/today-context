@@ -32,7 +32,7 @@ import infra.dao.DataAccessException;
  *
  * @author Rod Johnson
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface PersistenceExceptionTranslator {

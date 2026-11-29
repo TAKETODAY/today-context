@@ -60,7 +60,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/5 22:55
+ * @since 1.0
  */
 @WithResource(name = "META-INF/config/infra.context.annotation.config.AutoConfiguration.imports", content = """
         com.example.one.FirstAutoConfiguration

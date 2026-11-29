@@ -50,7 +50,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @param <T> the bean type
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0 2021/3/9 14:06
+ * @since 1.0
  */
 public interface SmartFactoryBean<T> extends FactoryBean<T> {
 
@@ -69,7 +69,6 @@ public interface SmartFactoryBean<T> extends FactoryBean<T> {
    * @return whether the exposed object is a prototype
    * @see #getObject()
    * @see #isSingleton()
-   * @since 4.0
    */
   default boolean isPrototype() {
     return false;
@@ -107,7 +106,6 @@ public interface SmartFactoryBean<T> extends FactoryBean<T> {
    * @throws Exception in case of creation errors
    * @see #getObject()
    * @see #supportsType(Class)
-   * @since 5.0
    */
   @Nullable
   @SuppressWarnings("unchecked")
@@ -127,7 +125,6 @@ public interface SmartFactoryBean<T> extends FactoryBean<T> {
    * return a corresponding instance, {@code false} otherwise
    * @see #getObject(Class)
    * @see #getObjectType()
-   * @since 5.0
    */
   default boolean supportsType(Class<?> type) {
     Class<?> objectType = getObjectType();

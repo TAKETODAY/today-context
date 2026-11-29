@@ -57,7 +57,7 @@ import infra.jdbc.type.TypeHandler;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see PreparedStatement
  * @see SQLException
- * @since 2021/1/7 15:09
+ * @since 1.0
  */
 public abstract class ParameterBinder {
 

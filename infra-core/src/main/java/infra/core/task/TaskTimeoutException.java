@@ -25,7 +25,7 @@ package infra.core.task;
  * @author Juergen Hoeller
  * @see AsyncTaskExecutor#execute(Runnable, long)
  * @see TaskRejectedException
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class TaskTimeoutException extends TaskRejectedException {

@@ -41,7 +41,7 @@ import infra.util.MultiValueMap;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 17:55
+ * @since 1.0
  */
 public abstract class AbstractNestedCondition extends InfraCondition implements ConfigurationCondition {
 

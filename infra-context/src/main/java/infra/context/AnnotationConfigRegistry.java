@@ -27,7 +27,7 @@ import infra.context.annotation.Import;
  * defining {@link #register(Class[])} and {@link #scan(String...)} methods.
  *
  * @author TODAY 2021/9/30 23:06
- * @since 4.0
+ * @since 1.0
  */
 public interface AnnotationConfigRegistry {
 
@@ -41,7 +41,6 @@ public interface AnnotationConfigRegistry {
    *
    * @param components one or more component classes,
    * e.g. {@link Configuration @Configuration} classes
-   * @since 4.0
    */
   void register(Class<?>... components);
 
@@ -61,7 +60,6 @@ public interface AnnotationConfigRegistry {
    *
    * @param registrars one or more {@link BeanRegistrar} instances
    * @see #register(Class[])
-   * @since 5.0
    */
   void register(BeanRegistrar... registrars);
 

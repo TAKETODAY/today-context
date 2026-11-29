@@ -44,7 +44,7 @@ import infra.dao.DataAccessException;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see JdbcTemplate#execute(String, PreparedStatementCallback)
  * @see JdbcTemplate#execute(PreparedStatementCreator, PreparedStatementCallback)
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface PreparedStatementCallback<T extends @Nullable Object> {

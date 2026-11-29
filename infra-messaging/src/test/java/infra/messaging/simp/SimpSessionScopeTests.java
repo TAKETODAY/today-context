@@ -33,7 +33,7 @@ import static org.mockito.Mockito.verify;
  * Tests for {@link SimpSessionScope}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 class SimpSessionScopeTests {
 

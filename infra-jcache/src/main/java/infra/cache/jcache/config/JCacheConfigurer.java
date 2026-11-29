@@ -40,7 +40,7 @@ import infra.context.annotation.Bean;
  * @author Stephane Nicoll
  * @see CachingConfigurer
  * @see EnableCaching
- * @since 4.0
+ * @since 1.0
  */
 public interface JCacheConfigurer extends CachingConfigurer {
 

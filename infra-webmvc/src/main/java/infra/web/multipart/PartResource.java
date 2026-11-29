@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Part#getResource()
- * @since 4.0 2022/4/2 11:58
+ * @since 1.0
  */
 class PartResource extends AbstractResource {
 

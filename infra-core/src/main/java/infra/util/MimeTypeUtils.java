@@ -45,7 +45,7 @@ import static infra.util.MimeType.MULTIPART_TYPE;
  * @author Brian Clozel
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-12-08 19:24
+ * @since 1.0
  */
 public abstract class MimeTypeUtils {
 

@@ -71,7 +71,7 @@ import infra.util.StringUtils;
  * {@link HandlerMethod} to incoming messages
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMethodMessageHandler<T>
         implements MessageHandler, ApplicationContextAware, InitializingBean {
@@ -394,7 +394,6 @@ public abstract class AbstractMethodMessageHandler<T>
   /**
    * Return a logger to set on {@link HandlerMethodReturnValueHandlerComposite}.
    *
-   * @since 5.0
    */
   protected @Nullable Logger getReturnValueHandlerLogger() {
     return null;
@@ -403,7 +402,6 @@ public abstract class AbstractMethodMessageHandler<T>
   /**
    * Return a logger to set on {@link InvocableHandlerMethod}.
    *
-   * @since 5.0
    */
   protected @Nullable Logger getHandlerMethodLogger() {
     return null;
@@ -413,7 +411,6 @@ public abstract class AbstractMethodMessageHandler<T>
    * Subclasses can invoke this method to populate the MessagingAdviceBean cache
    * (for example, to support "global" {@code @MessageExceptionHandler}).
    *
-   * @since 5.0
    */
   protected void registerExceptionHandlerAdvice(
           MessagingAdviceBean bean, AbstractExceptionHandlerMethodResolver resolver) {
@@ -623,7 +620,6 @@ public abstract class AbstractMethodMessageHandler<T>
    * @param handlerMethod the method where the exception was raised
    * @param exception the raised exception
    * @return a method to handle the exception, or {@code null}
-   * @since 5.0
    */
   protected @Nullable InvocableHandlerMethod getExceptionHandlerMethod(HandlerMethod handlerMethod, Exception exception) {
     if (logger.isDebugEnabled()) {

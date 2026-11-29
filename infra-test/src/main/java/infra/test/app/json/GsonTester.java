@@ -53,7 +53,7 @@ import infra.util.Assert;
  *
  * @param <T> the type under test
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class GsonTester<T> extends AbstractJsonMarshalTester<T> {
 

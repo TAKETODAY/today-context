@@ -34,7 +34,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * {@link SqlGroup @SqlGroup} as meta-annotations.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ContextConfiguration(classes = EmptyDatabaseConfig.class)
 @DirtiesContext

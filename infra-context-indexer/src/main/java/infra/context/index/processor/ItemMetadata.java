@@ -28,7 +28,7 @@ import java.util.Set;
  * annotation on the candidate.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class ItemMetadata {
 

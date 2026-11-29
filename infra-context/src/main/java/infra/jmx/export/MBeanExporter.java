@@ -102,7 +102,7 @@ import infra.util.ObjectUtils;
  * @see #setListeners
  * @see MBeanInfoAssembler
  * @see MBeanExporterListener
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanExporter extends MBeanRegistrationSupport implements MBeanExportOperations,
         BeanClassLoaderAware, BeanFactoryAware, InitializingBean, SmartInitializingSingleton, DisposableBean {
@@ -479,7 +479,6 @@ public class MBeanExporter extends MBeanRegistrationSupport implements MBeanExpo
    * @throws MBeanExportException if Infra is unable to generate an {@link ObjectName}
    * or register the MBean
    * @see ObjectNamingStrategy#getObjectName(Object, String)
-   * @since 5.0
    */
   public ObjectName registerManagedResource(Object managedResource, @Nullable String beanKey) throws MBeanExportException {
     Assert.notNull(managedResource, "Managed resource is required");
@@ -796,7 +795,7 @@ public class MBeanExporter extends MBeanRegistrationSupport implements MBeanExpo
 
   /**
    * Build an adapted MBean for the given bean instance, if possible.
-   * <p>The default implementation builds a JMX @since 4.0 StandardMBean
+   * <p>The default implementation builds a JMX StandardMBean
    * for the target's MBean/MXBean interface in case of an AOP proxy,
    * delegating the interface's management operations to the proxy.
    *

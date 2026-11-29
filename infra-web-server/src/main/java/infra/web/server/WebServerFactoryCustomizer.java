@@ -36,7 +36,7 @@ import infra.beans.factory.config.BeanPostProcessor;
  * @author Dave Syer
  * @author Brian Clozel
  * @see WebServerFactoryCustomizerBeanPostProcessor
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface WebServerFactoryCustomizer<T extends WebServerFactory> {

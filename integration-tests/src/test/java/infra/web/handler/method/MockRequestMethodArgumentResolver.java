@@ -37,7 +37,7 @@ import infra.web.mock.MockRequest;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/28 10:34
+ * @since 1.0
  */
 public class MockRequestMethodArgumentResolver implements ParameterResolvingStrategy {
 

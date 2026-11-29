@@ -42,7 +42,7 @@ package infra.aop.framework;
  *
  * @author Rod Johnson
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public interface AopProxyFactory {
 

@@ -33,7 +33,7 @@ import java.lang.reflect.WildcardType;
  * @author Juergen Hoeller
  * @author Chris Beams
  * @author TODAY 2021/9/6 22:29
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TypeUtils {
 

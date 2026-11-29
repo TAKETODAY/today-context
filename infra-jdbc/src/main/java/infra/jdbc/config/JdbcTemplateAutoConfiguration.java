@@ -44,7 +44,7 @@ import infra.stereotype.Component;
  * @author Stephane Nicoll
  * @author Kazuki Shimizu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/23 17:56
+ * @since 1.0
  */
 @Lazy
 @ConditionalOnSingleCandidate(DataSource.class)

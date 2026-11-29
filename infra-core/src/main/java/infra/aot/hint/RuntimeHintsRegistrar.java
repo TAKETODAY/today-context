@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
  * @author Brian Clozel
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RuntimeHintsRegistrar {

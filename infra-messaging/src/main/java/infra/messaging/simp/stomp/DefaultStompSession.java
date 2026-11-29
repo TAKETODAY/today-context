@@ -55,7 +55,7 @@ import infra.util.StringUtils;
  * Default implementation of {@link ConnectionHandlingStompSession}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class DefaultStompSession implements ConnectionHandlingStompSession {
 

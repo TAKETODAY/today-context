@@ -25,7 +25,7 @@ import java.sql.BatchUpdateException;
  * batches that were successful prior to one failing.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AggregatedBatchUpdateException extends BatchUpdateException {

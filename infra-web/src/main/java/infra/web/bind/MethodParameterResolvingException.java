@@ -24,7 +24,7 @@ import infra.core.MethodParameter;
  * MethodParameter can't be resolved
  *
  * @author TODAY 2021/1/17 10:05
- * @since 3.0
+ * @since 1.0
  */
 public class MethodParameterResolvingException extends RequestBindingException {
 

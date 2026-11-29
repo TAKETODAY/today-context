@@ -37,7 +37,7 @@ import infra.core.task.TaskExecutor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SchedulingAwareRunnable
  * @see TaskExecutor
- * @since 4.0
+ * @since 1.0
  */
 public interface SchedulingTaskExecutor extends AsyncTaskExecutor {
 

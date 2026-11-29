@@ -43,7 +43,7 @@ import static infra.core.annotation.MergedAnnotations.SearchStrategy.TYPE_HIERAR
  * @author Sebastien Deleuze
  * @author Olga Maciaszek-Sharma
  * @see infra.web.service.annotation.HttpExchangeBeanRegistrationAotProcessor
- * @since 5.0
+ * @since 1.0
  */
 class RSocketExchangeBeanRegistrationAotProcessor implements BeanRegistrationAotProcessor {
 

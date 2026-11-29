@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  * @author Christian Carriere-Tisseur
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #get(PropertyResolver)
- * @since 4.0
+ * @since 1.0
  */
 public class LogFile {
 

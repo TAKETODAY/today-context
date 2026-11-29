@@ -127,7 +127,7 @@ import static java.util.stream.Collectors.joining;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 16:01
+ * @since 1.0
  */
 public class ResolvableMethod {
 

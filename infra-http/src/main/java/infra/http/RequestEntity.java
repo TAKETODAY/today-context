@@ -67,7 +67,7 @@ import infra.util.ObjectUtils;
  * @see #getURI()
  * @see infra.web.client.RestOperations#exchange(RequestEntity, Class)
  * @see ResponseEntity
- * @since 4.0 2021/11/5 21:46
+ * @since 1.0
  */
 public class RequestEntity<T extends @Nullable Object> extends HttpEntity<T> {
 
@@ -416,7 +416,6 @@ public class RequestEntity<T extends @Nullable Object> extends HttpEntity<T> {
    * @param uriTemplate the uri template to use
    * @param uriVariables variables to expand the URI template with
    * @return the created builder
-   * @since 4.0
    */
   public static HeadersBuilder<?> options(String uriTemplate, Object... uriVariables) {
     return method(HttpMethod.OPTIONS, uriTemplate, uriVariables);
@@ -537,7 +536,6 @@ public class RequestEntity<T extends @Nullable Object> extends HttpEntity<T> {
      * @param contentLength the content length
      * @return this builder
      * @see HttpHeaders#setContentLength(long)
-     * @since 5.0
      */
     BodyBuilder contentLength(DataSize contentLength);
 
@@ -558,7 +556,6 @@ public class RequestEntity<T extends @Nullable Object> extends HttpEntity<T> {
      * @param contentType the content type
      * @return this builder
      * @see HttpHeaders#setContentType(String)
-     * @since 5.0
      */
     BodyBuilder contentType(@Nullable String contentType);
 

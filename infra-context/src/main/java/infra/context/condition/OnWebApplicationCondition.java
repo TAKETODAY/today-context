@@ -43,7 +43,7 @@ import static infra.util.FeatureDetector.isMissing;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnWebApplication
  * @see ConditionalOnNotWebApplication
- * @since 4.0
+ * @since 1.0
  */
 class OnWebApplicationCondition extends FilteringInfraCondition implements Ordered {
 

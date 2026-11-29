@@ -29,7 +29,7 @@ package infra.aop;
  *
  * @author Rod Johnson
  * @author TODAY 2021/2/1 18:48
- * @since 3.0
+ * @since 1.0
  */
 public interface IntroductionInfo {
 

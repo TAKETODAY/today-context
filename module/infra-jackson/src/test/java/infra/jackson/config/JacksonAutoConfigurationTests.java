@@ -91,7 +91,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/29 21:28
+ * @since 1.0
  */
 class JacksonAutoConfigurationTests {
 

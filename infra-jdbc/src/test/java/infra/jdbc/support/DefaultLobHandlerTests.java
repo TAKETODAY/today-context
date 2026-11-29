@@ -50,7 +50,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 /**
  * @author Juergen Hoeller
- * @since 17.12.2003
+ * @since 1.0
  */
 public class DefaultLobHandlerTests {
 

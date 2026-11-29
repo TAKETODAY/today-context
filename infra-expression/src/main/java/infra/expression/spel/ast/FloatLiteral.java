@@ -27,7 +27,7 @@ import infra.expression.TypedValue;
  *
  * @author Satyapal Reddy
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class FloatLiteral extends Literal {
 

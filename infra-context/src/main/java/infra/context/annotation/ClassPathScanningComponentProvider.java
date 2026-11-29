@@ -49,7 +49,7 @@ import infra.util.ClassUtils;
  * facility, backed by an ASM {@link ClassReader ClassReader}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/18 13:50
+ * @since 1.0
  */
 public class ClassPathScanningComponentProvider implements ResourceLoaderAware {
 

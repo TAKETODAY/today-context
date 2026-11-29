@@ -57,7 +57,7 @@ import infra.util.LogFormatUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RestTemplate#setErrorHandler
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultResponseErrorHandler implements ResponseErrorHandler {
 
@@ -121,7 +121,6 @@ public class DefaultResponseErrorHandler implements ResponseErrorHandler {
    *
    * @see HttpClientErrorException#create
    * @see HttpServerErrorException#create
-   * @since 5.0
    */
   protected void handleError(HttpRequest request, ClientHttpResponse response, HttpStatusCode statusCode) throws IOException {
     String statusText = response.getStatusText();

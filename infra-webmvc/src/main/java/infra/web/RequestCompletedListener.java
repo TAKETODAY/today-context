@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * Callback for HTTP request handling completed
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/11 10:29
+ * @since 1.0
  */
 public interface RequestCompletedListener {
 

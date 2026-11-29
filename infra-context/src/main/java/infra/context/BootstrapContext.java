@@ -94,7 +94,7 @@ import infra.stereotype.Component;
  * <p>This bootstrap context contains various components required for the IoC container startup process.
  *
  * @author TODAY 2021/10/19 22:22
- * @since 4.0
+ * @since 1.0
  */
 public class BootstrapContext extends BeanDefinitionCustomizers implements ClassInstantiator, EnvironmentCapable {
 

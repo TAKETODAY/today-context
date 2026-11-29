@@ -34,7 +34,7 @@ import infra.javapoet.ClassName;
  *
  * @author Stephane Nicoll
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class TestGenerationContext extends DefaultGenerationContext implements UnaryOperator<TestCompiler> {
 

@@ -31,7 +31,7 @@ import infra.util.Assert;
  *
  * @author Rossen Stoyanchev
  * @see UserDestinationResolver
- * @since 5.0
+ * @since 1.0
  */
 public class UserDestinationResult {
 
@@ -58,7 +58,6 @@ public class UserDestinationResult {
   /**
    * Additional constructor with the session id for each targetDestination.
    *
-   * @since 5.0
    */
   public UserDestinationResult(
           String sourceDestination, Set<String> targetDestinations,

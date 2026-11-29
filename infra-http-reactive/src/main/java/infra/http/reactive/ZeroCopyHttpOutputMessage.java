@@ -30,7 +30,7 @@ import reactor.core.publisher.Mono;
  * @author Arjen Poutsma
  * @author Juergen Hoeller
  * @see <a href="https://en.wikipedia.org/wiki/Zero-copy">Zero-copy</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ZeroCopyHttpOutputMessage extends ReactiveHttpOutputMessage {
 

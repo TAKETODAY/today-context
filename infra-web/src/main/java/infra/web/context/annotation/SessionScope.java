@@ -44,7 +44,7 @@ import infra.stereotype.Component;
  * @see Component
  * @see infra.web.context.support.SessionScope
  * @see Bean
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

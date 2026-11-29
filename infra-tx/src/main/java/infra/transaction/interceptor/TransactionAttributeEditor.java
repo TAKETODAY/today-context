@@ -39,7 +39,7 @@ import infra.util.StringUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @see infra.transaction.TransactionDefinition
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionAttributeEditor extends PropertyEditorSupport {
 

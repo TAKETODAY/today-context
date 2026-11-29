@@ -27,7 +27,7 @@ import infra.core.NestedRuntimeException;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ScriptCompilationException extends NestedRuntimeException {
 
@@ -60,7 +60,6 @@ public class ScriptCompilationException extends NestedRuntimeException {
    *
    * @param scriptSource the source for the offending script
    * @param msg the detail message
-   * @since 4.0
    */
   public ScriptCompilationException(ScriptSource scriptSource, String msg) {
     super("Could not compile " + scriptSource + ": " + msg);

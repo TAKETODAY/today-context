@@ -31,7 +31,7 @@ import infra.aot.hint.RuntimeHints;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://www.graalvm.org/jdk23/reference-manual/native-image/overview/BuildConfiguration/">Native Image Build Configuration</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class NativeConfigurationWriter {
 

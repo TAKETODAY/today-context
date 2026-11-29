@@ -47,7 +47,7 @@ import infra.util.Assert;
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AopNamespaceUtils
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AopConfigUtils {
 

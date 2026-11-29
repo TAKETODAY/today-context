@@ -26,7 +26,7 @@ import infra.test.web.mock.SmartRequestBuilder;
  *
  * @param <B> a self reference to the builder type
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public interface ConfigurableSmartRequestBuilder<B extends ConfigurableSmartRequestBuilder<B>>
         extends SmartRequestBuilder {

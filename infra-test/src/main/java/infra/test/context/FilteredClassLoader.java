@@ -39,7 +39,7 @@ import infra.core.io.ClassPathResource;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author Roy Jacobs
- * @since 4.0
+ * @since 1.0
  */
 public class FilteredClassLoader extends URLClassLoader implements SmartClassLoader {
 
@@ -70,7 +70,6 @@ public class FilteredClassLoader extends URLClassLoader implements SmartClassLoa
    * {@link ClassPathResource classpath resources}.
    *
    * @param hiddenResources the resources to hide
-   * @since 4.0
    */
   public FilteredClassLoader(ClassPathResource... hiddenResources) {
     this(Collections.emptyList(), Collections.singleton(ClassPathResourceFilter.of(hiddenResources)));
@@ -204,7 +203,7 @@ public class FilteredClassLoader extends URLClassLoader implements SmartClassLoa
   /**
    * Filter to restrict the resources that can be loaded.
    *
-   * @since 4.0
+   * @since 1.0
    */
   public static final class ClassPathResourceFilter implements Predicate<String> {
 

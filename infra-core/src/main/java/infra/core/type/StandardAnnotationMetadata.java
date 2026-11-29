@@ -44,7 +44,7 @@ import infra.util.ReflectionUtils;
  * @author Chris Beams
  * @author Phillip Webb
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class StandardAnnotationMetadata extends StandardClassMetadata implements AnnotationMetadata {
 

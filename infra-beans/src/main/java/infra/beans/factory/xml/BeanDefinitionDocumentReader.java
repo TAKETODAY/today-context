@@ -34,7 +34,7 @@ import infra.beans.factory.BeanDefinitionStoreException;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @see XmlBeanDefinitionReader#setDocumentReaderClass
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanDefinitionDocumentReader {
 

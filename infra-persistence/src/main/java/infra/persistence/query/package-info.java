@@ -7,7 +7,6 @@
  * {@code ConditionTree}) together with the {@code PropertyConditionStrategy}
  * implementations that build predicates from annotations.
  *
- * @since 5.0
  */
 @NullMarked
 package infra.persistence.query;

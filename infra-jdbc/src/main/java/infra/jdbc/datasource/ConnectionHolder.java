@@ -40,7 +40,7 @@ import infra.transaction.support.ResourceHolderSupport;
  * @author Juergen Hoeller
  * @see DataSourceTransactionManager
  * @see DataSourceUtils
- * @since 4.0
+ * @since 1.0
  */
 public class ConnectionHolder extends ResourceHolderSupport {
 

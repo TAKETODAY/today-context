@@ -33,7 +33,7 @@ import infra.test.context.ContextConfiguration;
  * handling of {@link Sql @Sql} as a {@link Repeatable} annotation.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @ContextConfiguration(classes = EmptyDatabaseConfig.class)

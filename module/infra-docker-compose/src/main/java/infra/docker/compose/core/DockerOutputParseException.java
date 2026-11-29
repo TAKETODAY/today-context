@@ -24,7 +24,7 @@ package infra.docker.compose.core;
  * @author Moritz Halbritter
  * @author Andy Wilkinson
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public class DockerOutputParseException extends DockerException {
 

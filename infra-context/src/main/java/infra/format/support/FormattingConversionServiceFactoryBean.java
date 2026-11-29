@@ -63,7 +63,7 @@ import infra.format.Printer;
  * @author Rossen Stoyanchev
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class FormattingConversionServiceFactoryBean
         implements FactoryBean<FormattingConversionService>, EmbeddedValueResolverAware, InitializingBean {

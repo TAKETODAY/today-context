@@ -37,7 +37,7 @@ import infra.transaction.interceptor.TransactionAttributeSource;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableTransactionManagement
  * @see TransactionManagementConfigurationSelector
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

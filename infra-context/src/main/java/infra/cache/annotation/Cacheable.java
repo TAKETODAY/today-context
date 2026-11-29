@@ -59,7 +59,7 @@ import infra.core.annotation.AliasFor;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CacheConfig
- * @since 4.0
+ * @since 1.0
  */
 @Inherited
 @Documented

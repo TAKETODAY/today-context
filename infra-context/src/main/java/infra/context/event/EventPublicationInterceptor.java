@@ -47,7 +47,7 @@ import infra.util.Assert;
  * @see ApplicationListener
  * @see ApplicationEventPublisher
  * @see infra.context.ApplicationContext
- * @since 4.0 2021/12/3 10:11
+ * @since 1.0
  */
 public class EventPublicationInterceptor implements MethodInterceptor, ApplicationEventPublisherAware, InitializingBean {
 
@@ -87,7 +87,6 @@ public class EventPublicationInterceptor implements MethodInterceptor, Applicati
    * {@link MethodInvocation}, representing each <i>successful</i> method invocation.
    *
    * @see #setApplicationEventClass
-   * @since 5.0
    */
   public void setApplicationEventFactory(ApplicationEventFactory applicationEventFactory) {
     this.applicationEventFactory = applicationEventFactory;
@@ -133,7 +132,7 @@ public class EventPublicationInterceptor implements MethodInterceptor, Applicati
   /**
    * Callback interface for building an {@link ApplicationEvent} after a method invocation.
    *
-   * @since 5.0
+   * @since 1.0
    */
   @FunctionalInterface
   public interface ApplicationEventFactory {

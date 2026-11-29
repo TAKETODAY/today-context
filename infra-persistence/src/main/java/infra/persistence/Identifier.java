@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  * <p>Instances are immutable and safe to share.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class Identifier implements Comparable<Identifier> {
 
@@ -134,7 +134,6 @@ public class Identifier implements Comparable<Identifier> {
    *
    * @param sql the buffer to append to
    * @param platform the platform whose quoting rules apply
-   * @since 5.0
    */
   public StringBuilder appendTo(StringBuilder sql, Platform platform) {
     if (quoted) {

@@ -61,7 +61,7 @@ import jakarta.activation.MimetypesFileTypeMap;
  * @see #setMappingLocation
  * @see #setMappings
  * @see MimetypesFileTypeMap
- * @since 4.0
+ * @since 1.0
  */
 public class ConfigurableMimeFileTypeMap extends FileTypeMap implements InitializingBean {
 

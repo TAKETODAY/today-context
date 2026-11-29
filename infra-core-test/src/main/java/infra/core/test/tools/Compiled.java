@@ -31,7 +31,7 @@ import infra.util.Assert;
  * Fully compiled results provided from a {@link TestCompiler}.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class Compiled {
 

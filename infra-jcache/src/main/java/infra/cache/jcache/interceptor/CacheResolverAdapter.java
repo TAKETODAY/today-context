@@ -35,7 +35,7 @@ import infra.util.Assert;
  * <p>Used internally to invoke user-based JSR-107 cache resolvers.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class CacheResolverAdapter implements CacheResolver {
 

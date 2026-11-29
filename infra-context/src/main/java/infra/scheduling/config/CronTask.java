@@ -30,7 +30,7 @@ import infra.scheduling.support.CronTrigger;
  * @author Chris Beams
  * @see Scheduled#cron()
  * @see ScheduledTaskRegistrar#addCronTask(CronTask)
- * @since 4.0
+ * @since 1.0
  */
 public class CronTask extends TriggerTask {
 

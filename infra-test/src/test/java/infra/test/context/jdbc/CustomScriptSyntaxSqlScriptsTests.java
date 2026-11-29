@@ -28,7 +28,7 @@ import infra.test.context.ContextConfiguration;
  * configured via {@link SqlConfig @SqlConfig}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ContextConfiguration(classes = EmptyDatabaseConfig.class)
 @DirtiesContext

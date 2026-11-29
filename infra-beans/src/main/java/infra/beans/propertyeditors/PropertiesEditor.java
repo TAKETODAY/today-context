@@ -39,7 +39,7 @@ import infra.core.io.PropertiesUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @see Properties#load
- * @since 4.0
+ * @since 1.0
  */
 public class PropertiesEditor extends PropertyEditorSupport {
 

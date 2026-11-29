@@ -29,7 +29,7 @@ import infra.origin.Origin;
  * @param serviceName name of the Docker Compose service
  * @author Moritz Halbritter
  * @author Andy Wilkinson
- * @since 5.0
+ * @since 1.0
  */
 public record DockerComposeOrigin(@Nullable DockerComposeFile composeFile, String serviceName) implements Origin {
 

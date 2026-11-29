@@ -35,7 +35,7 @@ import infra.transaction.interceptor.TransactionAttribute;
  * @see AnnotationTransactionAttributeSource
  * @see TransactionalAnnotationParser
  * @see JtaTransactionAnnotationParser
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionAnnotationParser {
 

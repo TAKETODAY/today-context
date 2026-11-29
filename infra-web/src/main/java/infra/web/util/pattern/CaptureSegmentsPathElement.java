@@ -38,7 +38,7 @@ import infra.web.util.pattern.PathPattern.MatchingContext;
  *
  * @author Andy Clement
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 class CaptureSegmentsPathElement extends PathElement implements VariableNameProvider {
 

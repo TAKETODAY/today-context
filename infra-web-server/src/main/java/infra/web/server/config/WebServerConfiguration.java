@@ -21,7 +21,7 @@ import infra.web.server.WebServerFactoryCustomizerBeanPostProcessor;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/13 14:51
+ * @since 1.0
  */
 @Import(WebServerConfiguration.BeanPostProcessorsRegistrar.class)
 @Configuration(proxyBeanMethods = false)

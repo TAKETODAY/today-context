@@ -31,7 +31,7 @@ import infra.expression.spel.ExpressionState;
  * <p>Example: "java.lang.String" as in the expression "new java.lang.String('hello')"
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class QualifiedIdentifier extends SpelNodeImpl {
 

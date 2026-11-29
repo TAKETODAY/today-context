@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @see BeanDefinition#getPropertyValues()
  * @see BeanFactory#getBean(String)
  * @see BeanFactory#getBean(Class)
- * @since 4.0 2021/11/27 21:02
+ * @since 1.0
  */
 public class RuntimeBeanReference implements BeanReference {
 
@@ -100,7 +100,6 @@ public class RuntimeBeanReference implements BeanReference {
    *
    * @param beanName name of the target bean
    * @param beanType type of the target bean
-   * @since 5.0
    */
   public RuntimeBeanReference(String beanName, Class<?> beanType) {
     this(beanName, beanType, false);
@@ -114,7 +113,6 @@ public class RuntimeBeanReference implements BeanReference {
    * @param beanType type of the target bean
    * @param toParent whether this is an explicit reference to a bean in the
    * parent factory
-   * @since 5.0
    */
   public RuntimeBeanReference(String beanName, Class<?> beanType, boolean toParent) {
     Assert.hasText(beanName, "'beanName' must not be empty");

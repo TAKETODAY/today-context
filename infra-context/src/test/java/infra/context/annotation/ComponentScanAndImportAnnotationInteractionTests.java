@@ -28,7 +28,7 @@ import infra.context.annotation.componentscan.simple.SimpleComponent;
  * Tests covering overlapping use of @ComponentScan and @Import annotations.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public class ComponentScanAndImportAnnotationInteractionTests {
 

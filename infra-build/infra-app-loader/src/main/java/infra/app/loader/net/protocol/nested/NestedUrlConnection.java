@@ -48,7 +48,7 @@ import infra.app.loader.ref.Cleaner;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class NestedUrlConnection extends URLConnection {
 

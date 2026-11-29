@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author Juergen Hoeller
- * @since 06.03.2006
+ * @since 1.0
  */
 public class BeanInfoTests {
 

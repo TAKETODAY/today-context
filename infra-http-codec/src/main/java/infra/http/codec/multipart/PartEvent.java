@@ -118,7 +118,7 @@ import reactor.core.publisher.Flux;
  * @see FilePartEvent
  * @see PartEventHttpMessageReader
  * @see PartEventHttpMessageWriter
- * @since 4.0 2022/4/22 9:10
+ * @since 1.0
  */
 public interface PartEvent {
 

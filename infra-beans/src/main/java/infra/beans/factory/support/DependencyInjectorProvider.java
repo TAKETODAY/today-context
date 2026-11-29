@@ -23,7 +23,7 @@ package infra.beans.factory.support;
  * into target objects.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0 2021/9/7 23:08
+ * @since 1.0
  */
 public interface DependencyInjectorProvider {
 

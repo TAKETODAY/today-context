@@ -45,7 +45,7 @@ import infra.util.MimeType;
  * @see #fromJson(String, Type)
  * @see #toJson(Object, Type)
  * @see #toJson(Object, Type, Writer)
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractJsonMessageConverter extends AbstractMessageConverter {
 

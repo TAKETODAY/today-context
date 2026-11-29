@@ -38,7 +38,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * identical beans are overridden "by name" in the parent and in the child.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy({

@@ -73,7 +73,7 @@ import static infra.aot.hint.MemberCategory.INVOKE_PUBLIC_METHODS;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationContextAotGenerator
- * @since 4.0
+ * @since 1.0
  */
 public class TestContextAotGenerator {
 

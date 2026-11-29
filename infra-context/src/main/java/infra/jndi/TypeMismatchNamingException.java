@@ -26,7 +26,7 @@ import javax.naming.NamingException;
  *
  * @author Juergen Hoeller
  * @see JndiTemplate#lookup(String, Class)
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class TypeMismatchNamingException extends NamingException {

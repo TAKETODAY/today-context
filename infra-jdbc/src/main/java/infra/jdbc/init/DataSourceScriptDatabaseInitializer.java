@@ -35,7 +35,7 @@ import infra.sql.init.DatabaseInitializationSettings;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class DataSourceScriptDatabaseInitializer extends AbstractScriptDatabaseInitializer {
 
@@ -94,7 +94,6 @@ public class DataSourceScriptDatabaseInitializer extends AbstractScriptDatabaseI
    * Customize the {@link ResourceDatabasePopulator}.
    *
    * @param populator the configured database populator
-   * @since 2.6.2
    */
   protected void customize(ResourceDatabasePopulator populator) {
 

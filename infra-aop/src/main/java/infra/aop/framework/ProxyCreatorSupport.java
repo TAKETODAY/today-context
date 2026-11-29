@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 22:55
  * @see #createAopProxy()
- * @since 3.0
+ * @since 1.0
  */
 public class ProxyCreatorSupport extends AdvisedSupport {
 

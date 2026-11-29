@@ -31,7 +31,7 @@ import infra.test.web.support.AbstractStatusAssertions;
  * @author Rob Worsnop
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see WebTestClient.ResponseSpec#expectStatus()
- * @since 4.0
+ * @since 1.0
  */
 public class StatusAssertions extends AbstractStatusAssertions<ExchangeResult, WebTestClient.ResponseSpec> {
 

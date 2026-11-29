@@ -47,7 +47,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 /**
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 18.01.2006
+ * @since 1.0
  */
 class BeanWrapperGenericsTests {
 

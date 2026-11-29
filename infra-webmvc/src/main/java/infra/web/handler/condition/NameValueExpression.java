@@ -38,7 +38,7 @@ import infra.web.annotation.RequestMapping;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RequestMapping#params()
  * @see RequestMapping#headers()
- * @since 4.0
+ * @since 1.0
  */
 public abstract class NameValueExpression {
 

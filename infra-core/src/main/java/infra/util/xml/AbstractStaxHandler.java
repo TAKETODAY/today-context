@@ -40,7 +40,7 @@ import javax.xml.stream.XMLStreamException;
  * context stack is used to keep track of declared namespaces.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractStaxHandler implements ContentHandler, LexicalHandler {
 

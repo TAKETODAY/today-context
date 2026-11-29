@@ -29,7 +29,7 @@ import reactor.core.publisher.Mono;
  *
  * @author Stephane Nicoll
  * @see HealthIndicator
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public non-sealed interface ReactiveHealthIndicator extends ReactiveHealthContributor {

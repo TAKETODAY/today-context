@@ -61,7 +61,7 @@ import infra.aop.framework.ProxyFactoryBean;
  * @see #setCache
  * @see ProxyFactoryBean#setTargetSource
  * @see JndiObjectFactoryBean#setProxyInterface
- * @since 4.0
+ * @since 1.0
  */
 public class JndiObjectTargetSource extends JndiObjectLocator implements TargetSource {
 

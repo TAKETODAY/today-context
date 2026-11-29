@@ -57,7 +57,7 @@ import infra.validation.Validator;
  * @see #setConversionService
  * @see #setValidator
  * @see #setCustomArgumentResolvers
- * @since 5.0
+ * @since 1.0
  */
 public class DefaultMessageHandlerMethodFactory
         implements MessageHandlerMethodFactory, BeanFactoryAware, InitializingBean {

@@ -53,7 +53,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/8 12:21
+ * @since 1.0
  */
 public class CglibSubclassingInstantiationStrategy extends InstantiationStrategy {
 

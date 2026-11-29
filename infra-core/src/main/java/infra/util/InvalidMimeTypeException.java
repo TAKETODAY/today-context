@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @author Juergen Hoeller
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-12-08 19:28
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class InvalidMimeTypeException extends IllegalArgumentException {

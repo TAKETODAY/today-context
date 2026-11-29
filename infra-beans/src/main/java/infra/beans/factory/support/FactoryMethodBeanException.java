@@ -24,7 +24,7 @@ import infra.beans.factory.config.BeanDefinition;
  * factory method error
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/5/31 22:35
+ * @since 1.0
  */
 public class FactoryMethodBeanException extends FatalBeanException {
 

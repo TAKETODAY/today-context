@@ -32,7 +32,7 @@ package infra.transaction;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setRollbackOnly()
  * @see ReactiveTransactionManager#getReactiveTransaction
- * @since 4.0
+ * @since 1.0
  */
 public interface ReactiveTransaction extends TransactionExecution {
 

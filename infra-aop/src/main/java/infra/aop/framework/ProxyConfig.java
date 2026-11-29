@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AdvisedSupport
- * @since 3.0 2021/2/1 20:23
+ * @since 1.0
  */
 public class ProxyConfig implements Serializable {
 
@@ -174,7 +174,6 @@ public class ProxyConfig implements Serializable {
    * for settings that have not been locally set.
    *
    * @param other object to copy configuration from
-   * @since 5.0
    */
   public void copyDefault(ProxyConfig other) {
     Assert.notNull(other, "Other ProxyConfig object is required");

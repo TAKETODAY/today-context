@@ -75,7 +75,7 @@ import infra.util.InfraStrategies;
  * @see ConditionalOnClass
  * @see AutoConfigureAfter
  * @see infra.app.Application
- * @since 4.0 2022/2/1 02:37
+ * @since 1.0
  */
 @Inherited
 @Documented

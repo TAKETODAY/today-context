@@ -34,7 +34,7 @@ import infra.http.MediaType;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Feed
- * @since 4.0
+ * @since 1.0
  */
 public class AtomFeedHttpMessageConverter extends AbstractWireFeedHttpMessageConverter<Feed> {
 

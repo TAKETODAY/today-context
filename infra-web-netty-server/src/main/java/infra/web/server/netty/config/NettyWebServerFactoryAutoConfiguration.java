@@ -76,7 +76,7 @@ import static infra.scheduling.config.TaskExecutionAutoConfiguration.APPLICATION
  * {@link EnableAutoConfiguration Auto-configuration} for a netty web server.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/5 17:39
+ * @since 1.0
  */
 @Lazy
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

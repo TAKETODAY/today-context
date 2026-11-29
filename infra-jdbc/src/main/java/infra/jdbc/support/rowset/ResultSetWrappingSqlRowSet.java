@@ -67,7 +67,7 @@ import infra.util.StringUtils;
  * @see ResultSet
  * @see javax.sql.rowset.CachedRowSet
  * @see JdbcTemplate#queryForRowSet
- * @since 4.0
+ * @since 1.0
  */
 public class ResultSetWrappingSqlRowSet implements SqlRowSet {
 

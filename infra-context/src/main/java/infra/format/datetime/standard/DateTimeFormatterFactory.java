@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @see #setTimeStyle
  * @see #setDateTimeStyle
  * @see DateTimeFormatterFactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public class DateTimeFormatterFactory {
 

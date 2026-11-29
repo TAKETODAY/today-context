@@ -32,7 +32,7 @@ import infra.beans.factory.config.Scope;
  * @see BeanFactory#getBean
  * @see Scope
  * @see BeanDefinition#setScope
- * @since 4.0 2022/1/9 23:23
+ * @since 1.0
  */
 public class ScopeNotActiveException extends BeanCreationException {
 

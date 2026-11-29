@@ -49,7 +49,7 @@ import infra.util.StringUtils;
  * and provides constructors to support deep copy and construction from a Map.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/1 14:49
+ * @since 1.0
  */
 public class PropertyValues implements Iterable<PropertyValue>, Serializable {
 
@@ -368,7 +368,6 @@ public class PropertyValues implements Iterable<PropertyValue>, Serializable {
     return this;
   }
 
-  /** @since 4.0 */
   public PropertyValues set(@Nullable Map<String, Object> propertyValues) {
     if (CollectionUtils.isEmpty(propertyValues)) {
       if (this.propertyValues != null) {

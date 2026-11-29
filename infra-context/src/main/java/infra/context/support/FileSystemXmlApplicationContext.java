@@ -57,7 +57,7 @@ import infra.core.io.Resource;
  * @see #getResource
  * @see #getResourceByPath
  * @see GenericApplicationContext
- * @since 4.0 2022/3/6 22:14
+ * @since 1.0
  */
 public class FileSystemXmlApplicationContext extends AbstractXmlApplicationContext {
 

@@ -59,7 +59,7 @@ import infra.util.CollectionUtils;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RestTemplate#setErrorHandler(ResponseErrorHandler)
- * @since 4.0
+ * @since 1.0
  */
 public class ExtractingResponseErrorHandler extends DefaultResponseErrorHandler {
 

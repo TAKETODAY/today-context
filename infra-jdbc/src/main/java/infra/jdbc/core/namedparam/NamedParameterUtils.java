@@ -41,7 +41,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Yanming Zhou
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class NamedParameterUtils {
 

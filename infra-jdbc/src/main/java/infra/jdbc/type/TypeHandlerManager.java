@@ -136,7 +136,7 @@ import static infra.aot.hint.MemberCategory.INVOKE_PUBLIC_CONSTRUCTORS;
  * @see Enumerated
  * @see MappedTypes
  * @see MappedTypeHandler
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 public class TypeHandlerManager implements TypeHandlerResolver {
@@ -147,9 +147,6 @@ public class TypeHandlerManager implements TypeHandlerResolver {
 
   private final HashMap<Class<?>, TypeHandler<?>> typeHandlers = new HashMap<>();
 
-  /**
-   * @since 5.0
-   */
   private final ArrayList<SmartTypeHandler> smartTypeHandlers = new ArrayList<>();
 
   private Class<? extends TypeHandler> defaultEnumTypeHandler = EnumerationValueTypeHandler.class;
@@ -206,9 +203,6 @@ public class TypeHandlerManager implements TypeHandlerResolver {
     return getTypeHandler(property);
   }
 
-  /**
-   * @since 4.0
-   */
   @SuppressWarnings("unchecked")
   public <T> TypeHandler<T> getTypeHandler(BeanProperty property) {
     for (SmartTypeHandler typeHandler : smartTypeHandlers) {

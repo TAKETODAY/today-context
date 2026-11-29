@@ -56,7 +56,7 @@ import infra.core.annotation.AliasFor;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Reflective @Reflective
  * @see RegisterReflection @RegisterReflection
- * @since 5.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)

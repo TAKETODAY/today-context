@@ -22,7 +22,7 @@ import infra.web.annotation.RestControllerAdvice;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @RestControllerAdvice(name = "myRestControllerAdvice", value = "org.my.pkg")
 class ScannedRestControllerAdvice {

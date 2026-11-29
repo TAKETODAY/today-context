@@ -30,7 +30,7 @@ import infra.aop.MethodBeforeAdvice;
  *
  * @author Rod Johnson
  * @author Adrian Colyer
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AspectJMethodBeforeAdvice extends AbstractAspectJAdvice implements MethodBeforeAdvice, Serializable {

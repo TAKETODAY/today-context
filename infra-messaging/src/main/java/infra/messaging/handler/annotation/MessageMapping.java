@@ -99,7 +99,7 @@ import infra.messaging.support.MessageHeaderAccessor;
  * @author Rossen Stoyanchev
  * @see SimpAnnotationMethodMessageHandler
  * @see RSocketMessageHandler
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

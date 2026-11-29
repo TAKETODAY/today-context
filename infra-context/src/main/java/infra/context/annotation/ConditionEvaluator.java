@@ -44,7 +44,7 @@ import infra.util.MultiValueMap;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Condition
  * @see ConditionContext
- * @since 4.0 2021/10/1 21:12
+ * @since 1.0
  */
 public class ConditionEvaluator {
 

@@ -43,7 +43,7 @@ import infra.transaction.annotation.Transactional;
  * @author Ramnivas Laddad
  * @author Adrian Colyer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  * @see Transactional
  */
 public aspect AnnotationTransactionAspect extends AbstractTransactionAspect {

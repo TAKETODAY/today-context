@@ -26,7 +26,7 @@ import infra.web.server.WebServer;
  * {@link GenericWebServerApplicationContext}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/3 17:30
+ * @since 1.0
  */
 public class WebServerStartStopLifecycle implements SmartLifecycle {
 

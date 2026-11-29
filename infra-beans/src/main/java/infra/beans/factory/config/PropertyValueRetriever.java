@@ -23,7 +23,7 @@ import infra.beans.NoSuchPropertyException;
  * interface for property value lazy loading
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/27 20:46</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface PropertyValueRetriever {
 

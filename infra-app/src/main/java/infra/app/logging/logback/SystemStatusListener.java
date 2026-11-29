@@ -38,7 +38,7 @@ import ch.qos.logback.core.util.StatusListenerConfigHelper;
  * @author Dmytro Nosan
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class SystemStatusListener extends OnConsoleStatusListener {
 

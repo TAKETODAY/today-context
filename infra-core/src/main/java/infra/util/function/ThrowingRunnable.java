@@ -21,7 +21,7 @@ package infra.util.function;
  * exception.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/12/9 20:43
+ * @since 1.0
  */
 public interface ThrowingRunnable {
 

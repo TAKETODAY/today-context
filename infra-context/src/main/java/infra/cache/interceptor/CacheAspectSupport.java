@@ -96,7 +96,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Sam Brannen
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class CacheAspectSupport extends AbstractCacheInvoker
         implements BeanFactoryAware, InitializingBean, SmartInitializingSingleton {

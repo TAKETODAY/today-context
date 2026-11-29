@@ -47,7 +47,7 @@ import reactor.netty.resources.LoopResources;
  * @author Arjen Poutsma
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReactorClientHttpRequestFactory implements ClientHttpRequestFactory, SmartLifecycle {
 

@@ -10,7 +10,7 @@ import infra.util.ReflectionUtils;
  * Enum representing all public Object methods that are optimized.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/4/11 21:11
+ * @since 1.0
  */
 enum ObjectMethodType {
   TOSTRING,

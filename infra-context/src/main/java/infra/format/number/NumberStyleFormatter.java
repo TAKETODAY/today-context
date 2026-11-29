@@ -37,7 +37,7 @@ import java.util.Locale;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setPattern
  * @see #setLenient
- * @since 4.0
+ * @since 1.0
  */
 public class NumberStyleFormatter extends AbstractNumberFormatter {
 

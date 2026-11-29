@@ -39,7 +39,7 @@ import io.netty.buffer.ByteBuf;
  * producers and the reader to access it concurrently.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class BodyInputStream extends InputStream {
 

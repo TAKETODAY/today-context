@@ -31,7 +31,7 @@ import java.io.Serializable;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setLocation
  * @see #setExpression
- * @since 4.0 2022/3/9 11:55
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractExpressionPointcut implements ExpressionPointcut, Serializable {

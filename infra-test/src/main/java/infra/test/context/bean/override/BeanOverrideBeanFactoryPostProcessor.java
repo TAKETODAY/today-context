@@ -66,7 +66,7 @@ import infra.logging.LoggerFactory;
  * @author Sam Brannen
  * @author Yanming Zhou
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class BeanOverrideBeanFactoryPostProcessor implements BeanFactoryPostProcessor, Ordered {
 

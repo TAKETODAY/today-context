@@ -28,7 +28,7 @@ import java.util.List;
  *
  * @author Andy Wilkinson
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class MockBeans {
 

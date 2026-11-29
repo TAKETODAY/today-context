@@ -37,7 +37,7 @@ import infra.util.ClassUtils;
  *
  * @author Stephane Nicoll
  * @see ConversionService
- * @since 5.0
+ * @since 1.0
  */
 public class GenericMessageConverter extends SimpleMessageConverter {
 

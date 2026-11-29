@@ -34,7 +34,7 @@ import infra.jmx.export.assembler.MetadataMBeanInfoAssembler;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see MetadataMBeanInfoAssembler#setAttributeSource
  * @see MBeanExporter#setAssembler
- * @since 4.0
+ * @since 1.0
  */
 public interface JmxAttributeSource {
 

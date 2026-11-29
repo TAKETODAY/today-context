@@ -32,7 +32,7 @@ import infra.core.OverridingClassLoader;
  * @author Rod Johnson
  * @author Costin Leau
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleInstrumentableClassLoader extends OverridingClassLoader {
 

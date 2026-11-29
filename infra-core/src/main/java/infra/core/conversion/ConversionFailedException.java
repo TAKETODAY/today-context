@@ -29,7 +29,7 @@ import infra.util.ObjectUtils;
  * @author Keith Donald
  * @author Juergen Hoeller
  * @author TODAY 2021/3/22 12:11
- * @since 3.0
+ * @since 1.0
  */
 public class ConversionFailedException extends ConversionException {
 

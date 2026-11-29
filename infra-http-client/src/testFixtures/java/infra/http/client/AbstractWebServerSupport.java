@@ -27,7 +27,7 @@ import io.netty.channel.ChannelHandler;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/2 18:19
+ * @since 1.0
  */
 public abstract class AbstractWebServerSupport {
 

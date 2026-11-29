@@ -52,7 +52,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
  * {@link BootstrapTestUtils}, and {@link ActiveProfilesUtils}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractContextConfigurationUtilsTests {
 

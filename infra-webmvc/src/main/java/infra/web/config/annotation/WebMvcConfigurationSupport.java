@@ -175,7 +175,7 @@ import static infra.validation.ValidationUtils.BEAN_VALIDATION_PRESENT;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see WebMvcConfigurer
- * @since 4.0 2022/1/27 23:43
+ * @since 1.0
  */
 @DisableAllDependencyInjection
 public class WebMvcConfigurationSupport extends ApplicationObjectSupport implements EmbeddedValueResolverAware {
@@ -259,7 +259,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * <p>By default, this will create an instance with default message converters registered,
    * if present on the classpath.
    *
-   * @since 5.0
    */
   protected HttpMessageConverters createDefaultMessageConverters() {
     HttpMessageConverters.ServerBuilder serverBuilder = HttpMessageConverters.forServer().registerDefaults();
@@ -272,7 +271,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * {@link HttpMessageConverters.Builder builder}.
    *
    * @param builder the {@code HttpMessageConverters} builder to configure
-   * @since 5.0
    */
   protected void configureMessageConverters(HttpMessageConverters.ServerBuilder builder) {
   }
@@ -286,7 +284,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * for adding default message converters.
    *
    * @param converters a list to add message converters to (initially an empty list)
-   * @since 4.0
    */
   protected void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
   }
@@ -297,7 +294,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * to be registered and then insert a custom converter through this method.
    *
    * @param converters the list of configured converters to extend
-   * @since 4.0
    */
   protected void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
   }
@@ -307,7 +303,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * Subclasses can call this method from {@link #configureMessageConverters}.
    *
    * @param messageConverters the list to add the default message converters to
-   * @since 4.0
    */
   protected final void addDefaultHttpMessageConverters(List<HttpMessageConverter<?>> messageConverters) {
     HttpMessageConverters converters = createDefaultMessageConverters();
@@ -1019,7 +1014,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * when rendering error responses.
    * <p>This method cannot be overridden; use {@link #configureErrorResponseInterceptors(List)} instead.
    *
-   * @since 5.0
    */
   protected final List<ErrorResponse.Interceptor> getErrorResponseInterceptors() {
     if (this.errorResponseInterceptors == null) {
@@ -1033,7 +1027,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * Return the {@link ProblemDetailsConfigurer}, as prepared by
    * {@link #customizeProblemDetails(ProblemDetailsConfigurer)}.
    *
-   * @since 5.0
    */
   protected final ProblemDetailsConfigurer getProblemDetailsConfigurer() {
     if (this.problemDetailsConfigurer == null) {
@@ -1049,7 +1042,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * {@code ExceptionHandlerAnnotationExceptionHandler}.
    *
    * @see ProblemDetailsConfigurer
-   * @since 5.0
    */
   protected void customizeProblemDetails(ProblemDetailsConfigurer configurer) {
   }
@@ -1059,7 +1051,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * to apply when rendering error responses.
    *
    * @param interceptors the list to add handlers to
-   * @since 5.0
    */
   protected void configureErrorResponseInterceptors(List<ErrorResponse.Interceptor> interceptors) {
   }
@@ -1068,7 +1059,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
    * Return the central strategy to manage API versioning with, or {@code null}
    * if the application does not use versioning.
    *
-   * @since 5.0
    */
   @Component
   @ConditionalOnMissingBean(name = "mvcApiVersionStrategy")
@@ -1093,7 +1083,6 @@ public class WebMvcConfigurationSupport extends ApplicationObjectSupport impleme
   /**
    * Override this method to configure API versioning.
    *
-   * @since 5.0
    */
   protected void configureApiVersioning(ApiVersionConfigurer configurer) {
   }

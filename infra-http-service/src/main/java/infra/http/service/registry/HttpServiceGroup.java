@@ -31,7 +31,7 @@ import infra.restclient.RestClient;
  * @author Rossen Stoyanchev
  * @author Olga Maciaszek-Sharma
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public interface HttpServiceGroup {
 

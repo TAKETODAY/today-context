@@ -69,7 +69,7 @@ import infra.jdbc.support.lob.LobHandler;
  * @see JdbcTemplate#update(String, Object[], int[])
  * @see SqlUpdate#update(Object[])
  * @see StoredProcedure#execute(java.util.Map)
- * @since 4.0
+ * @since 1.0
  */
 public class SqlLobValue implements DisposableSqlTypeValue {
 

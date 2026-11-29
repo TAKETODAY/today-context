@@ -30,7 +30,7 @@ import infra.core.conversion.Converter;
  *
  * @author Keith Donald
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 final class StringToPropertiesConverter implements Converter<String, Properties> {
 

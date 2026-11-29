@@ -74,7 +74,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/11/10 15:24
+ * @since 1.0
  */
 class RequestMappingHandlerAdapterTests {
 

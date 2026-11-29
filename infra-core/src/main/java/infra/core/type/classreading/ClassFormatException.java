@@ -30,7 +30,7 @@ import infra.core.io.Resource;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MetadataReaderFactory#getMetadataReader(Resource)
  * @see ClassFormatError
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ClassFormatException extends IOException {

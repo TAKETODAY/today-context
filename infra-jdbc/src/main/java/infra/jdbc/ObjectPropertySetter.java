@@ -33,7 +33,7 @@ import infra.util.Assert;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setTo(Object, ResultSet, int)
- * @since 2021/1/7 22:49
+ * @since 1.0
  */
 final class ObjectPropertySetter {
 

@@ -45,7 +45,7 @@ import infra.util.StringUtils;
  *
  * @author Craig R. McClanahan
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/27 21:43
+ * @since 1.0
  */
 public class FileSessionPersister implements SessionPersister {
 

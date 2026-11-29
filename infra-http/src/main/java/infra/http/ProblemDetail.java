@@ -50,7 +50,7 @@ import infra.util.Assert;
  * @see <a href="https://datatracker.ietf.org/doc/html/rfc9457">RFC 9457</a>
  * @see infra.web.ErrorResponse
  * @see infra.web.ErrorResponseException
- * @since 4.0 2022/3/2 12:58
+ * @since 1.0
  */
 public class ProblemDetail implements Serializable {
 

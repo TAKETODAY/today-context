@@ -24,7 +24,7 @@ package infra.transaction;
  * @author Juergen Hoeller
  * @author TODAY 2021/11/5 15:00
  * @see TransactionDefinition#withDefaults()
- * @since 4.0
+ * @since 1.0
  */
 final class StaticTransactionDefinition implements TransactionDefinition {
 

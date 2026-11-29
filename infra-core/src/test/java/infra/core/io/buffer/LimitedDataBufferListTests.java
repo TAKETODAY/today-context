@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
  * Unit tests for {@link LimitedDataBufferList}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 class LimitedDataBufferListTests {
 

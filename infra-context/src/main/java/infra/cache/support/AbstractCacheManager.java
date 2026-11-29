@@ -39,7 +39,7 @@ import infra.cache.CacheManager;
  * @author Juergen Hoeller
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2020-08-15 19:18
+ * @since 1.0
  */
 public abstract class AbstractCacheManager implements CacheManager, InitializingBean {
 
@@ -60,7 +60,6 @@ public abstract class AbstractCacheManager implements CacheManager, Initializing
    * can also be called to re-initialize at runtime.
    *
    * @see #loadCaches()
-   * @since 4.0
    */
   public void initializeCaches() {
     Collection<? extends Cache> caches = loadCaches();
@@ -137,7 +136,6 @@ public abstract class AbstractCacheManager implements CacheManager, Initializing
    * @return the associated Cache instance, or {@code null} if none found
    * @see #getCache(String)
    * @see #getMissingCache(String)
-   * @since 4.0
    */
   @Nullable
   protected final Cache lookupCache(String name) {
@@ -183,7 +181,6 @@ public abstract class AbstractCacheManager implements CacheManager, Initializing
    * @return the missing cache, or {@code null} if no such cache exists or could be
    * created on demand
    * @see #getCache(String)
-   * @since 4.0
    */
   @Nullable
   protected Cache getMissingCache(String name) {

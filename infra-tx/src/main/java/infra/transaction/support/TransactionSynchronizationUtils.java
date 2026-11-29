@@ -39,7 +39,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionSynchronization
  * @see TransactionSynchronizationManager#getSynchronizations()
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TransactionSynchronizationUtils {
 

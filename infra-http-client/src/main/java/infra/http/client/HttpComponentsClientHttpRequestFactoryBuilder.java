@@ -45,7 +45,7 @@ import infra.util.ClassUtils;
  * @author Andy Wilkinson
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class HttpComponentsClientHttpRequestFactoryBuilder extends AbstractClientHttpRequestFactoryBuilder<HttpComponentsClientHttpRequestFactory> {
 
@@ -178,7 +178,6 @@ public final class HttpComponentsClientHttpRequestFactoryBuilder extends Abstrac
    *
    * @param dnsResolver the DNS resolver to use
    * @return a new {@link HttpComponentsClientHttpRequestFactoryBuilder} instance
-   * @since 5.0
    */
   public HttpComponentsClientHttpRequestFactoryBuilder withDnsResolver(DnsResolver dnsResolver) {
     return new HttpComponentsClientHttpRequestFactoryBuilder(getCustomizers(),

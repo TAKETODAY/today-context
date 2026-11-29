@@ -42,7 +42,7 @@ import infra.util.StringUtils;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-09-03 19:29
+ * @since 1.0
  */
 final class MethodInterceptorGenerator implements CallbackGenerator {
 

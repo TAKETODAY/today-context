@@ -41,7 +41,7 @@ import jakarta.validation.ValidatorFactory;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0s
+ * @since 1.0
  */
 public class BeanValidationPostProcessor implements InitializationBeanPostProcessor, InitializingBean {
 

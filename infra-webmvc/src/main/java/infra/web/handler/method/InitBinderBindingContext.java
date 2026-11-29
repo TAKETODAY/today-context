@@ -35,7 +35,7 @@ import infra.web.bind.support.WebBindingInitializer;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/26 14:24
+ * @since 1.0
  */
 public class InitBinderBindingContext extends BindingContext {
 

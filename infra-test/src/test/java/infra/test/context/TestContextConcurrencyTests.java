@@ -40,7 +40,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * are only be visible to the thread in which the mutation occurred.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class TestContextConcurrencyTests {
 

@@ -48,7 +48,7 @@ import infra.core.type.MethodMetadata;
  * @see FullyQualifiedAnnotationBeanNameGenerator
  * @see AnnotationConfigApplicationContext#setBeanNameGenerator
  * @see AnnotationConfigUtils#CONFIGURATION_BEAN_NAME_GENERATOR
- * @since 5.0
+ * @since 1.0
  */
 public class FullyQualifiedConfigurationBeanNameGenerator extends FullyQualifiedAnnotationBeanNameGenerator
         implements ConfigurationBeanNameGenerator {

@@ -21,7 +21,7 @@ package infra.test.context.bean.override.example;
  *
  * @param <T> the generic type
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public interface ExampleGenericService<T> {
 

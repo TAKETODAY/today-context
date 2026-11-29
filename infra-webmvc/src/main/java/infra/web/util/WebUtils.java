@@ -62,7 +62,7 @@ import infra.web.multipart.Part;
  * @author Sebastien Deleuze
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class WebUtils {
 
@@ -93,7 +93,6 @@ public abstract class WebUtils {
    * @return the first matching exchange, or {@code null} if no match is found
    * or {@code requiredType} is {@code null}
    * @see #requireExchange(ServerHttpExchange, Class)
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public static <T> @Nullable T findExchange(ServerHttpExchange exchange, @Nullable Class<T> requiredType) {
@@ -123,7 +122,6 @@ public abstract class WebUtils {
    * @return the first matching exchange (never {@code null})
    * @throws IllegalStateException if no matching exchange is found
    * @see #findExchange(ServerHttpExchange, Class)
-   * @since 5.0
    */
   public static <T> T requireExchange(ServerHttpExchange exchange, Class<T> type) {
     T nativeContext = findExchange(exchange, type);

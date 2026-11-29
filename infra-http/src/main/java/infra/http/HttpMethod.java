@@ -38,7 +38,6 @@ public enum HttpMethod {
   /**
    * The HTTP QUERY request method.
    *
-   * @since 5.0
    */
   QUERY;
 
@@ -63,7 +62,6 @@ public enum HttpMethod {
    *
    * @param method the method value as a String
    * @return the corresponding {@code HttpMethod}, or {@code null} if not found
-   * @since 4.0
    */
   public static @Nullable HttpMethod resolve(@Nullable String method) {
     if (method == null) {

@@ -37,7 +37,7 @@ import infra.web.ErrorResponse;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/22 22:54
+ * @since 1.0
  */
 public class RequestBindingException extends NestedRuntimeException implements ErrorResponse {
 
@@ -88,7 +88,6 @@ public class RequestBindingException extends NestedRuntimeException implements E
    * through a {@link infra.context.MessageSource}
    * @param messageDetailArguments the arguments to make available when
    * resolving the problem "detail" through a {@code MessageSource}
-   * @since 5.0
    */
   protected RequestBindingException(@Nullable String msg, @Nullable Throwable cause,
           @Nullable String messageDetailCode, Object @Nullable [] messageDetailArguments) {

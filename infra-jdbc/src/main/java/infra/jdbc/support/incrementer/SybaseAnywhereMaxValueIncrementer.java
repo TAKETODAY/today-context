@@ -55,7 +55,7 @@ import infra.jdbc.support.KeyHolder;
  * <p>Thanks to Tarald Saxi Stormark for the suggestion!
  *
  * @author Thomas Risberg
- * @since 4.0
+ * @since 1.0
  */
 public class SybaseAnywhereMaxValueIncrementer extends SybaseMaxValueIncrementer {
 

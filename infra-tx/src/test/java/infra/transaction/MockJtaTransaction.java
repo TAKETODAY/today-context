@@ -25,7 +25,7 @@ import jakarta.transaction.Synchronization;
 
 /**
  * @author Juergen Hoeller
- * @since 31.08.2004
+ * @since 1.0
  */
 public class MockJtaTransaction implements jakarta.transaction.Transaction {
 

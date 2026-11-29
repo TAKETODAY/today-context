@@ -37,7 +37,7 @@ import infra.dao.DataAccessException;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JdbcTemplate#execute(StatementCallback)
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface StatementCallback<T extends @Nullable Object> {

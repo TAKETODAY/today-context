@@ -36,7 +36,7 @@ import infra.util.ObjectUtils;
  * and supports nested property paths.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0.2 2021/5/2 22:14
+ * @since 1.0
  */
 public abstract class BeanPropertyUtils {
 

@@ -70,7 +70,7 @@ import infra.web.util.pattern.PathPatternParser;
  * @author Arjen Poutsma
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class RequestPredicates {
 
@@ -186,7 +186,6 @@ public abstract class RequestPredicates {
    *
    * @param version the version to use
    * @return the created predicate instance
-   * @since 5.0
    */
   public static RequestPredicate version(Object version) {
     return new ApiVersionPredicate(version);
@@ -420,7 +419,6 @@ public abstract class RequestPredicates {
      * be fixed ("1.2") or baseline ("1.2+").
      *
      * @param version the configured version
-     * @since 5.0
      */
     void version(String version);
 

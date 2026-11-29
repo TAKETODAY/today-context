@@ -37,7 +37,7 @@ import static org.mockito.Mockito.spy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/12/3 11:54
+ * @since 1.0
  */
 class SimpleAsyncTaskSchedulerBuilderTests {
 

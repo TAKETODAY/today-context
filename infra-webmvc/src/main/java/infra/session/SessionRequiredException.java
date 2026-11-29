@@ -25,7 +25,7 @@ import infra.core.NestedRuntimeException;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/8 23:42
+ * @since 1.0
  */
 public class SessionRequiredException extends NestedRuntimeException {
 

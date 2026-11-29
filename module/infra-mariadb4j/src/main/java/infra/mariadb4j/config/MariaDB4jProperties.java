@@ -12,7 +12,7 @@ import infra.context.properties.ConfigurationProperties;
  * and runtime behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/3/22 09:31
+ * @since 1.0
  */
 @ConfigurationProperties("mariadb4j")
 public class MariaDB4jProperties {

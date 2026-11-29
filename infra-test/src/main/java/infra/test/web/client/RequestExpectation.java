@@ -27,7 +27,7 @@ package infra.test.web.client;
  * requests and for creating responses.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public interface RequestExpectation extends ResponseActions, RequestMatcher, ResponseCreator {
 
@@ -39,7 +39,6 @@ public interface RequestExpectation extends ResponseActions, RequestMatcher, Res
   /**
    * Increase the matched request count and check we haven't passed the max count.
    *
-   * @since 4.0
    */
   void incrementAndValidate();
 

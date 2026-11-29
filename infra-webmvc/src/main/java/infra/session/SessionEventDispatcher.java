@@ -30,7 +30,7 @@ import infra.util.CollectionUtils;
  * modifications.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/29 22:46
+ * @since 1.0
  */
 public class SessionEventDispatcher {
 

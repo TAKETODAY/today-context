@@ -29,7 +29,7 @@ import infra.scripting.support.ScriptFactoryPostProcessor;
  * @author Rob Harrop
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 21:48
+ * @since 1.0
  */
 public abstract class LangNamespaceUtils {
 

@@ -28,7 +28,7 @@ package infra.core;
  *
  * @author TODAY 2021/9/10 23:08
  * @see LocalVariableTableParameterNameDiscoverer
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultParameterNameDiscoverer extends CompositeParameterNameDiscoverer {
 

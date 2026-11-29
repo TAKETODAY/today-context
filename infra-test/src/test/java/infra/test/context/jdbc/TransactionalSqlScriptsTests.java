@@ -30,7 +30,7 @@ import infra.test.context.junit.jupiter.JUnitConfig;
  * Transactional integration tests for {@link Sql @Sql} support.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(EmptyDatabaseConfig.class)
 @TestMethodOrder(MethodOrderer.MethodName.class)

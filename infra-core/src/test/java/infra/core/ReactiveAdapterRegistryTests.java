@@ -125,7 +125,6 @@ class ReactiveAdapterRegistryTests {
       // Completable
       assertThat(getAdapter(CompletableFuture.class)).isNotNull();
 
-      // @since 5.0
       assertThat(getAdapter(Future.class)).isNotNull();
 
       assertThat(getAdapter(Future.class).supportsEmpty()).isTrue();

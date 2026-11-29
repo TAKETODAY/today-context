@@ -55,7 +55,7 @@ import infra.util.StringUtils;
  * @see ExpressionParser
  * @see SpelExpressionParser
  * @see StandardEvaluationContext
- * @since 4.0 2021/12/25 15:01
+ * @since 1.0
  */
 public class StandardBeanExpressionResolver implements BeanExpressionResolver, ParserContext {
 

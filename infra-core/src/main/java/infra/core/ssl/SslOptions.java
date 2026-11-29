@@ -33,7 +33,7 @@ import infra.util.StringUtils;
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SslBundle#getOptions()
- * @since 4.0
+ * @since 1.0
  */
 public interface SslOptions {
 

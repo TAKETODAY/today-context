@@ -62,7 +62,7 @@ import infra.web.util.WebUtils;
  * @see LocaleContextHolder
  * @see ServerHttpExchange#getPreferredLocale
  * @see WebUtils#resolveLocale
- * @since 4.0 2022/2/3 22:54
+ * @since 1.0
  */
 public interface LocaleResolver {
 

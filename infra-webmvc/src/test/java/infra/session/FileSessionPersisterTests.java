@@ -40,7 +40,7 @@ import static org.mockito.Mockito.withSettings;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/28 22:22
+ * @since 1.0
  */
 class FileSessionPersisterTests {
 

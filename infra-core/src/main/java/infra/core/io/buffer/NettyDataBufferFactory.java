@@ -37,7 +37,7 @@ import io.netty.buffer.Unpooled;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see io.netty.buffer.PooledByteBufAllocator
  * @see io.netty.buffer.UnpooledByteBufAllocator
- * @since 4.0
+ * @since 1.0
  */
 public class NettyDataBufferFactory extends DataBufferFactory {
 

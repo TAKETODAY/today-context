@@ -33,7 +33,7 @@ import infra.util.StreamUtils;
  * Mock implementation of {@link HttpOutputMessage}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class MockHttpOutputMessage extends DefaultAttributeAccessor implements HttpOutputMessage {
 

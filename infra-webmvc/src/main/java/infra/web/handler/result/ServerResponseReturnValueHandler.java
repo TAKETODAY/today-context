@@ -40,7 +40,7 @@ import infra.web.handler.function.ServerResponse;
  * completion handling.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class ServerResponseReturnValueHandler implements SmartReturnValueHandler {
 

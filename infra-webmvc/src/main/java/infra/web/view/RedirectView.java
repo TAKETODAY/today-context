@@ -80,7 +80,7 @@ import infra.web.util.WebUtils;
  * @see #setHttp10Compatible
  * @see #setExposeModelAttributes
  * @see ServerHttpExchange#sendRedirect
- * @since 4.0
+ * @since 1.0
  */
 public class RedirectView extends AbstractUrlBasedView implements SmartView {
 

@@ -39,7 +39,7 @@ import infra.core.env.Environment;
  * @param <E> the log event type
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface StructuredLogFormatter<E> {

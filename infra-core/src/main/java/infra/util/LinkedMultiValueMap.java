@@ -36,7 +36,7 @@ import java.util.Map;
  * @author Arjen Poutsma
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/17 16:33
+ * @since 1.0
  */
 public class LinkedMultiValueMap<K, V> extends MultiValueMapAdapter<K, V> {
 
@@ -83,7 +83,6 @@ public class LinkedMultiValueMap<K, V> extends MultiValueMapAdapter<K, V> {
    * (consistently using an independent modifiable {@link ArrayList} for each entry)
    * along the lines of {@code MultiValueMap.addAll} semantics
    * @see #addAll(Map)
-   * @since 2.1.7
    */
   public LinkedMultiValueMap<K, V> deepCopy() {
     LinkedMultiValueMap<K, V> ret = new LinkedMultiValueMap<>(targetMap.size());
@@ -103,7 +102,6 @@ public class LinkedMultiValueMap<K, V> extends MultiValueMapAdapter<K, V> {
    * @see #putAll(Map)
    * @see LinkedMultiValueMap#LinkedMultiValueMap(Map)
    * @see #deepCopy()
-   * @since 5.0
    */
   @Override
   public LinkedMultiValueMap<K, V> clone() {

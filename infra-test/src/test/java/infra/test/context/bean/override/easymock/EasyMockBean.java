@@ -33,7 +33,7 @@ import infra.test.context.bean.override.BeanOverride;
  * EasyMock} mock.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)

@@ -52,7 +52,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 /**
  * @author TODAY 2021/3/23 11:50
- * @since 3.0
+ * @since 1.0
  */
 class TypeDescriptorTests {
 

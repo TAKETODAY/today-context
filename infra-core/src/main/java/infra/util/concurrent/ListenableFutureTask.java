@@ -52,7 +52,7 @@ import infra.util.Assert;
  * @author Doug Lea
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FutureTask
- * @since 4.0
+ * @since 1.0
  */
 public class ListenableFutureTask<V extends @Nullable Object> extends AbstractFuture<V> implements RunnableFuture<V> {
 

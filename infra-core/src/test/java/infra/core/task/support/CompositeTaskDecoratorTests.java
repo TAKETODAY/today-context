@@ -35,7 +35,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/26 17:21
+ * @since 1.0
  */
 class CompositeTaskDecoratorTests {
 

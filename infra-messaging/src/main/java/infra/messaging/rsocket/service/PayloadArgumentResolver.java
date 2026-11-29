@@ -31,7 +31,7 @@ import infra.messaging.handler.annotation.Payload;
  *
  * @author Rossen Stoyanchev
  * @author Olga Maciaszek-Sharma
- * @since 5.0
+ * @since 1.0
  */
 public class PayloadArgumentResolver implements RSocketServiceArgumentResolver {
 

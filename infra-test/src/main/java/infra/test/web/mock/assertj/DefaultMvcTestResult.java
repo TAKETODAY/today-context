@@ -27,7 +27,7 @@ import infra.test.web.mock.MvcResult;
  * The default {@link infra.test.web.mock.assertj.MvcTestResult} implementation.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 final class DefaultMvcTestResult implements MvcTestResult {
 

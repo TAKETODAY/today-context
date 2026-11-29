@@ -31,7 +31,7 @@ import infra.http.client.ClientHttpRequestInitializer;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RestTemplateBuilder
  * @see ClientHttpRequestInitializer
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RestTemplateRequestCustomizer<T extends ClientHttpRequest> {

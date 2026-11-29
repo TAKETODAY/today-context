@@ -58,7 +58,7 @@ import infra.util.ReflectionUtils;
  * @see #getPropertyType
  * @see BeanWrapper
  * @see PropertyEditorRegistrySupport
- * @since 4.0 2022/2/17 17:40
+ * @since 1.0
  */
 public class BeanWrapperImpl extends AbstractNestablePropertyAccessor implements BeanWrapper {
 

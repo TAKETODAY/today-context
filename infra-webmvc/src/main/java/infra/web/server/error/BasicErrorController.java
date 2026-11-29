@@ -52,7 +52,7 @@ import infra.web.util.WebUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ErrorAttributes
  * @see infra.web.config.ErrorProperties
- * @since 4.0
+ * @since 1.0
  */
 @RequestMapping
 public class BasicErrorController extends AbstractErrorController implements SendErrorHandler {

@@ -25,7 +25,7 @@ import infra.messaging.tcp.TcpConnectionHandler;
  *
  * @param <P> the type of payload for inbound and outbound messages
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface StompTcpConnectionHandler<P> extends TcpConnectionHandler<P> {
 

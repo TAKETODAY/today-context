@@ -51,7 +51,7 @@ import infra.util.StreamUtils;
  * @author Vedran Pavic
  * @author Toshiaki Maki
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/29 18:01
+ * @since 1.0
  */
 public class ResourceBanner implements Banner {
 

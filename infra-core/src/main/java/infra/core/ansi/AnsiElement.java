@@ -22,7 +22,7 @@ package infra.core.ansi;
  * An ANSI encodable element.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public interface AnsiElement {
 

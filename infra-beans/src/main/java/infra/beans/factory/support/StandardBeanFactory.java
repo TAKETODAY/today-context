@@ -126,7 +126,7 @@ import jakarta.inject.Provider;
  * @see #addBeanPostProcessor
  * @see #getBean
  * @see #resolveDependency
- * @since 2019-03-23 15:00
+ * @since 1.0
  */
 public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
         implements ConfigurableBeanFactory, BeanDefinitionRegistry, Serializable {
@@ -144,7 +144,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * explicitly setting this flag to "false" rather than leaving it unspecified.
    *
    * @see #preInstantiateSingletons()
-   * @since 5.0
    */
   public static final String STRICT_LOCKING_PROPERTY_NAME = "infra.locking.strict";
 
@@ -152,7 +151,7 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
   private static final Class<?> injectProviderClass = // JSR-330 API not available - Provider interface simply not supported then.
           ClassUtils.load("jakarta.inject.Provider", StandardBeanFactory.class.getClassLoader());
 
-  /** Map from serialized id to factory instance. @since 4.0 */
+  /** Map from serialized id to factory instance. */
   private static final Map<String, Reference<StandardBeanFactory>> serializableFactories =
           new ConcurrentHashMap<>(8);
 
@@ -165,7 +164,7 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
   /** Map of singleton-only bean names, keyed by dependency type. */
   private final ConcurrentHashMap<Class<?>, String[]> singletonBeanNamesByType = new ConcurrentHashMap<>(64);
 
-  /** Map from bean name to merged BeanDefinitionHolder. @since 4.0 */
+  /** Map from bean name to merged BeanDefinitionHolder. */
   private final ConcurrentHashMap<String, BeanDefinitionHolder> mergedBeanDefinitionHolders = new ConcurrentHashMap<>(256);
 
   /** Map of bean definition names with a primary marker plus corresponding type. */
@@ -178,7 +177,7 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
   @Nullable
   private final Boolean strictLocking = InfraStrategies.checkFlag(STRICT_LOCKING_PROPERTY_NAME);
 
-  /** Optional id for this factory, for serialization purposes. @since 4.0 */
+  /** Optional id for this factory, for serialization purposes. */
   @Nullable
   private String serializationId;
 
@@ -233,7 +232,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * Specify an id for serialization purposes, allowing this BeanFactory to be
    * deserialized from this id back into the BeanFactory object, if needed.
    *
-   * @since 4.0
    */
   public void setSerializationId(@Nullable String serializationId) {
     if (serializationId != null) {
@@ -249,7 +247,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * Return an id for serialization purposes, if specified, allowing this BeanFactory
    * to be deserialized from this id back into the BeanFactory object, if needed.
    *
-   * @since 4.0
    */
   @Nullable
   public String getSerializationId() {
@@ -263,7 +260,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * <p>Default is "true".
    *
    * @see #registerBeanDefinition
-   * @since 4.0
    */
   public void setAllowBeanDefinitionOverriding(boolean allowBeanDefinitionOverriding) {
     this.allowBeanDefinitionOverriding = allowBeanDefinitionOverriding;
@@ -273,7 +269,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * Return whether it should be allowed to override bean definitions by registering
    * a different definition with the same name, automatically replacing the former.
    *
-   * @since 4.0
    */
   @Override
   public boolean isAllowBeanDefinitionOverriding() {
@@ -301,7 +296,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * demand just to perform a type check.
    *
    * @see BeanDefinition#setLazyInit
-   * @since 4.0
    */
   public void setAllowEagerClassLoading(boolean allowEagerClassLoading) {
     this.allowEagerClassLoading = allowEagerClassLoading;
@@ -311,7 +305,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * Return whether the factory is allowed to eagerly load bean classes
    * even for bean definitions that are marked as "lazy-init".
    *
-   * @since 4.0
    */
   public boolean isAllowEagerClassLoading() {
     return this.allowEagerClassLoading;
@@ -322,7 +315,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    *
    * @see OrderComparator
    * @see AnnotationAwareOrderComparator
-   * @since 4.0
    */
   public void setDependencyComparator(@Nullable Comparator<Object> dependencyComparator) {
     this.dependencyComparator = dependencyComparator;
@@ -331,7 +323,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
   /**
    * Return the dependency comparator for this BeanFactory (may be {@code null}.
    *
-   * @since 4.0
    */
   @Nullable
   public Comparator<Object> getDependencyComparator() {
@@ -354,7 +345,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * when deciding whether a bean definition should be considered as a
    * candidate for autowiring.
    *
-   * @since 4.0
    */
   public void setAutowireCandidateResolver(AutowireCandidateResolver autowireCandidateResolver) {
     Assert.notNull(autowireCandidateResolver, "AutowireCandidateResolver is required");
@@ -367,7 +357,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
   /**
    * Return the autowire candidate resolver for this BeanFactory (never {@code null}).
    *
-   * @since 4.0
    */
   public AutowireCandidateResolver getAutowireCandidateResolver() {
     return this.autowireCandidateResolver;
@@ -730,7 +719,7 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
   }
 
   //---------------------------------------------------------------------
-  // Implementation of BeanDefinitionRegistry interface @since 4.0
+  // Implementation of BeanDefinitionRegistry interface
   //---------------------------------------------------------------------
 
   @Override
@@ -1595,7 +1584,7 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
   }
 
   //---------------------------------------------------------------------
-  // Implementation of ConfigurableBeanFactory interface @since 4.0
+  // Implementation of ConfigurableBeanFactory interface
   //---------------------------------------------------------------------
 
   @Override
@@ -2348,7 +2337,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * (or candidate classes if not created yet) that match the required type
    * @return the name of the default candidate, or {@code null} if none found
    * @see AbstractBeanDefinition#isDefaultCandidate()
-   * @since 5.0
    */
   @Nullable
   private String determineDefaultCandidate(Map<String, Object> candidates) {
@@ -2491,7 +2479,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * @param beanName the name of the bean
    * @return the corresponding order value (default is {@link Ordered#LOWEST_PRECEDENCE})
    * @see #getOrder(String, Object)
-   * @since 5.0
    */
   public int getOrder(String beanName) {
     return getOrder(beanName, getBean(beanName));
@@ -2504,7 +2491,6 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * @param beanInstance the bean instance to check
    * @return the corresponding order value (default is {@link Ordered#LOWEST_PRECEDENCE})
    * @see #getOrder(String)
-   * @since 5.0
    */
   public int getOrder(String beanName, @Nullable Object beanInstance) {
     OrderComparator comparator = getDependencyComparator() instanceof OrderComparator oc ? oc : OrderComparator.INSTANCE;
@@ -2947,7 +2933,7 @@ public class StandardBeanFactory extends AbstractAutowireCapableBeanFactory
    * attribute into account.
    *
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 4.0 2021/12/19 17:26
+   * @since 1.0
    */
   private final class FactoryAwareOrderSourceProvider implements OrderSourceProvider {
 

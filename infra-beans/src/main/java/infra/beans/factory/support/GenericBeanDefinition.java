@@ -43,7 +43,7 @@ import infra.beans.factory.config.BeanDefinition;
  * @see #setParentName
  * @see RootBeanDefinition
  * @see ChildBeanDefinition
- * @since 4.0 2022/3/8 21:11
+ * @since 1.0
  */
 public class GenericBeanDefinition extends AbstractBeanDefinition {
 

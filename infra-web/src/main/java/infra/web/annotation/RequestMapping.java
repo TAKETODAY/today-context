@@ -46,7 +46,7 @@ import infra.http.MediaType;
  * the controller <i>interface</i> rather than on the implementation class.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-08-23 10:18
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -61,7 +61,6 @@ public @interface RequestMapping {
    * with "#" as separator.
    *
    * @see infra.web.handler.HandlerMethodMappingNamingStrategy
-   * @since 4.0
    */
   String name() default "";
 
@@ -91,7 +90,6 @@ public @interface RequestMapping {
    * <p><strong>NOTE</strong>: A handler method that is not mapped to any path
    * explicitly is effectively mapped to an empty path.
    *
-   * @since 4.0
    */
   @AliasFor("value")
   String[] path() default {};
@@ -100,7 +98,6 @@ public @interface RequestMapping {
    * Combine this condition with another such as conditions from a
    * type-level and method-level {@code @RequestMapping} annotation.
    *
-   * @since 3.0
    */
   boolean combine() default true;
 
@@ -136,7 +133,6 @@ public @interface RequestMapping {
    *
    * @see MediaType
    * @see infra.web.ServerHttpExchange#getContentType()
-   * @since 3.0
    */
   String[] consumes() default {};
 
@@ -159,7 +155,6 @@ public @interface RequestMapping {
    * </b>
    * </p>
    *
-   * @since 3.0
    */
   String[] params() default {};
 
@@ -198,7 +193,6 @@ public @interface RequestMapping {
    * overrides the type level condition.
    * </b>
    *
-   * @since 3.0
    */
   String[] produces() default {};
 
@@ -222,7 +216,6 @@ public @interface RequestMapping {
    * header restriction.
    *
    * @see MediaType
-   * @since 4.0
    */
   String[] headers() default {};
 
@@ -238,7 +231,6 @@ public @interface RequestMapping {
    * is made eventually, a new controller method for the same endpoint but
    * with a higher version takes precedence.
    *
-   * @since 5.0
    */
   String version() default "";
 

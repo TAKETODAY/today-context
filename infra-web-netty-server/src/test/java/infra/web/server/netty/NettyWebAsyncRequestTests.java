@@ -46,7 +46,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/10/11 13:14
+ * @since 1.0
  */
 class NettyWebAsyncRequestTests {
 

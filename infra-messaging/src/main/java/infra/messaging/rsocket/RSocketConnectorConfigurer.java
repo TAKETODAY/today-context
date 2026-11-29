@@ -23,7 +23,7 @@ import io.rsocket.core.RSocketConnector;
  * {@link RSocketRequester.Builder#rsocketConnector RSocketRequester.Builder}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RSocketConnectorConfigurer {

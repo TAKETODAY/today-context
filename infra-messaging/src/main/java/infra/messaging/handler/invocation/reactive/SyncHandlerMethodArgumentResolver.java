@@ -27,7 +27,7 @@ import reactor.core.publisher.Mono;
  * that are synchronous in nature and do not block to resolve values.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface SyncHandlerMethodArgumentResolver extends HandlerMethodArgumentResolver {
 

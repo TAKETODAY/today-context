@@ -34,7 +34,7 @@ import infra.lang.NullValue;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/9 20:45
+ * @since 1.0
  */
 public abstract class AbstractValueAdaptingCache implements Cache {
 

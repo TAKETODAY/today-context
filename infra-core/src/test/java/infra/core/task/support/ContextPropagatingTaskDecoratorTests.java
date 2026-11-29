@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/9/3 12:54
+ * @since 1.0
  */
 class ContextPropagatingTaskDecoratorTests {
 

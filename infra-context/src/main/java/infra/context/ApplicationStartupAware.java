@@ -25,7 +25,7 @@ import infra.core.metrics.ApplicationStartup;
  *
  * @author Brian Clozel
  * @see ApplicationContextAware
- * @since 5.0
+ * @since 1.0
  */
 public interface ApplicationStartupAware extends Aware {
 

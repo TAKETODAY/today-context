@@ -42,7 +42,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/11 17:53
+ * @since 1.0
  */
 class DispatcherHandlerTests {
 

@@ -20,7 +20,7 @@ package infra.validation;
 
 /**
  * @author Juergen Hoeller
- * @since 17.08.2004
+ * @since 1.0
  */
 public class BeanWithObjectProperty {
 

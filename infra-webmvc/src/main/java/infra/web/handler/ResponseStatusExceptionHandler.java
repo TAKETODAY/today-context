@@ -54,7 +54,7 @@ import infra.web.util.WebUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ResponseStatus
  * @see ResponseStatusException
- * @since 4.0 2022/3/2 21:41
+ * @since 1.0
  */
 public class ResponseStatusExceptionHandler extends AbstractHandlerExceptionHandler implements MessageSourceAware {
 

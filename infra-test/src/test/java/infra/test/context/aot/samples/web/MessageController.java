@@ -23,7 +23,7 @@ import infra.web.annotation.RestController;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @RestController
 class MessageController {

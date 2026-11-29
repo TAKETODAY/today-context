@@ -35,7 +35,7 @@ import infra.web.ServerHttpExchange;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://www.w3.org/Protocols/rfc2616/rfc2616-sec8.html#sec8.2.3">HTTP/1.1 100 Continue</a>
- * @since 5.0 2025/11/27 22:55
+ * @since 1.0
  */
 public interface RequestContinueExpectedResolver {
 

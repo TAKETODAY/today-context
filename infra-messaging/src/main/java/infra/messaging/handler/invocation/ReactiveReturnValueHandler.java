@@ -30,7 +30,7 @@ import reactor.core.publisher.Mono;
  * as a return value type.
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class ReactiveReturnValueHandler extends AbstractAsyncReturnValueHandler {
 

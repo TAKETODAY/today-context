@@ -34,7 +34,7 @@ import java.lang.annotation.Target;
  * </P>
  *
  * @see Autowired
- * @since 4.0
+ * @since 1.0
  */
 @Inherited
 @Documented

@@ -39,7 +39,7 @@ import infra.beans.factory.support.BeanDefinitionRegistry;
  * @author Juergen Hoeller
  * @see XmlReaderContext
  * @see BeanDefinitionParserDelegate
- * @since 4.0
+ * @since 1.0
  */
 public final class ParserContext {
 

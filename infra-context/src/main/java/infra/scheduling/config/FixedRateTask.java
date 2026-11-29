@@ -28,7 +28,7 @@ import infra.scheduling.annotation.Scheduled;
  * @author Juergen Hoeller
  * @see Scheduled#fixedRate()
  * @see ScheduledTaskRegistrar#addFixedRateTask(IntervalTask)
- * @since 4.0
+ * @since 1.0
  */
 public class FixedRateTask extends IntervalTask {
 

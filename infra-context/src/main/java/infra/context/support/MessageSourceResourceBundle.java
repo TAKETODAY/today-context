@@ -37,7 +37,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.context.MessageSource
  * @see java.util.ResourceBundle
- * @since 4.0
+ * @since 1.0
  */
 public class MessageSourceResourceBundle extends ResourceBundle {
 

@@ -39,7 +39,7 @@ import jakarta.xml.bind.Unmarshaller;
  * @param <T> the converted object type
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractJaxb2HttpMessageConverter<T> extends AbstractXmlHttpMessageConverter<T> {
 
@@ -130,7 +130,6 @@ public abstract class AbstractJaxb2HttpMessageConverter<T> extends AbstractXmlHt
    *
    * @param httpHeaders the current HTTP headers
    * @return the charset defined in the content type header, or {@code null} if not found
-   * @since 5.0
    */
   protected @Nullable Charset detectCharset(HttpHeaders httpHeaders) {
     MediaType contentType = httpHeaders.getContentType();

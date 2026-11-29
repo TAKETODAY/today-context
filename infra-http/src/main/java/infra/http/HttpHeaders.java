@@ -85,7 +85,7 @@ import static java.time.format.DateTimeFormatter.ofPattern;
  * @author Josh Long
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2020-01-28 17:15
+ * @since 1.0
  */
 public abstract class HttpHeaders implements Serializable {
 
@@ -124,7 +124,6 @@ public abstract class HttpHeaders implements Serializable {
    * The HTTP {@code Accept-Query} header field name.
    *
    * @see <a href="https://www.rfc-editor.org/rfc/rfc10008.html#section-3">Section 3 of RFC 10008</a>
-   * @since 5.0
    */
   public static final String ACCEPT_QUERY = "Accept-Query";
   /**
@@ -578,7 +577,6 @@ public abstract class HttpHeaders implements Serializable {
    * @param name the header name
    * @param defaultValue the fallback list if header is not present
    * @return the list of header values, or a default list of values
-   * @since 5.0
    */
   public List<String> getOrDefault(String name, List<String> defaultValue) {
     List<String> values = get(name);
@@ -599,7 +597,6 @@ public abstract class HttpHeaders implements Serializable {
    *
    * @param acceptableMediaType the acceptable media type
    * @throws NullPointerException if acceptableMediaType is {@code null}
-   * @since 5.0
    */
   public void setAccept(MediaType acceptableMediaType) {
     setAccept(acceptableMediaType.toString());
@@ -610,7 +607,6 @@ public abstract class HttpHeaders implements Serializable {
    * by the {@code Accept} header.
    *
    * @param acceptableMediaType the acceptable media type as a string
-   * @since 5.0
    */
   public void setAccept(String acceptableMediaType) {
     setHeader(ACCEPT, acceptableMediaType);
@@ -707,7 +703,6 @@ public abstract class HttpHeaders implements Serializable {
    * Set the list of acceptable {@linkplain MediaType media types} for
    * {@code PATCH} methods, as specified by the {@code Accept-Patch} header.
    *
-   * @since 4.0
    */
   public void setAcceptPatch(Collection<MediaType> mediaTypes) {
     setHeader(ACCEPT_PATCH, MediaType.toString(mediaTypes));
@@ -718,7 +713,6 @@ public abstract class HttpHeaders implements Serializable {
    * the {@code Accept-Query} header.
    *
    * @param mediaTypes the acceptable media types
-   * @since 5.0
    */
   public void setAcceptQuery(Collection<MediaType> mediaTypes) {
     setHeader(ACCEPT_QUERY, MediaType.toString(mediaTypes));
@@ -730,7 +724,6 @@ public abstract class HttpHeaders implements Serializable {
    * <p>Returns an empty list when the acceptable media types are unspecified.
    *
    * @return the acceptable media types
-   * @since 5.0
    */
   public List<MediaType> getAcceptQuery() {
     return MediaType.parseMediaTypes(get(ACCEPT_QUERY));
@@ -741,7 +734,6 @@ public abstract class HttpHeaders implements Serializable {
    * {@code PATCH} methods, as specified by the {@code Accept-Patch} header.
    * <p>Returns an empty list when the acceptable media types are unspecified.
    *
-   * @since 4.0
    */
   public List<MediaType> getAcceptPatch() {
     return MediaType.parseMediaTypes(get(ACCEPT_PATCH));
@@ -1218,7 +1210,6 @@ public abstract class HttpHeaders implements Serializable {
    * Set the {@linkplain MediaType media type} of the body, as specified by the
    * {@code Content-Type} header.
    *
-   * @since 5.0
    */
   public void setContentType(@Nullable String mediaType) {
     setOrRemove(CONTENT_TYPE, mediaType);
@@ -1242,7 +1233,6 @@ public abstract class HttpHeaders implements Serializable {
    *
    * @return the content type as a string, or {@code null} if not defined
    * @see HttpHeaders#getContentType()
-   * @since 5.0
    */
   public @Nullable String getContentTypeAsString() {
     return getFirst(HttpHeaders.CONTENT_TYPE);
@@ -1574,7 +1564,6 @@ public abstract class HttpHeaders implements Serializable {
    * Set the (new) location of a resource, as specified by the {@code Location}
    * header.
    *
-   * @since 4.0
    */
   public void setLocation(@Nullable String location) {
     setOrRemove(LOCATION, location);
@@ -1943,7 +1932,6 @@ public abstract class HttpHeaders implements Serializable {
    * <p>Also caches the parsed representations of the "Accept" and "Content-Type" headers.
    *
    * @return a read-only variant of the headers, or the original headers as-is
-   * @since 4.0
    */
   public HttpHeaders asReadOnly() {
     return new ReadOnlyHttpHeaders(this);
@@ -1954,7 +1942,6 @@ public abstract class HttpHeaders implements Serializable {
    * this {@code httpHeaders} via {@link #asReadOnly()}.
    *
    * @return a writable variant of the headers, or the original headers as-is
-   * @since 4.0
    */
   public HttpHeaders asWritable() {
     return this;
@@ -1965,7 +1952,6 @@ public abstract class HttpHeaders implements Serializable {
    * given header name.
    *
    * @param name the header name
-   * @since 5.0
    */
   public boolean contains(String name) {
     return get(name) != null;
@@ -1977,7 +1963,6 @@ public abstract class HttpHeaders implements Serializable {
    *
    * @param name the header name
    * @param value the value expected to be in the list of values
-   * @since 5.0
    */
   public boolean contains(String name, String value) {
     List<String> values = get(name);
@@ -1993,7 +1978,6 @@ public abstract class HttpHeaders implements Serializable {
    *
    * @param name the header name
    * @param value the value expected to be in the list of values
-   * @since 5.0
    */
   public boolean contains(String name, String @Nullable ... value) {
     List<String> values = get(name);
@@ -2014,7 +1998,6 @@ public abstract class HttpHeaders implements Serializable {
    *
    * @param name the header name
    * @param value the value expected to be in the list of values
-   * @since 5.0
    */
   public boolean contains(String name, @Nullable List<String> value) {
     List<String> values = get(name);
@@ -2030,7 +2013,6 @@ public abstract class HttpHeaders implements Serializable {
    *
    * @param name the header name
    * @param values the expected list of values
-   * @since 5.0
    */
   public boolean hasValues(String name, List<String> values) {
     return ObjectUtils.nullSafeEquals(get(name), values);
@@ -2047,7 +2029,6 @@ public abstract class HttpHeaders implements Serializable {
    * @return the previous value associated with the specified header name,
    * or {@code null} if there was no mapping for the name
    * @see #remove(String)
-   * @since 5.0
    */
   public @Nullable List<String> setOrRemove(String name, String @Nullable [] value) {
     if (value != null) {
@@ -2071,7 +2052,6 @@ public abstract class HttpHeaders implements Serializable {
    * @return the previous value associated with the specified header name,
    * or {@code null} if there was no mapping for the name
    * @see #remove(String)
-   * @since 5.0
    */
   public @Nullable List<String> setOrRemove(String name, @Nullable Collection<String> value) {
     if (value != null) {
@@ -2109,7 +2089,6 @@ public abstract class HttpHeaders implements Serializable {
    * @param value the header value
    * @throws UnsupportedOperationException if adding headers is not supported
    * @see ReadOnlyHttpHeaders
-   * @since 5.0
    */
   public @Nullable List<String> set(String name, String value) {
     Assert.notNull(name, "name is required");
@@ -2126,7 +2105,6 @@ public abstract class HttpHeaders implements Serializable {
    * or {@code null} if there was no mapping for the name
    * @throws UnsupportedOperationException if setting headers is not supported
    * @see ReadOnlyHttpHeaders
-   * @since 5.0
    */
   public @Nullable List<String> set(String name, List<String> values) {
     Assert.notNull(name, "name is required");
@@ -2261,7 +2239,6 @@ public abstract class HttpHeaders implements Serializable {
    * returned map will be reflected in these headers, and vice versa.
    *
    * @return a MultiValueMap representation of these headers
-   * @since 5.0
    */
   public MultiValueMap<String, String> asMultiValueMap() {
     return new HeadersMultiValueMap(this);
@@ -2309,7 +2286,6 @@ public abstract class HttpHeaders implements Serializable {
    * or {@code null} if there was no mapping for the name
    * @throws UnsupportedOperationException if setting headers is not supported
    * @see ReadOnlyHttpHeaders
-   * @since 5.0
    */
   protected abstract @Nullable List<String> setHeader(String name, Collection<String> values);
 
@@ -2463,7 +2439,6 @@ public abstract class HttpHeaders implements Serializable {
    * Returns an empty, unmodifiable {@code HttpHeaders} instance.
    *
    * @return an empty read-only HTTP headers object
-   * @since 4.0
    */
   @Unmodifiable
   public static HttpHeaders empty() {
@@ -2474,7 +2449,6 @@ public abstract class HttpHeaders implements Serializable {
    * Returns a new, modifiable {@link DefaultHttpHeaders} instance.
    *
    * @return a new writable HTTP headers object
-   * @since 4.0
    */
   @Modifiable
   public static DefaultHttpHeaders forWritable() {
@@ -2488,7 +2462,6 @@ public abstract class HttpHeaders implements Serializable {
    *
    * @param headers the original map
    * @return the adapted multi-value map (wrapping the original map)
-   * @since 4.0
    */
   @Modifiable
   public static DefaultHttpHeaders forWritable(MultiValueMap<String, String> headers) {
@@ -2502,7 +2475,6 @@ public abstract class HttpHeaders implements Serializable {
    * supplied headers map.
    *
    * @param headers the headers to copy
-   * @since 4.0
    */
   @Modifiable
   public static HttpHeaders copyOf(@Nullable Map<String, List<String>> headers) {
@@ -2516,7 +2488,6 @@ public abstract class HttpHeaders implements Serializable {
    * supplied {@code HttpHeaders}.
    *
    * @param headers the headers to copy
-   * @since 5.0
    */
   @Modifiable
   public static HttpHeaders copyOf(@Nullable HttpHeaders headers) {

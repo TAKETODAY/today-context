@@ -36,7 +36,7 @@ import infra.lang.Contract;
  * @author Andy Clement
  * @author Mark Fisher
  * @author Oliver Becker
- * @since 4.0
+ * @since 1.0
  */
 public class OpOr extends Operator {
 

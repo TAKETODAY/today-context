@@ -407,7 +407,7 @@ import infra.stereotype.Component;
  * @see AnnotationConfigApplicationContext
  * @see ConfigurationClassPostProcessor
  * @see Environment
- * @since 4.0
+ * @since 1.0
  */
 @Component
 @Target(ElementType.TYPE)
@@ -449,7 +449,6 @@ public @interface Configuration {
    * a.k.a. "@Component Lite Mode" (see {@link Component @Component's javadoc}). It is therefore
    * behaviorally equivalent to removing the {@code @Configuration} stereotype.
    *
-   * @since 4.0
    */
   boolean proxyBeanMethods() default true;
 
@@ -462,7 +461,6 @@ public @interface Configuration {
    * Switch this flag to {@code false} in order to allow for method overloading
    * according to those semantics, accepting the risk for accidental overlaps.
    *
-   * @since 4.0
    */
   boolean enforceUniqueMethods() default true;
 

@@ -73,7 +73,7 @@ import infra.web.util.WebUtils;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AbstractServerHttpExchange
- * @since 5.0 2026/7/12 23:08
+ * @since 1.0
  */
 public interface ServerHttpExchange extends InputStreamSource, OutputStreamSource, HttpInputMessage, HttpRequest {
 
@@ -113,7 +113,7 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
   /**
    * Lifecycle phases for request/response event callbacks.
    *
-   * @since 5.0
+   * @since 1.0
    */
   enum Lifecycle {
     /** Before response headers are committed */
@@ -127,7 +127,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
   /**
    * Return the ApplicationContext that this request runs in.
    *
-   * @since 4.0
    */
   ApplicationContext getApplicationContext();
 
@@ -135,7 +134,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * Return the timestamp recorded at the start of request handling.
    *
    * @return the start time in milliseconds since the Unix epoch
-   * @since 4.0
    */
   long getRequestTimeMillis();
 
@@ -144,7 +142,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * The elapsed time stops increasing once the request completes.
    *
    * @return the elapsed time in milliseconds
-   * @since 4.0
    */
   long getRequestProcessingTime();
 
@@ -154,7 +151,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    *
    * @return a boolean indicating if the request was made
    * using a secure channel
-   * @since 5.0
    */
   boolean isSecure();
 
@@ -164,7 +160,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    *
    * @return a <code>String</code> containing the name
    * of the scheme used to make this request
-   * @since 3.0.1
    */
   String getScheme();
 
@@ -175,7 +170,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * address.
    *
    * @return a <code>String</code> containing the name of the server
-   * @since 4.0
    */
   String getServerName();
 
@@ -185,7 +179,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * otherwise the server port where the client connection was accepted on.
    *
    * @return an integer specifying the port number
-   * @since 4.0
    */
   int getServerPort();
 
@@ -205,7 +198,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * to that of the actual TCP/IP connection.
    *
    * @return an integer specifying the port number
-   * @since 5.0
    */
   int getRemotePort();
 
@@ -216,7 +208,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * information.
    *
    * @return the local address of this server.
-   * @since 5.0
    */
   SocketAddress localAddress();
 
@@ -224,7 +215,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * Get the remote address to which this request is connected, if available.
    *
    * @return the remote address of this request.
-   * @since 5.0
    */
   InetSocketAddress remoteAddress();
 
@@ -296,7 +286,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    *
    * @param name the cookie name
    * @return the matching cookie, or {@code null} if none was sent
-   * @since 2.3.7
    */
   @Nullable
   HttpCookie getCookie(String name);
@@ -307,7 +296,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param name the cookie name
    * @return the matching cookie, or an empty {@link Optional}
    * @see #getCookie(String)
-   * @since 5.0
    */
   default Optional<HttpCookie> cookie(String name) {
     return Optional.ofNullable(getCookie(name));
@@ -326,7 +314,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * This method can be called multiple times to set more than one cookie.
    *
    * @param cookie the {@link ResponseCookie.Builder} used to construct the cookie to return to the client
-   * @since 5.0
    */
   default void addCookie(ResponseCookie.Builder cookie) {
     addCookie(cookie.build());
@@ -354,7 +341,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * must not be null
    * @throws NullPointerException if the consumer is {@code null}
    * @throws IllegalArgumentException if the configured cookie is invalid
-   * @since 5.0
    */
   default void addCookie(String name, Consumer<ResponseCookie.Builder> consumer) {
     var builder = ResponseCookie.builder(name);
@@ -378,7 +364,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * This method can be called multiple times to set more than one cookie.
    *
    * @param cookie the {@link HttpCookie} to add to the response; must not be null
-   * @since 5.0
    */
   default void addCookie(HttpCookie cookie) {
     addCookie(cookie.getName(), cookie.getValue());
@@ -564,7 +549,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @throws MultipartException if an eager parser fails during adaptation;
    * with lazy parsing, the failure occurs when accessing part data
    * @see #isMultipart()
-   * @since 4.0
    */
   MultipartRequest asMultipartRequest();
 
@@ -579,7 +563,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    *
    * @return {@code true} if concurrent handling is under way
    * @see WebAsyncRequest#isAsyncStarted()
-   * @since 4.0
    */
   boolean isConcurrentHandlingStarted();
 
@@ -613,7 +596,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param name the name of the callback
    * @param callback the callback to execute
    * @throws IllegalArgumentException if any argument is {@code null}
-   * @since 5.0
    */
   void registerCallback(Lifecycle phase, String name, Runnable callback);
 
@@ -622,7 +604,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    *
    * @param phase lifecycle phase
    * @param name the name of the callback to remove
-   * @since 5.0
    */
   void removeCallback(Lifecycle phase, String name);
 
@@ -635,7 +616,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param callback the callback to run after request completion; must not be {@code null}
    * @return the name under which the callback was registered
    * @throws IllegalArgumentException if the callback is {@code null}
-   * @since 5.0
    */
   default String registerCompletedCallback(Runnable callback) {
     return registerCallback(Lifecycle.COMPLETED, callback);
@@ -666,7 +646,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @return the name under which the callback was registered
    * @throws IllegalArgumentException if the callback is {@code null}
    * @see Lifecycle#COMMITTING
-   * @since 5.0
    */
   default String registerCommittingCallback(Runnable callback) {
     return registerCallback(Lifecycle.COMMITTING, callback);
@@ -683,7 +662,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @return the name under which the callback was registered
    * @throws IllegalArgumentException if the callback is {@code null}
    * @see Lifecycle#COMMITTED
-   * @since 5.0
    */
   default String registerCommittedCallback(Runnable callback) {
     return registerCallback(Lifecycle.COMMITTED, callback);
@@ -701,7 +679,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param callback the callback to execute
    * @return the name under which the callback was registered
    * @throws IllegalArgumentException if the phase or callback is {@code null}
-   * @since 5.0
    */
   default String registerCallback(Lifecycle phase, Runnable callback) {
     Assert.notNull(phase, "Phase is required");
@@ -718,7 +695,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * {@code Origin} and an {@code Access-Control-Request-Method} header.
    * This check does not determine whether the request is allowed by the CORS policy.
    *
-   * @since 4.0
    */
   boolean isPreFlightRequest();
 
@@ -726,7 +702,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * Determine whether the request has an {@code Origin} header that differs
    * from the request's own origin. This is not a CORS policy check.
    *
-   * @since 4.0
    */
   boolean isCorsRequest();
 
@@ -736,7 +711,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @return the request media type, or {@code null} if the header is absent
    * @throws InvalidMediaTypeException if the header value cannot be parsed
    * @see HttpHeaders#getContentType()
-   * @since 5.0
    */
   @Override
   @Nullable
@@ -786,7 +760,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * blank, or contains no acceptable concrete language range
    * @throws IllegalArgumentException if the header cannot be parsed
    * @see WebUtils#resolveLocale(ServerHttpExchange)
-   * @since 4.0
    */
   @Nullable Locale getPreferredLocale();
 
@@ -807,7 +780,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param lastModifiedTimestamp the resource's last-modified time in milliseconds since the Unix epoch
    * @return {@code true} if normal request processing should stop
    * @see #checkNotModified(String, long)
-   * @since 4.0
    */
   default boolean checkNotModified(long lastModifiedTimestamp) {
     return checkNotModified(null, lastModifiedTimestamp);
@@ -819,7 +791,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param etag the resource's entity tag, quoted if necessary by this method
    * @return {@code true} if normal request processing should stop
    * @see #checkNotModified(String, long)
-   * @since 4.0
    */
   default boolean checkNotModified(String etag) {
     return checkNotModified(etag, -1);
@@ -838,7 +809,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * Unix epoch, or {@code -1} if unavailable
    * @return {@code true} if normal request processing should stop
    * @see #isNotModified()
-   * @since 4.0
    */
   boolean checkNotModified(@Nullable String eTag, long lastModifiedTimestamp);
 
@@ -865,7 +835,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * <p>Completion includes request-scoped cleanup, response finalization and
    * {@link Lifecycle#COMPLETED} callbacks, and happens at most once per request.
    *
-   * @since 5.0
    */
   boolean isRequestCompleted();
 
@@ -909,7 +878,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @throws IOException if writing the response fails with an I/O error
    * @throws IllegalStateException if the response is committed, the request is
    * completed, or a return value handler fails with another checked exception
-   * @since 5.0
    */
   void send(@Nullable Object result) throws IOException;
 
@@ -925,7 +893,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @throws Exception if forwarding fails
    * @throws IllegalStateException if the response has already been committed
    * @see DispatcherHandler#forward(AbstractServerHttpExchange, String)
-   * @since 5.0
    */
   void forward(String path) throws Exception;
 
@@ -960,7 +927,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @throws IOException if writing the error response fails
    * @throws IllegalStateException if the response is already committed
    * @see #sendError(int, String)
-   * @since 4.0
    */
   default void sendError(HttpStatusCode code) throws IOException {
     sendError(code.value());
@@ -974,7 +940,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @throws IOException if writing the error response fails
    * @throws IllegalStateException if the response is already committed
    * @see #sendError(int, String)
-   * @since 4.0
    */
   default void sendError(HttpStatusCode code, @Nullable String msg) throws IOException {
     sendError(code.value(), msg);
@@ -1078,7 +1043,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param name the name of the header
    * @param value the header value, or {@code null} to remove the header
    * @see HttpHeaders#setOrRemove(String, String)
-   * @since 4.0
    */
   default void setHeader(String name, @Nullable String value) {
     responseHeaders().setOrRemove(name, value);
@@ -1089,7 +1053,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * the names present in {@code headers}.
    *
    * @param headers the headers to set; {@code null} or empty leaves the response unchanged
-   * @since 5.0
    */
   default void setHeaders(@Nullable HttpHeaders headers) {
     responseHeaders().setAll(headers);
@@ -1101,7 +1064,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param name the name of the header
    * @param value the header value
    * @see HttpHeaders#add(String, String)
-   * @since 4.0
    */
   default void addHeader(String name, @Nullable String value) {
     responseHeaders().add(name, value);
@@ -1111,7 +1073,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * Append the supplied header values to the response headers.
    *
    * @param headers the headers to add; {@code null} or empty leaves the response unchanged
-   * @since 3.0
    */
   default void addHeaders(@Nullable HttpHeaders headers) {
     if (HttpHeaders.isNotEmpty(headers)) {
@@ -1134,7 +1095,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param name the header name
    * @return <code>true</code> if the named response header
    * has already been set; <code>false</code> otherwise
-   * @since 4.0
    */
   boolean containsResponseHeader(String name);
 
@@ -1183,7 +1143,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @throws IllegalArgumentException if the array or an element is {@code null},
    * or a name is empty, invalid, or forbidden
    * @throws UnsupportedOperationException if this response does not support trailers
-   * @since 5.0
    */
   default void setTrailerFields(Trailer... trailers) {
     throw new UnsupportedOperationException("Response trailers are not supported");
@@ -1220,7 +1179,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
   /**
    * Return the MessageSource to use (typically the current ApplicationContext).
    *
-   * @since 5.0
    */
   default MessageSource getMessageSource() {
     return getApplicationContext();
@@ -1237,7 +1195,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @return the {@code Session} associated with this request
    * @see #getSession(boolean)
    * @see SessionManager
-   * @since 5.0
    */
   default Session getSession() {
     return getSession(true);
@@ -1256,7 +1213,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * {@code null} if {@code create} is {@code false} and the request has no valid session
    * @see #getSession()
    * @see SessionManager
-   * @since 5.0
    */
   @Nullable Session getSession(boolean create);
 
@@ -1266,7 +1222,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @return the new session id
    * @throws IllegalStateException if there is no session associated with the request
    * @see SessionManager
-   * @since 5.0
    */
   default String changeSessionId() {
     Session session = getSession(false);
@@ -1291,7 +1246,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    *
    * @param name the name of the session attribute
    * @return the attribute value, or {@code null} if no session or attribute exists
-   * @since 5.0
    */
   default @Nullable Object getSessionAttribute(String name) {
     Session session = getSession(false);
@@ -1304,7 +1258,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    * @param name the name of the session attribute
    * @return the attribute value (never {@code null})
    * @throws IllegalStateException if no session or attribute exists
-   * @since 5.0
    */
   default Object getRequiredSessionAttribute(String name) {
     Object value = getSessionAttribute(name);
@@ -1321,7 +1274,6 @@ public interface ServerHttpExchange extends InputStreamSource, OutputStreamSourc
    *
    * @param name the name of the session attribute
    * @param value the attribute value, or {@code null} to remove it
-   * @since 5.0
    */
   default void setSessionAttribute(String name, @Nullable Object value) {
     if (value != null) {

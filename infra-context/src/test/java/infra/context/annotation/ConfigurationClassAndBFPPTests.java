@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * container lifecycle issues when BFPPs are in the mix.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public class ConfigurationClassAndBFPPTests {
 

@@ -24,7 +24,7 @@ package infra.web.client;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see DefaultApiVersionInserter.Builder#withVersionFormatter(ApiVersionFormatter)
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ApiVersionFormatter {

@@ -36,7 +36,7 @@ import infra.core.metrics.StartupStep;
  * {@code java -XX:StartFlightRecording:filename=recording.jfr,duration=10s -jar app.jar}.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public class FlightRecorderApplicationStartup implements ApplicationStartup {
 

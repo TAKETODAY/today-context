@@ -49,7 +49,7 @@ import infra.util.function.ThrowingFunction;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/3/23 23:06
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 public final class FutureCombiner implements FutureContextListener<Future<?>, AbstractFuture<?>>, FutureListener<Future<?>> {
@@ -72,7 +72,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * Creates a new {@link FutureCombiner} that processes the completed
    * futures whether they're successful.
    *
-   * @since 5.0
    */
   public FutureCombiner with(Future future) {
     Assert.notNull(future, "Future is required");
@@ -85,7 +84,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * Creates a new {@link FutureCombiner} that processes the completed
    * futures whether they're successful.
    *
-   * @since 5.0
    */
   public FutureCombiner with(Future<?>... future) {
     ArrayList<Future> futures = new ArrayList<>(this.futures);
@@ -97,7 +95,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * Creates a new {@link FutureCombiner} that processes the completed
    * futures whether they're successful.
    *
-   * @since 5.0
    */
   public FutureCombiner with(Collection<Future<?>> future) {
     Assert.notNull(future, "Futures is required");
@@ -110,7 +107,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * Creates a new {@link FutureCombiner} that processes the completed
    * futures whether they're successful.
    *
-   * @since 5.0
    */
   public FutureCombiner with(Stream<Future<?>> future) {
     Assert.notNull(future, "Futures is required");
@@ -124,7 +120,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * If any input fails, the returned Future will fail immediately.
    *
    * @return a new FutureCombiner instance
-   * @since 5.0
    */
   public FutureCombiner requireAllSucceed() {
     return new FutureCombiner(true, futures);
@@ -135,7 +130,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * Any failure of the input future is not propagated to the returned future.
    *
    * @return a new FutureCombiner instance
-   * @since 5.0
    */
   public FutureCombiner acceptFailure() {
     return new FutureCombiner(false, futures);
@@ -177,7 +171,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * @return A future that completes with the mapped result once all input futures complete
    * @throws IllegalArgumentException if mapper is null
    * @see #call(ThrowingFunction, Executor)
-   * @since 5.0
    */
   public <C extends @Nullable Object> Future<C> call(ThrowingFunction<Collection<Future>, C> mapper) {
     return call(mapper, Future.defaultScheduler);
@@ -196,7 +189,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * @param executor The executor to use for notifications, or null to use the default
    * @return A new future that completes with the mapped result
    * @throws IllegalArgumentException if mapper is null
-   * @since 5.0
    */
   public <C extends @Nullable Object> Future<C> call(ThrowingFunction<Collection<Future>, C> mapper, @Nullable Executor executor) {
     return call(() -> mapper.apply(futures), executor);
@@ -215,7 +207,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * @param <T> The common result type of the input futures
    * @return A new future that completes with a list of all results when all input futures complete successfully
    * @throws ClassCastException if any future result cannot be cast to type T
-   * @since 5.0
    */
   public <T extends @Nullable Object> Future<List<T>> asList() {
     return asList(Future.defaultScheduler);
@@ -236,7 +227,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * @param <T> The common result type of the input futures
    * @return A new future that completes with a list of all results when all input futures complete successfully
    * @throws ClassCastException if any future result cannot be cast to type T
-   * @since 5.0
    */
   public <T extends @Nullable Object> Future<List<T>> asList(@Nullable Executor executor) {
     return asList(executor, false);
@@ -265,7 +255,6 @@ public final class FutureCombiner implements FutureContextListener<Future<?>, Ab
    * @param <T> The common result type of the input futures
    * @return A new future that completes with a list of all results when all input futures complete successfully
    * @throws ClassCastException if any future result cannot be cast to type T
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public <T extends @Nullable Object> Future<List<T>> asList(@Nullable Executor executor, boolean skipFailed) {

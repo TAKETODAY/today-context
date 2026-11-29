@@ -42,7 +42,7 @@ import infra.util.ReflectionUtils;
  * @author Stephane Nicoll
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReflectiveRuntimeHintsRegistrar {
 
@@ -75,7 +75,6 @@ public class ReflectiveRuntimeHintsRegistrar {
    * @param type the type to inspect
    * @return {@code true} if the type uses {@link Reflective} in a way that
    * is supported by this registrar
-   * @since 5.0
    */
   public boolean isCandidate(Class<?> type) {
     if (isReflective(type)) {

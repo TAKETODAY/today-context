@@ -31,7 +31,7 @@ import infra.util.ObjectUtils;
  * @author Arjen Poutsma
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ClientHttpResponse extends ReactiveHttpInputMessage {
 
@@ -49,7 +49,6 @@ public interface ClientHttpResponse extends ReactiveHttpInputMessage {
    * @return the HTTP status as an HttpStatus enum value (never {@code null})
    * @throws IllegalArgumentException in case of an unknown HTTP status code
    * @see HttpStatus#valueOf(int)
-   * @since #getRawStatusCode()
    */
   default HttpStatusCode getStatusCode() {
     return HttpStatusCode.valueOf(getRawStatusCode());

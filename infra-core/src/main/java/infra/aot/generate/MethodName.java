@@ -30,7 +30,7 @@ import infra.util.StringUtils;
  * A camel-case method name that can be built from distinct parts.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 final class MethodName {
 

@@ -86,7 +86,7 @@ import infra.web.resource.ResourceHandlerUtils;
  * @see GroovyMarkupView
  * @see <a href="http://groovy-lang.org/templating.html#_the_markuptemplateengine">
  * Groovy Markup Template engine documentation</a>
- * @since 4.0
+ * @since 1.0
  */
 public class GroovyMarkupConfigurer extends TemplateConfiguration
         implements GroovyMarkupConfig, ApplicationContextAware, InitializingBean {

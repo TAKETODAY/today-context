@@ -39,7 +39,7 @@ import java.lang.annotation.Target;
  * proper API which can be used in production as well as in tests.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.CLASS)

@@ -54,7 +54,7 @@ import java.util.Objects;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getBody()
  * @see #headers()
- * @since 3.0 2020/12/6 17:10
+ * @since 1.0
  */
 public class HttpEntity<T extends @Nullable Object> {
 
@@ -118,7 +118,6 @@ public class HttpEntity<T extends @Nullable Object> {
   /**
    * Returns the headers of this entity. maybe {@code null}
    *
-   * @since 5.0
    */
   public @Nullable HttpHeaders getHeaders() {
     return headers;
@@ -131,7 +130,6 @@ public class HttpEntity<T extends @Nullable Object> {
    * Returns {@code null} when the {@code Content-Type} header is not set.
    *
    * @throws InvalidMediaTypeException if the media type value cannot be parsed
-   * @since 5.0
    */
   public @Nullable MediaType getContentType() {
     return headers != null ? headers.getContentType() : null;
@@ -140,7 +138,6 @@ public class HttpEntity<T extends @Nullable Object> {
   /**
    * Indicates whether this entity has a header.
    *
-   * @since 5.0
    */
   public boolean hasHeader(String name) {
     return headers != null && headers.contains(name);
@@ -149,7 +146,6 @@ public class HttpEntity<T extends @Nullable Object> {
   /**
    * Indicates whether this entity has headers.
    *
-   * @since 5.0
    */
   public boolean hasHeaders() {
     return HttpHeaders.isNotEmpty(headers);

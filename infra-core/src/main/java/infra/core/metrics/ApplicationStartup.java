@@ -25,7 +25,7 @@ package infra.core.metrics;
  * or their processing time.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public interface ApplicationStartup {
 

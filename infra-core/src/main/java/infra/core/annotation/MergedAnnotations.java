@@ -152,7 +152,7 @@ import infra.util.ClassUtils;
  * @see MergedAnnotationCollectors
  * @see MergedAnnotationPredicates
  * @see MergedAnnotationSelectors
- * @since 4.0
+ * @since 1.0
  */
 public interface MergedAnnotations extends Iterable<MergedAnnotation<Annotation>> {
 

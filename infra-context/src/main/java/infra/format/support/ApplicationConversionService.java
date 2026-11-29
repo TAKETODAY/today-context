@@ -67,7 +67,7 @@ import infra.util.StringUtils;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ApplicationConversionService extends FormattingConversionService {
 
@@ -309,7 +309,6 @@ public class ApplicationConversionService extends FormattingConversionService {
    * @param beanFactory the bean factory to get the beans from
    * @param qualifier the qualifier required on the beans or {@code null}
    * @return the beans that were added
-   * @since 5.0
    */
   public static Map<String, Object> addBeans(FormatterRegistry registry, BeanFactory beanFactory, @Nullable String qualifier) {
     ConfigurableBeanFactory configurableBeanFactory = getConfigurableBeanFactory(beanFactory);

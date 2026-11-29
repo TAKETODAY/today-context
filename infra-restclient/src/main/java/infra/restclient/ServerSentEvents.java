@@ -31,7 +31,7 @@ import infra.http.client.DelegatingClientHttpResponse;
  *
  * @param <T> the type of data contained in the SSE events, which may be {@code null}
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/5/10 15:00
+ * @since 1.0
  */
 public class ServerSentEvents<T extends @Nullable Object> extends DelegatingClientHttpResponse
         implements Iterable<ServerSentEvent<T>> {

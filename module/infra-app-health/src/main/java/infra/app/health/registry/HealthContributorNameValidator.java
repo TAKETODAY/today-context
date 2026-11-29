@@ -24,7 +24,7 @@ package infra.app.health.registry;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface HealthContributorNameValidator {

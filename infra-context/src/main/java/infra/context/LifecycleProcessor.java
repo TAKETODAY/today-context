@@ -24,7 +24,7 @@ package infra.context;
  * @author Mark Fisher
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface LifecycleProcessor extends Lifecycle {
 
@@ -52,7 +52,6 @@ public interface LifecycleProcessor extends Lifecycle {
    * auto-starting components.
    *
    * @see ConfigurableApplicationContext#restart()
-   * @since 5.0
    */
   default void onRestart() {
     stop();
@@ -63,7 +62,6 @@ public interface LifecycleProcessor extends Lifecycle {
    * Notification of context pause for auto-stopping components.
    *
    * @see ConfigurableApplicationContext#pause()
-   * @since 5.0
    */
   default void onPause() {
     stop();

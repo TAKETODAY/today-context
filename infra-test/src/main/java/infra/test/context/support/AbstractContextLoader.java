@@ -67,7 +67,7 @@ import infra.util.ResourceUtils;
  * @see #modifyLocations
  * @see #prepareContext
  * @see #customizeContext
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractContextLoader implements SmartContextLoader {
 

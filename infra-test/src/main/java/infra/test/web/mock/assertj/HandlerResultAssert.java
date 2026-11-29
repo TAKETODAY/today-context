@@ -35,7 +35,7 @@ import infra.web.handler.method.MvcUriComponentsBuilder;
  * to a handler or handler method.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class HandlerResultAssert extends AbstractObjectAssert<HandlerResultAssert, Object> {
 

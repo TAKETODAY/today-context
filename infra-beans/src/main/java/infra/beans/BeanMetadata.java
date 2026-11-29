@@ -47,14 +47,13 @@ import infra.util.StringUtils;
  * to avoid repeated reflection costs.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0 2021/1/27 22:26
+ * @since 1.0
  */
 public final class BeanMetadata {
 
   /**
    * Strategy property for a comma-delimited list of field name prefixes.
    *
-   * @since 5.0
    */
   public static final String FIELD_PREFIXES_PROPERTY_NAME = "infra.beans.fields.prefixes";
 
@@ -72,9 +71,6 @@ public final class BeanMetadata {
 
   private @Nullable BeanInstantiator instantiator;
 
-  /**
-   * @since 4.0
-   */
   private volatile @Nullable BeanPropertiesHolder propertyHolder;
 
   /**
@@ -218,7 +214,6 @@ public final class BeanMetadata {
    * Returns the number of properties defined in this bean.
    *
    * @return the count of bean properties
-   * @since 4.0
    */
   public int getPropertyCount() {
     return propertyHolder().beanProperties.size();
@@ -229,7 +224,6 @@ public final class BeanMetadata {
    *
    * @param name the name of the property to check
    * @return {@code true} if the property exists, {@code false} otherwise
-   * @since 4.0
    */
   public boolean containsProperty(String name) {
     return propertyHolder().mapping.containsKey(name);
@@ -240,16 +234,12 @@ public final class BeanMetadata {
    * inherited properties. Static properties are excluded.
    *
    * @return an unmodifiable Set of property names
-   * @since 5.0
    */
   @Unmodifiable
   public Set<String> getPropertyNames() {
     return propertyHolder().mapping.keySet();
   }
 
-  /**
-   * @since 4.0
-   */
   private BeanPropertiesHolder propertyHolder() {
     BeanPropertiesHolder propertyHolder = this.propertyHolder;
     if (propertyHolder == null) {
@@ -377,7 +367,7 @@ public final class BeanMetadata {
   }
 
   /**
-   * @since 4.0
+   * @since 1.0
    */
   static final class BeanPropertiesHolder {
     public final Map<String, BeanProperty> mapping;

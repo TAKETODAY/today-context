@@ -39,7 +39,7 @@ import infra.stereotype.Component;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JCacheConfigurer
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 public abstract class AbstractJCacheConfiguration extends AbstractCachingConfiguration {

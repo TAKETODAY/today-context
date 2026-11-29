@@ -39,7 +39,7 @@ import infra.util.ClassUtils;
  * registrations as {@link HttpServiceGroup}s via {@link #groups(ClassLoader)}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 final class GroupsMetadata {
 

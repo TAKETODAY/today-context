@@ -45,7 +45,7 @@ import javax.net.ssl.X509ExtendedKeyManager;
  *
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class AliasKeyManagerFactory extends KeyManagerFactory {
 

@@ -39,7 +39,7 @@ import infra.util.concurrent.Promise;
  * invoked before the exception is propagated to the caller.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class MockAsyncContext {
 

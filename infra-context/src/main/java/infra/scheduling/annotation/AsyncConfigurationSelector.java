@@ -32,7 +32,7 @@ import infra.context.annotation.AdviceModeImportSelector;
  * @author Juergen Hoeller
  * @see EnableAsync
  * @see ProxyAsyncConfiguration
- * @since 4.0
+ * @since 1.0
  */
 public class AsyncConfigurationSelector extends AdviceModeImportSelector<EnableAsync> {
 

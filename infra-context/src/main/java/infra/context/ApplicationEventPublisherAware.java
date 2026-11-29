@@ -29,7 +29,7 @@ import infra.beans.factory.Aware;
  * @author Chris Beams
  * @author TODAY 2021/10/7 17:03
  * @see ApplicationContextAware
- * @since 4.0
+ * @since 1.0
  */
 public interface ApplicationEventPublisherAware extends Aware {
 

@@ -53,7 +53,7 @@ import infra.util.Assert;
  * @see #getResource
  * @see #getResourceByPath
  * @see GenericApplicationContext
- * @since 4.0 2022/3/6 22:03
+ * @since 1.0
  */
 public class ClassPathXmlApplicationContext extends AbstractXmlApplicationContext {
 

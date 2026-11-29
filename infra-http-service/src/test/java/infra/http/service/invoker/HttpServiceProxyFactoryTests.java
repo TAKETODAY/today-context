@@ -34,7 +34,7 @@ import static org.mockito.ArgumentMatchers.eq;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/2/17 16:44
+ * @since 1.0
  */
 class HttpServiceProxyFactoryTests {
 

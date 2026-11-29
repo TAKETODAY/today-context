@@ -43,7 +43,7 @@ import infra.util.StringUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DatabasePopulatorConfigUtils
- * @since 4.0 2022/3/7 22:11
+ * @since 1.0
  */
 class EmbeddedDatabaseBeanDefinitionParser extends AbstractBeanDefinitionParser {
 

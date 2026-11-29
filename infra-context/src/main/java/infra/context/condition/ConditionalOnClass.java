@@ -61,7 +61,7 @@ import infra.context.annotation.Conditional;
  * </pre>
  *
  * @author TODAY
- * @since 2019-06-18 15:00
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.TYPE, ElementType.METHOD })

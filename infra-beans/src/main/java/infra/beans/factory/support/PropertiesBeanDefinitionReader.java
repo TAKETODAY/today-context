@@ -75,7 +75,7 @@ import infra.util.StringUtils;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see StandardBeanFactory
- * @since 4.0 2022/3/19 18:33
+ * @since 1.0
  */
 public class PropertiesBeanDefinitionReader extends AbstractBeanDefinitionReader {
 

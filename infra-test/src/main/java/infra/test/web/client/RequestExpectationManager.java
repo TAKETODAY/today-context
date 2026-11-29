@@ -35,7 +35,7 @@ import infra.http.client.ClientHttpResponse;
  * plugged} in through the {@code MockRestServiceServer} builder.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public interface RequestExpectationManager {
 
@@ -69,7 +69,6 @@ public interface RequestExpectationManager {
    * @param timeout how long to wait for all expecations to be met
    * @throws AssertionError if not all expectations are met by the specified
    * timeout, or if any expectation fails at any time before that.
-   * @since 4.0
    */
   void verify(Duration timeout);
 

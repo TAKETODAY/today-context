@@ -45,7 +45,7 @@ import infra.util.LambdaSafe;
  * @author Sangmin Park
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see HttpClientAutoConfiguration
- * @since 5.0
+ * @since 1.0
  */
 //@Conditional(NotReactiveWebApplicationCondition.class)
 @DisableDIAutoConfiguration(after = HttpClientAutoConfiguration.class)

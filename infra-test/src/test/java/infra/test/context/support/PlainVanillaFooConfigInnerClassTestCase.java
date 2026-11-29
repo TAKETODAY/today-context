@@ -23,7 +23,7 @@ package infra.test.context.support;
  *
  * @author Sam Brannen
  * @see AnnotationConfigContextLoaderTests
- * @since 4.0
+ * @since 1.0
  */
 public class PlainVanillaFooConfigInnerClassTestCase {
 

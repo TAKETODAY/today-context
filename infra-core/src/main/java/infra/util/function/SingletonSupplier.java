@@ -39,7 +39,7 @@ import infra.util.Assert;
  * @param <T> the type of results supplied by this supplier
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/3/25 11:38
+ * @since 1.0
  */
 public class SingletonSupplier<T extends @Nullable Object> implements Supplier<T> {
 

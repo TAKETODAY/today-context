@@ -60,7 +60,7 @@ import infra.web.util.WebUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see WebUtils#getOutputRedirectModel
  * @see #findInputModel(ServerHttpExchange)
- * @since 2.3.3 2018-11-18 16:39
+ * @since 1.0
  */
 public class RedirectModel extends ModelMap implements Serializable, Comparable<RedirectModel> {
 
@@ -90,13 +90,10 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
 
   private static final Object NO_INPUT = new Object();
 
-  // @since 4.0
   private @Nullable String targetRequestPath;
 
-  // @since 4.0
   private final MultiValueMap<String, String> targetRequestParams = MultiValueMap.forLinkedHashMap(3);
 
-  // @since 4.0
   private long expirationTime = -1;
 
   /**
@@ -120,7 +117,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * <p>The path may be absolute (e.g. "/application/resource") or relative to the
    * current request (e.g. "../resource").
    *
-   * @since 4.0
    */
   public void setTargetRequestPath(@Nullable String path) {
     this.targetRequestPath = path;
@@ -129,7 +125,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
   /**
    * Return the target URL path (or {@code null} if none specified).
    *
-   * @since 4.0
    */
   public @Nullable String getTargetRequestPath() {
     return this.targetRequestPath;
@@ -139,7 +134,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * Provide request parameters identifying the request for this RedirectModel.
    *
    * @param params a Map with the names and values of expected parameters
-   * @since 4.0
    */
   public void addTargetRequestParams(@Nullable MultiValueMap<String, String> params) {
     if (params != null) {
@@ -157,7 +151,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    *
    * @param name the expected parameter name (skipped if empty)
    * @param value the expected value (skipped if empty)
-   * @since 4.0
    */
   public void addTargetRequestParam(String name, String value) {
     if (StringUtils.hasText(name) && StringUtils.hasText(value)) {
@@ -168,7 +161,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
   /**
    * Return the parameters identifying the target request, or an empty map.
    *
-   * @since 4.0
    */
   public MultiValueMap<String, String> getTargetRequestParams() {
     return this.targetRequestParams;
@@ -178,7 +170,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * Start the expiration period for this instance.
    *
    * @param timeToLive the number of seconds before expiration
-   * @since 4.0
    */
   public void startExpirationPeriod(int timeToLive) {
     this.expirationTime = System.currentTimeMillis() + timeToLive * 1000L;
@@ -188,7 +179,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * Set the expiration time for the RedirectModel. This is provided for serialization
    * purposes but can also be used instead {@link #startExpirationPeriod(int)}.
    *
-   * @since 4.0
    */
   public void setExpirationTime(long expirationTime) {
     this.expirationTime = expirationTime;
@@ -198,7 +188,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * Return the expiration time for the RedirectModel or -1 if the expiration
    * period has not started.
    *
-   * @since 4.0
    */
   public long getExpirationTime() {
     return this.expirationTime;
@@ -208,7 +197,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * Return whether this instance has expired depending on the amount of
    * elapsed time since the call to {@link #startExpirationPeriod}.
    *
-   * @since 4.0
    */
   public boolean isExpired() {
     return this.expirationTime != -1 && System.currentTimeMillis() > this.expirationTime;
@@ -280,7 +268,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * @param request the current request
    * @return the input redirect model, or {@code null} if none is available
    * @see #findInputModel(ServerHttpExchange, RedirectModelManager)
-   * @since 5.0
    */
   public static @Nullable RedirectModel findInputModel(ServerHttpExchange request) {
     return findInputModel(request, null);
@@ -294,7 +281,6 @@ public class RedirectModel extends ModelMap implements Serializable, Comparable<
    * @param request the current request
    * @param manager the manager to use, or {@code null} to resolve it from the request
    * @return the input redirect model, or {@code null} if none is available
-   * @since 5.0
    */
   public static @Nullable RedirectModel findInputModel(ServerHttpExchange request, @Nullable RedirectModelManager manager) {
     Object cached = request.getAttribute(INPUT_CACHE_ATTRIBUTE);

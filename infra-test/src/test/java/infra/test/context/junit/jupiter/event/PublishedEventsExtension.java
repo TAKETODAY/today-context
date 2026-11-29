@@ -24,7 +24,7 @@ import org.junit.jupiter.api.extension.ParameterResolver;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class PublishedEventsExtension implements ParameterResolver {
 

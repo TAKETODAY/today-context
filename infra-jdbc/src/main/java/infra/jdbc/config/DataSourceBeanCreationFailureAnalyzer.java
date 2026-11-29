@@ -33,7 +33,7 @@ import infra.util.StringUtils;
  * @author Patryk Kostrzewa
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/31 11:42
+ * @since 1.0
  */
 class DataSourceBeanCreationFailureAnalyzer extends AbstractFailureAnalyzer<DataSourceBeanCreationException> {
 

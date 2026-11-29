@@ -93,7 +93,7 @@ import infra.web.util.WebUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see WebContentInterceptor
- * @since 4.0 2022/2/8 15:47
+ * @since 1.0
  */
 public abstract class AbstractController extends WebContentGenerator implements Controller {
 

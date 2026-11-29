@@ -34,7 +34,7 @@ import infra.web.socket.WebSocketSession;
  * All other methods have empty implementations.
  *
  * @author TODAY 2021/5/6 18:16
- * @since 3.0.1
+ * @since 1.0
  */
 public class BinaryWebSocketHandler extends WebSocketHandler {
 

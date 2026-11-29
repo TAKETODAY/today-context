@@ -33,7 +33,7 @@ import infra.util.StringUtils;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanFactory#getBean(Class)
- * @since 4.0 2021/10/1 20:06
+ * @since 1.0
  */
 public class NoUniqueBeanDefinitionException extends NoSuchBeanDefinitionException {
 
@@ -104,7 +104,6 @@ public class NoUniqueBeanDefinitionException extends NoSuchBeanDefinitionExcepti
    * @param type required type of the non-unique bean
    * @param beanNamesFound the names of all matching beans (as a Collection)
    * @param message detailed message describing the problem
-   * @since 5.0
    */
   public NoUniqueBeanDefinitionException(Class<?> type, Collection<String> beanNamesFound, String message) {
     super(type, message);

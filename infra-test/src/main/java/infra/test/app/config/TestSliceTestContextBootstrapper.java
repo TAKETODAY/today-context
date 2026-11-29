@@ -37,7 +37,7 @@ import infra.util.Assert;
  * @param <T> the test slice annotation
  * @author Yanming Zhou
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public abstract class TestSliceTestContextBootstrapper<T extends Annotation> extends InfraTestContextBootstrapper {
 

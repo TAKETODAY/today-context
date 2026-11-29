@@ -29,13 +29,12 @@ import infra.util.ClassUtils;
  * processing placeholder values and other expression-based configurations.
  *
  * @author TODAY 2021/4/8 19:42
- * @since 3.0
+ * @since 1.0
  */
 public class ExpressionEvaluator {
 
   public static final String BEAN_NAME = "expressionEvaluator";
 
-  // @since 4.0
 
   private final BeanExpressionContext exprContext;
 

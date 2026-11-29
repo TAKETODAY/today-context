@@ -37,7 +37,7 @@ import infra.web.server.NotMultipartRequestException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NotMultipartRequestException
  * @see MultipartException
- * @since 4.0 2022/3/17 17:26
+ * @since 1.0
  */
 public interface MultipartRequest {
 

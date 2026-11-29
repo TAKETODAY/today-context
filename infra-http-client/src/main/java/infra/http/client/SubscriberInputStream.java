@@ -59,7 +59,7 @@ import reactor.core.Exceptions;
  * @author Oleh Dokuka
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class SubscriberInputStream<T> extends InputStream implements Flow.Subscriber<T> {
 

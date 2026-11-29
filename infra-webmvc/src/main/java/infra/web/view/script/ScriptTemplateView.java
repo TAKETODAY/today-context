@@ -73,7 +73,7 @@ import infra.web.view.ViewRenderingException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ScriptTemplateConfigurer
  * @see ScriptTemplateViewResolver
- * @since 4.0
+ * @since 1.0
  */
 public class ScriptTemplateView extends AbstractUrlBasedView {
 

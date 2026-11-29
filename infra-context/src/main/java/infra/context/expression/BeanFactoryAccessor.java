@@ -34,7 +34,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Andy Clement
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 public class BeanFactoryAccessor implements PropertyAccessor {
 

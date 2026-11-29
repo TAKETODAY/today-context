@@ -57,7 +57,7 @@ import infra.util.StringUtils;
  * @author Moritz Halbritter
  * @author Andy Wilkinson
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public abstract class DockerComposeConnectionDetailsFactory<D extends ConnectionDetails>
         implements ConnectionDetailsFactory<DockerComposeConnectionSource, D> {

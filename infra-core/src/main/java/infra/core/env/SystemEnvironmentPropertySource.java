@@ -67,7 +67,7 @@ import infra.util.Assert;
  * @see StandardEnvironment
  * @see AbstractEnvironment#getSystemEnvironment()
  * @see AbstractEnvironment#KEY_ACTIVE_PROFILES
- * @since 4.0
+ * @since 1.0
  */
 public class SystemEnvironmentPropertySource extends MapPropertySource {
 

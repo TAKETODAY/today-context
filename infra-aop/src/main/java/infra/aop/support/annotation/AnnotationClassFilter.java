@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author TODAY 2021/2/2 13:00
  * @see AnnotationMatchingPointcut
- * @since 3.0
+ * @since 1.0
  */
 public class AnnotationClassFilter implements ClassFilter {
 

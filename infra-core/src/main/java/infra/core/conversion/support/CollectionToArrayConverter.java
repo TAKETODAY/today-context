@@ -41,7 +41,7 @@ import infra.util.Assert;
  * @author Keith Donald
  * @author Juergen Hoeller
  * @author TODAY
- * @since 3.0
+ * @since 1.0
  */
 final class CollectionToArrayConverter implements ConditionalGenericConverter {
 

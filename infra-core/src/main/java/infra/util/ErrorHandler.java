@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/8/21 01:42
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ErrorHandler {
@@ -41,7 +41,6 @@ public interface ErrorHandler {
   /**
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level.
-   * @since 5.0
    */
   static ErrorHandler forLogging() {
     return forLogging(null);
@@ -50,7 +49,6 @@ public interface ErrorHandler {
   /**
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level.
-   * @since 5.0
    */
   static ErrorHandler forLogging(@Nullable String message) {
     return forLogging(message, (String) null);
@@ -59,7 +57,6 @@ public interface ErrorHandler {
   /**
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level.
-   * @since 5.0
    */
   static ErrorHandler forLogging(@Nullable String message, @Nullable String loggerName) {
     return new LoggingErrorHandler(message, loggerName);
@@ -69,7 +66,6 @@ public interface ErrorHandler {
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level.
    * @throws NullPointerException is loggerClass is {@code null}
-   * @since 5.0
    */
   static ErrorHandler forLogging(@Nullable String message, Class<?> loggerClass) {
     return new LoggingErrorHandler(message, loggerClass.getName());
@@ -78,7 +74,6 @@ public interface ErrorHandler {
   /**
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level and then propagates it.
-   * @since 5.0
    */
   static ErrorHandler forPropagating() {
     return forPropagating(null);
@@ -87,7 +82,6 @@ public interface ErrorHandler {
   /**
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level and then propagates it.
-   * @since 5.0
    */
   static ErrorHandler forPropagating(@Nullable String message) {
     return forPropagating(message, (String) null);
@@ -96,7 +90,6 @@ public interface ErrorHandler {
   /**
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level and then propagates it.
-   * @since 5.0
    */
   static ErrorHandler forPropagating(@Nullable String message, @Nullable String loggerName) {
     return new PropagatingErrorHandler(message, loggerName);
@@ -106,7 +99,6 @@ public interface ErrorHandler {
    * @return An {@link ErrorHandler} implementation that logs the Throwable at error
    * level and then propagates it.
    * @throws NullPointerException is loggerClass is {@code null}
-   * @since 5.0
    */
   static ErrorHandler forPropagating(@Nullable String message, Class<?> loggerClass) {
     return new PropagatingErrorHandler(message, loggerClass.getName());

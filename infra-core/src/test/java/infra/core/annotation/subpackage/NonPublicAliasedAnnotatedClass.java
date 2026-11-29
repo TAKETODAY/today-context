@@ -23,7 +23,7 @@ package infra.core.annotation.subpackage;
  * that uses {@code @AliasFor}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @NonPublicAliasedAnnotation(name = "test", path = "/test")
 class NonPublicAliasedAnnotatedClass {

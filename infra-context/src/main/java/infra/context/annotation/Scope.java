@@ -61,7 +61,7 @@ import infra.stereotype.Component;
  * @author TODAY 2021/10/26 15:33
  * @see Bean
  * @see Component
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Target({ ElementType.TYPE, ElementType.METHOD })
@@ -86,7 +86,6 @@ public @interface Scope {
    * @see infra.web.ServerHttpExchange#SCOPE_REQUEST
    * @see infra.web.ServerHttpExchange#SCOPE_SESSION
    * @see #value
-   * @since 4.0
    */
   @AliasFor("value")
   String scopeName() default "";

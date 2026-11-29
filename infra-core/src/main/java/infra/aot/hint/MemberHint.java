@@ -24,7 +24,7 @@ import java.lang.reflect.Member;
  * Base hint that describes the need for reflection on a {@link Member}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public abstract class MemberHint {
 

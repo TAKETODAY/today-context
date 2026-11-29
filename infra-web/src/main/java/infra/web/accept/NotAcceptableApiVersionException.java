@@ -26,7 +26,7 @@ package infra.web.accept;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class NotAcceptableApiVersionException extends InvalidApiVersionException {

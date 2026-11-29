@@ -56,7 +56,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/16 14:07
+ * @since 1.0
  */
 class RestClientAutoConfigurationTests {
 

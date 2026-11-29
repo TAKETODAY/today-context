@@ -38,7 +38,7 @@ import infra.core.env.ConfigurableEnvironment;
  * @author Rossen Stoyanchev
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ImportRuntimeHints(HttpServiceClientProperties.Hints.class)
 public class HttpServiceClientProperties {

@@ -35,7 +35,7 @@ import infra.core.type.ClassMetadata;
  * @author Juergen Hoeller
  * @author Costin Leau
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class SimpleMetadataReader implements MetadataReader {
 

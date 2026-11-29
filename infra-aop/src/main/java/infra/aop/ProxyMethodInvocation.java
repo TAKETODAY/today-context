@@ -35,7 +35,7 @@ import infra.core.AttributeAccessor;
  * @author Adrian Colyer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DelegatingIntroductionInterceptor
- * @since 4.0 2022/3/9 11:57
+ * @since 1.0
  */
 public interface ProxyMethodInvocation extends MethodInvocation, TargetClassAware, AttributeAccessor {
 

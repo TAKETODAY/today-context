@@ -49,7 +49,7 @@ import reactor.core.publisher.Mono;
  * by delegating to an {@link RSocketRequester} to perform actual requests.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 final class RSocketServiceMethod {
 

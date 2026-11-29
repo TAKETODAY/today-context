@@ -17,7 +17,7 @@ import infra.util.Assert;
  * or modify header operations.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/6/1 15:04
+ * @since 1.0
  */
 public class DelegatingHttpHeaders extends HttpHeaders {
 

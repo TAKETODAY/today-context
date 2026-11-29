@@ -45,7 +45,7 @@ import infra.util.StringUtils;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Errors
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractBindingResult extends AbstractErrors implements BindingResult, Serializable {
 

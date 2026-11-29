@@ -25,7 +25,7 @@ package infra.aop;
  *
  * @author Rod Johnson
  * @author TODAY 2021/2/1 18:11
- * @since 3.0
+ * @since 1.0
  */
 public interface PointcutAdvisor extends Advisor {
 

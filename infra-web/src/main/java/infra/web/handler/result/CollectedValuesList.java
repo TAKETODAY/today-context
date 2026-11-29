@@ -27,7 +27,7 @@ import infra.core.ResolvableType;
  * List of collect values where all elements are a specified type.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/8/27 21:31
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class CollectedValuesList extends ArrayList<Object> {

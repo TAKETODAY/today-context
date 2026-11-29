@@ -45,7 +45,7 @@ import infra.util.StringUtils;
  * @see ScriptUtils
  * @see ResourceDatabasePopulator
  * @see DatabasePopulator
- * @since 4.0
+ * @since 1.0
  */
 public abstract class JdbcTestUtils {
 

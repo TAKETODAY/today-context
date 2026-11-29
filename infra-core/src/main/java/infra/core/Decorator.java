@@ -23,7 +23,7 @@ import infra.util.Assert;
  *
  * @param <T> Type to be decorated
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/12 21:26
+ * @since 1.0
  */
 public interface Decorator<T> {
 

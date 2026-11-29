@@ -29,7 +29,7 @@ import infra.core.env.StandardEnvironment;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class StandardReactiveWebEnvironment extends StandardEnvironment
         implements ConfigurableReactiveWebEnvironment {

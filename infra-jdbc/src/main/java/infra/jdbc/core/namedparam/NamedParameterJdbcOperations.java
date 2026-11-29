@@ -61,7 +61,7 @@ import infra.jdbc.support.rowset.SqlRowSet;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NamedParameterJdbcTemplate
  * @see JdbcOperations
- * @since 4.0
+ * @since 1.0
  */
 public interface NamedParameterJdbcOperations {
 

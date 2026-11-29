@@ -29,7 +29,7 @@ import infra.util.Assert;
  * @author Stephane Nicoll
  * @author Andy Wilkinson
  * @see AbstractApplicationContextRunner
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ContextConsumer<C extends ApplicationContext> {

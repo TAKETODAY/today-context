@@ -37,7 +37,7 @@ import jakarta.transaction.Transaction;
  * @see jakarta.transaction.TransactionManager#getTransaction()
  * @see SimpleTransactionFactory
  * @see JtaTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionFactory {
 

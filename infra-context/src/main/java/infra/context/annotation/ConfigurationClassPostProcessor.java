@@ -142,7 +142,7 @@ import static infra.context.annotation.ConfigurationClassUtils.CONFIGURATION_CLA
  * @author Phillip Webb
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/7 21:36
+ * @since 1.0
  */
 public class ConfigurationClassPostProcessor implements PriorityOrdered, BeanClassLoaderAware, BootstrapContextAware,
         BeanDefinitionRegistryPostProcessor, BeanRegistrationAotProcessor, BeanFactoryInitializationAotProcessor, ApplicationStartupAware {
@@ -189,7 +189,6 @@ public class ConfigurationClassPostProcessor implements PriorityOrdered, BeanCla
     this.bootstrapContext = context;
   }
 
-  // @since 4.0
   protected final BootstrapContext bootstrapContext() {
     Assert.state(bootstrapContext != null, "BootstrapContext is required");
     return bootstrapContext;

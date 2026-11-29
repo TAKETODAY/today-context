@@ -26,7 +26,7 @@ import javax.sql.DataSource;
  *
  * @author Jonathan Bregler
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class HanaSequenceMaxValueIncrementer extends AbstractSequenceMaxValueIncrementer {
 

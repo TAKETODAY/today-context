@@ -44,7 +44,7 @@ import infra.util.StringUtils;
  * @see Number
  * @see NumberFormat
  * @see infra.validation.DataBinder#registerCustomEditor
- * @since 4.0
+ * @since 1.0
  */
 public class CustomNumberEditor extends PropertyEditorSupport {
 

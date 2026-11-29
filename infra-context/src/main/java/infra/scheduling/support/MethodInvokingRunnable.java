@@ -40,7 +40,7 @@ import infra.util.ReflectiveMethodInvoker;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.util.concurrent.Executor#execute(Runnable)
- * @since 4.0 2022/2/18 11:18
+ * @since 1.0
  */
 public class MethodInvokingRunnable extends ArgumentConvertingMethodInvoker
         implements Runnable, BeanClassLoaderAware, InitializingBean {

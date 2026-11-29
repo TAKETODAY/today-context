@@ -56,7 +56,7 @@ import infra.test.context.MergedContextConfiguration;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ContextCacheUtils#retrieveMaxCacheSize()
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultContextCache implements ContextCache {
 
@@ -81,7 +81,6 @@ public class DefaultContextCache implements ContextCache {
    * Map of context keys to active test classes (i.e., test classes that are actively
    * using the corresponding {@link ApplicationContext}).
    *
-   * @since 5.0
    */
   private final Map<MergedContextConfiguration, Set<Class<?>>> contextUsageMap = new ConcurrentHashMap<>(32);
 
@@ -89,7 +88,6 @@ public class DefaultContextCache implements ContextCache {
    * Set of keys for contexts that are currently unused and are therefore
    * candidates for pausing on context switch.
    *
-   * @since 5.0
    */
   private final Set<MergedContextConfiguration> unusedContexts = new LinkedHashSet<>(4);
 
@@ -221,7 +219,6 @@ public class DefaultContextCache implements ContextCache {
   /**
    * Evict the least recently used (LRU) context if necessary.
    *
-   * @since 5.0
    */
   private void evictLruContextIfNecessary() {
     if (this.contextMap.size() >= this.maxSize) {

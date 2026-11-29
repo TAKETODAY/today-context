@@ -36,7 +36,7 @@ import infra.lang.Constant;
  * @author Rod Johnson
  * @author Adrian Colyer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/9/10 22:33
+ * @since 1.0
  */
 public abstract class ParameterNameDiscoverer {
 

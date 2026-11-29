@@ -41,7 +41,7 @@ import infra.scheduling.config.Task;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableScheduling
  * @see ScheduledTaskRegistrar
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface SchedulingConfigurer {

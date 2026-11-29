@@ -42,7 +42,7 @@ import infra.util.Assert;
  * </p>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/10 15:52
+ * @since 1.0
  */
 public class MapSession extends AbstractSession implements Session, Serializable {
 

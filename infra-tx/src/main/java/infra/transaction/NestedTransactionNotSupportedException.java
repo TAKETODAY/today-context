@@ -24,7 +24,7 @@ package infra.transaction;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-11-09 19:36
+ * @since 1.0
  */
 public class NestedTransactionNotSupportedException extends CannotCreateTransactionException {
 

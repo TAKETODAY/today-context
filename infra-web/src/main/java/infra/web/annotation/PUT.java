@@ -33,7 +33,7 @@ import infra.http.HttpMethod;
  * acts as a shortcut for {@code @RequestMapping(method = HttpMethod.PUT)}.
  *
  * @author TODAY
- * @since 2018-07-01 14:07:11 2018-08-23 10:24 change add
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

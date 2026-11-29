@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Martin Kersten
  * @author Craig Andrews
- * @since 4.0
+ * @since 1.0
  */
 public abstract class HtmlUtils {
   static final String CHARACTER_ENCODING = "ISO-8859-1";

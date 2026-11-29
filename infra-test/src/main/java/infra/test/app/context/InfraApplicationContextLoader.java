@@ -98,7 +98,7 @@ import infra.web.reactive.context.GenericReactiveWebApplicationContext;
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraTest
- * @since 4.0
+ * @since 1.0
  */
 public class InfraApplicationContextLoader extends AbstractContextLoader implements AotContextLoader {
 
@@ -247,7 +247,6 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
    *
    * @param mergedConfig the merged context configuration
    * @return the application context factory to use
-   * @since 5.0
    */
   protected ApplicationContextFactory getApplicationContextFactory(MergedContextConfiguration mergedConfig) {
     return applicationType -> {

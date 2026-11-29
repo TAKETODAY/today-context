@@ -18,7 +18,7 @@ package infra.samples;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/11/5 21:37
+ * @since 1.0
  */
 public record Body(String name, int age) {
 

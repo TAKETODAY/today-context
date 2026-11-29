@@ -62,7 +62,7 @@ import infra.web.util.UriBuilder;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ServerRequest extends ServerResponse.Context {
 
@@ -134,7 +134,6 @@ public interface ServerRequest extends ServerResponse.Context {
   /**
    * Return the configured {@link ApiVersionStrategy}, or {@code null}.
    *
-   * @since 5.0
    */
   @Nullable
   ApiVersionStrategy apiVersionStrategy();
@@ -416,7 +415,6 @@ public interface ServerRequest extends ServerResponse.Context {
    * @param messageReaders the message readers
    * @param versionStrategy a strategy to use to parse version
    * @return the created {@code ServerRequest}
-   * @since 5.0
    */
   static ServerRequest create(ServerHttpExchange context, List<HttpMessageConverter<?>> messageReaders,
           @Nullable ApiVersionStrategy versionStrategy) {

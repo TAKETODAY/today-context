@@ -25,7 +25,7 @@ package infra.web.handler.function;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RouterFunction
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface HandlerFunction<T extends ServerResponse> {

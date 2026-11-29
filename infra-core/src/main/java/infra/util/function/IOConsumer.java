@@ -32,7 +32,7 @@ import java.util.function.Consumer;
  * @see infra.core.io.Resource#consumeContent
  * @see infra.core.io.EncodedResource#consumeContent
  * @see ThrowingConsumer
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface IOConsumer<C> extends Consumer<C> {

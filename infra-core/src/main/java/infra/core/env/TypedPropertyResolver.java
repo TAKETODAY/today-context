@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * @author TODAY 2021/10/3 15:33
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TypedPropertyResolver extends AbstractPropertyResolver {
 

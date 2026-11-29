@@ -47,7 +47,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/5 21:57
+ * @since 1.0
  */
 @ExtendWith(OutputCaptureExtension.class)
 class ConditionEvaluationReportLoggingListenerTests {

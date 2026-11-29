@@ -45,7 +45,7 @@ import static infra.aot.hint.predicate.RuntimeHintsPredicates.resource;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RuntimeHintsPredicates
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 enum InstrumentedMethod {

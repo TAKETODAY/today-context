@@ -26,7 +26,7 @@ import infra.expression.spel.support.BooleanTypedValue;
  * Represents the literal values {@code TRUE} and {@code FALSE}.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class BooleanLiteral extends Literal {
 

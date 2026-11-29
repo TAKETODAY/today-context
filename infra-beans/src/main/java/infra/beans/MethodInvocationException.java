@@ -28,7 +28,7 @@ import java.beans.PropertyChangeEvent;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Rod Johnson
- * @since 4.0 2022/2/17 17:35
+ * @since 1.0
  */
 public class MethodInvocationException extends PropertyAccessException {
 

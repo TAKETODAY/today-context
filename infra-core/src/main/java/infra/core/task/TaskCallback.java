@@ -37,7 +37,7 @@ import java.util.concurrent.Callable;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see SyncTaskExecutor#execute(TaskCallback)
- * @since 5.0
+ * @since 1.0
  */
 public interface TaskCallback<V extends @Nullable Object, E extends Exception> extends Callable<V> {
 

@@ -40,7 +40,7 @@ import infra.util.ReflectionUtils;
  * @author Juergen Hoeller
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/11 10:26
+ * @since 1.0
  */
 public final class MethodIntrospector {
 

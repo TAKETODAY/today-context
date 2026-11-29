@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/6/1 15:23
+ * @since 1.0
  */
 class DelegatingHttpHeadersTests {
 

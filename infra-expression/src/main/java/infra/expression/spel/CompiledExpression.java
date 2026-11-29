@@ -29,7 +29,7 @@ import infra.expression.EvaluationException;
  * to be subclassed by user code.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public abstract class CompiledExpression {
 

@@ -33,7 +33,7 @@ import infra.beans.factory.InitializingBean;
  *
  * @author Roy Clarkson
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class GsonFactoryBean implements FactoryBean<Gson>, InitializingBean {
 

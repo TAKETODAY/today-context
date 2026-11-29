@@ -28,7 +28,7 @@ import infra.beans.factory.config.BeanPostProcessor;
  * of dependency injection before the factory applies property values to the bean.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/19 21:35</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface DependenciesBeanPostProcessor extends BeanPostProcessor {
 

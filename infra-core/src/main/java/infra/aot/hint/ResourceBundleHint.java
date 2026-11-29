@@ -28,7 +28,7 @@ import java.util.ResourceBundle;
  *
  * @author Stephane Nicoll
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 public final class ResourceBundleHint implements ConditionalHint {
 

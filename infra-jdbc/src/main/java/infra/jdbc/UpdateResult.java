@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @param <T> the type of generated keys
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/1/17 10:28
+ * @since 1.0
  */
 public class UpdateResult<T extends @Nullable Object> extends AbstractKeyResult<T> {
 

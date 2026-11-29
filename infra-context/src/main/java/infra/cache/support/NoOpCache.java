@@ -35,7 +35,7 @@ import infra.util.function.ThrowingFunction;
  * @author Costin Leau
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/26 14:15
+ * @since 1.0
  */
 public class NoOpCache implements Cache {
 

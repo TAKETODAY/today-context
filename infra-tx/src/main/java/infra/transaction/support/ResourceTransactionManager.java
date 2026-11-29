@@ -33,7 +33,7 @@ import infra.transaction.PlatformTransactionManager;
  *
  * @author Juergen Hoeller
  * @see TransactionSynchronizationManager
- * @since 4.0
+ * @since 1.0
  */
 public interface ResourceTransactionManager extends PlatformTransactionManager {
 

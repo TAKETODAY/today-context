@@ -34,7 +34,7 @@ import static org.mockito.Mockito.when;
  * on constructor parameters in a Java record.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 record MockitoBeanByTypeLookupForConstructorParametersIntegrationRecordTests(

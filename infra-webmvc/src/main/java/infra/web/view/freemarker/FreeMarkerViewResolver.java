@@ -57,7 +57,7 @@ import infra.web.view.View;
  * @see #setSuffix
  * @see #setExchangeAttribute
  * @see FreeMarkerView
- * @since 4.0
+ * @since 1.0
  */
 public class FreeMarkerViewResolver extends AbstractTemplateViewResolver {
 
@@ -101,7 +101,6 @@ public class FreeMarkerViewResolver extends AbstractTemplateViewResolver {
    *
    * @see UrlBasedViewResolver#loadView(String, Locale)
    * @see #postProcessView(FreeMarkerView, Locale)
-   * @since 5.0
    */
   @Override
   @Nullable
@@ -130,7 +129,6 @@ public class FreeMarkerViewResolver extends AbstractTemplateViewResolver {
    * @see #loadView(String, Locale)
    * @see #setContentType(String)
    * @see infra.web.view.AbstractView#setContentType(String)
-   * @since 5.0
    */
   protected void postProcessView(FreeMarkerView freeMarkerView, Locale locale) {
     // If an explicit content type has been configured for all views, it has

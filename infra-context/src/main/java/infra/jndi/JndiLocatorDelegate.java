@@ -30,7 +30,7 @@ import infra.util.InfraStrategies;
  * for convenient use as a delegate.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class JndiLocatorDelegate extends JndiLocatorSupport {
 
@@ -48,7 +48,6 @@ public class JndiLocatorDelegate extends JndiLocatorSupport {
    *
    * @see #isDefaultJndiEnvironmentAvailable()
    * @see JndiPropertySource
-   * @since 4.0
    */
   public static final String IGNORE_JNDI_PROPERTY_NAME = "infra.jndi.ignore";
 

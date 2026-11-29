@@ -40,7 +40,7 @@ import infra.web.view.ModelAndView;
  * @author Alef Arendsen
  * @author Bram Smeets
  * @see infra.web.view.ModelAndView
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ModelAndViewAssert {
 

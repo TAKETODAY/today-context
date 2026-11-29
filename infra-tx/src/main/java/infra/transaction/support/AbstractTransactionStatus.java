@@ -46,7 +46,7 @@ import infra.transaction.TransactionUsageException;
  * @see #getSavepointManager()
  * @see SimpleTransactionStatus
  * @see DefaultTransactionStatus
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTransactionStatus implements TransactionStatus {
 

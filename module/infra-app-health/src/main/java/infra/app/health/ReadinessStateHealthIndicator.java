@@ -30,7 +30,7 @@ import infra.context.availability.ReadinessState;
  * @author Brian Clozel
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class ReadinessStateHealthIndicator extends AvailabilityStateHealthIndicator {
 

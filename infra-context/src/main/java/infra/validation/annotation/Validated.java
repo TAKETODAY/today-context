@@ -57,7 +57,7 @@ import infra.validation.beanvalidation.MethodValidationPostProcessor;
  * @see SmartValidator#validate(Object, Errors, Object...)
  * @see InfraValidatorAdapter
  * @see MethodValidationPostProcessor
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD, ElementType.PARAMETER })
 @Retention(RetentionPolicy.RUNTIME)

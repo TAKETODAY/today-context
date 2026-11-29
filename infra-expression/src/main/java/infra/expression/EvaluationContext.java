@@ -59,7 +59,7 @@ import infra.expression.spel.support.StandardEvaluationContext;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface EvaluationContext {
 
@@ -181,7 +181,6 @@ public interface EvaluationContext {
    * this <em>default</em> method to disable assignment.
    *
    * @return {@code true} if assignment is enabled; {@code false} otherwise
-   * @since 5.0
    */
   default boolean isAssignmentEnabled() {
     return true;
@@ -193,7 +192,6 @@ public interface EvaluationContext {
    * Compiled expressions are evaluated in interpreted mode when this returns {@code false}.
    *
    * @return {@code true} if compilation is supported
-   * @since 5.0
    */
   default boolean isCompilationSupported() {
     return true;

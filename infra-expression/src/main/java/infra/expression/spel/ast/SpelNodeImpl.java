@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @author Andy Clement
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class SpelNodeImpl implements SpelNode, Opcodes {
 

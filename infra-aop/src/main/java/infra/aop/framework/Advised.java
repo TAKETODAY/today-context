@@ -38,7 +38,7 @@ import infra.aop.support.DefaultPointcutAdvisor;
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 19:03
  * @see AdvisedSupport
- * @since 3.0
+ * @since 1.0
  */
 public interface Advised extends TargetClassAware {
 

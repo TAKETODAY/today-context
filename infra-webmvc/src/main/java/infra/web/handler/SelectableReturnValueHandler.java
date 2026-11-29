@@ -36,7 +36,7 @@ import infra.web.ServerHttpExchange;
  *
  * @author TODAY 2021/9/3 23:09
  * @see ReturnValueHandler#select(Iterable, Object, Object)
- * @since 4.0
+ * @since 1.0
  */
 public class SelectableReturnValueHandler implements ReturnValueHandler, ArraySizeTrimmer {
 

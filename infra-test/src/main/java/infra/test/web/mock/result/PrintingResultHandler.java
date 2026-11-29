@@ -60,7 +60,7 @@ import infra.web.view.ModelAndView;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class PrintingResultHandler implements ResultHandler {
 
@@ -276,7 +276,6 @@ public class PrintingResultHandler implements ResultHandler {
    * Print the supplied cookies in a human-readable form, assuming the
    * {@link Cookie} implementation does not provide its own {@code toString()}.
    *
-   * @since 4.0
    */
   @SuppressWarnings("removal")
   private void printCookies(Cookie[] cookies) {

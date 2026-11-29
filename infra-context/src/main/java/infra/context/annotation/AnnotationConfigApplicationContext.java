@@ -63,7 +63,7 @@ import infra.stereotype.Component;
  * @see AnnotatedBeanDefinitionReader
  * @see ClassPathBeanDefinitionScanner
  * @see GenericXmlApplicationContext
- * @since 2018-09-06 13:47
+ * @since 1.0
  */
 public class AnnotationConfigApplicationContext extends GenericApplicationContext
         implements ConfigurableApplicationContext, BeanDefinitionRegistry, AnnotationConfigRegistry {

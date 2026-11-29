@@ -65,7 +65,7 @@ import infra.web.annotation.RequestMapping;
  * @author Juergen Hoeller
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/8 22:50
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

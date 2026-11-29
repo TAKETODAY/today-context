@@ -40,7 +40,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @see InfraExtension
  * @see ApplicationJUnitJupiterAutowiredConstructorInjectionTests
  * @see JUnitJupiterConstructorInjectionTests
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(TestConfig.class)
 @TestPropertySource(properties = "enigma = 42")

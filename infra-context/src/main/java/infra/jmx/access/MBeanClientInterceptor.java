@@ -90,7 +90,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @see MBeanProxyFactoryBean
  * @see #setConnectOnStartup
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanClientInterceptor
         implements MethodInterceptor, BeanClassLoaderAware, InitializingBean, DisposableBean {

@@ -37,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Sam Brannen
  * @see MockitoBeanNestedAndTypeHierarchiesWithSuperclassPresentTwiceTests
  * @see <a href="https://github.com/spring-projects/spring-framework/issues/34844">gh-34844</a>
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 abstract class AbstractMockitoBeanNestedAndTypeHierarchiesWithSuperclassPresentTwiceTests {

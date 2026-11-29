@@ -28,7 +28,7 @@ import java.util.List;
  * @param hasNext whether another slice exists
  * @param <T> the type of each row
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public record Slice<T>(List<T> rows, int pageNumber, int pageSize, boolean hasNext) {
 

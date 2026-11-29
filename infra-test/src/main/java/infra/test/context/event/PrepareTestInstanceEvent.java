@@ -29,7 +29,7 @@ import infra.test.context.event.annotation.PrepareTestInstance;
  *
  * @author Frank Scheffler
  * @see PrepareTestInstance @PrepareTestInstance
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class PrepareTestInstanceEvent extends TestContextEvent {

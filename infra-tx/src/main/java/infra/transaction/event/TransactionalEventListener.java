@@ -65,7 +65,7 @@ import infra.core.annotation.Order;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionalApplicationListener
  * @see TransactionalApplicationListenerMethodAdapter
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.METHOD, ElementType.ANNOTATION_TYPE })
 @Retention(RetentionPolicy.RUNTIME)

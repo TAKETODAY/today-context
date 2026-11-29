@@ -45,7 +45,7 @@ import infra.web.view.AbstractUrlBasedView;
  *
  * @author Juergen Hoeller
  * @see AbstractPdfView
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractPdfStamperView extends AbstractUrlBasedView {
 

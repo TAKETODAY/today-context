@@ -44,7 +44,7 @@ import infra.util.ReflectionUtils;
  * for invoking methods on target objects.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-10-18 22:35
+ * @since 1.0
  */
 public abstract class MethodInvoker implements MethodAccessor, Invoker {
 
@@ -108,7 +108,6 @@ public abstract class MethodInvoker implements MethodAccessor, Invoker {
    * @param targetClass the most specific target class to use for method resolution and invocation
    * @return a {@link MethodInvoker} instance optimized for the specified method and target class
    * @throws IllegalArgumentException if the executable method is null
-   * @since 3.0
    */
   public static MethodInvoker forMethod(Method executable, @Nullable Class<?> targetClass) {
     Assert.notNull(executable, "method is required");
@@ -215,9 +214,6 @@ public abstract class MethodInvoker implements MethodAccessor, Invoker {
       classEmitter.endClass();
     }
 
-    /**
-     * @since 3.0.2
-     */
     @Override
     protected void generateConstructor(ClassEmitter ce) {
       var signature = MethodSignature.forConstructor(Type.forClass(Method.class));
@@ -231,7 +227,6 @@ public abstract class MethodInvoker implements MethodAccessor, Invoker {
 
     /**
      * @throws Exception handle in fallback {@link #fallbackIfNecessary(Exception)}
-     * @since 3.0.2
      */
     @Override
     protected MethodInvoker newInstance(Class<MethodInvoker> accessorClass) throws Exception {

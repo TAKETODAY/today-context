@@ -32,7 +32,7 @@ import infra.messaging.simp.annotation.support.SimpAnnotationMethodMessageHandle
  * {@link SimpAnnotationMethodMessageHandler}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class SimpSessionScope implements Scope {
 

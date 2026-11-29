@@ -43,7 +43,7 @@ import infra.core.Ordered;
  * @see TransactionSynchronizationManager
  * @see AbstractPlatformTransactionManager
  * @see infra.jdbc.datasource.DataSourceUtils#CONNECTION_SYNCHRONIZATION_ORDER
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionSynchronization extends Ordered, Flushable {
 

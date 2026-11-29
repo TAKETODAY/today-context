@@ -36,7 +36,7 @@ import infra.util.FileCopyUtils;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 class JsonLoader {
 

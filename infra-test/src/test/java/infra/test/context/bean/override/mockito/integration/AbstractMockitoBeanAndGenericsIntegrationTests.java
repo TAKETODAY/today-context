@@ -30,7 +30,7 @@ import infra.test.context.junit.jupiter.JUnitConfig;
  * @author Madhura Bhave
  * @author Sam Brannen
  * @see MockitoBeanAndGenericsIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 abstract class AbstractMockitoBeanAndGenericsIntegrationTests<T extends AbstractMockitoBeanAndGenericsIntegrationTests.Thing<S>, S extends AbstractMockitoBeanAndGenericsIntegrationTests.Something> {

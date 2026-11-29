@@ -72,7 +72,7 @@ import infra.util.StringUtils;
  * @see TestPropertySource
  * @see ContextConfigurationAttributes
  * @see SmartContextLoader#loadContext(MergedContextConfiguration)
- * @since 4.0
+ * @since 1.0
  */
 public class MergedContextConfiguration implements Serializable {
 

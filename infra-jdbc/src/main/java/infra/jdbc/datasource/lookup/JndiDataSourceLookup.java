@@ -33,7 +33,7 @@ import infra.jndi.JndiLocatorSupport;
  * @author Juergen Hoeller
  * @see #setJndiEnvironment
  * @see #setJndiTemplate
- * @since 4.0
+ * @since 1.0
  */
 public class JndiDataSourceLookup extends JndiLocatorSupport implements DataSourceLookup {
 

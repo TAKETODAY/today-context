@@ -35,7 +35,7 @@ import infra.util.Assert;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Condition
- * @since 5.0
+ * @since 1.0
  */
 public final class MultiValueCondition implements Condition {
 

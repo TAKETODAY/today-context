@@ -26,7 +26,7 @@ import java.nio.ByteBuffer;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0s
+ * @since 1.0
  */
 class ByteArrayDataBlock implements CloseableDataBlock {
 

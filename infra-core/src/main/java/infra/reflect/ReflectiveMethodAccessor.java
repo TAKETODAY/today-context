@@ -30,7 +30,6 @@ import infra.util.ReflectionUtils;
  */
 final class ReflectiveMethodAccessor extends MethodInvoker implements MethodAccessor {
 
-  // @since 4.0
   private final boolean handleReflectionException;
 
   ReflectiveMethodAccessor(final Method method, boolean handleReflectionException) {

@@ -30,7 +30,7 @@ import infra.web.mock.MockRequest;
  *
  * @param <SELF> the type of assertions
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMockRequestAssert<SELF extends AbstractMockRequestAssert<SELF>>
         extends AbstractRequestAssert<SELF, MockRequest> {

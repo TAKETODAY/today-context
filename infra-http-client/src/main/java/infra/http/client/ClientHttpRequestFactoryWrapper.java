@@ -30,7 +30,7 @@ import infra.util.Assert;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public class ClientHttpRequestFactoryWrapper implements ClientHttpRequestFactory {
 

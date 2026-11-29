@@ -29,7 +29,7 @@ import infra.web.ServerHttpExchange;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RequestHandledEvent
- * @since 4.0 2022/5/11 10:44
+ * @since 1.0
  */
 public class RequestHandledEventPublisher implements RequestCompletedListener {
 

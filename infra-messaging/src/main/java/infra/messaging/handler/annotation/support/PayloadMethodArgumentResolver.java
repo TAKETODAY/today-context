@@ -58,7 +58,7 @@ import infra.validation.annotation.ValidationAnnotationUtils;
  * @author Juergen Hoeller
  * @author Brian Clozel
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class PayloadMethodArgumentResolver implements HandlerMethodArgumentResolver {
 
@@ -195,7 +195,6 @@ public class PayloadMethodArgumentResolver implements HandlerMethodArgumentResol
    * @param parameter the target method parameter
    * @param message the message being processed
    * @return the target type to use
-   * @since 5.0
    */
   protected Class<?> resolveTargetClass(MethodParameter parameter, Message<?> message) {
     return parameter.nestedIfOptional().getNestedParameterType();

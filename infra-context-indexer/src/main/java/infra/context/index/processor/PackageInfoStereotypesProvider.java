@@ -29,7 +29,7 @@ import javax.lang.model.element.ElementKind;
  * {@value #STEREOTYPE} stereotype for each package-info.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class PackageInfoStereotypesProvider implements StereotypesProvider {
 

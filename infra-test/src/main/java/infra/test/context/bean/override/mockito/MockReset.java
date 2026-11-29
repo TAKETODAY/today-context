@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author Phillip Webb
  * @author Sam Brannen
  * @see MockitoResetTestExecutionListener
- * @since 5.0
+ * @since 1.0
  */
 public enum MockReset {
 

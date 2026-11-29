@@ -94,7 +94,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Supplier
  * @see ServiceLocatorFactoryBean
- * @since 4.0 2021/11/30 14:24
+ * @since 1.0
  */
 public class SupplierFactoryCreatingFactoryBean extends AbstractFactoryBean<Supplier<Object>> {
 

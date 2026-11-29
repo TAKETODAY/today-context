@@ -35,7 +35,7 @@ import infra.context.annotation.config.TypeExcludeFilter;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see TypeExcludeFilter
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

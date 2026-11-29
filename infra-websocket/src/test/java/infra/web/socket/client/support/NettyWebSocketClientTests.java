@@ -46,7 +46,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/5/2 22:24
+ * @since 1.0
  */
 class NettyWebSocketClientTests {
 

@@ -41,7 +41,7 @@ import infra.web.mock.api.MockContext;
  * </pre>
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public interface MockMvcConfigurer {
 

@@ -38,7 +38,7 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
  * via the {@link TestContextAotGenerator}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class TestPropertySourceRuntimeHintsTests extends AbstractAotTests {
 

@@ -36,7 +36,7 @@ import infra.util.ReflectionUtils;
  * Base class for {@link AbstractJsonMarshalTester} runtime hints.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 public abstract class JsonMarshalTesterRuntimeHints implements RuntimeHintsRegistrar {

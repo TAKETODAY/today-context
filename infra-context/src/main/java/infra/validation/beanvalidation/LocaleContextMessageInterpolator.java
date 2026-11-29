@@ -30,7 +30,7 @@ import jakarta.validation.MessageInterpolator;
  *
  * @author Juergen Hoeller
  * @see LocaleContextHolder#getLocale()
- * @since 4.0
+ * @since 1.0
  */
 public class LocaleContextMessageInterpolator implements MessageInterpolator {
 

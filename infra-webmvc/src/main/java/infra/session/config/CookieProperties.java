@@ -34,7 +34,7 @@ import infra.http.ResponseCookie;
  * @author Brian Clozel
  * @author Weix Sun
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class CookieProperties {
 

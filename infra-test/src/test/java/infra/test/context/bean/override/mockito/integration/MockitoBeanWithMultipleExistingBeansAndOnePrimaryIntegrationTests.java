@@ -45,7 +45,7 @@ import static org.mockito.BDDMockito.then;
  * @see MockitoBeanWithMultipleExistingBeansAndOnePrimaryAndOneConflictingQualifierIntegrationTests
  * @see MockitoBeanWithMultipleExistingBeansAndExplicitBeanNameIntegrationTests
  * @see MockitoBeanWithMultipleExistingBeansAndExplicitQualifierIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 class MockitoBeanWithMultipleExistingBeansAndOnePrimaryIntegrationTests {

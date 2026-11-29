@@ -37,7 +37,7 @@ import infra.format.annotation.DurationFormat.Unit;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DurationFormatterUtils
  * @see DurationFormat.Style
- * @since 4.0
+ * @since 1.0
  */
 class DurationFormatter implements Formatter<Duration> {
 

@@ -37,7 +37,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/4/2 19:33
+ * @since 1.0
  */
 class AspectJWeavingEnablerTests {
 

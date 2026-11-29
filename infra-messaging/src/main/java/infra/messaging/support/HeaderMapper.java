@@ -25,7 +25,7 @@ import infra.messaging.MessageHeaders;
  *
  * @param <T> type of the instance to and from which headers will be mapped
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 public interface HeaderMapper<T> {
 

@@ -29,7 +29,7 @@ import infra.expression.TypedValue;
  *
  * @author Andy Clement
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface SpelNode {
 
@@ -130,7 +130,6 @@ public interface SpelNode {
    *
    * @return {@code true} if this node can be compiled to bytecode
    * @see #generateCode(MethodVisitor, CodeFlow)
-   * @since 5.0
    */
   default boolean isCompilable() {
     return false;
@@ -151,7 +150,6 @@ public interface SpelNode {
    * be generated
    * @param codeFlow a context object with information about what is on the stack
    * @see #isCompilable()
-   * @since 5.0
    */
   default void generateCode(MethodVisitor methodVisitor, CodeFlow codeFlow) {
     throw new IllegalStateException(getClass().getName() + " does not support bytecode generation");

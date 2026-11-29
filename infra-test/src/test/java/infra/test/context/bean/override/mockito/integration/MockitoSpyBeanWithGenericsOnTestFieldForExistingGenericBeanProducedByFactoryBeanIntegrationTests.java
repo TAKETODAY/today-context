@@ -44,7 +44,7 @@ import static org.mockito.Mockito.mockingDetails;
  * @author Andy Wilkinson
  * @author Sam Brannen
  * @see MockitoSpyBeanWithGenericsOnTestFieldForExistingGenericBeanIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoSpyBeanWithGenericsOnTestFieldForExistingGenericBeanProducedByFactoryBeanIntegrationTests {

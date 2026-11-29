@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NamedParameterJdbcTemplate
  * @see SimplePropertySqlParameterSource
- * @since 4.0
+ * @since 1.0
  */
 public class BeanPropertySqlParameterSource extends AbstractSqlParameterSource {
 

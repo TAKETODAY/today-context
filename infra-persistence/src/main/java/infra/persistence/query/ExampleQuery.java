@@ -75,7 +75,7 @@ import infra.persistence.sql.SimpleSelect;
  * @see OrderSpecSource
  * @see infra.persistence.annotation.OrderBy
  * @see infra.persistence.annotation.OrderByClause
- * @since 4.0 2024/2/19 19:56
+ * @since 1.0
  */
 final class ExampleQuery extends SimpleSelectQueryStatement
         implements QueryCondition, DebugDescriptive, ValueNormalizer {
@@ -513,7 +513,7 @@ final class ExampleQuery extends SimpleSelectQueryStatement
    *
    * @param inner the wrapped condition
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   private record ParenthesizedCondition(Condition inner) implements Condition {
 
@@ -535,7 +535,7 @@ final class ExampleQuery extends SimpleSelectQueryStatement
    *
    * @param inner the negated condition
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   private record NotCondition(Condition inner) implements Condition {
 
@@ -566,7 +566,7 @@ final class ExampleQuery extends SimpleSelectQueryStatement
    * @param connector the connector joining the children
    * @param children the ordered conditions
    * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
-   * @since 5.0
+   * @since 1.0
    */
   private record FlatCondition(LogicalOperator connector, List<Condition> children) implements Condition {
 

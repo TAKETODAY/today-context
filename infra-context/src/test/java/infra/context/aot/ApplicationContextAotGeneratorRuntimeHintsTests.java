@@ -47,7 +47,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Brian Clozel
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/6 11:30
+ * @since 1.0
  */
 @EnabledIfRuntimeHintsAgent
 class ApplicationContextAotGeneratorRuntimeHintsTests {

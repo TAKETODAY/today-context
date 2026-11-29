@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * will persist between non-transactional test methods.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(EmptyDatabaseConfig.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

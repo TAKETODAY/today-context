@@ -37,7 +37,7 @@ import infra.util.ReflectionUtils;
  * @author Oliver Gierke
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/4 12:23
+ * @since 1.0
  */
 public enum JavaVersion {
 
@@ -74,35 +74,30 @@ public enum JavaVersion {
   /**
    * Java 23.
    *
-   * @since 5.0
    */
   TWENTY_THREE("23", NumberFormat.class, "isStrict"),
 
   /**
    * Java 24.
    *
-   * @since 5.0
    */
   TWENTY_FOUR("24", Reader.class, "of", CharSequence.class),
 
   /**
    * Java 25.
    *
-   * @since 5.0
    */
   TWENTY_FIVE("25", Reader.class, "readAllLines"),
 
   /**
    * Java 26.
    *
-   * @since 5.0
    */
   TWENTY_SIX("26", String.class, "equalsFoldCase", String.class),
 
   /**
    * Java 27.
    *
-   * @since 5.0
    */
   TWENTY_SEVEN("27", String.class, "encodedLength", Charset.class);
 

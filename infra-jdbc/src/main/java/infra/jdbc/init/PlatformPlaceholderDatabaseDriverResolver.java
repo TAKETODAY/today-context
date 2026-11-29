@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class PlatformPlaceholderDatabaseDriverResolver {
 
@@ -110,7 +110,6 @@ public class PlatformPlaceholderDatabaseDriverResolver {
    * @param platform the platform to use
    * @param values the values in which placeholders are resolved
    * @return the values with their placeholders resolved
-   * @since 2.6.2
    */
   public List<String> resolveAll(String platform, String... values) {
     Assert.notNull(platform, "'platform' is required");

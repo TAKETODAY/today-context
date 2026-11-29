@@ -62,7 +62,7 @@ import infra.messaging.support.NativeMessageHeaderAccessor;
  *
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class SubscriptionMethodReturnValueHandler implements HandlerMethodReturnValueHandler {
 
@@ -108,7 +108,6 @@ public class SubscriptionMethodReturnValueHandler implements HandlerMethodReturn
    * {@link Predicate#or(Predicate)}.
    * <p>By default, no headers are propagated if this is not set.
    *
-   * @since 5.0
    */
   public void addHeaderFilter(Predicate<String> filter) {
     Assert.notNull(filter, "Filter predicate is required");
@@ -118,7 +117,6 @@ public class SubscriptionMethodReturnValueHandler implements HandlerMethodReturn
   /**
    * Return the configured header filter.
    *
-   * @since 5.0
    */
   public @Nullable Predicate<String> getHeaderFilter() {
     return this.headerFilter;

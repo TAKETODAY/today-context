@@ -61,7 +61,7 @@ import infra.test.context.web.WebTestContextBootstrapper;
  * @author Sam Brannen
  * @see BootstrapWith
  * @see BootstrapContext
- * @since 4.0
+ * @since 1.0
  */
 public interface TestContextBootstrapper {
 

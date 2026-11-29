@@ -54,7 +54,7 @@ import reactor.core.publisher.Mono;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ProtobufJsonDecoder
- * @since 5.0
+ * @since 1.0
  */
 public class ProtobufJsonEncoder implements HttpMessageEncoder<Message> {
 
@@ -165,7 +165,6 @@ public class ProtobufJsonEncoder implements HttpMessageEncoder<Message> {
    * <p>By default, this method returns new line {@code "\n"} if the given
    * mime type is one of the configured {@link #getStreamingMediaTypes
    * streaming} mime types.
-   * @since 5.0
    */
   protected byte @Nullable [] getStreamingMediaTypeSeparator(@Nullable MimeType mimeType) {
     for (MediaType streamingMediaType : getStreamingMediaTypes()) {

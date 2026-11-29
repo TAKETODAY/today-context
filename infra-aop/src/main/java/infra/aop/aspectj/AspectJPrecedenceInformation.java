@@ -26,7 +26,7 @@ import infra.core.Ordered;
  *
  * @author Adrian Colyer
  * @see infra.aop.aspectj.autoproxy.AspectJPrecedenceComparator
- * @since 4.0
+ * @since 1.0
  */
 public interface AspectJPrecedenceInformation extends Ordered {
 

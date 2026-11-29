@@ -61,7 +61,7 @@ import infra.util.ReflectionUtils;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SynthesizingMethodParameter
- * @since 4.0
+ * @since 1.0
  */
 public class MethodParameter implements AnnotatedElement {
 
@@ -829,7 +829,6 @@ public class MethodParameter implements AnnotatedElement {
    * @param fieldName the name of the underlying field,
    * matching the constructor's parameter name
    * @return the corresponding MethodParameter instance
-   * @since 4.0
    */
   public static MethodParameter forFieldAwareConstructor(Constructor<?> ctor, int parameterIndex, String fieldName) {
     return new FieldAwareConstructorParameter(ctor, parameterIndex, fieldName);

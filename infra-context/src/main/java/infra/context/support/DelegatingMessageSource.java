@@ -37,7 +37,7 @@ import infra.context.NoSuchMessageException;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractApplicationContext
- * @since 4.0
+ * @since 1.0
  */
 public class DelegatingMessageSource extends MessageSourceSupport implements HierarchicalMessageSource {
 

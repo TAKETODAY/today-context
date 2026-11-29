@@ -48,7 +48,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * are supported.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig
 @DirtiesContext

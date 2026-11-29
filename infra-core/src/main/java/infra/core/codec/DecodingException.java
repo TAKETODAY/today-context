@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Decoder
- * @since 4.0
+ * @since 1.0
  */
 public class DecodingException extends CodecException {
 

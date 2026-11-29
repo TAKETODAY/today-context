@@ -27,7 +27,7 @@ import infra.context.Lifecycle;
  * capabilities within the Infra lifecycle management system.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/3/22 09:22
+ * @since 1.0
  */
 public class MariaDB4jLifecycle implements Lifecycle {
 

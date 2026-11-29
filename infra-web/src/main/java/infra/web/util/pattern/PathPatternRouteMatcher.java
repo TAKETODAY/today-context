@@ -34,7 +34,7 @@ import infra.util.RouteMatcher;
  * routes and patterns.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class PathPatternRouteMatcher implements RouteMatcher {
 

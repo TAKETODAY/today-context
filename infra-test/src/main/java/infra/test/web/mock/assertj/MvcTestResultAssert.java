@@ -49,7 +49,7 @@ import infra.web.view.ModelAndView;
  *
  * @author Stephane Nicoll
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public class MvcTestResultAssert extends AbstractMockResponseAssert<MvcTestResultAssert, MvcTestResult> {
 

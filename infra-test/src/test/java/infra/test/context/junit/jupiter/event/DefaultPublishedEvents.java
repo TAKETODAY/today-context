@@ -34,7 +34,7 @@ import infra.test.context.event.ApplicationEventsHolder;
  *
  * @author Oliver Drotbohm
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class DefaultPublishedEvents implements PublishedEvents {
 

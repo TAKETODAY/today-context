@@ -28,7 +28,7 @@ import infra.context.ApplicationContext;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ContextClosedEvent
- * @since 4.0 2021/11/12 17:08
+ * @since 1.0
  */
 public class ContextRefreshedEvent extends ApplicationContextEvent {
 

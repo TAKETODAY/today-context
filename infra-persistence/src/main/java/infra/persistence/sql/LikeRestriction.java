@@ -26,7 +26,7 @@ import infra.persistence.platform.Platform;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Restrictions#like(Identifier)
  * @see Restrictions#like(String)
- * @since 5.0
+ * @since 1.0
  */
 final class LikeRestriction implements Restriction {
 

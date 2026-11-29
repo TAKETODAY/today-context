@@ -29,7 +29,7 @@ import infra.beans.factory.xml.DocumentDefaultsDefinition;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @see ReaderContext
- * @since 4.0
+ * @since 1.0
  */
 public interface ReaderEventListener extends EventListener {
 

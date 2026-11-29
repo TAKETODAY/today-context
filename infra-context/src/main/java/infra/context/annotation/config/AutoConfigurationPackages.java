@@ -49,7 +49,7 @@ import infra.util.StringUtils;
  * @author Dave Syer
  * @author Oliver Gierke
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 02:33
+ * @since 1.0
  */
 public abstract class AutoConfigurationPackages {
   private static final Logger log = LoggerFactory.getLogger(AutoConfigurationPackages.class);

@@ -33,7 +33,7 @@ import tools.jackson.dataformat.cbor.CBORWriteFeature;
  * @author Johannes Edmeier
  * @author Eddú Meléndez
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ConfigurationProperties("jackson.cbor")
 public class JacksonCborProperties {

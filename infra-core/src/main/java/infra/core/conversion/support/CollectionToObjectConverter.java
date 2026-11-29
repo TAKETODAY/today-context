@@ -33,7 +33,7 @@ import infra.core.conversion.ConversionService;
  *
  * @author Keith Donald
  * @author TODAY
- * @since 3.0
+ * @since 1.0
  */
 final class CollectionToObjectConverter implements ConditionalGenericConverter {
 

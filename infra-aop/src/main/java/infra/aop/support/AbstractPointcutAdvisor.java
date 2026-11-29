@@ -37,7 +37,7 @@ import infra.util.ObjectUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 19:06
- * @since 3.0
+ * @since 1.0
  */
 public abstract class AbstractPointcutAdvisor
         extends OrderedSupport implements PointcutAdvisor, Serializable {

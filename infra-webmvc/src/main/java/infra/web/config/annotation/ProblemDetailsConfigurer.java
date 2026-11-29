@@ -33,7 +33,7 @@ import infra.web.handler.ReturnValueHandlerManager;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see WebMvcConfigurer#configureProblemDetails(ProblemDetailsConfigurer)
- * @since 5.0
+ * @since 1.0
  */
 public class ProblemDetailsConfigurer {
 

@@ -43,7 +43,7 @@ import infra.dao.DataAccessException;
  * @author Juergen Hoeller
  * @see JdbcTemplate#execute(String, CallableStatementCallback)
  * @see JdbcTemplate#execute(CallableStatementCreator, CallableStatementCallback)
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface CallableStatementCallback<T extends @Nullable Object> {

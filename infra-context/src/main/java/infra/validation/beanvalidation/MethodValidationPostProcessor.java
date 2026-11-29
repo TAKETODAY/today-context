@@ -68,7 +68,7 @@ import jakarta.validation.ValidatorFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MethodValidationInterceptor
  * @see jakarta.validation.executable.ExecutableValidator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MethodValidationPostProcessor extends AbstractBeanFactoryAwareAdvisingPostProcessor
@@ -127,7 +127,6 @@ public class MethodValidationPostProcessor extends AbstractBeanFactoryAwareAdvis
    * Set a lazily initialized Validator to delegate to for validating methods.
    *
    * @see #setValidator
-   * @since 5.0
    */
   public void setValidatorProvider(Supplier<Validator> validatorProvider) {
     this.validator = new SuppliedValidator(validatorProvider);

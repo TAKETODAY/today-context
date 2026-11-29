@@ -80,7 +80,7 @@ import reactor.core.publisher.Mono;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionSynchronizationManager
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractReactiveTransactionManager extends AbstractTransactionManager

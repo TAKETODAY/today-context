@@ -40,7 +40,7 @@ import infra.util.ClassUtils;
  * should be registered based on the current application state.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/10/1 21:13
+ * @since 1.0
  */
 public class ConditionContext {
 

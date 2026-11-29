@@ -31,7 +31,7 @@ import infra.lang.Constant;
  * @author Gary Russell
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.util.Base64
- * @since 4.0 2022/4/15 12:34
+ * @since 1.0
  */
 public abstract class Base64Utils {
 

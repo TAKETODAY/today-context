@@ -26,7 +26,7 @@ import infra.context.properties.processor.metadata.ItemMetadata.ItemType;
  * Ignored item.
  *
  * @author Moritz Halbritter
- * @since 5.0
+ * @since 1.0
  */
 public final class ItemIgnore implements Comparable<ItemIgnore> {
 

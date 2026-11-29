@@ -38,7 +38,7 @@ import infra.util.ConcurrentReferenceHashMap;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationListener#onApplicationEvent
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 public class GenericApplicationListenerAdapter implements GenericApplicationListener {

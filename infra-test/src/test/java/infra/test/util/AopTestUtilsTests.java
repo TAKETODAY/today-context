@@ -36,7 +36,7 @@ import static org.mockito.Mockito.mock;
  * Unit tests for {@link AopTestUtils}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class AopTestUtilsTests {
 

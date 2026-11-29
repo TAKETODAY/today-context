@@ -50,7 +50,7 @@ package infra.jdbc;
  * @see Query
  * @see NamedQuery
  * @see JdbcConnection
- * @since 4.0 2023/1/22 14:00
+ * @since 1.0
  */
 public interface QueryProducer {
 

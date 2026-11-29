@@ -42,7 +42,7 @@ import infra.util.Assert;
  * @author Rob Harrop
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/3/8 18:22
+ * @since 1.0
  */
 public abstract class GenericTypeResolver {
 

@@ -38,7 +38,7 @@ import infra.web.util.BindErrorUtils;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 16:18
+ * @since 1.0
  */
 public class MethodArgumentNotValidException extends BindException implements ErrorResponse {
 

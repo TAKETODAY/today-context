@@ -56,7 +56,7 @@ import infra.util.ReflectionUtils;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AopProxyUtils
- * @since 3.0 2021/2/1 18:46
+ * @since 1.0
  */
 public abstract class AopUtils {
 
@@ -163,7 +163,6 @@ public abstract class AopUtils {
    * {@code targetClass} does not implement it
    * @see ReflectionUtils#getMostSpecificMethod
    * @see BridgeMethodResolver#getMostSpecificMethod
-   * @since 4.0
    */
   public static Method getMostSpecificMethod(Method method, @Nullable Class<?> targetClass) {
     Class<?> specificTargetClass = (targetClass != null ? ClassUtils.getUserClass(targetClass) : null);
@@ -344,7 +343,6 @@ public abstract class AopUtils {
    * @throws IllegalStateException if the given method is not invocable on the given
    * target type (typically due to a proxy mismatch)
    * @see MethodIntrospector#selectInvocableMethod(Method, Class)
-   * @since 4.0
    */
   public static Method selectInvocableMethod(Method method, @Nullable Class<?> targetType) {
     if (targetType == null) {

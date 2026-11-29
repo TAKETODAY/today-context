@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author Rick Evans
  * @see ModelMBeanNotificationBroadcaster
  * @see NotificationPublisherAware
- * @since 4.0
+ * @since 1.0
  */
 public class ModelMBeanNotificationPublisher implements NotificationPublisher {
 

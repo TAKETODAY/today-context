@@ -46,7 +46,7 @@ import infra.util.CollectionUtils;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author Moritz Halbritter
- * @since 5.0
+ * @since 1.0
  */
 public class InfraMockMvcBuilderCustomizer implements MockMvcBuilderCustomizer {
 

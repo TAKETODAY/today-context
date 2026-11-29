@@ -56,7 +56,7 @@ import java.util.TreeSet;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MimeTypeUtils
- * @since 2.1.7 2019-12-08 19:08
+ * @since 1.0
  */
 public class MimeType implements Comparable<MimeType>, Serializable {
 
@@ -73,119 +73,102 @@ public class MimeType implements Comparable<MimeType>, Serializable {
    * Public constant mime type that includes all media ranges (i.e.
    * "&#42;/&#42;").
    *
-   * @since 5.0
    */
   public static final MimeType ALL = new MimeType("*", "*");
 
   /**
    * A String equivalent of {@link MimeType#ALL}.
    *
-   * @since 5.0
    */
   public static final String ALL_VALUE = "*/*";
 
   /**
    * Public constant mime type for {@code application/json}.
    *
-   * @since 5.0
    */
   public static final MimeType APPLICATION_JSON = new MimeType("application", "json");
 
   /**
    * A String equivalent of {@link MimeType#APPLICATION_JSON}.
    *
-   * @since 5.0
    */
   public static final String APPLICATION_JSON_VALUE = "application/json";
 
   /**
    * Public constant mime type for {@code application/octet-stream}.
    *
-   * @since 5.0
    */
   public static final MimeType APPLICATION_OCTET_STREAM = new MimeType("application", "octet-stream");
 
   /**
    * A String equivalent of {@link MimeType#APPLICATION_OCTET_STREAM}.
    *
-   * @since 5.0
    */
   public static final String APPLICATION_OCTET_STREAM_VALUE = "application/octet-stream";
 
   /**
    * Public constant mime type for {@code application/xml}.
    *
-   * @since 5.0
    */
   public static final MimeType APPLICATION_XML = new MimeType("application", "xml");
 
   /**
    * A String equivalent of {@link MimeType#APPLICATION_XML}.
    *
-   * @since 5.0
    */
   public static final String APPLICATION_XML_VALUE = "application/xml";
 
   /**
    * Public constant mime type for {@code image/gif}.
    *
-   * @since 5.0
    */
   public static final MimeType IMAGE_GIF = new MimeType("image", "gif");
 
   /**
    * A String equivalent of {@link MimeType#IMAGE_GIF}.
    *
-   * @since 5.0
    */
   public static final String IMAGE_GIF_VALUE = "image/gif";
 
   /**
    * Public constant mime type for {@code image/jpeg}.
    *
-   * @since 5.0
    */
   public static final MimeType IMAGE_JPEG = new MimeType("image", "jpeg");
 
   /**
    * A String equivalent of {@link MimeType#IMAGE_JPEG}.
    *
-   * @since 5.0
    */
   public static final String IMAGE_JPEG_VALUE = "image/jpeg";
 
   /**
    * Public constant mime type for {@code image/png}.
    *
-   * @since 5.0
    */
   public static final MimeType IMAGE_PNG = new MimeType("image", "png");
 
   /**
    * A String equivalent of {@link MimeType#IMAGE_PNG}.
    *
-   * @since 5.0
    */
   public static final String IMAGE_PNG_VALUE = "image/png";
 
   /**
    * Public constant mime type for {@code text/html}.
    *
-   * @since 5.0
    */
   public static final MimeType TEXT_HTML = new MimeType("text", "html");
 
   /**
    * A String equivalent of {@link MimeType#TEXT_HTML}.
    *
-   * @since 5.0
    */
   public static final String TEXT_HTML_VALUE = "text/html";
 
   /**
    * Public constant mime type for {@code text/plain}.
    *
-   * @since 5.0
    */
   public static final MimeType TEXT_PLAIN = new MimeType("text", "plain");
 
@@ -194,28 +177,23 @@ public class MimeType implements Comparable<MimeType>, Serializable {
   /**
    * A String equivalent of {@link MimeType#TEXT_PLAIN}.
    *
-   * @since 5.0
    */
   public static final String TEXT_PLAIN_VALUE = "text/plain";
 
   /**
    * Public constant mime type for {@code text/xml}.
    *
-   * @since 5.0
    */
   public static final MimeType TEXT_XML = new MimeType("text", "xml");
 
   /**
    * A String equivalent of {@link MimeType#TEXT_XML}.
    *
-   * @since 5.0
    */
   public static final String TEXT_XML_VALUE = "text/xml";
 
-  /** @since 5.0 */
   public static final String APPLICATION_YAML_VALUE = "application/yaml";
 
-  /** @since 5.0 */
   public static final String APPLICATION_PDF_VALUE = "application/pdf";
 
   protected final String type;
@@ -336,7 +314,6 @@ public class MimeType implements Comparable<MimeType>, Serializable {
    * skipping checks performed in other constructors.
    *
    * @param other the other MimeType
-   * @since 3.0
    */
   protected MimeType(MimeType other) {
     this.type = other.type;
@@ -456,7 +433,6 @@ public class MimeType implements Comparable<MimeType>, Serializable {
   /**
    * Indicates whether the {@linkplain #getType() type} is the multipart or not.
    *
-   * @since 5.0
    */
   public boolean isMultipartType() {
     return MULTIPART_TYPE.equals(getType());
@@ -479,7 +455,6 @@ public class MimeType implements Comparable<MimeType>, Serializable {
   /**
    * Return the subtype suffix as defined in RFC 6839.
    *
-   * @since 4.0
    */
   public @Nullable String getSubtypeSuffix() {
     int suffixIndex = subtype.lastIndexOf('+');
@@ -516,7 +491,6 @@ public class MimeType implements Comparable<MimeType>, Serializable {
    * @param name the parameter name
    * @return the parameter value, or {@code null} if not present
    * @see #unquote(String)
-   * @since 5.0
    */
   public @Nullable String getUnquotedParameter(String name) {
     String val = parameters.get(name);
@@ -854,7 +828,6 @@ public class MimeType implements Comparable<MimeType>, Serializable {
    * @see #isLessSpecific(MimeType)
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-5.3.2">HTTP 1.1: Semantics
    * and Content, section 5.3.2</a>
-   * @since 4.0
    */
   public boolean isMoreSpecific(MimeType other) {
     Assert.notNull(other, "Other is required");
@@ -908,7 +881,6 @@ public class MimeType implements Comparable<MimeType>, Serializable {
    * @see #isMoreSpecific(MimeType)
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-5.3.2">HTTP 1.1: Semantics
    * and Content, section 5.3.2</a>
-   * @since 4.0
    */
   public boolean isLessSpecific(MimeType other) {
     Assert.notNull(other, "Other is required");

@@ -54,7 +54,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see HttpComponentsClientHttpRequestFactory#createRequest(URI, HttpMethod)
- * @since 4.0
+ * @since 1.0
  */
 final class HttpComponentsClientHttpRequest extends AbstractStreamingClientHttpRequest {
 

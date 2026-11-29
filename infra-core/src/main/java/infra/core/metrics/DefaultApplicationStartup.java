@@ -30,7 +30,7 @@ import java.util.function.Supplier;
  * <p>This variant is designed for minimal overhead and does not record events.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 class DefaultApplicationStartup implements ApplicationStartup {
 

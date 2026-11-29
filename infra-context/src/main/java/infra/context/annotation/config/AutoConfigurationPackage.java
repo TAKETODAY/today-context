@@ -35,7 +35,7 @@ import infra.context.annotation.Import;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AutoConfigurationPackages
- * @since 4.0 2022/2/1 02:36
+ * @since 1.0
  */
 @Inherited
 @Documented

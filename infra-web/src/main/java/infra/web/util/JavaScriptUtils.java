@@ -29,7 +29,7 @@ package infra.web.util;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public abstract class JavaScriptUtils {
 

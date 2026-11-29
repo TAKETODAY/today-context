@@ -36,7 +36,7 @@ import infra.core.conversion.Converter;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see Date#toInstant()
  * @see InstantToDateConverter
- * @since 5.0
+ * @since 1.0
  */
 final class DateToInstantConverter implements Converter<Date, Instant> {
 

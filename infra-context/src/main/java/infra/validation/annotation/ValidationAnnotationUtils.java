@@ -36,7 +36,7 @@ import infra.lang.Constant;
  * @author Christoph Dreis
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ValidationAnnotationUtils {
 
@@ -88,7 +88,6 @@ public abstract class ValidationAnnotationUtils {
    * the method, or for an AOP proxy without a target (with all behavior in
    * advisors), also check on proxied interfaces.
    *
-   * @since 5.0
    */
   public static Class<?>[] determineValidationGroups(Object target, Method method) {
     Validated validatedAnn = AnnotationUtils.findAnnotation(method, Validated.class);

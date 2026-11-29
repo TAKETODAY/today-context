@@ -35,7 +35,7 @@ import infra.core.type.filter.TypeFilter;
  * @see ComponentScan#includeFilters()
  * @see ComponentScan#excludeFilters()
  * @see TypeFilter
- * @since 4.0
+ * @since 1.0
  */
 public enum FilterType {
 

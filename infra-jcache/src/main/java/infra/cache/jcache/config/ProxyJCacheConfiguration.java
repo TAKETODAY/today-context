@@ -41,7 +41,7 @@ import infra.stereotype.Component;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableCaching
  * @see CachingConfigurationSelector
- * @since 4.0
+ * @since 1.0
  */
 @DisableAllDependencyInjection
 @Configuration(proxyBeanMethods = false)

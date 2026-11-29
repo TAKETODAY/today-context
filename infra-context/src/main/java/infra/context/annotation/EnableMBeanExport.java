@@ -42,7 +42,7 @@ import infra.jmx.support.RegistrationPolicy;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MBeanExportConfiguration
- * @since 4.0 2022/3/7 23:06
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

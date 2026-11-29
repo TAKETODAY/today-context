@@ -30,7 +30,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-07-12 23:39
+ * @since 1.0
  */
 public class CookieParameterResolver
         extends AbstractNamedValueResolvingStrategy implements ParameterResolvingStrategy {

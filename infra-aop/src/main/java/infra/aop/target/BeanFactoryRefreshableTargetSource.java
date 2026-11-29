@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @see BeanFactory
  * @see #requiresRefresh()
  * @see #setRefreshCheckDelay
- * @since 3.0
+ * @since 1.0
  */
 public class BeanFactoryRefreshableTargetSource extends AbstractRefreshableTargetSource {
 

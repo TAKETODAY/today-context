@@ -71,7 +71,7 @@ import io.netty.handler.codec.http.multipart.HttpDataFactory;
  * @see ServerCookieDecoder
  * @see HttpDataFactory
  * @see SendErrorHandler
- * @since 2021/3/30 17:46
+ * @since 1.0
  */
 public final class NettyRequestConfig {
 
@@ -119,7 +119,6 @@ public final class NettyRequestConfig {
   /**
    * The maximum length of the http content.
    *
-   * @since 5.0
    */
   public final long maxContentLength;
 
@@ -127,7 +126,6 @@ public final class NettyRequestConfig {
    * Parser used for {@code multipart/form-data} requests.
    *
    * @see MultipartParser
-   * @since 5.0
    */
   public final MultipartParser multipartParser;
 
@@ -135,7 +133,6 @@ public final class NettyRequestConfig {
    * Capacity of the queue that buffers received request body chunks.
    *
    * @see BodyInputStream#BodyInputStream(int)
-   * @since 5.0
    */
   public final int dataReceivedQueueCapacity;
 
@@ -146,7 +143,6 @@ public final class NettyRequestConfig {
    * exchange and body frames are requested as the application consumes them.
    *
    * @see io.netty.channel.ChannelConfig#setAutoRead(boolean)
-   * @since 5.0
    */
   public final boolean manualBodyRead;
 
@@ -363,7 +359,6 @@ public final class NettyRequestConfig {
      *
      * @param maxContentLength the maximum length of the http content.
      * If the length of the http content exceeds this value,
-     * @since 5.0
      */
     public Builder maxContentLength(long maxContentLength) {
       this.maxContentLength = maxContentLength;
@@ -388,7 +383,6 @@ public final class NettyRequestConfig {
      * parsing multipart requests. Must not be {@code null}.
      * @return the current {@link Builder} instance, enabling method chaining
      * @throws IllegalArgumentException if the provided multipartParser is {@code null}
-     * @since 5.0
      */
     public Builder multipartParser(MultipartParser multipartParser) {
       Assert.notNull(multipartParser, "MultipartParser is required");
@@ -414,7 +408,6 @@ public final class NettyRequestConfig {
      * Must be a non-negative integer.
      * @return the current {@link Builder} instance, enabling method chaining
      * @see BodyInputStream#BodyInputStream(int)
-     * @since 5.0
      */
     public Builder dataReceivedQueueCapacity(int dataReceivedQueueCapacity) {
       Assert.isTrue(dataReceivedQueueCapacity > 0, "dataReceivedQueueCapacity must be great than 0");
@@ -438,7 +431,6 @@ public final class NettyRequestConfig {
      * {@code false} to receive it automatically
      * @return the current {@link Builder} instance, enabling method chaining
      * @see io.netty.channel.ChannelConfig#setAutoRead(boolean)
-     * @since 5.0
      */
     public Builder manualBodyRead(boolean manualBodyRead) {
       this.manualBodyRead = manualBodyRead;

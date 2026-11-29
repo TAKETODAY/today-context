@@ -36,7 +36,7 @@ import infra.transaction.TransactionStatus;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionTemplate
  * @see CallbackPreferringPlatformTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TransactionCallback<T extends @Nullable Object> {

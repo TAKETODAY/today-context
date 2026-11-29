@@ -67,7 +67,7 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
  *
  * @author Phillip Webb
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 class AutowiredAnnotationBeanRegistrationAotContributionTests {
 

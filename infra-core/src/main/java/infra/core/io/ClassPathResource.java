@@ -45,7 +45,7 @@ import infra.util.StringUtils;
  * @see ClassLoader#getResource(String)
  * @see Class#getResourceAsStream(String)
  * @see Class#getResource(String)
- * @since 2019-05-14 21:47
+ * @since 1.0
  */
 public class ClassPathResource extends AbstractFileResolvingResource {
 
@@ -264,7 +264,6 @@ public class ClassPathResource extends AbstractFileResolvingResource {
   /**
    * Return the {@link ClassLoader} that this resource will be obtained from.
    *
-   * @since 4.0
    */
   @Nullable
   public final ClassLoader getClassLoader() {
@@ -278,7 +277,6 @@ public class ClassPathResource extends AbstractFileResolvingResource {
    * <p>The path returned by this method does not have a leading slash and is
    * suitable for use with {@link ClassLoader#getResource(String)}.
    *
-   * @since 4.0
    */
   public final String getPath() {
     return this.absolutePath;

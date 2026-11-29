@@ -51,7 +51,7 @@ import infra.logging.LoggerFactory;
  * @see CacheAspectSupport
  * @see KeyGeneratorAdapter
  * @see CacheResolverAdapter
- * @since 4.0
+ * @since 1.0
  */
 public class JCacheAspectSupport extends AbstractCacheInvoker implements InitializingBean {
 

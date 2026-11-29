@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
  * @see infra.transaction.interceptor.TransactionInterceptor
  * @see infra.transaction.ReactiveTransactionManager
  * @see ConfigurableTransactionManager
- * @since 4.0 2021/12/10 21:01
+ * @since 1.0
  */
 public interface PlatformTransactionManager extends TransactionManager {
 

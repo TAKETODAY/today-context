@@ -44,7 +44,7 @@ import infra.persistence.EntityProperty;
  * string value of a property annotated with {@code @Trim}).
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/24 23:58
+ * @since 1.0
  */
 public interface PropertyConditionStrategy {
 
@@ -60,7 +60,6 @@ public interface PropertyConditionStrategy {
    * @param valueNormalizer the normalizer for the property, never {@code null}
    * @return the resolved condition, or {@code null} when this strategy does not
    * apply or the value should not contribute a predicate
-   * @since 5.0
    */
   @Nullable
   Condition resolve(EntityMetadata metadata, EntityProperty property,
@@ -77,7 +76,6 @@ public interface PropertyConditionStrategy {
    * @param property the mapped entity property
    * @return the resolved condition, or {@code null} when the strategy does not
    * apply and the property should not contribute a predicate
-   * @since 5.0
    */
   default @Nullable Condition resolve(EntityMetadata metadata, EntityProperty property) {
     return null;

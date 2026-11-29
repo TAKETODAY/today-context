@@ -87,7 +87,7 @@ import infra.beans.PropertyPath;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanMetadata
  * @see BeanProperty
- * @since 4.0 2022/7/30 20:31
+ * @since 1.0
  */
 final class NestedPropertyAccessor {
 

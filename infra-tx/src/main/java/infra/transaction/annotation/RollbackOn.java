@@ -30,7 +30,7 @@ package infra.transaction.annotation;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EnableTransactionManagement#rollbackOn()
  * @see infra.transaction.interceptor.RuleBasedTransactionAttribute
- * @since 5.0
+ * @since 1.0
  */
 public enum RollbackOn {
 

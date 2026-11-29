@@ -85,7 +85,7 @@ import infra.web.util.UriComponentsBuilder;
  * @author Rossen Stoyanchev
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/1 21:59
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class MvcUriComponentsBuilder {

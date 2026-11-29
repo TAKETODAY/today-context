@@ -30,7 +30,7 @@ import java.util.Map;
  * {@link TypeMappedAnnotation}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 interface ValueExtractor {

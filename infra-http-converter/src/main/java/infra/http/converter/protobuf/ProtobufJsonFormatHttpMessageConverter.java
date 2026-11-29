@@ -40,7 +40,7 @@ import org.jspecify.annotations.Nullable;
  * @see JsonFormat#parser()
  * @see JsonFormat#printer()
  * @see #ProtobufJsonFormatHttpMessageConverter(com.google.protobuf.util.JsonFormat.Parser, com.google.protobuf.util.JsonFormat.Printer)
- * @since 4.0
+ * @since 1.0
  */
 public class ProtobufJsonFormatHttpMessageConverter extends ProtobufHttpMessageConverter {
 

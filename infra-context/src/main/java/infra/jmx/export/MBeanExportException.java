@@ -26,7 +26,7 @@ import infra.jmx.JmxException;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MBeanExportOperations
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanExportException extends JmxException {
 

@@ -30,7 +30,7 @@ import infra.context.properties.ConfigurationProperties;
  * @author Stephane Nicoll
  * @author Filip Hrisafov
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @ConfigurationProperties("task.execution")
 public class TaskExecutionProperties {
@@ -233,7 +233,7 @@ public class TaskExecutionProperties {
   /**
    * Determine when the task executor is to be created.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public enum Mode {
 

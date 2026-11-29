@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @see Occurrence
  * @see ConditionGroup
  * @see PropertyCondition
- * @since 5.0
+ * @since 1.0
  */
 public final class ConditionTree implements Condition {
 

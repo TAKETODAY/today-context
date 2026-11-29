@@ -60,7 +60,7 @@ import reactor.core.scheduler.Schedulers;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class HttpHandlerConnector implements ClientHttpConnector {
 

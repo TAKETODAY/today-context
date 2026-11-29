@@ -62,7 +62,7 @@ import static io.netty.handler.ssl.SslProvider.OPENSSL;
  * SSL/TLS support along with HTTP/2 protocol negotiation.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/3/6 21:16
+ * @since 1.0
  */
 final class SecuredHttpChannelInitializer extends HttpChannelInitializer {
 

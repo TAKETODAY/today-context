@@ -29,7 +29,7 @@ import infra.test.context.event.annotation.BeforeTestClass;
  *
  * @author Frank Scheffler
  * @see BeforeTestClass @BeforeTestClass
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class BeforeTestClassEvent extends TestContextEvent {

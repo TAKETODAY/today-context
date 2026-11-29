@@ -27,7 +27,7 @@ import ch.qos.logback.core.CoreConstants;
  * stack trace.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class ExtendedWhitespaceThrowableProxyConverter extends ExtendedThrowableProxyConverter {
 

@@ -66,7 +66,7 @@ import infra.util.ReflectionUtils;
  * </pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/29 11:23
+ * @since 1.0
  */
 public abstract class BytecodeCompiler {
 

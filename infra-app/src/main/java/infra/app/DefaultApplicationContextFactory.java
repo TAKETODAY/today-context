@@ -33,7 +33,7 @@ import infra.util.InfraStrategies;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/13 15:21
+ * @since 1.0
  */
 class DefaultApplicationContextFactory implements ApplicationContextFactory {
 

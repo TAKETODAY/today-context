@@ -46,7 +46,7 @@ import infra.core.Ordered;
  * @see Ordered
  * @see Order
  * @see jakarta.annotation.Priority
- * @since 4.0 2021/9/12 11:35
+ * @since 1.0
  */
 public class AnnotationAwareOrderComparator extends OrderComparator {
 

@@ -56,7 +56,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
  *
  * @author Rod Johnson
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTransactionAspectTests {
 

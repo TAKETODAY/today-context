@@ -31,7 +31,7 @@ import infra.core.env.ConfigurableEnvironment;
  * @author Raphael von der Grün
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/7 22:25
+ * @since 1.0
  */
 public class AnsiOutputStartupListener implements ApplicationStartupListener {
 

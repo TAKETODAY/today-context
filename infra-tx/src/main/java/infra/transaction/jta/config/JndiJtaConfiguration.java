@@ -36,7 +36,7 @@ import infra.transaction.jta.JtaTransactionManager;
  * @author Stephane Nicoll
  * @author Kazuki Shimizu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @ConditionalOnClass(JtaTransactionManager.class)

@@ -24,7 +24,7 @@ package infra.web;
  * {@link ServerHttpExchange} instance and potentially enhance or modify its behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/13 23:38
+ * @since 1.0
  */
 public class DelegatingServerHttpExchange extends AbstractDelegatingServerHttpExchange {
 

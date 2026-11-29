@@ -26,7 +26,7 @@ import infra.util.StringUtils;
  *
  * @author Mark Fisher
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class AspectEntry implements ParseState.Entry {
 

@@ -63,7 +63,7 @@ import infra.util.ReflectionUtils;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @see FallbackObjectToStringConverter
- * @since 3.0
+ * @since 1.0
  */
 final class ObjectToObjectConverter implements ConditionalGenericConverter {
 

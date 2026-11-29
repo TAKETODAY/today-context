@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link TestContext#publishEvent(java.util.function.Function)}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @TestExecutionListeners(listeners = CustomTestEventTests.CustomEventPublishingTestExecutionListener.class, mergeMode = MERGE_WITH_DEFAULTS)

@@ -47,7 +47,7 @@ import infra.util.Assert;
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see HttpClient
- * @since 5.0
+ * @since 1.0
  */
 public final class HttpComponentsHttpClientBuilder {
 
@@ -185,7 +185,6 @@ public final class HttpComponentsHttpClientBuilder {
    *
    * @param dnsResolver the DNS resolver to use
    * @return a new {@link HttpComponentsHttpClientBuilder} instance
-   * @since 5.0
    */
   public HttpComponentsHttpClientBuilder withDnsResolver(DnsResolver dnsResolver) {
     Assert.notNull(dnsResolver, "DnsResolver is required");

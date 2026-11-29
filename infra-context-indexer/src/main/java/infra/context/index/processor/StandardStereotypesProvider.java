@@ -30,7 +30,7 @@ import javax.lang.model.element.ElementKind;
  * {@code javax.*} annotation <i>present</i> on a class or interface.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class StandardStereotypesProvider implements StereotypesProvider {
 

@@ -36,14 +36,13 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractAutoProxyCreator
  * @see AbstractBeanFactoryAwareAdvisingPostProcessor
- * @since 4.0 2022/3/9 16:34
+ * @since 1.0
  */
 public abstract class AutoProxyUtils {
 
   /**
    * The bean name of the internally managed auto-proxy creator.
    *
-   * @since 5.0
    */
   public static final String DEFAULT_PROXY_CONFIG_BEAN_NAME =
           "infra.aop.framework.autoproxy.defaultProxyConfig";
@@ -56,7 +55,6 @@ public abstract class AutoProxyUtils {
    * to be proxied.
    *
    * @see #determineExposedInterfaces
-   * @since 5.0
    */
   public static final String EXPOSED_INTERFACES_ATTRIBUTE =
           Conventions.getQualifiedAttributeName(AutoProxyUtils.class, "exposedInterfaces");
@@ -66,7 +64,6 @@ public abstract class AutoProxyUtils {
    * need to be proxied (through an empty {@code Class} array).
    *
    * @see #EXPOSED_INTERFACES_ATTRIBUTE
-   * @since 5.0
    */
   public static final Object ALL_INTERFACES_ATTRIBUTE_VALUE = new Class<?>[0];
 
@@ -173,7 +170,6 @@ public abstract class AutoProxyUtils {
    * @param beanFactory the BeanFactory to take the default ProxyConfig from
    * @see #DEFAULT_PROXY_CONFIG_BEAN_NAME
    * @see ProxyConfig#copyDefault
-   * @since 5.0
    */
   static void applyDefaultProxyConfig(ProxyConfig proxyConfig, BeanFactory beanFactory) {
     if (beanFactory.containsBean(DEFAULT_PROXY_CONFIG_BEAN_NAME)) {
@@ -191,7 +187,6 @@ public abstract class AutoProxyUtils {
    * @param beanName the name of the bean
    * @return whether the given bean should be proxied with its target class
    * @see #EXPOSED_INTERFACES_ATTRIBUTE
-   * @since 5.0
    */
   static Class<?> @Nullable [] determineExposedInterfaces(ConfigurableBeanFactory beanFactory, @Nullable String beanName) {
     if (beanName != null && beanFactory.containsBeanDefinition(beanName)) {

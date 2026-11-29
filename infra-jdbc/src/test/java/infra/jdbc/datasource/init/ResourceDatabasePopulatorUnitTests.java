@@ -29,7 +29,7 @@ import static org.mockito.BDDMockito.mock;
  *
  * @author Sam Brannen
  * @see AbstractDatabasePopulatorTests
- * @since 4.0
+ * @since 1.0
  */
 class ResourceDatabasePopulatorUnitTests {
 

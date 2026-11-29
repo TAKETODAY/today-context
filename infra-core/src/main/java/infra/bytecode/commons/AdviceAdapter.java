@@ -64,7 +64,7 @@ import infra.bytecode.Type;
  * @author Eugene Kuleshov
  * @author Eric Bruneton
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AdviceAdapter extends GeneratorAdapter implements Opcodes {
 

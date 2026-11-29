@@ -44,7 +44,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/12 11:40
+ * @since 1.0
  */
 class PerConnectionWebSocketHandlerTests {
 

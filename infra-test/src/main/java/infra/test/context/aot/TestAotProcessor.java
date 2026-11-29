@@ -38,7 +38,7 @@ import infra.context.aot.ContextAotProcessor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TestContextAotGenerator
  * @see ContextAotProcessor
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TestAotProcessor extends AbstractAotProcessor<Void> {
 

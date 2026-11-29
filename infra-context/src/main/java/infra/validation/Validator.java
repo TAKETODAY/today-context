@@ -68,7 +68,7 @@ import infra.util.Assert;
  * @see Errors
  * @see ValidationUtils
  * @see DataBinder#setValidator
- * @since 4.0
+ * @since 1.0
  */
 public interface Validator {
 

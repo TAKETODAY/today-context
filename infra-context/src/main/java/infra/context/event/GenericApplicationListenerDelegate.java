@@ -30,7 +30,7 @@ import infra.core.ResolvableType;
  * @param <E> the specific {@code ApplicationEvent} subclass to listen to
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class GenericApplicationListenerDelegate<E extends ApplicationEvent> implements GenericApplicationListener {
 

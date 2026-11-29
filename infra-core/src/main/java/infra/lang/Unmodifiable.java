@@ -29,7 +29,7 @@ import java.lang.annotation.RetentionPolicy;
  * are mutable.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/30 09:25
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.CLASS)

@@ -67,7 +67,7 @@ import infra.core.Ordered;
  * @see infra.transaction.jta.JtaTransactionManager
  * @see infra.jdbc.datasource.DataSourceTransactionManager
  * @see infra.jdbc.datasource.DataSourceUtils#getConnection
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TransactionSynchronizationManager {
 
@@ -169,7 +169,6 @@ public abstract class TransactionSynchronizationManager {
    * @throws IllegalStateException if transaction synchronization is not active
    * @see #bindResource
    * @see #registerSynchronization
-   * @since 5.0
    */
   public static void bindSynchronizedResource(Object key, Object value) throws IllegalStateException {
     getSynchronizationInfo().bindSynchronizedResource(key, value);

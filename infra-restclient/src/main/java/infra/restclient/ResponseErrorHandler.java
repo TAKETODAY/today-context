@@ -29,7 +29,7 @@ import infra.http.client.ClientHttpResponse;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ResponseErrorHandler {
 
@@ -54,7 +54,6 @@ public interface ResponseErrorHandler {
    * @param request the request
    * @param response the response with the error
    * @throws IOException in case of I/O errors
-   * @since 5.0
    */
   void handleError(HttpRequest request, ClientHttpResponse response) throws IOException;
 

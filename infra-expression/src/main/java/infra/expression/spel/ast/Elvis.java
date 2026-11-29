@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class Elvis extends SpelNodeImpl {
 
@@ -53,7 +53,6 @@ public class Elvis extends SpelNodeImpl {
    * was unwrapped in {@link #getValueInternal(ExpressionState)} using the
    * null-safe operator.
    *
-   * @since 5.0
    */
   private volatile @Nullable String unwrappedOptionalDescriptor;
 

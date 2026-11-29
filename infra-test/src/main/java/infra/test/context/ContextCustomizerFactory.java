@@ -45,7 +45,7 @@ import infra.util.InfraStrategies;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ContextCustomizer
  * @see ContextCustomizerFactories @ContextCustomizerFactories
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ContextCustomizerFactory {

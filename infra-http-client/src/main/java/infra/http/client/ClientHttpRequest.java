@@ -38,7 +38,7 @@ import infra.util.concurrent.Future;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ClientHttpRequestFactory#createRequest(java.net.URI, HttpMethod)
- * @since 4.0
+ * @since 1.0
  */
 public interface ClientHttpRequest extends HttpRequest, HttpOutputMessage {
 
@@ -62,7 +62,6 @@ public interface ClientHttpRequest extends HttpRequest, HttpOutputMessage {
    * NOT Fully async {@link ClientHttpResponse#getBody()}
    *
    * @return the async response result of the execution
-   * @since 5.0
    */
   default Future<ClientHttpResponse> async() {
     return async(null);
@@ -81,7 +80,6 @@ public interface ClientHttpRequest extends HttpRequest, HttpOutputMessage {
    *
    * @param executor request executor. Virtual thread executor is better
    * @return the async response result of the execution
-   * @since 5.0
    */
   Future<ClientHttpResponse> async(@Nullable Executor executor);
 

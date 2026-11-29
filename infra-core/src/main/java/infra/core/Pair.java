@@ -36,7 +36,7 @@ import infra.util.ObjectUtils;
  * @param <A> type of the first value.
  * @param <B> type of the second value.
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/24 14:45
+ * @since 1.0
  */
 public class Pair<A extends @Nullable Object, B extends @Nullable Object> implements Map.Entry<A, B>, Serializable {
 

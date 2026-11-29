@@ -22,7 +22,7 @@ package infra.aot.agent;
  * Listener for {@link RecordedInvocation invocations recorded} by the {@link RuntimeHintsAgent}.
  *
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RecordedInvocationsListener {

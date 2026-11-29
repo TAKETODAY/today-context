@@ -32,7 +32,7 @@ import infra.context.properties.source.ConfigurationPropertyName;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JavaBeanBinder
  * @see ValueObjectBinder
- * @since 4.0
+ * @since 1.0
  */
 interface DataObjectBinder {
 

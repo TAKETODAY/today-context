@@ -28,7 +28,7 @@ import infra.test.context.jdbc.SqlMergeMode;
  * Abstract base class for tests involving {@link SqlMergeMode @SqlMergeMode}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ContextConfiguration(classes = EmptyDatabaseConfig.class)
 @DirtiesContext

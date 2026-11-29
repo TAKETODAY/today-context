@@ -52,7 +52,7 @@ import infra.format.annotation.DateTimeFormat.ISO;
  * @see #setUseIsoFormat
  * @see infra.format.FormatterRegistrar#registerFormatters
  * @see infra.format.datetime.DateFormatterRegistrar
- * @since 4.0
+ * @since 1.0
  */
 public class DateTimeFormatterRegistrar implements FormatterRegistrar {
 

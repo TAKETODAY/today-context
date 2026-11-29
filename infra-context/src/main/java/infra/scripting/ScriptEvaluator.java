@@ -34,7 +34,7 @@ import infra.scripting.support.StandardScriptEvaluator;
  * @author Juergen Hoeller
  * @author Costin Leau
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ScriptEvaluator {
 

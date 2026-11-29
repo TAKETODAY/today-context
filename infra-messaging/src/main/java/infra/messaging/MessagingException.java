@@ -25,7 +25,7 @@ import infra.core.NestedRuntimeException;
  *
  * @author Mark Fisher
  * @author Gary Russell
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MessagingException extends NestedRuntimeException {

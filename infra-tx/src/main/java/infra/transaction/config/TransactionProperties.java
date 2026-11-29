@@ -34,7 +34,7 @@ import infra.transaction.support.AbstractPlatformTransactionManager;
  * @author Kazuki Shimizu
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "transaction")
 public class TransactionProperties implements TransactionManagerCustomizer<AbstractPlatformTransactionManager> {

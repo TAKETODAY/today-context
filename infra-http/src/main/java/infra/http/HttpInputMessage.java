@@ -42,7 +42,7 @@ import infra.util.StreamUtils;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface HttpInputMessage extends HttpMessage {
 
@@ -60,7 +60,6 @@ public interface HttpInputMessage extends HttpMessage {
    *
    * @return the remaining body content, or an empty array if no content remains
    * @throws IOException if reading the message body fails
-   * @since 5.0
    */
   default byte[] getContentAsByteArray() throws IOException {
     return StreamUtils.copyToByteArray(getBody());
@@ -72,7 +71,6 @@ public interface HttpInputMessage extends HttpMessage {
    *
    * @return the remaining body content, or an empty string if no content remains
    * @throws IOException if reading the message body fails
-   * @since 5.0
    */
   default String getContentAsString() throws IOException {
     return getContentAsString(StandardCharsets.UTF_8);
@@ -87,7 +85,6 @@ public interface HttpInputMessage extends HttpMessage {
    * or {@code null} to use UTF-8 in the default implementation
    * @return the remaining body content, or an empty string if no content remains
    * @throws IOException if reading the message body fails
-   * @since 5.0
    */
   default String getContentAsString(@Nullable Charset charset) throws IOException {
     return new String(getContentAsByteArray(), charset != null ? charset : StandardCharsets.UTF_8);

@@ -61,7 +61,7 @@ import infra.util.concurrent.CustomizableThreadFactory;
  * @see java.util.concurrent.Executors
  * @see java.util.concurrent.ThreadPoolExecutor
  * @see java.util.concurrent.ScheduledThreadPoolExecutor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class ExecutorConfigurationSupport extends CustomizableThreadFactory implements BeanNameAware,
@@ -125,7 +125,6 @@ public abstract class ExecutorConfigurationSupport extends CustomizableThreadFac
    * @see #setThreadFactory
    * @see VirtualThreadTaskExecutor#getVirtualThreadFactory()
    * @see SimpleAsyncTaskExecutor#setVirtualThreads
-   * @since 5.0
    */
   public void setVirtualThreads(boolean virtualThreads) {
     this.virtualThreads = virtualThreads;

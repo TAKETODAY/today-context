@@ -36,7 +36,7 @@ import static org.mockito.Mockito.mockStatic;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/4/2 16:30
+ * @since 1.0
  */
 class DefaultContextLoadTimeWeaverTests {
 

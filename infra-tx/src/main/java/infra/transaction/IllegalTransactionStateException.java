@@ -25,7 +25,7 @@ package infra.transaction;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/10 21:33
+ * @since 1.0
  */
 public class IllegalTransactionStateException extends TransactionUsageException {
 

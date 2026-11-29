@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  *
  * @author Sam Brannen
  * @author Vedran Pavic
- * @since 4.0
+ * @since 1.0
  */
 class MockSessionTests {
 

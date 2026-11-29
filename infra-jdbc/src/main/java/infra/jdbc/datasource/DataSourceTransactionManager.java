@@ -121,7 +121,7 @@ import infra.util.Assert;
  * @see LazyConnectionDataSourceProxy
  * @see JdbcTemplate
  * @see JdbcTransactionManager
- * @since 4.0 2021/12/10 21:05
+ * @since 1.0
  */
 public class DataSourceTransactionManager extends AbstractPlatformTransactionManager
         implements ResourceTransactionManager {

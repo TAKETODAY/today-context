@@ -41,7 +41,7 @@ import infra.persistence.sql.OrderSpec;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EntityRef
  * @see #findIdProperty()
- * @since 5.0
+ * @since 1.0
  */
 final class RefEntityMetadata extends EntityMetadata {
 

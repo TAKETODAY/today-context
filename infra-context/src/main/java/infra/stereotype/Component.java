@@ -68,7 +68,7 @@ import infra.core.annotation.AliasFor;
  * @see Repository
  * @see Service
  * @see Controller
- * @since 2018-07-2 22:46:39
+ * @since 1.0
  */
 @Indexed
 @Retention(RetentionPolicy.RUNTIME)
@@ -144,7 +144,6 @@ public @interface Component {
    * <p>Default is {@code true}; set this to {@code false} for internal delegates
    * that are not meant to get in the way of beans of the same type in other places.
    *
-   * @since 4.0
    */
   boolean autowireCandidate() default true;
 
@@ -158,7 +157,6 @@ public @interface Component {
    * injection in general, just enforces an additional indication such as a qualifier.
    *
    * @see #autowireCandidate()
-   * @since 4.0
    */
   boolean defaultCandidate() default true;
 
@@ -173,7 +171,6 @@ public @interface Component {
    * - with completion allowed at a later point, enforcing it when actually accessed.
    *
    * @see Lazy
-   * @since 4.0
    */
   Bootstrap bootstrap() default Bootstrap.DEFAULT;
 
@@ -181,7 +178,7 @@ public @interface Component {
    * Local enumeration for the bootstrap mode.
    *
    * @see #bootstrap()
-   * @since 4.0
+   * @since 1.0
    */
   enum Bootstrap {
 

@@ -38,7 +38,7 @@ import java.lang.annotation.Target;
  *
  * @author Sam Brannen
  * @see Sql
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

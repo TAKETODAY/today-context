@@ -40,7 +40,7 @@ import java.util.function.Supplier;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see DynamicPropertySource
- * @since 4.0
+ * @since 1.0
  */
 public interface DynamicPropertyRegistry {
 

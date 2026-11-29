@@ -59,7 +59,7 @@ import infra.util.StringUtils;
  * @see ManagedResource
  * @see ManagedAttribute
  * @see ManagedOperation
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class AnnotationJmxAttributeSource implements JmxAttributeSource, BeanFactoryAware {

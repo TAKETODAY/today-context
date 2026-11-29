@@ -44,7 +44,7 @@ import infra.util.StringUtils;
  * @author Eddú Meléndez
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/23 17:13
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "datasource")
 public class DataSourceProperties implements BeanClassLoaderAware, InitializingBean {

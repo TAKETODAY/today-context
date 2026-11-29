@@ -36,7 +36,7 @@ import infra.util.TypeUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author Ramnivas Laddad
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AspectJAfterReturningAdvice extends AbstractAspectJAdvice

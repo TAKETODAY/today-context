@@ -31,7 +31,7 @@ import infra.core.conversion.ConversionService;
  *
  * @author Andy Clement
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public interface TypeConverter {
 

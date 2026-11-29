@@ -47,7 +47,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @see java.net.URL
- * @since 2.1.6 2019-05-14 22:26
+ * @since 1.0
  */
 public class UrlResource extends AbstractFileResolvingResource {
 
@@ -73,7 +73,6 @@ public class UrlResource extends AbstractFileResolvingResource {
   /**
    * Whether to use URLConnection caches ({@code null} means default).
    *
-   * @since 5.0
    */
   @Nullable
   volatile Boolean useCaches;
@@ -83,7 +82,6 @@ public class UrlResource extends AbstractFileResolvingResource {
    *
    * @param uri a URI
    * @throws MalformedURLException if the given URL path is not valid
-   * @since 4.0
    */
   public UrlResource(URI uri) throws MalformedURLException {
     Assert.notNull(uri, "URI is required");
@@ -109,7 +107,6 @@ public class UrlResource extends AbstractFileResolvingResource {
    * @param path a URI path
    * @throws MalformedURLException if the given URI path is not valid
    * @see ResourceUtils#toURI(String)
-   * @since 4.0
    */
   public UrlResource(String path) throws MalformedURLException {
     Assert.notNull(path, "Path is required");
@@ -142,7 +139,6 @@ public class UrlResource extends AbstractFileResolvingResource {
    * also known as "scheme-specific part"
    * @throws MalformedURLException if the given URL specification is not valid
    * @see java.net.URI#URI(String, String, String)
-   * @since 4.0
    */
   public UrlResource(String protocol, String location) throws MalformedURLException {
     this(protocol, location, null);
@@ -160,7 +156,6 @@ public class UrlResource extends AbstractFileResolvingResource {
    * as following after a "#" separator)
    * @throws MalformedURLException if the given URL specification is not valid
    * @see java.net.URI#URI(String, String, String)
-   * @since 4.0
    */
   public UrlResource(String protocol, String location, @Nullable String fragment) throws MalformedURLException {
     try {
@@ -182,7 +177,6 @@ public class UrlResource extends AbstractFileResolvingResource {
    * explicit {@code false} flag turns off caching for jar resources as well.
    *
    * @see ResourceUtils#useCachesIfNecessary
-   * @since 5.0
    */
   public void setUseCaches(boolean useCaches) {
     this.useCaches = useCaches;
@@ -380,7 +374,6 @@ public class UrlResource extends AbstractFileResolvingResource {
    * @param uri a URI
    * @throws UncheckedIOException if the given URL path is not valid
    * @see #UrlResource(URI)
-   * @since 4.0
    */
   public static UrlResource from(URI uri) throws UncheckedIOException {
     try {
@@ -402,7 +395,6 @@ public class UrlResource extends AbstractFileResolvingResource {
    * @param path a URL path
    * @throws UncheckedIOException if the given URL path is not valid
    * @see #UrlResource(String)
-   * @since 4.0
    */
   public static UrlResource from(String path) throws UncheckedIOException {
     try {

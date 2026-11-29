@@ -42,7 +42,7 @@ import jakarta.validation.ConstraintViolation;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface MethodValidationResult {
 
@@ -90,7 +90,6 @@ public interface MethodValidationResult {
    *
    * @see #getValueResults()
    * @see #getBeanResults()
-   * @since 5.0
    */
   List<ParameterValidationResult> getParameterValidationResults();
 
@@ -122,7 +121,6 @@ public interface MethodValidationResult {
   /**
    * Return errors from cross-parameter validation.
    *
-   * @since 5.0
    */
   List<MessageSourceResolvable> getCrossParameterValidationResults();
 
@@ -146,7 +144,6 @@ public interface MethodValidationResult {
    * @param results method validation results, expected to be non-empty
    * @param crossParameterErrors cross-parameter validation errors
    * @return the created instance
-   * @since 5.0
    */
   static MethodValidationResult create(Object target, Method method,
           List<ParameterValidationResult> results, List<MessageSourceResolvable> crossParameterErrors) {

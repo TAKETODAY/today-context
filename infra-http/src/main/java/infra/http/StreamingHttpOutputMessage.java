@@ -35,7 +35,7 @@ import infra.util.StreamUtils;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setBody
- * @since 4.0
+ * @since 1.0
  */
 public interface StreamingHttpOutputMessage extends HttpOutputMessage {
 
@@ -53,7 +53,6 @@ public interface StreamingHttpOutputMessage extends HttpOutputMessage {
    * In some HTTP client libraries this is only possible indirectly through a
    * callback mechanism.
    *
-   * @since 5.0
    */
   default void setBody(byte[] body) throws IOException {
     setBody(new Body() {

@@ -50,7 +50,7 @@ import infra.util.StringUtils;
  * @author Stephane Nicoll
  * @author Kazuki Shimizu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/23 17:12
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(before = DataSourceInitializationAutoConfiguration.class)
 @ConditionalOnClass({ DataSource.class })

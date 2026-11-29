@@ -40,7 +40,7 @@ import infra.validation.BindingResult;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BindingResult
- * @since 4.0 2022/4/28 9:04
+ * @since 1.0
  */
 public class BindingAwareModelMap extends ModelMap {
 

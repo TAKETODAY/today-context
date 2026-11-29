@@ -58,7 +58,7 @@ import infra.util.concurrent.Future;
  * @see #setTaskTerminationTimeout
  * @see #setConcurrencyLimit
  * @see SyncTaskExecutor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SimpleAsyncTaskExecutor extends CustomizableThreadCreator implements AsyncTaskExecutor, Serializable, AutoCloseable {
@@ -192,7 +192,6 @@ public class SimpleAsyncTaskExecutor extends CustomizableThreadCreator implement
    * @see #close()
    * @see #setTaskTerminationTimeout
    * @see infra.scheduling.concurrent.ExecutorConfigurationSupport#setWaitForTasksToCompleteOnShutdown
-   * @since 5.0
    */
   public void setCancelRemainingTasksOnClose(boolean cancelRemainingTasksOnClose) {
     this.cancelRemainingTasksOnClose = cancelRemainingTasksOnClose;
@@ -234,7 +233,6 @@ public class SimpleAsyncTaskExecutor extends CustomizableThreadCreator implement
    * <p>The default is {@code false}, blocking the caller until the submission can
    * be accepted. Switch this to {@code true} for immediate rejection instead.
    *
-   * @since 5.0
    */
   public void setRejectTasksWhenLimitReached(boolean rejectTasksWhenLimitReached) {
     this.rejectTasksWhenLimitReached = rejectTasksWhenLimitReached;
@@ -342,7 +340,6 @@ public class SimpleAsyncTaskExecutor extends CustomizableThreadCreator implement
    * @param task the original task
    * @return the decorated task if applicable, or the original task as-is
    * @see #setTaskDecorator
-   * @since 5.0
    */
   protected Runnable decorateTaskIfNecessary(Runnable task) {
     TaskDecorator taskDecorator = this.taskDecorator;

@@ -35,7 +35,7 @@ import infra.persistence.EntityMetadata;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EntityManager#truncate(Class)
  * @see EntityEventRegistry
- * @since 5.0
+ * @since 1.0
  */
 public interface PostTruncateEventListener extends Listener {
 

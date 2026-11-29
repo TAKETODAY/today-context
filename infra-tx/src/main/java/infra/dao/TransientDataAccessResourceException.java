@@ -25,7 +25,7 @@ package infra.dao;
  * @author Thomas Risberg
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.sql.SQLTransientConnectionException
- * @since 4.0
+ * @since 1.0
  */
 public class TransientDataAccessResourceException extends TransientDataAccessException {
 

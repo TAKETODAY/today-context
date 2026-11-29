@@ -41,7 +41,7 @@ import infra.web.view.ModelAndView;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/3 9:41
+ * @since 1.0
  */
 public class SimpleMappingExceptionHandler extends AbstractHandlerExceptionHandler {
   /** The default name of the exception attribute: "exception". */

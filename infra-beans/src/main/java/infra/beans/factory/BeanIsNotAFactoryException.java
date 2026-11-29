@@ -26,7 +26,7 @@ package infra.beans.factory;
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public class BeanIsNotAFactoryException extends BeanNotOfRequiredTypeException {
 

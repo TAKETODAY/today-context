@@ -24,7 +24,7 @@ import infra.context.ApplicationContext;
  * Interface to provide configuration for a reactive web application.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public interface ReactiveWebApplicationContext extends ApplicationContext {
 

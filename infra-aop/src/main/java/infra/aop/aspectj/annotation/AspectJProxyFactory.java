@@ -48,7 +48,7 @@ import infra.util.ClassUtils;
  * @see #getProxy()
  * @see #getProxy(ClassLoader)
  * @see ProxyFactory
- * @since 4.0
+ * @since 1.0
  */
 public class AspectJProxyFactory extends ProxyCreatorSupport {
   @Serial

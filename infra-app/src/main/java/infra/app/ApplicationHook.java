@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Application#withHook
- * @since 4.0 2022/9/23 23:17
+ * @since 1.0
  */
 public interface ApplicationHook {
 

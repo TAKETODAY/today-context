@@ -39,14 +39,13 @@ import infra.util.ConcurrentLruCache;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class OperatorMatches extends Operator {
 
   /**
    * Maximum number of compiled regular expressions in the pattern cache: {@value}.
    *
-   * @since 5.0
    */
   public static final int MAX_PATTERN_CACHE_SIZE = 256;
 
@@ -55,7 +54,6 @@ public class OperatorMatches extends Operator {
   /**
    * Maximum number of characters permitted in a regular expression.
    *
-   * @since 5.0
    */
   private static final int MAX_REGEX_LENGTH = 1000;
 
@@ -64,7 +62,6 @@ public class OperatorMatches extends Operator {
   /**
    * Create a new {@link OperatorMatches} instance with a shared pattern cache.
    *
-   * @since 5.0
    */
   public OperatorMatches(ConcurrentLruCache<String, Pattern> patternCache,
           int startPos, int endPos, SpelNodeImpl... operands) {

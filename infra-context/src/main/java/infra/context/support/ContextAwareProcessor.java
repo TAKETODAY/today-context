@@ -57,7 +57,7 @@ import infra.core.env.Environment;
  * @see ApplicationEventPublisherAware
  * @see ApplicationContextAware
  * @see AbstractApplicationContext#refresh()
- * @since 4.0
+ * @since 1.0
  */
 final class ContextAwareProcessor implements InitializationBeanPostProcessor {
 

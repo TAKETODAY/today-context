@@ -28,7 +28,7 @@ import java.net.http.HttpResponse;
  * driver independent from Netty's HTTP/1.x client codec.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class Http1BenchmarkClient {
 

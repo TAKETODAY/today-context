@@ -34,7 +34,7 @@ package infra.beans.factory;
  * @see BeanNameAware
  * @see BeanFactoryAware
  * @see InitializingBean
- * @since 2.1.7 2020-02-21 11:45
+ * @since 1.0
  */
 public interface BeanClassLoaderAware extends Aware {
 

@@ -30,7 +30,7 @@ import infra.util.function.ThrowingBiFunction;
  *
  * @author Phillip Webb
  * @see BeanRegistrationCodeFragments
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanRegistrationCode {
 

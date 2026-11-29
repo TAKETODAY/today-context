@@ -54,7 +54,7 @@ import infra.util.StringUtils;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setBeanNameGenerator(BeanNameGenerator)
- * @since 4.0 2022/3/29 11:47
+ * @since 1.0
  */
 class ApplicationBeanDefinitionLoader {
 

@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  * Strategy interface to provide an order source for a given object.
  *
  * @author TODAY 2021/9/12 11:34
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface OrderSourceProvider {

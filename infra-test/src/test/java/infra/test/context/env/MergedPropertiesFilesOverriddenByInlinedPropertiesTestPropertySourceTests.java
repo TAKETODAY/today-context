@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link TestPropertySource @TestPropertySource}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @TestPropertySource(properties = { "explicit = inlined", "extended = inlined1", "extended = inlined2" })
 // Since ExplicitPropertiesFileTestPropertySourceTests is disabled in AOT mode, this class must be also.

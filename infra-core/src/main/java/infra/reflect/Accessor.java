@@ -23,7 +23,7 @@ package infra.reflect;
  * object attributes through reflection or other means.
  *
  * @author TODAY 2021/3/10 17:50
- * @since 3.0
+ * @since 1.0
  */
 public interface Accessor {
 

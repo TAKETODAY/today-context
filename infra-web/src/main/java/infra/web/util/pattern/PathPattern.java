@@ -80,7 +80,7 @@ import infra.util.StringUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PathContainer
- * @since 4.0
+ * @since 1.0
  */
 public class PathPattern implements Comparable<PathPattern> {
 
@@ -630,7 +630,6 @@ public class PathPattern implements Comparable<PathPattern> {
     /**
      * Return the part of a path that was matched by a pattern.
      *
-     * @since 4.0
      */
     public final PathContainer pathMatched;
 

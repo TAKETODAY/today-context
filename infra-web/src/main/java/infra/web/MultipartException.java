@@ -29,7 +29,7 @@ import infra.http.HttpStatusCode;
  * @author Trevor D. Cook
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/1/17 10:41
+ * @since 1.0
  */
 public class MultipartException extends ErrorResponseException {
 
