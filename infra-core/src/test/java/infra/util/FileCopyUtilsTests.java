@@ -266,6 +266,19 @@ class FileCopyUtilsTests {
   }
 
   @Test
+  void copyFileToSameFile(@TempDir Path tempDir) throws IOException {
+    Path source = tempDir.resolve("src");
+    Files.writeString(source, "content");
+    assertThat(FileCopyUtils.copy(source.toFile(), source.toFile())).isZero();
+    assertThat(source).content().isEqualTo("content");
+
+    Files.createDirectory(tempDir.resolve("sub"));
+    Path sameFile = tempDir.resolve("sub").resolve("..").resolve("src");
+    assertThat(FileCopyUtils.copy(source.toFile(), sameFile.toFile())).isZero();
+    assertThat(source).content().isEqualTo("content");
+  }
+
+  @Test
   void copyByteArrayToFile(@TempDir Path tempDir) throws IOException {
     Path target = tempDir.resolve("target");
     FileCopyUtils.copy("content".getBytes(), target.toFile());
