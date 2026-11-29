@@ -9,6 +9,17 @@ antora:
       root_component_name: 'framework'
 site:
   title: TODAY 框架文档手册
+  keys:
+    navbar_title: TODAY
+    navbar_subtitle: INFRASTRUCTURE
+    navbar_home_url: https://today-infra.cn/
+    navbar_logo: img/logo.svg
+    navbar_links: |
+      快速入门 | https://today-infra.cn/#getting-started
+      框架能力 | https://today-infra.cn/#capabilities
+      文档 | https://today-infra.cn/docs/
+      Infra Tech ↗ | https://infra-tech.cn/
+      GitHub ↗ | https://github.com/today-tech/today-infrastructure
 output:
   dir: ./build/site
 content:
