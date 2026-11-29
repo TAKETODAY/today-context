@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 
 import java.sql.Connection;
+import java.sql.JDBCType;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -450,8 +451,8 @@ public class NamedParameterJdbcTemplateTests {
   public void testUpdateWithTypedParameters() throws SQLException {
     given(preparedStatement.executeUpdate()).willReturn(1);
 
-    params.put("perfId", new SqlParameterValue(Types.DECIMAL, 1));
-    params.put("priceId", new SqlParameterValue(Types.INTEGER, 1));
+    params.put("perfId", new SqlParameterValue(JDBCType.DECIMAL, 1));
+    params.put("priceId", new SqlParameterValue(JDBCType.INTEGER, 1));
     int rowsAffected = namedParameterTemplate.update(UPDATE_NAMED_PARAMETERS, params);
 
     assertThat(rowsAffected).isEqualTo(1);

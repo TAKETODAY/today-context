@@ -51,7 +51,7 @@ import infra.util.StringUtils;
  */
 public class MapSqlParameterSource extends AbstractSqlParameterSource {
 
-  private final LinkedHashMap<String, Object> values = new LinkedHashMap<>();
+  private final LinkedHashMap<String, @Nullable Object> values = new LinkedHashMap<>();
 
   /**
    * Create an empty MapSqlParameterSource,
@@ -95,6 +95,7 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
     this.values.put(paramName, value);
     if (value instanceof SqlParameterValue sqlParameterValue) {
       registerSqlType(paramName, sqlParameterValue.getSqlType());
+      registerTypeName(paramName, sqlParameterValue.getTypeName());
     }
     return this;
   }
@@ -164,6 +165,7 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
         this.values.put(key, value);
         if (value instanceof SqlParameterValue sqlParameterValue) {
           registerSqlType(key, sqlParameterValue.getSqlType());
+          registerTypeName(key, sqlParameterValue.getTypeName());
         }
       }
     }
@@ -180,7 +182,7 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
   /**
    * Expose the current parameter values as read-only Map.
    */
-  public Map<String, Object> getValues() {
+  public Map<String, @Nullable Object> getValues() {
     return Collections.unmodifiableMap(this.values);
   }
 

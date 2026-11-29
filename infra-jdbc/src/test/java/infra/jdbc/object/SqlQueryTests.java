@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 
 import java.sql.Connection;
+import java.sql.JDBCType;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -537,12 +538,12 @@ public class SqlQueryTests {
         super(ds, SELECT_ID_FORENAME_NAMED_PARAMETERS);
         setResultSetType(ResultSet.TYPE_SCROLL_SENSITIVE);
         if (namedDeclarations) {
-          declareParameter(new SqlParameter("country", Types.VARCHAR));
-          declareParameter(new SqlParameter("id", Types.NUMERIC));
+          declareParameter(new SqlParameter("country", JDBCType.VARCHAR));
+          declareParameter(new SqlParameter("id", JDBCType.NUMERIC));
         }
         else {
-          declareParameter(new SqlParameter(Types.NUMERIC));
-          declareParameter(new SqlParameter(Types.VARCHAR));
+          declareParameter(new SqlParameter(JDBCType.NUMERIC));
+          declareParameter(new SqlParameter(JDBCType.VARCHAR));
         }
         compile();
       }
