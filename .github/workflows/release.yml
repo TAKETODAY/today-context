@@ -17,6 +17,7 @@ jobs:
     runs-on: 'ubuntu-latest'
     steps:
       - name: Checkout project sources
+        id: checkout
         uses: actions/checkout@v7
 
       - name: Set Up Java and Gradle
@@ -58,6 +59,7 @@ jobs:
 
     outputs:
       version: ${{ steps.release-version.outputs.version }}
+      commit: ${{ steps.checkout.outputs.commit }}
 
   await-release-sync:
     name: Await Release Sync
@@ -118,3 +120,30 @@ jobs:
           signing-keyId: ${{ secrets.SIGNID }}
           signing-password: ${{ secrets.SIGNPWD }}
           signing-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+
+  build-release-docs:
+    name: Trigger Versioned Documentation Build
+    needs: [build-and-stage-release, await-release-sync]
+    if: >-
+      github.repository == 'today-tech/today-infrastructure' &&
+      (github.ref_name == 'v1.0' || startsWith(github.ref_name, 'v1.0-') || startsWith(github.ref_name, 'v1.0.'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the website documentation archive workflow
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_DEPLOY_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_VERSION: ${{ needs.build-and-stage-release.outputs.version }}
+          RELEASE_COMMIT: ${{ needs.build-and-stage-release.outputs.commit }}
+        run: |
+          if [[ "$RELEASE_TAG" != "v$RELEASE_VERSION" || ! "$RELEASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'The release tag or commit does not match the release build.' >&2
+            exit 1
+          fi
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo 'DOCS_DEPLOY_TOKEN is required to build release documentation.' >&2
+            exit 1
+          fi
+          gh workflow run docs-archive.yml --repo today-tech/today-infra.cn --ref main \
+            -f version="$RELEASE_VERSION" -f expected_commit="$RELEASE_COMMIT"
