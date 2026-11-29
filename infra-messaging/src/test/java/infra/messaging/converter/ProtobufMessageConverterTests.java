@@ -16,6 +16,8 @@
 
 package infra.messaging.converter;
 
+import com.google.protobuf.ExtensionRegistry;
+
 import com.google.protobuf.DynamicMessage;
 import com.google.protobuf.InvalidProtocolBufferException;
 import org.junit.jupiter.api.Test;
@@ -153,6 +155,12 @@ class ProtobufMessageConverterTests {
     assertThat(new ProtobufJsonFormatMessageConverter(null).getSupportedMimeTypes()).isNotEmpty();
     assertThat(new ProtobufJsonFormatMessageConverter(null, null).getSupportedMimeTypes()).isNotEmpty();
     assertThat(new ProtobufJsonFormatMessageConverter(null, null, null).getSupportedMimeTypes()).isNotEmpty();
+  }
+
+  @Test
+  void jsonFormatConverterWithExtensionRegistry() {
+    ExtensionRegistry registry = ExtensionRegistry.newInstance();
+    assertThat(new ProtobufJsonFormatMessageConverter(registry).extensionRegistry).isSameAs(registry);
   }
 
 }
