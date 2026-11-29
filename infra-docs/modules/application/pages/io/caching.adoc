@@ -19,6 +19,13 @@ TODAY INFRA 的缓存抽象将缓存逻辑应用于方法调用。
 需要生产缓存策略时，可以配置 `infra.cache.support.CaffeineCacheManager` 等实际提供的实现，或自行实现管理器。
 底层 Provider 的容量、过期和持久化配置应以其文档为准。
 
+=== Caffeine 异步缓存
+
+在显式配置 `CaffeineCacheManager` 时，可以调用 `setAsyncCacheMode(true)`，让按名称配置和按需创建的缓存使用异步模式。
+如果配置的是 `CacheLoader<Object, Object>`，可调用 `setCacheLoader`，该加载器可用于普通模式和异步模式。
+如果要使用 `AsyncCacheLoader<Object, Object>`，请调用 `setAsyncCacheLoader`；此方法会同时启用异步模式。
+请按所需模式选择一个加载器。仅声明加载器 Bean 不会将它自动关联到管理器。
+
 == JCache
 
 `infra-jcache` 模块提供 JSR-107 适配，相关接口仍使用 `javax.cache`，不要误替换成 `jakarta.cache`。
