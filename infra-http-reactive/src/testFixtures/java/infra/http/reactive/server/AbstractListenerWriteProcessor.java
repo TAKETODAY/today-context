@@ -69,7 +69,7 @@ public abstract class AbstractListenerWriteProcessor<T> implements Processor<T, 
   /**
    * Indicates we're waiting for one last isReady-onWritePossible cycle
    * after "onComplete" because some Web containers expect this to take
-   * place prior to calling AsyncContext.complete().
+   * place before completing the async request.
    * See https://github.com/eclipse-ee4j/servlet-api/issues/273
    */
   private volatile boolean readyToCompleteAfterLastWrite;

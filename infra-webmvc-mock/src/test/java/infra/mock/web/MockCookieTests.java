@@ -20,13 +20,19 @@ package infra.mock.web;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 import infra.web.mock.MockCookie;
+import infra.web.mock.api.Cookie;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -204,6 +210,66 @@ class MockCookieTests {
   void setInvalidAttributeExpiresShouldThrow() {
     MockCookie cookie = new MockCookie("SESSION", "123");
     assertThatThrownBy(() -> cookie.setAttribute("expires", "12345")).isInstanceOf(DateTimeParseException.class);
+  }
+
+  @ParameterizedTest
+  @NullAndEmptySource
+  @ValueSource(strings = { "with space", "with;separator", "with\r\n", "état" })
+  void rejectsNamesThatAreNotHttpTokens(String name) {
+    assertThatIllegalArgumentException().isThrownBy(() -> new Cookie(name, "123"));
+    assertThatIllegalArgumentException().isThrownBy(() -> new Cookie("session", "123").setAttribute(name, "value"));
+  }
+
+  @Test
+  void attributesAreCaseInsensitiveAndShareStateWithTypedAccessors() {
+    Cookie cookie = new Cookie("__Host-session", null);
+    cookie.setDomain("EXAMPLE.COM");
+    cookie.setAttribute("pAtH", "/test");
+    cookie.setAttribute("MAX-AGE", "+60");
+    cookie.setAttribute("HTTPONLY", "true");
+    cookie.setSecure(true);
+
+    assertThat(cookie.getValue()).isNull();
+    assertThat(cookie.getAttribute("DOMAIN")).isEqualTo("example.com");
+    assertThat(cookie.getPath()).isEqualTo("/test");
+    assertThat(cookie.getMaxAge()).isEqualTo(60);
+    assertThat(cookie.getAttributes().get("Max-Age")).isEqualTo("60");
+    assertThat(cookie.isHttpOnly()).isTrue();
+    assertThat(cookie.getSecure()).isTrue();
+    assertThatThrownBy(() -> cookie.getAttributes().put("path", "/other"))
+            .isInstanceOf(UnsupportedOperationException.class);
+
+    cookie.setAttribute("Path", null);
+    cookie.setMaxAge(-1);
+    cookie.setSecure(false);
+
+    assertThat(cookie.getPath()).isNull();
+    assertThat(cookie.getAttribute("max-age")).isNull();
+    assertThat(cookie.getMaxAge()).isEqualTo(-1);
+    assertThat(cookie.getSecure()).isFalse();
+  }
+
+  @Test
+  void copiesKeepAttributesIndependent() throws Exception {
+    MockCookie original = MockCookie.parse("session=abc; Path=/test; SameSite=Lax");
+    MockCookie clone = (MockCookie) original.clone();
+    var buffer = new ByteArrayOutputStream();
+    try (var output = new ObjectOutputStream(buffer)) {
+      output.writeObject(original);
+    }
+
+    MockCookie restored;
+    try (var input = new ObjectInputStream(new ByteArrayInputStream(buffer.toByteArray()))) {
+      restored = (MockCookie) input.readObject();
+    }
+
+    assertThat(clone).isEqualTo(original).hasSameHashCodeAs(original);
+    assertThat(restored).isEqualTo(original).hasSameHashCodeAs(original);
+    clone.setPath("/other");
+    restored.setSameSite("Strict");
+
+    assertThat(original.getPath()).isEqualTo("/test");
+    assertThat(original.getSameSite()).isEqualTo("Lax");
   }
 
 }

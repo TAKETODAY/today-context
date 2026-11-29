@@ -23,7 +23,6 @@ import java.io.InputStream;
 
 import infra.util.Assert;
 import infra.web.mock.api.MockInputStream;
-import infra.web.mock.api.ReadListener;
 
 /**
  * Delegating implementation of {@link MockInputStream}.
@@ -42,7 +41,7 @@ public class DelegatingMockInputStream extends MockInputStream {
   private boolean finished = false;
 
   /**
-   * Create a DelegatingServletInputStream for the given source stream.
+   * Create a delegating mock input stream for the given source stream.
    *
    * @param sourceStream the source stream (never {@code null})
    */
@@ -86,11 +85,6 @@ public class DelegatingMockInputStream extends MockInputStream {
   @Override
   public boolean isReady() {
     return true;
-  }
-
-  @Override
-  public void setReadListener(ReadListener readListener) {
-    throw new UnsupportedOperationException();
   }
 
 }

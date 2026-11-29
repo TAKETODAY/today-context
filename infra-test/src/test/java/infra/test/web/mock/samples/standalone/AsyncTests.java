@@ -25,6 +25,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import infra.http.HttpStatus;
 import infra.http.MediaType;
@@ -33,12 +34,14 @@ import infra.test.web.Person;
 import infra.test.web.mock.MockMvc;
 import infra.test.web.mock.MvcResult;
 import infra.util.concurrent.Future;
+import infra.web.HttpExchangeHolder;
 import infra.web.annotation.ExceptionHandler;
 import infra.web.annotation.RequestMapping;
 import infra.web.annotation.ResponseStatus;
 import infra.web.annotation.RestController;
 import infra.web.async.DeferredResult;
 import infra.web.handler.StreamingResponseBody;
+import infra.web.mock.MockServerHttpExchange;
 import reactor.core.publisher.Mono;
 
 import static infra.test.web.mock.request.MockMvcRequestBuilders.asyncDispatch;
@@ -49,6 +52,7 @@ import static infra.test.web.mock.result.MockMvcResultMatchers.request;
 import static infra.test.web.mock.result.MockMvcResultMatchers.status;
 import static infra.test.web.mock.setup.MockMvcBuilders.standaloneSetup;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.hamcrest.CoreMatchers.equalTo;
 
 /**
@@ -77,6 +81,44 @@ class AsyncTests {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON))
             .andExpect(content().string("{\"name\":\"Joe\",\"someBoolean\":false,\"someDouble\":0.0}"));
+  }
+
+  @Test
+  void asyncDispatchResumesOriginalExchangeWithoutRepeatingFilters() throws Exception {
+    var filterCalls = new AtomicInteger();
+    var completionCalls = new AtomicInteger();
+    MockMvc mvc = standaloneSetup(this.asyncController)
+            .addFilters((exchange, chain) -> {
+              filterCalls.incrementAndGet();
+              exchange.asyncRequest().addCompletionHandler(() -> {
+                assertThat(exchange.isRequestCompleted()).isTrue();
+                assertThat(HttpExchangeHolder.current()).isSameAs(exchange);
+                completionCalls.incrementAndGet();
+              });
+              chain.doFilter(exchange);
+            }).build();
+    MvcResult initial = mvc.perform(get("/1").param("deferredResultWithImmediateValue", "true")).andReturn();
+    var dispatch = asyncDispatch(initial);
+    assertThat(completionCalls).hasValue(0);
+    assertThat(initial.getRequest().isAsyncStarted()).isTrue();
+
+    var previous = new MockServerHttpExchange();
+    HttpExchangeHolder.set(previous);
+    try {
+      MvcResult completed = mvc.perform(dispatch).andExpect(status().isOk()).andReturn();
+      assertThat(completed.getExchange()).isSameAs(initial.getExchange());
+      assertThat(completed.getResponse()).isSameAs(initial.getResponse());
+      assertThat(completed.getRequest().isAsyncStarted()).isFalse();
+      assertThat(HttpExchangeHolder.current()).isSameAs(previous);
+
+      assertThatIllegalStateException().isThrownBy(() -> mvc.perform(dispatch));
+      assertThat(HttpExchangeHolder.current()).isSameAs(previous);
+      assertThat(filterCalls).hasValue(1);
+      assertThat(completionCalls).hasValue(1);
+    }
+    finally {
+      HttpExchangeHolder.cleanup();
+    }
   }
 
   @Test

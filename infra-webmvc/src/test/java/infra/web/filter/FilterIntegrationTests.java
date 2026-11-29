@@ -31,12 +31,12 @@ import infra.web.Filter;
 import infra.web.FilterChain;
 import infra.web.HandlerAdapter;
 import infra.web.HandlerMapping;
-import infra.web.ServerHttpExchange;
 import infra.web.HttpRequestHandler;
 import infra.web.RequestCompletedListener;
+import infra.web.ServerHttpExchange;
 import infra.web.handler.ReturnValueHandlerManager;
+import infra.web.mock.MockDispatcherHandler;
 import infra.web.mock.MockServerHttpExchange;
-import infra.web.mock.MockAsyncContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -466,7 +466,7 @@ class FilterIntegrationTests {
       context.registerBean("completed", RequestCompletedListener.class,
               () -> (request, notHandled) -> failures.add(notHandled));
       context.refresh();
-      var handler = new DispatcherHandler(context);
+      var handler = new MockDispatcherHandler(context);
       handler.setExceptionHandler((request, ex, target) -> {
         assertThat(ex).isSameAs(failure);
         assertThat(target).isNull();
@@ -479,22 +479,11 @@ class FilterIntegrationTests {
       handler.start();
       var request = new MockServerHttpExchange();
       request.getRequest().setAsyncSupported(true);
-      if (async) {
-        request.asyncRequest().startAsync();
-        ((MockAsyncContext) request.getRequest().getAsyncContext()).addDispatchHandler(() -> {
-          request.getRequest().setAsyncStarted(false);
-          try {
-            handler.handleConcurrentResult(request, null,
-                    request.getAttribute(infra.web.async.WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE));
-            request.getRequest().getAsyncContext().complete();
-          }
-          catch (Exception ex) {
-            throw new IllegalStateException(ex);
-          }
-        });
-      }
 
       handler.handleRequest(request);
+      if (async) {
+        handler.dispatchConcurrentResult(request);
+      }
 
       assertThat(request.getStatus()).isEqualTo(400);
       assertThat(request.getResponse().getContentAsString()).isEqualTo("resolved filter failure");
@@ -536,28 +525,17 @@ class FilterIntegrationTests {
               () -> (request, notHandled) -> failures.add(notHandled));
       context.refresh();
 
-      DispatcherHandler handler = new DispatcherHandler(context);
+      var handler = new MockDispatcherHandler(context);
       handler.setHandlerMapping(mockHandlerMapping());
       handler.setHandlerAdapter(mockHandlerAdapter());
       handler.start();
 
-      MockServerHttpExchange request = new MockServerHttpExchange();
+      var request = new MockServerHttpExchange();
       request.getRequest().setAsyncSupported(true);
-      if (async) {
-        request.asyncRequest().startAsync();
-        ((MockAsyncContext) request.getRequest().getAsyncContext()).addDispatchHandler(() -> {
-          request.getRequest().setAsyncStarted(false);
-          try {
-            handler.handleConcurrentResult(request, null,
-                    request.getAttribute(infra.web.async.WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE));
-            request.getRequest().getAsyncContext().complete();
-          }
-          catch (Exception ex) {
-            throw new IllegalStateException(ex);
-          }
-        });
-      }
       assertThatCode(() -> handler.handleRequest(request)).doesNotThrowAnyException();
+      if (async) {
+        assertThatCode(() -> handler.dispatchConcurrentResult(request)).doesNotThrowAnyException();
+      }
       assertThat(request.getStatus()).isEqualTo(500);
       assertThat(request.isRequestCompleted()).isTrue();
       assertThat(failures).containsExactly(failure);

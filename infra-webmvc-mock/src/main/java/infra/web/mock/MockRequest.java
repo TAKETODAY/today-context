@@ -59,10 +59,9 @@ import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
 import infra.util.ObjectUtils;
 import infra.util.StringUtils;
-import infra.web.mock.api.AsyncContext;
 import infra.web.mock.api.Cookie;
-import infra.web.mock.api.DispatcherType;
 import infra.web.mock.api.MockContext;
+import infra.web.mock.api.MockDispatchType;
 import infra.web.mock.api.MockException;
 import infra.web.mock.api.MockInputStream;
 import infra.web.multipart.Part;
@@ -193,13 +192,13 @@ public class MockRequest extends DefaultAttributeAccessor {
 
   private int localPort = DEFAULT_SERVER_PORT;
 
-  private boolean asyncStarted = false;
+  private volatile boolean asyncStarted = false;
 
   private boolean asyncSupported = false;
 
-  private @Nullable MockAsyncContext asyncContext;
+  private volatile @Nullable MockAsyncContext asyncContext;
 
-  private DispatcherType dispatcherType = DispatcherType.REQUEST;
+  private MockDispatchType dispatchType = MockDispatchType.INITIAL;
 
   // ---------------------------------------------------------------------
   // MockRequest properties
@@ -787,19 +786,40 @@ public class MockRequest extends DefaultAttributeAccessor {
     return this.localPort;
   }
 
-  public AsyncContext startAsync() {
-    return startAsync(this, null);
+  /** Start asynchronous processing without an associated response. */
+  public MockAsyncContext startAsync() {
+    return startAsync(null);
   }
 
-  public AsyncContext startAsync(MockRequest request, @Nullable MockResponse response) {
+  /**
+   * Start a new asynchronous lifecycle for this request and the given response.
+   *
+   * @throws IllegalStateException if async support is disabled
+   */
+  public synchronized MockAsyncContext startAsync(@Nullable MockResponse response) {
     Assert.state(this.asyncSupported, "Async not supported");
+    MockAsyncContext context = new MockAsyncContext(this, response);
+    this.asyncContext = context;
     this.asyncStarted = true;
-    this.asyncContext = new MockAsyncContext(request, response);
-    return this.asyncContext;
+    return context;
   }
 
-  public void setAsyncStarted(boolean asyncStarted) {
+  public synchronized void setAsyncStarted(boolean asyncStarted) {
     this.asyncStarted = asyncStarted;
+  }
+
+  synchronized void finishAsync(MockAsyncContext context) {
+    if (this.asyncContext == context || this.asyncContext == null) {
+      this.asyncStarted = false;
+    }
+  }
+
+  synchronized boolean resumeAsync(MockAsyncContext context) {
+    if (this.asyncContext != context) {
+      return false;
+    }
+    this.asyncStarted = false;
+    return true;
   }
 
   public boolean isAsyncStarted() {
@@ -814,20 +834,24 @@ public class MockRequest extends DefaultAttributeAccessor {
     return this.asyncSupported;
   }
 
-  public void setAsyncContext(@Nullable MockAsyncContext asyncContext) {
+  public synchronized void setAsyncContext(@Nullable MockAsyncContext asyncContext) {
     this.asyncContext = asyncContext;
   }
 
-  public @Nullable AsyncContext getAsyncContext() {
+  /** Return the lifecycle associated with the most recent async processing. */
+  public @Nullable MockAsyncContext getAsyncContext() {
     return this.asyncContext;
   }
 
-  public void setDispatcherType(DispatcherType dispatcherType) {
-    this.dispatcherType = dispatcherType;
+  /** Select how the mock request will enter the processing chain. */
+  public void setDispatchType(MockDispatchType dispatchType) {
+    Assert.notNull(dispatchType, "Dispatch type is required");
+    this.dispatchType = dispatchType;
   }
 
-  public DispatcherType getDispatcherType() {
-    return this.dispatcherType;
+  /** Return the selected mode of request processing. */
+  public MockDispatchType getDispatchType() {
+    return this.dispatchType;
   }
 
   public String getRequestId() {

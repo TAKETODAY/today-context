@@ -60,16 +60,6 @@ import static infra.web.HttpExchangeHolder.wrap;
  */
 public final class WebAsyncManager {
 
-  /**
-   * The name attribute of the {@link ServerHttpExchange}.
-   */
-  public static final String WEB_ASYNC_REQUEST_ATTRIBUTE = WebAsyncManager.class.getName() + ".WEB_REQUEST";
-
-  /**
-   * The name attribute containing the result.
-   */
-  public static final String WEB_ASYNC_RESULT_ATTRIBUTE = WebAsyncManager.class.getName() + ".WEB_ASYNC_RESULT";
-
   private static final Object RESULT_NONE = new Object();
 
   /**

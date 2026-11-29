@@ -18,6 +18,7 @@
 
 package infra.http.reactive.server;
 
+import org.jspecify.annotations.Nullable;
 import org.reactivestreams.Processor;
 import org.reactivestreams.Publisher;
 
@@ -35,13 +36,8 @@ import infra.http.HttpStatusCode;
 import infra.http.MediaType;
 import infra.http.ResponseCookie;
 import infra.util.Assert;
-import org.jspecify.annotations.Nullable;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.AsyncEvent;
-import infra.web.mock.api.AsyncListener;
-import infra.web.mock.api.MockOutputStream;
-import infra.web.mock.api.WriteListener;
 import infra.web.mock.MockResponse;
+import infra.web.mock.api.MockOutputStream;
 
 /**
  * Adapt {@link ServerHttpResponse} to the mock {@link MockResponse}.
@@ -62,21 +58,19 @@ class MockServerHttpResponse extends AbstractListenerServerHttpResponse {
 
   private final MockServerHttpRequest request;
 
-  private final ResponseAsyncListener asyncListener;
-
   @Nullable
   private volatile ResponseBodyProcessor bodyProcessor;
 
   @Nullable
   private volatile ResponseBodyFlushProcessor bodyFlushProcessor;
 
-  public MockServerHttpResponse(MockResponse response, AsyncContext asyncContext,
+  public MockServerHttpResponse(MockResponse response,
           DataBufferFactory bufferFactory, int bufferSize, MockServerHttpRequest request) throws IOException {
 
-    this(HttpHeaders.forWritable(), response, asyncContext, bufferFactory, bufferSize, request);
+    this(HttpHeaders.forWritable(), response, bufferFactory, bufferSize, request);
   }
 
-  public MockServerHttpResponse(HttpHeaders headers, MockResponse response, AsyncContext asyncContext,
+  public MockServerHttpResponse(HttpHeaders headers, MockResponse response,
           DataBufferFactory bufferFactory, int bufferSize, MockServerHttpRequest request) throws IOException {
     super(bufferFactory, headers);
 
@@ -89,10 +83,7 @@ class MockServerHttpResponse extends AbstractListenerServerHttpResponse {
     this.bufferSize = bufferSize;
     this.request = request;
 
-    this.asyncListener = new ResponseAsyncListener();
-
-    // Tomcat expects WriteListener registration on initial thread
-    response.getOutputStream().setWriteListener(new ResponseBodyWriteListener());
+    this.outputStream.setWriteCallbacks(this::writeReady, this::failBody);
   }
 
   @SuppressWarnings("unchecked")
@@ -153,28 +144,11 @@ class MockServerHttpResponse extends AbstractListenerServerHttpResponse {
 
   @Override
   protected void applyCookies() {
-
-    // mock Cookie doesn't support same site:
-    // https://github.com/eclipse-ee4j/mock-api/issues/175
-
-    // For Tomcat it seems to be a global option only:
-    // https://tomcat.apache.org/tomcat-8.5-doc/config/cookie-processor.html
-
     for (List<ResponseCookie> cookies : getCookies().values()) {
       for (ResponseCookie cookie : cookies) {
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
       }
     }
-  }
-
-  /**
-   * Return an {@link ResponseAsyncListener} that notifies the response
-   * body Publisher and Subscriber of mock container events. The listener
-   * is not actually registered but is rather exposed for
-   * {@link MockHttpHandlerAdapter} to ensure events are delegated.
-   */
-  AsyncListener getAsyncListener() {
-    return this.asyncListener;
   }
 
   @Override
@@ -232,76 +206,50 @@ class MockServerHttpResponse extends AbstractListenerServerHttpResponse {
     return this.outputStream.isReady();
   }
 
-  private final class ResponseAsyncListener implements AsyncListener {
-
-    @Override
-    public void onStartAsync(AsyncEvent event) { }
-
-    @Override
-    public void onTimeout(AsyncEvent event) {
-      Throwable ex = event.getThrowable();
-      ex = (ex != null ? ex : new IllegalStateException("Async operation timeout."));
-      handleError(ex);
-    }
-
-    @Override
-    public void onError(AsyncEvent event) {
-      handleError(event.getThrowable());
-    }
-
-    public void handleError(Throwable ex) {
-      ResponseBodyFlushProcessor flushProcessor = bodyFlushProcessor;
-      ResponseBodyProcessor processor = bodyProcessor;
-      if (flushProcessor != null) {
-        // Cancel the upstream source of "write" Publishers
-        flushProcessor.cancel();
-        // Cancel the current "write" Publisher and propagate onComplete downstream
-        if (processor != null) {
-          processor.cancel();
-          processor.onError(ex);
-        }
-        // This is a no-op if processor was connected and onError propagated all the way
-        flushProcessor.onError(ex);
+  /** Cancel pending writes and propagate a failure to the response body. */
+  void failBody(Throwable ex) {
+    ResponseBodyFlushProcessor flushProcessor = this.bodyFlushProcessor;
+    ResponseBodyProcessor processor = this.bodyProcessor;
+    if (flushProcessor != null) {
+      // Cancel the upstream source of "write" Publishers
+      flushProcessor.cancel();
+      // Cancel the current "write" Publisher and propagate the failure downstream
+      if (processor != null) {
+        processor.cancel();
+        processor.onError(ex);
       }
-    }
-
-    @Override
-    public void onComplete(AsyncEvent event) {
-      ResponseBodyFlushProcessor flushProcessor = bodyFlushProcessor;
-      ResponseBodyProcessor processor = bodyProcessor;
-      if (flushProcessor != null) {
-        // Cancel the upstream source of "write" Publishers
-        flushProcessor.cancel();
-        // Cancel the current "write" Publisher and propagate onComplete downstream
-        if (processor != null) {
-          processor.cancel();
-          processor.onComplete();
-        }
-        // This is a no-op if processor was connected and onComplete propagated all the way
-        flushProcessor.onComplete();
-      }
+      // This is a no-op if the failure has already propagated through the processor.
+      flushProcessor.onError(ex);
     }
   }
 
-  private class ResponseBodyWriteListener implements WriteListener {
-
-    @Override
-    public void onWritePossible() {
-      ResponseBodyProcessor processor = bodyProcessor;
+  /** Finish pending response body processing when the async request ends. */
+  void completeBody() {
+    ResponseBodyFlushProcessor flushProcessor = this.bodyFlushProcessor;
+    ResponseBodyProcessor processor = this.bodyProcessor;
+    if (flushProcessor != null) {
+      // Cancel the upstream source of "write" Publishers
+      flushProcessor.cancel();
+      // Cancel the current "write" Publisher and propagate onComplete downstream
       if (processor != null) {
-        processor.onWritePossible();
+        processor.cancel();
+        processor.onComplete();
       }
-      else {
-        ResponseBodyFlushProcessor flushProcessor = bodyFlushProcessor;
-        if (flushProcessor != null) {
-          flushProcessor.onFlushPossible();
-        }
-      }
+      // This is a no-op if processor was connected and onComplete propagated all the way
+      flushProcessor.onComplete();
     }
+  }
 
-    @Override
-    public void onError(Throwable ex) {
-      MockServerHttpResponse.this.asyncListener.handleError(ex);
+  private void writeReady() {
+    ResponseBodyProcessor processor = this.bodyProcessor;
+    if (processor != null) {
+      processor.onWritePossible();
+    }
+    else {
+      ResponseBodyFlushProcessor flushProcessor = this.bodyFlushProcessor;
+      if (flushProcessor != null) {
+        flushProcessor.onFlushPossible();
+      }
     }
   }
 
@@ -387,6 +335,12 @@ class MockServerHttpResponse extends AbstractListenerServerHttpResponse {
     @Override
     protected void writingComplete() {
       bodyProcessor = null;
+    }
+
+    @Override
+    protected void writingFailed(Throwable ex) {
+      cancel();
+      onError(ex);
     }
 
     @Override

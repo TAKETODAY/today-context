@@ -25,7 +25,7 @@ import java.util.EnumSet;
 
 import infra.web.ServerHttpExchange;
 import infra.web.mock.MockServerHttpExchange;
-import infra.web.mock.api.DispatcherType;
+import infra.web.mock.api.MockDispatchType;
 import infra.web.mock.MockResponse;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockFilterChain;
@@ -123,8 +123,8 @@ class MockMvcFilterDecoratorTests {
   }
 
   @Test
-  public void noMatchDispatcherType() throws Exception {
-    assertFilterNotInvoked(DispatcherType.FORWARD, DispatcherType.REQUEST, "/test", "/test");
+  public void noMatchDispatchType() throws Exception {
+    assertFilterNotInvoked(MockDispatchType.FORWARDED, MockDispatchType.INITIAL, "/test", "/test");
   }
 
   @Test
@@ -209,16 +209,16 @@ class MockMvcFilterDecoratorTests {
   }
 
   private void assertFilterNotInvoked(String requestUri, String pattern) throws Exception {
-    assertFilterNotInvoked(DispatcherType.REQUEST, DispatcherType.REQUEST, requestUri, pattern);
+    assertFilterNotInvoked(MockDispatchType.INITIAL, MockDispatchType.INITIAL, requestUri, pattern);
   }
 
   private void assertFilterNotInvoked(
-          DispatcherType requestDispatcherType, DispatcherType filterDispatcherType,
+          MockDispatchType requestDispatchType, MockDispatchType filterDispatchType,
           String requestUri, String pattern) throws Exception {
 
-    request.setDispatcherType(requestDispatcherType);
+    request.setDispatchType(requestDispatchType);
     request.setRequestURI(requestUri);
-    filter = new MockMvcFilterDecorator(delegate, EnumSet.of(filterDispatcherType), pattern);
+    filter = new MockMvcFilterDecorator(delegate, EnumSet.of(filterDispatchType), pattern);
     filter.doFilter(new MockServerHttpExchange(request, response), filterChain);
 
     assertThat(delegate.request).isNull();

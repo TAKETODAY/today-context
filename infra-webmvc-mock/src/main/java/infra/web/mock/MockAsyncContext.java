@@ -20,149 +20,213 @@ package infra.web.mock;
 
 import org.jspecify.annotations.Nullable;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import infra.util.Assert;
-import infra.web.async.DeferredResult;
-import infra.web.handler.result.SseEmitter;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.AsyncEvent;
-import infra.web.mock.api.AsyncListener;
-import infra.web.mock.api.MockContext;
+import infra.util.concurrent.Future;
+import infra.util.concurrent.Promise;
 
 /**
- * Mock implementation of the {@link AsyncContext} interface.
+ * Tracks asynchronous processing for a mock request and publishes its result
+ * through a {@link Future}. Tests can signal a timeout or failure directly;
+ * no background timer is created.
+ *
+ * <p>Register callbacks before signaling events. Each signal invokes a snapshot
+ * of the registered handlers in registration order, outside the lifecycle lock.
+ * If a handler throws a runtime exception, the remaining handlers are still
+ * invoked before the exception is propagated to the caller.
  *
  * @author Rossen Stoyanchev
  * @since 4.0
  */
-public class MockAsyncContext implements AsyncContext {
+public class MockAsyncContext {
 
   private final MockRequest request;
 
   @Nullable
   private final MockResponse response;
 
-  private final List<AsyncListener> listeners = new ArrayList<>();
+  private final List<Runnable> timeoutHandlers = new ArrayList<>();
 
-  @Nullable
-  private String dispatchedPath;
+  private final List<Consumer<Throwable>> errorHandlers = new ArrayList<>();
 
-  private long timeout = 10 * 1000L;
+  private final List<Runnable> completionHandlers = new ArrayList<>();
 
-  private final List<Runnable> dispatchHandlers = new ArrayList<>();
+  private final Promise<@Nullable Object> concurrentResult = Future.forPromise();
 
+  private volatile long timeout = 10_000L;
+
+  private boolean completed;
+
+  private boolean resuming;
+
+  /**
+   * Create a lifecycle for the given mock request and its optional response.
+   */
   public MockAsyncContext(MockRequest request, @Nullable MockResponse response) {
+    Assert.notNull(request, "Request is required");
     this.request = request;
     this.response = response;
   }
 
-  public void addDispatchHandler(Runnable handler) {
-    Assert.notNull(handler, "Dispatch handler is required");
-    synchronized(this) {
-      if (this.dispatchedPath == null) {
-        this.dispatchHandlers.add(handler);
-      }
-      else {
-        handler.run();
-      }
-    }
-  }
-
-  @Override
+  /** Return the request associated with this lifecycle. */
   public MockRequest getRequest() {
     return this.request;
   }
 
-  @Override
+  /** Return the response, if one was provided when processing started. */
   @Nullable
   public MockResponse getResponse() {
     return this.response;
   }
 
-  @Override
-  public boolean hasOriginalRequestAndResponse() {
-    return (this.request instanceof MockRequest && this.response instanceof MockResponse);
-  }
-
-  @Override
-  public void dispatch() {
-    dispatch(this.request.getRequestURI());
-  }
-
-  @Override
-  public void dispatch(String path) {
-    dispatch(null, path);
-  }
-
-  @Override
-  public void dispatch(@Nullable MockContext context, String path) {
-    synchronized(this) {
-      this.dispatchedPath = path;
-      this.dispatchHandlers.forEach(Runnable::run);
+  /**
+   * Publish the first concurrent result for the test to resume processing.
+   * A {@code null} value or a handler exception is a valid result.
+   */
+  public synchronized void dispatch(@Nullable Object result) {
+    if (!this.completed) {
+      this.concurrentResult.trySuccess(result);
     }
-  }
-
-  @Nullable
-  public String getDispatchedPath() {
-    return this.dispatchedPath;
-  }
-
-  @Override
-  public void complete() {
-    request.setAsyncStarted(false);
-
-    for (AsyncListener listener : this.listeners) {
-      try {
-        listener.onComplete(new AsyncEvent(this, this.request, this.response));
-      }
-      catch (IOException ex) {
-        throw new IllegalStateException("AsyncListener failure", ex);
-      }
-    }
-  }
-
-  @Override
-  public void start(Runnable runnable) {
-    runnable.run();
-  }
-
-  @Override
-  public void addListener(AsyncListener listener) {
-    this.listeners.add(listener);
-  }
-
-  @Override
-  public void addListener(AsyncListener listener, MockRequest request, MockResponse response) {
-    this.listeners.add(listener);
-  }
-
-  public List<AsyncListener> getListeners() {
-    return this.listeners;
   }
 
   /**
-   * By default this is set to 10000 (10 seconds) even though the Mock API
-   * specifies a default async request timeout of 30 seconds. Keep in mind the
-   * timeout could further be impacted by global configuration through the MVC
-   * Java config or the XML namespace, as well as be overridden per request on
-   * {@link DeferredResult DeferredResult}
-   * or on
-   * {@link SseEmitter SseEmitter}.
-   *
-   * <p>A timeout of zero or less specifies no timeout.
-   *
-   * @param timeout the timeout value to use.
-   * @see AsyncContext#setTimeout(long)
+   * Return the future for the concurrent result. Finishing without publishing
+   * a result completes the future exceptionally. Awaiting it does not resume
+   * processing or change the request state.
    */
-  @Override
+  public Future<@Nullable Object> getConcurrentResult() {
+    return this.concurrentResult;
+  }
+
+  synchronized void beginResume() {
+    checkNotCompleted();
+    Assert.state(!this.resuming, "Async processing is already resuming");
+    Assert.state(this.concurrentResult.isSuccess(), "No concurrent result is ready");
+    Assert.state(this.request.resumeAsync(this), "The async context is no longer current");
+    this.resuming = true;
+  }
+
+  void finishResume() {
+    finish(true);
+  }
+
+  /**
+   * Finish processing and notify completion handlers once. The request is
+   * marked as no longer asynchronous before the callbacks are invoked, unless
+   * a newer lifecycle has already been started for the request.
+   */
+  public void complete() {
+    finish(false);
+  }
+
+  private void finish(boolean afterResume) {
+    List<Runnable> handlers;
+    synchronized(this) {
+      if (this.completed || (this.resuming && !afterResume)) {
+        return;
+      }
+      this.completed = true;
+      this.request.finishAsync(this);
+      handlers = List.copyOf(this.completionHandlers);
+      this.completionHandlers.clear();
+      this.timeoutHandlers.clear();
+      this.errorHandlers.clear();
+      if (!this.concurrentResult.isDone()) {
+        this.concurrentResult.tryFailure(new IllegalStateException("Async processing completed without a result"));
+      }
+    }
+    notifyHandlers(handlers, Runnable::run);
+  }
+
+  /** Register an action to run when a test signals a timeout, before completion. */
+  public synchronized void addTimeoutHandler(Runnable handler) {
+    Assert.notNull(handler, "Timeout handler is required");
+    checkNotCompleted();
+    this.timeoutHandlers.add(handler);
+  }
+
+  /** Register an action to receive a failure reported by the test, before completion. */
+  public synchronized void addErrorHandler(Consumer<Throwable> handler) {
+    Assert.notNull(handler, "Error handler is required");
+    checkNotCompleted();
+    this.errorHandlers.add(handler);
+  }
+
+  /** Register a completion action before processing finishes. */
+  public synchronized void addCompletionHandler(Runnable handler) {
+    Assert.notNull(handler, "Completion handler is required");
+    checkNotCompleted();
+    this.completionHandlers.add(handler);
+  }
+
+  /**
+   * Deliver a timeout to the registered handlers on the calling thread.
+   * A handler may produce a result for dispatch or finish the request.
+   * Signals after a result is published or processing completes are ignored.
+   */
+  public void signalTimeout() {
+    List<Runnable> handlers;
+    synchronized(this) {
+      if (this.concurrentResult.isSuccess() || this.completed) {
+        return;
+      }
+      handlers = List.copyOf(this.timeoutHandlers);
+    }
+    notifyHandlers(handlers, Runnable::run);
+  }
+
+  /**
+   * Deliver the supplied failure to the registered handlers on the calling
+   * thread. Signals after a result is published or processing completes are ignored.
+   */
+  public void signalError(Throwable failure) {
+    Assert.notNull(failure, "Failure is required");
+    List<Consumer<Throwable>> handlers;
+    synchronized(this) {
+      if (this.concurrentResult.isSuccess() || this.completed) {
+        return;
+      }
+      handlers = List.copyOf(this.errorHandlers);
+    }
+    notifyHandlers(handlers, handler -> handler.accept(failure));
+  }
+
+  private void checkNotCompleted() {
+    Assert.state(!this.completed, "Async processing has already completed");
+  }
+
+  private static <T> void notifyHandlers(List<T> handlers, Consumer<T> action) {
+    RuntimeException failure = null;
+    for (T handler : handlers) {
+      try {
+        action.accept(handler);
+      }
+      catch (RuntimeException ex) {
+        if (failure == null) {
+          failure = ex;
+        }
+        else if (failure != ex) {
+          failure.addSuppressed(ex);
+        }
+      }
+    }
+    if (failure != null) {
+      throw failure;
+    }
+  }
+
+  /**
+   * Set the wait budget, in milliseconds, used by tests awaiting an async
+   * result. The default is 10 seconds; nonpositive values mean no limit.
+   */
   public void setTimeout(long timeout) {
     this.timeout = timeout;
   }
 
-  @Override
+  /** Return the configured wait budget in milliseconds. */
   public long getTimeout() {
     return this.timeout;
   }

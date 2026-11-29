@@ -770,7 +770,7 @@ public class MockResponse {
   }
 
   /**
-   * Inner class that adapts the ServletOutputStream to mark the
+   * Inner class that adapts the mock output stream to mark the
    * response as committed once the buffer size is exceeded.
    */
   private class ResponseMockOutputStream extends DelegatingMockOutputStream {

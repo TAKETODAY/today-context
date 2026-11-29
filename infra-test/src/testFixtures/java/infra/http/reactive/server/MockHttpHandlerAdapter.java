@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 - 2026 the TODAY authors.
+ * Copyright 2002-2021 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Modifications Copyright 2017 - 2026 the TODAY authors.
 
 package infra.http.reactive.server;
 
@@ -30,10 +32,8 @@ import infra.http.HttpLogging;
 import infra.http.HttpMethod;
 import infra.util.Assert;
 import infra.logging.Logger;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.AsyncEvent;
-import infra.web.mock.api.AsyncListener;
-import infra.web.mock.api.DispatcherType;
+import infra.web.mock.MockAsyncContext;
+import infra.web.mock.api.MockDispatchType;
 import infra.web.mock.api.MockException;
 import infra.web.mock.api.MockHandler;
 import infra.web.mock.MockRequest;
@@ -51,14 +51,10 @@ public class MockHttpHandlerAdapter implements MockHandler {
   private static final Logger logger = HttpLogging.forLogName(MockHttpHandlerAdapter.class);
 
   private static final int DEFAULT_BUFFER_SIZE = 8192;
-  private static final String WRITE_ERROR_ATTRIBUTE_NAME = MockHttpHandlerAdapter.class.getName() + ".ERROR";
 
   private final HttpHandler httpHandler;
   private int bufferSize = DEFAULT_BUFFER_SIZE;
   private DataBufferFactory dataBufferFactory = DefaultDataBufferFactory.sharedInstance;
-
-  @Nullable
-  private String mockPath;
 
   public MockHttpHandlerAdapter(HttpHandler httpHandler) {
     Assert.notNull(httpHandler, "HttpHandler is required");
@@ -92,22 +88,21 @@ public class MockHttpHandlerAdapter implements MockHandler {
 
   @Override
   public void service(MockRequest request, MockResponse response) throws MockException, IOException {
-    // Check for existing error attribute first
-    if (DispatcherType.ASYNC == request.getDispatcherType()) {
-      Throwable ex = (Throwable) request.getAttribute(WRITE_ERROR_ATTRIBUTE_NAME);
-      throw new MockException("Failed to create response content", ex);
+    if (request.getDispatchType() == MockDispatchType.ASYNC_RESUME) {
+      MockAsyncContext context = request.getAsyncContext();
+      Assert.state(context != null, "Async context is required");
+      Throwable failure = (Throwable) context.getConcurrentResult().getNow();
+      context.complete();
+      throw new MockException("Failed to create response content", failure);
     }
 
-    // Start async before Read/WriteListener registration
-    AsyncContext asyncContext = request.startAsync();
+    MockAsyncContext asyncContext = request.startAsync(response);
     asyncContext.setTimeout(-1);
 
     MockServerHttpRequest httpRequest;
-    AsyncListener requestListener;
     String logPrefix;
     try {
       httpRequest = createRequest(request, asyncContext);
-      requestListener = httpRequest.getAsyncListener();
       logPrefix = httpRequest.getLogPrefix();
     }
     catch (URISyntaxException ex) {
@@ -119,156 +114,62 @@ public class MockHttpHandlerAdapter implements MockHandler {
       return;
     }
 
-    ServerHttpResponse httpResponse = createResponse(response, asyncContext, httpRequest);
-    AsyncListener responseListener = ((MockServerHttpResponse) httpResponse).getAsyncListener();
+    MockServerHttpResponse mockResponse = createResponse(response, asyncContext, httpRequest);
+    ServerHttpResponse httpResponse = mockResponse;
     if (httpRequest.getMethod() == HttpMethod.HEAD) {
       httpResponse = new HttpHeadResponse(httpResponse);
     }
 
-    AtomicBoolean completionFlag = new AtomicBoolean();
-    HandlerResultSubscriber subscriber = new HandlerResultSubscriber(asyncContext, completionFlag, logPrefix);
+    HandlerResultSubscriber subscriber = new HandlerResultSubscriber(asyncContext, logPrefix);
 
-    asyncContext.addListener(new HttpHandlerAsyncListener(
-            requestListener, responseListener, subscriber, completionFlag, logPrefix));
+    asyncContext.addTimeoutHandler(() -> asyncContext.signalError(new IllegalStateException("Async operation timeout")));
+    asyncContext.addErrorHandler(httpRequest::failBody);
+    asyncContext.addErrorHandler(mockResponse::failBody);
+    asyncContext.addErrorHandler(failure -> subscriber.cancelAndComplete());
+    asyncContext.addCompletionHandler(httpRequest::completeBody);
+    asyncContext.addCompletionHandler(mockResponse::completeBody);
+    asyncContext.addCompletionHandler(subscriber::cancelIfPending);
 
     this.httpHandler.handle(httpRequest, httpResponse).subscribe(subscriber);
   }
 
-  protected MockServerHttpRequest createRequest(MockRequest request, AsyncContext context)
+  protected MockServerHttpRequest createRequest(MockRequest request, MockAsyncContext context)
           throws IOException, URISyntaxException {
 
-    Assert.notNull(this.mockPath, "Mock path is not initialized");
     return new MockServerHttpRequest(
-            request, context, this.mockPath, getDataBufferFactory(), getBufferSize());
+            request, "", getDataBufferFactory(), getBufferSize());
   }
 
   protected MockServerHttpResponse createResponse(
           MockResponse response,
-          AsyncContext context, MockServerHttpRequest request) throws IOException {
+          MockAsyncContext context, MockServerHttpRequest request) throws IOException {
 
-    return new MockServerHttpResponse(response, context, getDataBufferFactory(), getBufferSize(), request);
+    return new MockServerHttpResponse(response, getDataBufferFactory(), getBufferSize(), request);
   }
 
-  private static void runIfAsyncNotComplete(
-          AsyncContext asyncContext, AtomicBoolean isCompleted, Runnable task) {
-    try {
-      if (asyncContext.getRequest().isAsyncStarted() && isCompleted.compareAndSet(false, true)) {
-        task.run();
-      }
-    }
-    catch (IllegalStateException ex) {
-      // Ignore: AsyncContext recycled and should not be used
-      // e.g. TIMEOUT_LISTENER (above) may have completed the AsyncContext
-    }
-  }
-
-  /**
-   * AsyncListener to complete the {@link AsyncContext} in case of error or
-   * timeout notifications from the container
-   * <p>Additional {@link AsyncListener}s are registered in
-   * {@link MockServerHttpRequest} to signal onError/onComplete to the
-   * request body Subscriber, and in {@link MockServerHttpResponse} to
-   * cancel the write Publisher and signal onError/onComplete downstream to
-   * the writing result Subscriber.
-   *
-   * @param handlerDisposeTask We cannot have AsyncListener and HandlerResultSubscriber until WildFly 12+: https://issues.jboss.org/browse/WFLY-8515
-   */
-  private record HttpHandlerAsyncListener(AsyncListener requestAsyncListener, AsyncListener responseAsyncListener, Runnable handlerDisposeTask, AtomicBoolean completionFlag, String logPrefix)
-          implements AsyncListener {
-
-    @Override
-    public void onTimeout(AsyncEvent event) {
-      // Should never happen since we call asyncContext.setTimeout(-1)
-      if (logger.isDebugEnabled()) {
-        logger.debug("{}AsyncEvent onTimeout", this.logPrefix);
-      }
-      delegateTimeout(this.requestAsyncListener, event);
-      delegateTimeout(this.responseAsyncListener, event);
-      handleTimeoutOrError(event);
-    }
-
-    @Override
-    public void onError(AsyncEvent event) {
-      Throwable ex = event.getThrowable();
-      if (logger.isDebugEnabled()) {
-        logger.debug("{}AsyncEvent onError: {}", this.logPrefix, (ex != null ? ex : "<no Throwable>"));
-      }
-      delegateError(this.requestAsyncListener, event);
-      delegateError(this.responseAsyncListener, event);
-      handleTimeoutOrError(event);
-    }
-
-    @Override
-    public void onComplete(AsyncEvent event) {
-      delegateComplete(this.requestAsyncListener, event);
-      delegateComplete(this.responseAsyncListener, event);
-    }
-
-    private static void delegateTimeout(AsyncListener listener, AsyncEvent event) {
-      try {
-        listener.onTimeout(event);
-      }
-      catch (Exception ex) {
-        // Ignore
-      }
-    }
-
-    private static void delegateError(AsyncListener listener, AsyncEvent event) {
-      try {
-        listener.onError(event);
-      }
-      catch (Exception ex) {
-        // Ignore
-      }
-    }
-
-    private static void delegateComplete(AsyncListener listener, AsyncEvent event) {
-      try {
-        listener.onComplete(event);
-      }
-      catch (Exception ex) {
-        // Ignore
-      }
-    }
-
-    private void handleTimeoutOrError(AsyncEvent event) {
-      AsyncContext context = event.getAsyncContext();
-      runIfAsyncNotComplete(context, this.completionFlag, () -> {
-        try {
-          this.handlerDisposeTask.run();
-        }
-        finally {
-          context.complete();
-        }
-      });
-    }
-
-    @Override
-    public void onStartAsync(AsyncEvent event) {
-      // no-op
-    }
-  }
-
-  private static class HandlerResultSubscriber implements Subscriber<Void>, Runnable {
+  private static class HandlerResultSubscriber implements Subscriber<Void> {
 
     private final String logPrefix;
-    private final AsyncContext asyncContext;
-    private final AtomicBoolean completionFlag;
+    private final MockAsyncContext asyncContext;
+    private final AtomicBoolean completionFlag = new AtomicBoolean();
 
     @Nullable
     private volatile Subscription subscription;
 
-    public HandlerResultSubscriber(
-            AsyncContext asyncContext, AtomicBoolean completionFlag, String logPrefix) {
+    public HandlerResultSubscriber(MockAsyncContext asyncContext, String logPrefix) {
       this.logPrefix = logPrefix;
       this.asyncContext = asyncContext;
-      this.completionFlag = completionFlag;
     }
 
     @Override
     public void onSubscribe(Subscription subscription) {
       this.subscription = subscription;
-      subscription.request(Long.MAX_VALUE);
+      if (this.completionFlag.get() || !isCurrentAsyncRequest()) {
+        subscription.cancel();
+      }
+      else {
+        subscription.request(Long.MAX_VALUE);
+      }
     }
 
     @Override
@@ -281,23 +182,24 @@ public class MockHttpHandlerAdapter implements MockHandler {
       if (logger.isTraceEnabled()) {
         logger.trace("{}onError: {}", this.logPrefix, ex.toString());
       }
-      runIfAsyncNotComplete(this.asyncContext, this.completionFlag, () -> {
-        if (this.asyncContext.getResponse().isCommitted()) {
-          logger.trace("{}Dispatch to container, to raise the error on mock thread", this.logPrefix);
-          this.asyncContext.getRequest().setAttribute(WRITE_ERROR_ATTRIBUTE_NAME, ex);
-          this.asyncContext.dispatch();
+      if (tryComplete()) {
+        MockResponse response = this.asyncContext.getResponse();
+        Assert.state(response != null, "Async response is required");
+        if (response.isCommitted()) {
+          logger.trace("{}Request further mock dispatch to report the error", this.logPrefix);
+          this.asyncContext.dispatch(ex);
         }
         else {
           try {
             logger.trace("{}Setting MockResponse status to 500 Server Error", this.logPrefix);
-            this.asyncContext.getResponse().resetBuffer();
-            this.asyncContext.getResponse().setStatus(500);
+            response.resetBuffer();
+            response.setStatus(500);
           }
           finally {
             this.asyncContext.complete();
           }
         }
-      });
+      }
     }
 
     @Override
@@ -305,15 +207,42 @@ public class MockHttpHandlerAdapter implements MockHandler {
       if (logger.isTraceEnabled()) {
         logger.trace("{}onComplete", this.logPrefix);
       }
-      runIfAsyncNotComplete(this.asyncContext, this.completionFlag, this.asyncContext::complete);
+      if (tryComplete()) {
+        this.asyncContext.complete();
+      }
     }
 
-    @Override
-    public void run() {
+    void cancelAndComplete() {
+      if (tryComplete()) {
+        try {
+          cancelSubscription();
+        }
+        finally {
+          this.asyncContext.complete();
+        }
+      }
+    }
+
+    void cancelIfPending() {
+      if (this.completionFlag.compareAndSet(false, true)) {
+        cancelSubscription();
+      }
+    }
+
+    private void cancelSubscription() {
       Subscription s = this.subscription;
       if (s != null) {
         s.cancel();
       }
+    }
+
+    private boolean tryComplete() {
+      return isCurrentAsyncRequest() && this.completionFlag.compareAndSet(false, true);
+    }
+
+    private boolean isCurrentAsyncRequest() {
+      MockRequest request = this.asyncContext.getRequest();
+      return request.getAsyncContext() == this.asyncContext && request.isAsyncStarted();
     }
   }
 

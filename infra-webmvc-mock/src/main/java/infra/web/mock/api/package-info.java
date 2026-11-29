@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-present the original author or authors.
+ * Copyright 2017 - 2026 the TODAY authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,13 +14,7 @@
  * limitations under the License.
  */
 
-// Modifications Copyright 2017 - 2026 the TODAY authors.
-
-package infra.web.mock.api;
-
 /**
- * Enumeration of filter dispatcher types.
+ * Supporting types for in-process HTTP request and response testing.
  */
-public enum DispatcherType {
-  FORWARD, INCLUDE, REQUEST, ASYNC, ERROR
-}
+package infra.web.mock.api;
