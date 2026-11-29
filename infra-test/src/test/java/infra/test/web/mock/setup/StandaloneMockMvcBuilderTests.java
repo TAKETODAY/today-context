@@ -89,6 +89,15 @@ class StandaloneMockMvcBuilderTests {
             builder.addFilters((Filter[]) null));
   }
 
+  @Test
+  void defaultConfigurerCanBeAppliedWithoutChangingHandlerRegistration() {
+    TestStandaloneMockMvcBuilder builder = new TestStandaloneMockMvcBuilder(new PersonController());
+    builder.apply(new MockMvcConfigurer() { }).build();
+
+    assertThat(builder.wac.getBean(RequestMappingHandlerMapping.class).getHandlerMethods().values())
+            .anySatisfy(handler -> assertThat(handler.getMethod().getName()).isEqualTo("persons"));
+  }
+
   @ParameterizedTest
   @CsvSource({
           "PT-1S, Timeout must not be negative",

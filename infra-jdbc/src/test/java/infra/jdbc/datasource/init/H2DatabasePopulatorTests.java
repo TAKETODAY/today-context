@@ -21,6 +21,7 @@ package infra.jdbc.datasource.init;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.List;
 
 import javax.sql.DataSource;
@@ -33,12 +34,29 @@ import infra.jdbc.datasource.embedded.EmbeddedDatabaseFactory;
 import infra.jdbc.datasource.embedded.EmbeddedDatabaseType;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author Sam Brannen
  * @since 4.0
  */
 class H2DatabasePopulatorTests extends AbstractDatabasePopulatorTests {
+
+  @Test
+  void scriptFailureCanReportADiagnosticWithoutAnUnderlyingCause() {
+    assertThat(new UncategorizedScriptException("SQL script failed"))
+            .hasMessage("SQL script failed").hasNoCause();
+  }
+
+  @Test
+  void populatorWrapsUncategorizedFailureWithItsCause() {
+    SQLException cause = new SQLException("Processing failed");
+    DatabasePopulator populator = connection -> { throw cause; };
+
+    assertThatExceptionOfType(UncategorizedScriptException.class)
+            .isThrownBy(() -> DatabasePopulator.execute(populator, db))
+            .withMessage("Failed to execute database script").withCause(cause);
+  }
 
   @Override
   protected EmbeddedDatabaseType getEmbeddedDatabaseType() {

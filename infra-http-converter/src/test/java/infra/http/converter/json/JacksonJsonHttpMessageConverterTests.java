@@ -745,6 +745,36 @@ class JacksonJsonHttpMessageConverterTests {
     assertThat(result).contains("{\"property1\":\"v1\",\"property2\":\"v2\"}{\"property1\":\"v1\",\"property2\":\"v2\"}");
   }
 
+  @Test
+  void mappingJacksonValueUsesReplacementAndSerializationView() throws IOException {
+    MappingJacksonValue value = new MappingJacksonValue("original");
+    JacksonViewBean replacement = new JacksonViewBean();
+    replacement.setWithView1("visible");
+    replacement.setWithView2("hidden");
+    value.setValue(replacement);
+    value.setSerializationView(MyJacksonView1.class);
+
+    MockHttpOutputMessage outputMessage = new MockHttpOutputMessage();
+    this.converter.write(value, ResolvableType.forInstance(value), MediaType.APPLICATION_JSON, outputMessage, null);
+
+    assertThat(outputMessage.getBodyAsString(StandardCharsets.UTF_8)).isEqualTo("{\"withView1\":\"visible\"}");
+  }
+
+  @Test
+  void mappingJacksonValueUsesItsFilterProvider() throws IOException {
+    JacksonFilteredBean bean = new JacksonFilteredBean();
+    bean.setProperty1("visible");
+    bean.setProperty2("hidden");
+    MappingJacksonValue value = new MappingJacksonValue(bean);
+    value.setFilters(new SimpleFilterProvider().addFilter("myJacksonFilter",
+            SimpleBeanPropertyFilter.serializeAllExcept("property2")));
+
+    MockHttpOutputMessage outputMessage = new MockHttpOutputMessage();
+    this.converter.write(value, ResolvableType.forInstance(value), MediaType.APPLICATION_JSON, outputMessage, null);
+
+    assertThat(outputMessage.getBodyAsString(StandardCharsets.UTF_8)).isEqualTo("{\"property1\":\"visible\"}");
+  }
+
   interface MyInterface {
 
     String getString();

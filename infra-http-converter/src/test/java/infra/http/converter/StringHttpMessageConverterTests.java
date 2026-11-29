@@ -54,6 +54,12 @@ public class StringHttpMessageConverterTests {
   }
 
   @Test
+  void supportedMediaTypesAreEmptyForUnsupportedTargetClass() {
+    assertThat(this.converter.getSupportedMediaTypes(String.class)).contains(MediaType.TEXT_PLAIN);
+    assertThat(this.converter.getSupportedMediaTypes(Integer.class)).isEmpty();
+  }
+
+  @Test
   void read() throws IOException {
     String body = "Hello World";
     MockHttpInputMessage inputMessage = new MockHttpInputMessage(body.getBytes(StandardCharsets.UTF_8));

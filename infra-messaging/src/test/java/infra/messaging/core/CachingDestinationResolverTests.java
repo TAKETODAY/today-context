@@ -14,11 +14,17 @@
  * limitations under the License.
  */
 
+// Modifications Copyright 2017 - 2026 the TODAY authors.
+
 package infra.messaging.core;
 
 import org.junit.jupiter.api.Test;
 
+import infra.beans.factory.NoSuchBeanDefinitionException;
+import infra.beans.factory.support.StandardBeanFactory;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
@@ -32,6 +38,29 @@ import static org.mockito.Mockito.verify;
  * @author Juergen Hoeller
  */
 class CachingDestinationResolverTests {
+
+  @Test
+  void beanFactoryLookupFailureRetainsItsCause() {
+    var resolver = new BeanFactoryMessageChannelDestinationResolver(new StandardBeanFactory());
+
+    assertThatExceptionOfType(DestinationResolutionException.class)
+            .isThrownBy(() -> resolver.resolveDestination("missing"))
+            .withMessageContaining("missing")
+            .withCauseInstanceOf(NoSuchBeanDefinitionException.class);
+  }
+
+  @Test
+  void aDestinationMissDoesNotPreventALaterSuccessfulLookup() {
+    DestinationResolver<String> resolver = mock();
+    var notFound = new DestinationResolutionException("Queue not found");
+    given(resolver.resolveDestination("queue")).willThrow(notFound).willReturn("resolved");
+    var cachingResolver = new CachingDestinationResolverProxy<>(resolver);
+
+    assertThatExceptionOfType(DestinationResolutionException.class)
+            .isThrownBy(() -> cachingResolver.resolveDestination("queue"))
+            .isSameAs(notFound).withMessage("Queue not found").withNoCause();
+    assertThat(cachingResolver.resolveDestination("queue")).isEqualTo("resolved");
+  }
 
   @Test
   void cachedDestination() {

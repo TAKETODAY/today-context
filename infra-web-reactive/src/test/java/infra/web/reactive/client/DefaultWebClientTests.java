@@ -112,6 +112,34 @@ public class DefaultWebClientTests {
   }
 
   @Test
+  void factoryWithoutBaseUriPreservesAbsoluteRequestUri() {
+    WebClient client = WebClient.create().mutate().exchangeFunction(this.exchangeFunction).build();
+
+    client.get().uri("https://example.test/path").retrieve().bodyToMono(Void.class).block(Duration.ofSeconds(10));
+
+    assertThat(verifyAndGetRequest().uri()).hasToString("https://example.test/path");
+  }
+
+  @Test
+  void factoryWithStringBaseUriResolvesRelativePaths() {
+    WebClient client = WebClient.create("https://example.test/base").mutate()
+            .exchangeFunction(this.exchangeFunction).build();
+
+    client.get().uri("/path").retrieve().bodyToMono(Void.class).block(Duration.ofSeconds(10));
+
+    assertThat(verifyAndGetRequest().uri()).hasToString("https://example.test/base/path");
+  }
+
+  @Test
+  void factoryWithBaseUriObjectResolvesRelativePaths() {
+    WebClient client = WebClient.create(URI.create("https://example.test/base")).mutate()
+            .exchangeFunction(this.exchangeFunction).build();
+    client.get().uri("/path").retrieve().bodyToMono(Void.class).block(Duration.ofSeconds(10));
+
+    assertThat(verifyAndGetRequest().uri()).hasToString("https://example.test/base/path");
+  }
+
+  @Test
   public void uriBuilder() {
     this.builder.build().get()
             .uri(builder -> builder.path("/path").queryParam("q", "12").build())

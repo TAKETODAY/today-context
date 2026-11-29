@@ -32,6 +32,14 @@ class HealthIndicatorTests {
   private final HealthIndicator indicator = () -> Health.up().withDetail("spring", "boot").build();
 
   @Test
+  void getHealthWhenIndicatorHasNoResultReturnsNull() {
+    HealthIndicator unavailable = () -> null;
+
+    assertThat(unavailable.health(true)).isNull();
+    assertThat(unavailable.health(false)).isNull();
+  }
+
+  @Test
   void getHealthWhenIncludeDetailsIsTrueReturnsHealthWithDetails() {
     Health health = this.indicator.health(true);
     assertThat(health).isNotNull();

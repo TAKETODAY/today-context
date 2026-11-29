@@ -31,6 +31,27 @@ import static org.assertj.core.api.Assertions.tuple;
 class FlightRecorderStartupStepTests {
 
   @Test
+  void startupTracksTheLatestUnfinishedStepAsParent() {
+    var startup = new FlightRecorderApplicationStartup();
+    StartupStep root = startup.start("root");
+    StartupStep child = startup.start("child");
+    assertThat(root.getParentId()).isZero();
+    assertThat(child.getParentId()).isEqualTo(root.getId());
+    assertThat(child.getId()).isGreaterThan(root.getId());
+
+    child.end();
+    StartupStep sibling = startup.start("sibling");
+    assertThat(sibling.getParentId()).isEqualTo(root.getId());
+    assertThat(sibling.getId()).isGreaterThan(child.getId());
+    sibling.end();
+    root.end();
+
+    StartupStep nextRoot = startup.start("next root");
+    assertThat(nextRoot.getParentId()).isZero();
+    nextRoot.end();
+  }
+
+  @Test
   void recordsStepAndTagsAndInvokesCallback(@TempDir Path directory) throws Exception {
     var completed = new ArrayList<FlightRecorderStartupStep>();
     Path file = directory.resolve("startup.jfr");

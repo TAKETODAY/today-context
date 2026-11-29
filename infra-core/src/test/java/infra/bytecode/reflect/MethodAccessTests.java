@@ -26,6 +26,7 @@ import java.util.ArrayList;
 
 import infra.bytecode.reflect.sub.Parent;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -97,6 +98,32 @@ class MethodAccessTests {
     // TODO: should null be allowed here?
     Method m2 = MemberSwitchBean.class.getDeclaredMethod("pkg", (Class[]) null);
     assertEquals(9, fc.getMethod(m2).invoke(bean, null), "fc.getMethod(m2).invoke(bean, null)");
+  }
+
+  @Test
+  void fastAccessorExposesMetadataForTheSelectedMember() throws NoSuchMethodException {
+    MethodAccess methods = MethodAccess.from(MemberSwitchBean.class);
+    Method member = MemberSwitchBean.class.getMethod("foo", int.class, String.class);
+    FastMethodAccessor accessor = methods.getMethod(member);
+
+    assertThat(accessor.getIndex()).isEqualTo(methods.getIndex("foo", new Class<?>[] { int.class, String.class }));
+    assertThat(accessor.getName()).isEqualTo("foo");
+    assertThat(accessor.getDeclaringClass()).isEqualTo(MemberSwitchBean.class);
+    assertThat(accessor.getModifiers()).isEqualTo(member.getModifiers());
+    assertThat(accessor.toString()).isEqualTo(member.toString());
+  }
+
+  @Test
+  void fastAccessorEqualityUsesTheUnderlyingMember() throws NoSuchMethodException {
+    MethodAccess methods = MethodAccess.from(MemberSwitchBean.class);
+    Method member = MemberSwitchBean.class.getMethod("foo", int.class, String.class);
+    FastMethodAccessor accessor = methods.getMethod(member);
+    FastMethodAccessor sameMember = methods.getMethod(member);
+    FastMethodAccessor otherMember = methods.getMethod(MemberSwitchBean.class.getMethod("staticMethod"));
+
+    assertThat(accessor.equals(accessor)).isTrue();
+    assertThat(accessor).isEqualTo(sameMember).hasSameHashCodeAs(sameMember);
+    assertThat(accessor).isNotEqualTo(otherMember).isNotEqualTo(member);
   }
 
   @Test

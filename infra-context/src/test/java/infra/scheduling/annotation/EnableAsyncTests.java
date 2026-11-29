@@ -71,6 +71,13 @@ import static org.mockito.Mockito.mock;
 public class EnableAsyncTests {
 
   @Test
+  void asyncConfigurerWithoutCustomizationsLeavesDefaultStrategiesAvailable() {
+    AsyncConfigurer configurer = new AsyncConfigurer() { };
+    assertThat(configurer.getAsyncExecutor()).isNull();
+    assertThat(configurer.getAsyncUncaughtExceptionHandler()).isNull();
+  }
+
+  @Test
   public void proxyingOccurs() {
     AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext();
     ctx.register(AsyncConfig.class);

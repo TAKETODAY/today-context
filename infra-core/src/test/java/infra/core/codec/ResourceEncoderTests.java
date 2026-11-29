@@ -36,6 +36,7 @@ import reactor.test.StepVerifier;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author Arjen Poutsma
@@ -56,6 +57,20 @@ class ResourceEncoderTests extends AbstractEncoderTests<ResourceEncoder> {
     assertThat(this.encoder.canEncode(ResolvableType.forClass(Resource.class), MimeType.TEXT_PLAIN)).isTrue();
     assertThat(this.encoder.canEncode(ResolvableType.forClass(InputStreamResource.class), MimeType.APPLICATION_JSON)).isTrue();
     assertThat(this.encoder.canEncode(ResolvableType.NONE, null)).isFalse();
+  }
+
+  @Test
+  void encodableMimeTypesDependOnElementType() {
+    assertThat(this.encoder.getEncodableMimeTypes(ResolvableType.forClass(ByteArrayResource.class)))
+            .containsExactly(MimeType.APPLICATION_OCTET_STREAM, MimeType.ALL);
+    assertThat(this.encoder.getEncodableMimeTypes(ResolvableType.forClass(String.class))).isEmpty();
+  }
+
+  @Test
+  void resourceDoesNotSupportSynchronousEncodingToOneBuffer() {
+    assertThatExceptionOfType(UnsupportedOperationException.class)
+            .isThrownBy(() -> this.encoder.encodeValue(new ByteArrayResource(this.bytes), this.bufferFactory,
+                    ResolvableType.forClass(ByteArrayResource.class), MimeType.APPLICATION_OCTET_STREAM, null));
   }
 
   @Override

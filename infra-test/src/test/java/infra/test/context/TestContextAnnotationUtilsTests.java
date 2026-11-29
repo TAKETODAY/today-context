@@ -54,6 +54,20 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class TestContextAnnotationUtilsTests {
 
+  @Test
+  void enclosingConfigurationModeAcceptsWhitespaceAndIgnoresCase() {
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from("  oVeRrIdE  "))
+            .isEqualTo(NestedTestConfiguration.EnclosingConfiguration.OVERRIDE);
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from(" inherit "))
+            .isEqualTo(NestedTestConfiguration.EnclosingConfiguration.INHERIT);
+  }
+
+  @Test
+  void enclosingConfigurationModeIsAbsentForNullOrUnsupportedNames() {
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from(null)).isNull();
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from("unsupported")).isNull();
+  }
+
   @Nested
   @DisplayName("searchEnclosingClass() tests")
   class SearchEnclosingClassTests {

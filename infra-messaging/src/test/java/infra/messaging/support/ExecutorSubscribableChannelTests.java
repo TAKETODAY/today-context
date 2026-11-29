@@ -78,6 +78,15 @@ class ExecutorSubscribableChannelTests {
   }
 
   @Test
+  void defaultExecutorInterceptorDoesNotChangeDelivery() {
+    this.channel.addInterceptor(new ExecutorChannelInterceptor() { });
+    this.channel.subscribe(this.handler);
+
+    assertThat(this.channel.send(this.message)).isTrue();
+    verify(this.handler).handleMessage(this.message);
+  }
+
+  @Test
   void sendWithoutExecutor() {
     BeforeHandleInterceptor interceptor = new BeforeHandleInterceptor();
     this.channel.addInterceptor(interceptor);
