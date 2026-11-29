@@ -621,7 +621,7 @@ bom {
 
 dependencies {
   api(platform("io.micrometer:micrometer-bom:1.18.0"))
-  api(platform('io.netty:netty-bom:4.2.20.Final'))
+  api(platform('io.netty:netty-bom:4.2.21.Final'))
   api(platform("io.projectreactor:reactor-bom:2026.0.0"))
   api(platform("io.rsocket:rsocket-bom:1.1.5"))
   api(platform("org.apache.groovy:groovy-bom:5.1.3"))
