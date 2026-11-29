@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
+import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
@@ -31,10 +32,52 @@ import java.util.List;
 import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
 
+import infra.util.AntPathMatcher;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIOException;
 
 class PathMatchingPatternResourceLoaderBehaviorTests {
+
+  @Test
+  void usesTheConfiguredMatcherForFileNames(@TempDir Path directory) throws Exception {
+    Files.writeString(directory.resolve("README.TXT"), "sample");
+    var rootLoader = new DefaultResourceLoader();
+    var loader = new PathMatchingPatternResourceLoader(rootLoader);
+    var matcher = new AntPathMatcher();
+    matcher.setCaseSensitive(false);
+    loader.setPathMatcher(matcher);
+
+    assertThat(loader.getRootLoader()).isSameAs(rootLoader);
+    assertThat(loader.getResources(directory.toUri() + "*.txt"))
+            .extracting(Resource::getName).containsExactly("README.TXT");
+  }
+
+  @Test
+  void fallsBackToTheLocalFileWhenTheResourceUriHasNoFileSystem(@TempDir Path directory) throws Exception {
+    Files.writeString(directory.resolve("sample.txt"), "sample");
+    var root = new FileSystemResource(directory) {
+      @Override
+      public URI getURI() {
+        return URI.create("unregistered-scheme:/resources/");
+      }
+    };
+    var rootLoader = new DefaultResourceLoader();
+    rootLoader.addProtocolResolver((location, resourceLoader) -> location.equals("fixture:/") ? root : null);
+    var loader = new PathMatchingPatternResourceLoader(rootLoader);
+
+    assertThat(loader.getResources("fixture:/*.txt"))
+            .extracting(Resource::getName).containsExactly("sample.txt");
+  }
+
+  @Test
+  void skipsAnInvalidArchiveAndAMissingDirectory(@TempDir Path directory) throws Exception {
+    Path invalidJar = Files.writeString(directory.resolve("invalid.jar"), "not an archive");
+    var loader = new PathMatchingPatternResourceLoader();
+
+    assertThat(loader.getResources("jar:" + invalidJar.toUri() + "!/*.txt")).isEmpty();
+    assertThat(loader.getResources(directory.toUri() + "missing/*.txt")).isEmpty();
+  }
 
   @Test
   void scansTheSameClasspathResourceOnlyOnce(@TempDir Path directory) throws Exception {

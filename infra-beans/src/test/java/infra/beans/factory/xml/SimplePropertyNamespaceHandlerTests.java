@@ -19,6 +19,7 @@
 package infra.beans.factory.xml;
 
 import org.junit.jupiter.api.Test;
+import org.w3c.dom.Element;
 
 import infra.beans.factory.BeanDefinitionStoreException;
 import infra.beans.factory.support.StandardBeanFactory;
@@ -28,6 +29,11 @@ import infra.core.io.ClassPathResource;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.ArgumentMatchers.same;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author Rob Harrop
@@ -35,6 +41,18 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
  * @author Arjen Poutsma
  */
 public class SimplePropertyNamespaceHandlerTests {
+
+  @Test
+  void reportsUnsupportedElementsToTheReaderContext() {
+    Element element = mock();
+    ParserContext parserContext = mock();
+    XmlReaderContext readerContext = mock();
+    given(parserContext.getReaderContext()).willReturn(readerContext);
+
+    assertThat(new SimplePropertyNamespaceHandler().parse(element, parserContext)).isNull();
+
+    then(readerContext).should().error(contains("does not support custom elements"), same(element));
+  }
 
   @Test
   public void simpleBeanConfigured() throws Exception {
@@ -65,7 +83,8 @@ public class SimplePropertyNamespaceHandlerTests {
     StandardBeanFactory beanFactory = new StandardBeanFactory();
     assertThatExceptionOfType(BeanDefinitionStoreException.class).isThrownBy(() ->
             new XmlBeanDefinitionReader(beanFactory).loadBeanDefinitions(
-                    new ClassPathResource("simplePropertyNamespaceHandlerTestsWithErrors.xml", getClass())));
+                    new ClassPathResource("simplePropertyNamespaceHandlerTestsWithErrors.xml", getClass())))
+            .withMessageContaining("already defined using both <property> and inline syntax");
   }
 
   @Test

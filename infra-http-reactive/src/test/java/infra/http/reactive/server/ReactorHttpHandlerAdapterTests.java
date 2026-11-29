@@ -20,10 +20,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.net.URI;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.time.Duration;
+import java.util.Set;
+import java.util.function.BiFunction;
 
+import infra.http.HttpLogging;
 import infra.http.HttpMethod;
 import infra.http.HttpStatus;
+import infra.logging.Logger;
 import io.netty.buffer.ByteBufAllocator;
 import io.netty.handler.codec.http.DefaultHttpHeaders;
 import io.netty.handler.codec.http.HttpResponseStatus;
@@ -34,9 +40,13 @@ import reactor.test.StepVerifier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 
 class ReactorHttpHandlerAdapterTests {
@@ -112,6 +122,56 @@ class ReactorHttpHandlerAdapterTests {
     StepVerifier.create(adapter.apply(nativeRequest, nativeResponse))
             .expectErrorSatisfies(error -> assertThat(error).isSameAs(failure))
             .verify(Duration.ofSeconds(5));
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void logsCompletionFailureAndInvalidUriWhenDebugIsEnabled() throws Exception {
+    var type = ReactorHttpHandlerAdapter.class;
+    var source = type.getProtectionDomain().getCodeSource().getLocation();
+    Logger logger = mock();
+    given(logger.isDebugEnabled()).willReturn(true);
+    var failure = new IllegalStateException("handler failed");
+    HttpHandler handler = (request, response) -> request.getURI().getPath().equals("/failed")
+            ? Mono.error(failure) : Mono.empty();
+
+    // Keep the package-private Netty request and response adapters in the same runtime package.
+    var localClasses = Set.of(type.getName(), AbstractServerHttpRequest.class.getName(), ReactorServerHttpRequest.class.getName(),
+            ReactorServerHttpResponse.class.getName(), ReactorUriHelper.class.getName());
+    try (var loader = new URLClassLoader(new URL[] { source }, type.getClassLoader()) {
+      @Override
+      protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+        if (!localClasses.contains(name)) {
+          return super.loadClass(name, resolve);
+        }
+        synchronized(getClassLoadingLock(name)) {
+          Class<?> loaded = findLoadedClass(name);
+          if (loaded == null) {
+            loaded = findClass(name);
+          }
+          if (resolve) {
+            resolveClass(loaded);
+          }
+          return loaded;
+        }
+      }
+    }; var loggers = mockStatic(HttpLogging.class, CALLS_REAL_METHODS)) {
+      var isolatedType = loader.loadClass(type.getName());
+      loggers.when(() -> HttpLogging.forLogName(isolatedType)).thenReturn(logger);
+      var adapter = (BiFunction<HttpServerRequest, HttpServerResponse, Mono<Void>>)
+              isolatedType.getConstructor(HttpHandler.class).newInstance(handler);
+
+      given(nativeRequest.uri()).willReturn("/ok", "/failed", "/incomplete%2");
+      StepVerifier.create(adapter.apply(nativeRequest, nativeResponse)).expectComplete().verify(Duration.ofSeconds(5));
+      StepVerifier.create(adapter.apply(nativeRequest, nativeResponse))
+              .expectErrorSatisfies(actual -> assertThat(actual).isSameAs(failure)).verify(Duration.ofSeconds(5));
+      StepVerifier.create(adapter.apply(nativeRequest, nativeResponse)).expectComplete().verify(Duration.ofSeconds(5));
+    }
+
+    then(logger).should().trace(contains("Handling completed"), any(String.class));
+    then(logger).should().trace(contains("Failed to complete"), any(), eq("handler failed"));
+    then(logger).should().debug(contains("Failed to get request URI"), contains("incomplete%2"));
+    then(nativeResponse).should().status(HttpResponseStatus.BAD_REQUEST);
   }
 
 }

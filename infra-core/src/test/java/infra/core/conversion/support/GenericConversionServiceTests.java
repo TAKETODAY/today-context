@@ -34,6 +34,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import infra.core.TypeDescriptor;
@@ -69,6 +70,30 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 class GenericConversionServiceTests {
 
   private final GenericConversionService conversionService = new GenericConversionService();
+
+  @Test
+  void convertsMissingAndEmptyValuesToEmptyOptionals() throws NoSuchFieldException {
+    var service = new DefaultConversionService();
+    var converter = new ObjectToOptionalConverter(service);
+    var rawOptional = TypeDescriptor.valueOf(Optional.class);
+    var string = TypeDescriptor.valueOf(String.class);
+    var optionalList = new TypeDescriptor(OptionalTargets.class.getDeclaredField("values"));
+    var existing = Optional.of("present");
+
+    assertThat(converter.matches(string, rawOptional)).isTrue();
+    assertThat(converter.convert(null, string, rawOptional)).isEqualTo(Optional.empty());
+    assertThat(converter.convert(existing, rawOptional, rawOptional)).isSameAs(existing);
+    assertThat(converter.convert("present", string, rawOptional)).isEqualTo(existing);
+    assertThat(service.convert(List.of(), TypeDescriptor.collection(List.class, string), optionalList))
+            .isEqualTo(Optional.empty());
+    assertThat(service.convert(List.of("a"), TypeDescriptor.collection(List.class, string), optionalList))
+            .isEqualTo(Optional.of(List.of("a")));
+  }
+
+  private static class OptionalTargets {
+
+    Optional<List<String>> values;
+  }
 
   @Test
   void converterLookupOverloadsResolveTheSameRegisteredConverter() {

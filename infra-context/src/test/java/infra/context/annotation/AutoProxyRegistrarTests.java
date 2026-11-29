@@ -18,16 +18,70 @@ package infra.context.annotation;
 
 import org.junit.jupiter.api.Test;
 
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.LinkedHashSet;
+import java.util.List;
+
 import infra.aop.config.AopConfigUtils;
 import infra.aop.framework.autoproxy.AutoProxyUtils;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.cache.annotation.EnableCaching;
 import infra.context.BootstrapContext;
 import infra.core.type.AnnotationMetadata;
+import infra.logging.Logger;
+import infra.logging.LoggerFactory;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 
 class AutoProxyRegistrarTests {
+
+  @Test
+  void skipsUnavailableAnnotationAttributesAndContinuesToTheNextAnnotation() {
+    var metadata = mock(AnnotationMetadata.class);
+    var unavailable = "example.Unavailable";
+    var caching = EnableCaching.class.getName();
+    given(metadata.getAnnotationTypes()).willReturn(new LinkedHashSet<>(List.of(unavailable, caching)));
+    given(metadata.getAnnotationAttributes(unavailable, false)).willReturn(null);
+    given(metadata.getAnnotationAttributes(caching, false))
+            .willReturn(AnnotationMetadata.introspect(ClassBasedProxying.class).getAnnotationAttributes(caching, false));
+    var factory = new StandardBeanFactory();
+
+    new AutoProxyRegistrar().registerBeanDefinitions(metadata, new BootstrapContext(factory, null));
+
+    assertThat(factory.containsBeanDefinition(AopConfigUtils.AUTO_PROXY_CREATOR_BEAN_NAME)).isTrue();
+  }
+
+  @Test
+  void explainsWhyNoProxyCreatorWasRegisteredWhenImportedWithoutAnEnableAnnotation() throws Exception {
+    var registrarType = AutoProxyRegistrar.class;
+    var source = registrarType.getProtectionDomain().getCodeSource().getLocation();
+    var logger = mock(Logger.class);
+    given(logger.isInfoEnabled()).willReturn(true);
+    var factory = new StandardBeanFactory();
+
+    // Reload only the registrar so its static logger is isolated from other tests.
+    try (var loader = new URLClassLoader(new URL[] { source }, registrarType.getClassLoader()) {
+      Class<?> loadRegistrar() throws ClassNotFoundException {
+        return findClass(registrarType.getName());
+      }
+    }; var loggers = mockStatic(LoggerFactory.class)) {
+      var isolatedType = loader.loadRegistrar();
+      loggers.when(() -> LoggerFactory.getLogger(isolatedType)).thenReturn(logger);
+      var registrar = (ImportBeanDefinitionRegistrar) isolatedType.getConstructor().newInstance();
+
+      registrar.registerBeanDefinitions(AnnotationMetadata.introspect(UnrelatedConfiguration.class),
+              new BootstrapContext(factory, null));
+    }
+
+    then(logger).should().info(contains("AutoProxyRegistrar was imported but no annotations were found"));
+    assertThat(factory.containsBeanDefinition(AopConfigUtils.AUTO_PROXY_CREATOR_BEAN_NAME)).isFalse();
+  }
 
   @Test
   void proxyModeCanForceClassBasedProxying() {

@@ -25,13 +25,52 @@ import infra.beans.factory.support.BeanDefinitionOverrideException;
 import infra.beans.factory.support.RootBeanDefinition;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.context.ApplicationContext;
+import java.util.Map;
+
 import infra.context.ApplicationContextException;
+import infra.core.env.MapPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class RefreshableApplicationContextTests {
+
+  @Test
+  void resolvesDelimitedLocationsAndFallsBackToDefaultsAfterReset() {
+    try (var context = new ClassPathXmlApplicationContext()) {
+      context.getEnvironment().getPropertySources().addFirst(new MapPropertySource("test", Map.of("dir", "classpath:/fixtures")));
+      assertThat(context.getConfigLocations()).isNull();
+
+      context.setConfigLocation("${dir}/one.xml; ${dir}/two.xml, ${dir}/three.xml");
+      assertThat(context.getConfigLocations()).containsExactly(
+              "classpath:/fixtures/one.xml", "classpath:/fixtures/two.xml", "classpath:/fixtures/three.xml");
+
+      context.setConfigLocations((String[]) null);
+      assertThat(context.getConfigLocations()).isNull();
+    }
+  }
+
+  @Test
+  void beanNameSuppliesTheDefaultIdAndInitializationRefreshesOnlyOnce() {
+    try (var parent = new GenericApplicationContext(); var context = new ClassPathXmlApplicationContext(parent)) {
+      parent.refresh();
+      context.setBeanName("nested");
+      assertThat(context.getId()).isEqualTo("nested");
+      assertThat(context.getDisplayName()).isEqualTo("ApplicationContext 'nested'");
+      context.setId("explicit");
+      context.setBeanName("ignored");
+
+      context.afterPropertiesSet();
+      var factory = context.getBeanFactory();
+      context.afterPropertiesSet();
+
+      assertThat(context.isActive()).isTrue();
+      assertThat(context.getParent()).isSameAs(parent);
+      assertThat(context.getId()).isEqualTo("explicit");
+      assertThat(context.getBeanFactory()).isSameAs(factory);
+    }
+  }
 
   @Test
   void replacesTheFactoryOnRefreshAndDestroysSingletonsFromThePreviousFactory() {

@@ -49,6 +49,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import infra.core.ApplicationTemp;
@@ -68,6 +69,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIOException;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.fail;
+import static org.awaitility.Awaitility.await;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.BDDMockito.given;
@@ -672,6 +674,121 @@ class DataBufferUtilsTests extends AbstractDataBufferAllocatingTests {
     assertThat(failure.getValue()).isInstanceOf(IllegalArgumentException.class)
             .hasMessage("request should be a positive number");
     then(subscriber).shouldHaveNoMoreInteractions();
+  }
+
+  @Test
+  void outputStreamPublisherReportsInvalidDemandBeforeTheFirstWrite() {
+    var writer = new AtomicReference<Runnable>();
+    var bytes = "data".getBytes(StandardCharsets.UTF_8);
+    var publisher = DataBufferUtils.outputStreamPublisher(stream -> {
+      try {
+        stream.write(bytes);
+      }
+      catch (IOException ex) {
+        throw new UncheckedIOException(ex);
+      }
+    }, DefaultDataBufferFactory.sharedInstance, writer::set, bytes.length);
+    Subscriber<DataBuffer> subscriber = mock();
+    var subscription = ArgumentCaptor.forClass(Subscription.class);
+    publisher.subscribe(subscriber);
+    then(subscriber).should().onSubscribe(subscription.capture());
+
+    subscription.getValue().request(0);
+    subscription.getValue().request(1);
+    writer.get().run();
+
+    var failure = ArgumentCaptor.forClass(Throwable.class);
+    then(subscriber).should().onError(failure.capture());
+    assertThat(failure.getValue()).isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("request should be a positive number");
+    then(subscriber).shouldHaveNoMoreInteractions();
+  }
+
+  @Test
+  void outputStreamPublisherAllowsCancellationBeforeAnEmptyWrite() {
+    var writer = new AtomicReference<Runnable>();
+    var publisher = DataBufferUtils.outputStreamPublisher(stream -> { },
+            DefaultDataBufferFactory.sharedInstance, writer::set);
+    Subscriber<DataBuffer> subscriber = mock();
+    var subscription = ArgumentCaptor.forClass(Subscription.class);
+    publisher.subscribe(subscriber);
+    then(subscriber).should().onSubscribe(subscription.capture());
+
+    subscription.getValue().cancel();
+    subscription.getValue().cancel();
+    writer.get().run();
+
+    then(subscriber).shouldHaveNoMoreInteractions();
+  }
+
+  @Test
+  void outputStreamPublisherSaturatesLargeRequestsWithoutLosingDemand() {
+    var writer = new AtomicReference<Runnable>();
+    var publisher = DataBufferUtils.outputStreamPublisher(stream -> {
+      try {
+        stream.write("foo".getBytes(StandardCharsets.UTF_8));
+        stream.write("bar".getBytes(StandardCharsets.UTF_8));
+      }
+      catch (IOException ex) {
+        throw new UncheckedIOException(ex);
+      }
+    }, DefaultDataBufferFactory.sharedInstance, writer::set, 3);
+
+    var executor = Executors.newSingleThreadExecutor();
+    try {
+      StepVerifier.create(publisher, Long.MAX_VALUE - 1)
+              .thenRequest(2)
+              .then(() -> executor.execute(writer.get()))
+              .consumeNextWith(stringConsumer("foo"))
+              .consumeNextWith(stringConsumer("bar"))
+              .expectComplete().verify(Duration.ofSeconds(5));
+    }
+    finally {
+      executor.shutdownNow();
+    }
+  }
+
+  @Test
+  void outputStreamPublisherStopsTheWriterWhenCancelledWithNoRemainingDemand() throws Exception {
+    var finished = new CountDownLatch(1);
+    var writer = new AtomicReference<Thread>();
+    var writeFailure = new AtomicReference<IOException>();
+    var publisher = DataBufferUtils.outputStreamPublisher(stream -> {
+      try {
+        writer.set(Thread.currentThread());
+        stream.write("foo".getBytes(StandardCharsets.UTF_8));
+        stream.write("bar".getBytes(StandardCharsets.UTF_8));
+      }
+      catch (IOException ex) {
+        writeFailure.set(ex);
+      }
+      finally {
+        finished.countDown();
+      }
+    }, DefaultDataBufferFactory.sharedInstance, task -> {
+      var thread = new Thread(task, "output-stream-publisher-test");
+      thread.setDaemon(true);
+      thread.start();
+    }, 3);
+
+    try {
+      StepVerifier.create(publisher, 1)
+              .consumeNextWith(stringConsumer("foo"))
+              .then(() -> await().atMost(Duration.ofSeconds(5)).until(() -> {
+                var state = writer.get().getState();
+                return state == Thread.State.WAITING || state == Thread.State.TIMED_WAITING;
+              }))
+              .thenCancel().verify(Duration.ofSeconds(10));
+
+      assertThat(finished.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(writeFailure.get()).isInstanceOf(IOException.class).hasMessage("Subscription has been terminated");
+    }
+    finally {
+      Thread thread = writer.get();
+      if (thread != null && thread.isAlive()) {
+        thread.interrupt();
+      }
+    }
   }
 
   @Test

@@ -26,9 +26,38 @@ import infra.jdbc.core.ColumnMapRowMapper;
 import infra.jdbc.core.SqlOutParameter;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 
 class OracleCallMetaDataProviderTests {
+
+  @Test
+  void usesTheCurrentSchemaUnlessAnExplicitOneIsProvided() throws SQLException {
+    var metadata = mock(DatabaseMetaData.class);
+    given(metadata.getUserName()).willReturn("APP_USER");
+    var provider = new OracleCallMetaDataProvider(metadata);
+
+    assertThat(provider.metaDataSchemaNameToUse(null)).isEqualTo("APP_USER");
+    assertThat(provider.metaDataSchemaNameToUse("reporting")).isEqualTo("REPORTING");
+    assertThat(provider.metaDataCatalogNameToUse(null)).isEmpty();
+    assertThat(provider.metaDataCatalogNameToUse("reports_pkg")).isEqualTo("REPORTS_PKG");
+    assertThat(provider.isRefCursorSupported()).isTrue();
+    assertThat(provider.isReturnResultSetSupported()).isFalse();
+  }
+
+  @Test
+  void keepsTheSqlTypeForOrdinaryOutputParameters() throws SQLException {
+    var provider = new OracleCallMetaDataProvider(mock(DatabaseMetaData.class));
+    var number = new CallParameterMetaData(false, "total", DatabaseMetaData.procedureColumnOut,
+            Types.NUMERIC, "NUMBER", false);
+
+    assertThat(provider.createDefaultOutParameter("total", number))
+            .isInstanceOfSatisfying(SqlOutParameter.class, parameter -> {
+              assertThat(parameter.getName()).isEqualTo("total");
+              assertThat(parameter.getSqlType()).isEqualTo(Types.NUMERIC);
+              assertThat(parameter.getRowMapper()).isNull();
+            });
+  }
 
   @Test
   void mapsAnOracleRefCursorToNamedResultRows() throws SQLException {

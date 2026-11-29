@@ -66,6 +66,7 @@ import infra.core.i18n.LocaleContextHolder;
 import infra.format.Formatter;
 import infra.format.number.NumberStyleFormatter;
 import infra.format.support.DefaultFormattingConversionService;
+import infra.format.support.FormatterPropertyEditorAdapter;
 import infra.format.support.FormattingConversionService;
 import infra.util.StringUtils;
 
@@ -83,6 +84,30 @@ import static org.assertj.core.api.Assertions.entry;
  * @since 4.0 2022/2/18 14:31
  */
 class DataBinderTests {
+
+  @Test
+  void formatterEditorClearsBlankInputAndPreservesArgumentErrors() {
+    var invalid = new IllegalArgumentException("invalid number");
+    var adapter = new FormatterPropertyEditorAdapter(new Formatter<Integer>() {
+      @Override
+      public Integer parse(String text, Locale locale) {
+        throw invalid;
+      }
+
+      @Override
+      public String print(Integer value, Locale locale) {
+        return value.toString();
+      }
+    });
+    adapter.setValue(42);
+    assertThat(adapter.getAsText()).isEqualTo("42");
+
+    adapter.setAsText("  ");
+    assertThat(adapter.getValue()).isNull();
+    assertThat(adapter.getAsText()).isEmpty();
+    assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> adapter.setAsText("invalid")).isSameAs(invalid);
+  }
 
   private final Validator spouseValidator = Validator.forInstanceOf(TestBean.class, (tb, errors) -> {
     if (tb == null || "XXX".equals(tb.getName())) {

@@ -58,6 +58,27 @@ class DockerHostTests {
   private static final Supplier<List<DockerCliContextResponse>> NO_CONTEXT = Collections::emptyList;
 
   @Test
+  void explicitHostsAreValueObjectsAndBypassContextDiscovery() {
+    var first = DockerHost.get("example.test", () -> {
+      throw new AssertionError("Explicit host must not inspect Docker contexts");
+    });
+    var same = DockerHost.get("example.test", NO_SYSTEM_ENV, NO_CONTEXT);
+
+    assertThat(first.equals(first)).isTrue();
+    assertThat(first.equals(null)).isFalse();
+    assertThat(first).isEqualTo(same).hasSameHashCodeAs(same)
+            .isNotEqualTo(DockerHost.get("other.test", NO_SYSTEM_ENV, NO_CONTEXT))
+            .isNotEqualTo("example.test");
+  }
+
+  @Test
+  void ignoresAnEndpointWithoutAScheme() {
+    var environment = Map.of("DOCKER_HOST", "/var/run/docker.sock");
+
+    assertThat(DockerHost.get(null, environment::get, NO_CONTEXT)).hasToString("127.0.0.1");
+  }
+
+  @Test
   void getWhenHasHost() {
     DockerHost host = DockerHost.get("192.168.1.1", NO_SYSTEM_ENV, NO_CONTEXT);
     assertThat(host).hasToString("192.168.1.1");

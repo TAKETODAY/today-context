@@ -39,6 +39,7 @@ import infra.jdbc.datasource.SingleConnectionDataSource;
 import infra.jdbc.datasource.SmartDataSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.mock;
 
@@ -129,6 +130,30 @@ class DataSourceUnwrapperTests {
     DataSource dataSource = new HikariDataSource();
     DataSource actual = wrapInProxy(wrapInProxy(dataSource));
     assertThat(DataSourceUnwrapper.unwrapRoot(actual)).isSameAs(dataSource);
+  }
+
+  @Test
+  void unwrapRootFallsBackToTheProxyTargetWhenJdbcUnwrapFails() throws SQLException {
+    DataSource dataSource = mock(DataSource.class);
+    given(dataSource.isWrapperFor(DataSource.class)).willReturn(true);
+    given(dataSource.unwrap(DataSource.class)).willThrow(new SQLException("Driver cannot unwrap"));
+
+    assertThat(DataSourceUnwrapper.unwrapRoot(wrapInProxy(dataSource))).isSameAs(dataSource);
+  }
+
+  @Test
+  void unwrapFallsBackToTheProxyTargetWhenTheDriverRejectsTheRequestedInterface() throws SQLException {
+    var dataSource = new SingleConnectionDataSource();
+    var proxy = new ProxyFactory(dataSource);
+    proxy.setInterfaces(DataSource.class);
+    proxy.addAdvice((org.aopalliance.intercept.MethodInterceptor) invocation -> {
+      if (invocation.getMethod().getName().equals("isWrapperFor")) {
+        throw new SQLException("Driver cannot check wrappers");
+      }
+      return invocation.proceed();
+    });
+
+    assertThat(DataSourceUnwrapper.unwrap((DataSource) proxy.getProxy(), SmartDataSource.class)).isSameAs(dataSource);
   }
 
   @Test

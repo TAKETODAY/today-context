@@ -45,6 +45,7 @@ import java.time.ZoneOffset;
 import java.util.GregorianCalendar;
 import java.util.stream.Stream;
 
+import infra.jdbc.core.support.AbstractSqlTypeValue;
 import infra.jdbc.support.SqlValue;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -65,6 +66,27 @@ import static org.mockito.Mockito.verify;
 public class StatementCreatorUtilsTests {
 
   private final PreparedStatement preparedStatement = mock(PreparedStatement.class);
+
+  @Test
+  void bindsConnectionSpecificValuesWithAndWithoutAnExplicitSqlType() throws SQLException {
+    Connection connection = mock();
+    java.sql.Array array = mock();
+    given(preparedStatement.getConnection()).willReturn(connection);
+    Object[] elements = { 1, 2 };
+    given(connection.createArrayOf("INTEGER", elements)).willReturn(array);
+    var value = new AbstractSqlTypeValue() {
+      @Override
+      protected Object createTypeValue(Connection con, int sqlType, @Nullable String typeName) throws SQLException {
+        return con.createArrayOf(typeName != null ? typeName : "INTEGER", elements);
+      }
+    };
+
+    StatementCreatorUtils.setParameterValue(preparedStatement, 1, Types.ARRAY, "INTEGER", value);
+    StatementCreatorUtils.setParameterValue(preparedStatement, 2, SqlTypeValue.TYPE_UNKNOWN, null, value);
+
+    verify(preparedStatement).setObject(1, array, Types.ARRAY);
+    verify(preparedStatement).setObject(2, array);
+  }
 
   @Nullable
   private Boolean previousIgnoreGetParameterType;
