@@ -124,9 +124,7 @@ jobs:
   build-release-docs:
     name: Trigger Versioned Documentation Build
     needs: [build-and-stage-release, await-release-sync]
-    if: >-
-      github.repository == 'today-tech/today-infrastructure' &&
-      (github.ref_name == 'v1.0' || startsWith(github.ref_name, 'v1.0-') || startsWith(github.ref_name, 'v1.0.'))
+    if: github.repository == 'today-tech/today-infrastructure'
     runs-on: ubuntu-latest
     steps:
       - name: Trigger the website documentation archive workflow
