@@ -19,6 +19,7 @@
 package infra.cache.support;
 
 import com.github.benmanes.caffeine.cache.AsyncCache;
+import com.github.benmanes.caffeine.cache.AsyncLoadingCache;
 import com.github.benmanes.caffeine.cache.LoadingCache;
 
 import org.jspecify.annotations.Nullable;
@@ -140,8 +141,21 @@ public class CaffeineCache extends AbstractValueAdaptingCache {
 
   @Override
   @Nullable
+  protected Object lookup(Object key) {
+    if (cache instanceof LoadingCache loadingCache) {
+      return loadingCache.get(key);
+    }
+    return cache.getIfPresent(key);
+  }
+
+  @Override
+  @Nullable
   public CompletableFuture<?> retrieve(Object key) {
-    CompletableFuture<?> result = getAsyncCache().getIfPresent(key);
+    AsyncCache<Object, Object> asyncCache = getAsyncCache();
+    if (asyncCache instanceof AsyncLoadingCache<Object, Object> loadingCache) {
+      return loadingCache.get(key);
+    }
+    CompletableFuture<?> result = asyncCache.getIfPresent(key);
     if (result != null && allowNullValues) {
       result = result.thenApply(this::toValueWrapper);
     }
@@ -158,15 +172,6 @@ public class CaffeineCache extends AbstractValueAdaptingCache {
     else {
       return (CompletableFuture<T>) getAsyncCache().get(key, (k, e) -> valueLoader.get());
     }
-  }
-
-  @Override
-  @Nullable
-  protected Object lookup(Object key) {
-    if (cache instanceof LoadingCache) {
-      return ((LoadingCache<Object, Object>) cache).get(key);
-    }
-    return cache.getIfPresent(key);
   }
 
   @Override
