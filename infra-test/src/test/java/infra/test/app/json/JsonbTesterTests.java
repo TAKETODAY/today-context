@@ -38,6 +38,18 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 class JsonbTesterTests extends AbstractJsonMarshalTesterTests {
 
   @Test
+  void initializesFieldsFromASupplierAndKeepsExistingTesters() throws Exception {
+    var target = new InitFieldsTestClass();
+    var existing = target.testSet;
+    try (Jsonb jsonb = JsonbBuilder.create()) {
+      JsonbTester.initFields(target, () -> jsonb);
+      assertThat(target.test).isNotNull();
+      assertThat(target.base).isNotNull();
+      assertThat(target.testSet).isSameAs(existing);
+    }
+  }
+
+  @Test
   @SuppressWarnings("NullAway")
     // Test null check
   void initFieldsWhenTestIsNullShouldThrowException() {

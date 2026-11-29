@@ -35,6 +35,25 @@ class PostgresCallMetaDataProviderTests {
   private final DatabaseMetaData metadata = mock(DatabaseMetaData.class);
 
   @Test
+  void sqlServerLeavesAnUnnamedParameterUnnamed() throws SQLException {
+    var provider = new SqlServerCallMetaDataProvider(this.metadata);
+
+    assertThat(provider.parameterNameToUse(null)).isNull();
+  }
+
+  @Test
+  void tableMetadataPreservesCaseAndReturnsGeneratedKeys() throws SQLException {
+    given(this.metadata.getUserName()).willReturn("default_schema");
+    var provider = new PostgresTableMetaDataProvider(this.metadata);
+
+    assertThat(provider.metaDataCatalogNameToUse("MixedCatalog")).isEqualTo("MixedCatalog");
+    assertThat(provider.metaDataSchemaNameToUse("MixedSchema")).isEqualTo("MixedSchema");
+    assertThat(provider.metaDataSchemaNameToUse(null)).isEqualTo("default_schema");
+    assertThat(provider.isGetGeneratedKeysSimulated()).isTrue();
+    assertThat(provider.getSimpleQueryForGetGeneratedKey("items", "id")).isEqualTo("RETURNING id");
+  }
+
+  @Test
   void usesConnectionSchemaUnlessOneIsExplicitlyRequested() throws SQLException {
     Connection connection = mock(Connection.class);
     given(this.metadata.getConnection()).willReturn(connection);

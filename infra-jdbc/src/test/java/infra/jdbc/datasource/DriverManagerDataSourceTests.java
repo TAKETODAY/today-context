@@ -21,18 +21,70 @@ package infra.jdbc.datasource;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.Properties;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.verify;
 
 /**
  * @author Rod Johnson
  */
 public class DriverManagerDataSourceTests {
+
+  @Test
+  void connectsToAnInMemoryDatabaseThroughDriverManager() throws SQLException {
+    String url = "jdbc:h2:mem:" + UUID.randomUUID();
+    var source = new DriverManagerDataSource("  " + url + "  ", "sa", "");
+    source.setDriverClassName(" org.h2.Driver ");
+
+    try (Connection connection = source.getConnection(); var statement = connection.createStatement();
+            var rows = statement.executeQuery("SELECT 42")) {
+      assertThat(source.getUrl()).isEqualTo(url);
+      assertThat(rows.next()).isTrue();
+      assertThat(rows.getInt(1)).isEqualTo(42);
+    }
+  }
+
+  @Test
+  void mergesExplicitCredentialsAndAppliesCatalogAndSchema() throws SQLException {
+    var properties = new Properties();
+    properties.setProperty("user", "default");
+    properties.setProperty("mode", "test");
+    var source = spy(new DriverManagerDataSource("jdbc:example:test", properties));
+    var expected = new Properties();
+    expected.setProperty("user", "explicit");
+    expected.setProperty("password", "sample");
+    expected.setProperty("mode", "test");
+    Connection connection = mock(Connection.class);
+    doReturn(connection).when(source).getConnectionFromDriverManager("jdbc:example:test", expected);
+    source.setCatalog("catalog");
+    source.setSchema("schema");
+
+    assertThat(source.getConnection("explicit", "sample")).isSameAs(connection);
+    assertThat(source.getCatalog()).isEqualTo("catalog");
+    assertThat(source.getSchema()).isEqualTo("schema");
+    assertThat(properties).containsEntry("user", "default");
+    verify(connection).setCatalog("catalog");
+    verify(connection).setSchema("schema");
+  }
+
+  @Test
+  void rejectsMissingUrlAndBlankDriverName() {
+    var source = new DriverManagerDataSource();
+    assertThatIllegalStateException().isThrownBy(source::getConnection).withMessage("'url' not set");
+    assertThatIllegalArgumentException().isThrownBy(() -> source.setDriverClassName(" "))
+            .withMessageContaining("driverClassName");
+    assertThat(new DriverManagerDataSource("jdbc:example:test").getUrl()).isEqualTo("jdbc:example:test");
+  }
 
   @Test
   void abstractDataSourceDefaultsAndWrapperContract() throws Exception {

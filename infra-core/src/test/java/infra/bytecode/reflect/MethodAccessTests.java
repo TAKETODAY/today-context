@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import infra.bytecode.reflect.sub.Parent;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -101,6 +102,28 @@ class MethodAccessTests {
   }
 
   @Test
+  void createsAndInvokesOverloadedMembersByParameterTypes() throws InvocationTargetException {
+    MethodAccess access = MethodAccess.from(MemberSwitchBean.class);
+    Class<?>[] parameterTypes = { int.class, String.class };
+    Object[] arguments = { 3, "value" };
+
+    var bean = (MemberSwitchBean) access.newInstance(parameterTypes, arguments);
+    assertThat(bean.init).isEqualTo(6);
+    assertThat(access.getMethod("foo", parameterTypes).invoke(bean, arguments)).isEqualTo(6);
+    assertThatExceptionOfType(NoSuchMethodError.class)
+            .isThrownBy(() -> access.getMethod("foo", new Class<?>[] { String.class }));
+  }
+
+  @Test
+  void identifiesAccessorsByTheirTargetClass() {
+    MethodAccess access = MethodAccess.from(MemberSwitchBean.class);
+    assertThat(access).isEqualTo(MethodAccess.from(MemberSwitchBean.class))
+            .isNotEqualTo(MethodAccess.from(Simple.class));
+    assertThat(access.hashCode()).isEqualTo(MemberSwitchBean.class.hashCode());
+    assertThat(access.toString()).isEqualTo(MemberSwitchBean.class.toString());
+  }
+
+  @Test
   void fastAccessorExposesMetadataForTheSelectedMember() throws NoSuchMethodException {
     MethodAccess methods = MethodAccess.from(MemberSwitchBean.class);
     Method member = MemberSwitchBean.class.getMethod("foo", int.class, String.class);
@@ -110,6 +133,10 @@ class MethodAccessTests {
     assertThat(accessor.getName()).isEqualTo("foo");
     assertThat(accessor.getDeclaringClass()).isEqualTo(MemberSwitchBean.class);
     assertThat(accessor.getModifiers()).isEqualTo(member.getModifiers());
+    assertThat(accessor.getReturnType()).isEqualTo(member.getReturnType());
+    assertThat(accessor.getParameterTypes()).containsExactly(int.class, String.class);
+    assertThat(MethodAccess.from(ThrowsSomething.class).getMethod(ThrowsSomething.class.getMethod("foo"))
+            .getExceptionTypes()).containsExactly(IOException.class);
     assertThat(accessor.toString()).isEqualTo(member.toString());
   }
 
@@ -1098,9 +1125,14 @@ class MethodAccessTests {
   }
 
   @Test
-  public void testReallyBigClass() throws IOException {
+  public void testReallyBigClass() throws NoSuchMethodException {
     MethodAccess.Generator gen = new MethodAccess.Generator(ReallyBigClass.class);
     MethodAccess fc = gen.create();
+
+    Class<?>[] overload = { int.class, byte.class, float.class };
+    assertThat(fc.getIndex("method1", overload)).isNotNegative()
+            .isEqualTo(fc.getIndex(ReallyBigClass.class.getMethod("method1", overload)));
+    assertThat(fc.getIndex("method1", new Class<?>[] { int.class, long.class, float.class })).isEqualTo(-1);
   }
 
   @Test

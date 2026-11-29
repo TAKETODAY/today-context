@@ -49,6 +49,25 @@ import static org.mockito.Mockito.mock;
 class BeanWrapperTests extends AbstractPropertyAccessorTests {
 
   @Test
+  void createsABeanBeforeSettingPropertiesWhenGivenAClass() {
+    BeanWrapper wrapper = BeanWrapper.forBeanPropertyAccess(TestBean.class);
+    wrapper.setPropertyValue("age", "42");
+
+    assertThat(wrapper.getWrappedInstance()).isInstanceOfSatisfying(TestBean.class,
+            bean -> assertThat(bean.getAge()).isEqualTo(42));
+  }
+
+  @Test
+  void convertsUsingFieldMetadataAndReportsUnsupportedTypes() throws NoSuchFieldException {
+    var converter = new SimpleTypeConverter();
+    var field = TestBean.class.getDeclaredField("age");
+
+    assertThat(converter.convertIfNecessary("42", int.class, field)).isEqualTo(42);
+    assertThatExceptionOfType(ConversionNotSupportedException.class)
+            .isThrownBy(() -> converter.convertIfNecessary(new Object(), Runnable.class));
+  }
+
+  @Test
   void typeConverterDefaultRejectsTypeDescriptorResolution() {
     var converter = mock(TypeConverter.class, org.mockito.Answers.CALLS_REAL_METHODS);
     assertThatExceptionOfType(UnsupportedOperationException.class).isThrownBy(() ->

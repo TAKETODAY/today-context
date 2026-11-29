@@ -20,7 +20,9 @@ package infra.jdbc.config;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import com.zaxxer.hikari.pool.HikariPool;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
@@ -33,6 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.mock;
 
 /**
@@ -59,6 +62,43 @@ class HikariCheckpointRestoreLifecycleTests {
     this.dataSource = new HikariDataSource(config);
     this.applicationContext = mock(ConfigurableApplicationContext.class);
     this.lifecycle = new HikariCheckpointRestoreLifecycle(this.dataSource, this.applicationContext);
+  }
+
+  @AfterEach
+  void closeDataSource() {
+    this.dataSource.close();
+  }
+
+  @Test
+  void evictsConnectionsWithoutSuspendingAPoolThatDisallowsSuspension() {
+    var config = new HikariConfig();
+    config.setJdbcUrl("jdbc:hsqldb:mem:test-" + UUID.randomUUID());
+    config.setMinimumIdle(0);
+    try (var source = new HikariDataSource(config)) {
+      var lifecycle = new HikariCheckpointRestoreLifecycle(source, null);
+
+      lifecycle.stop();
+
+      assertThat(source.getHikariPoolMXBean().getTotalConnections()).isZero();
+      assertThat(lifecycle.isRunning()).isTrue();
+    }
+  }
+
+  @Test
+  void reportsAnUnexpectedFailureWhileWaitingForEviction() {
+    var source = mock(HikariDataSource.class);
+    var pool = mock(HikariPool.class);
+    var failure = new IllegalStateException("pool unavailable");
+    given(source.isRunning()).willReturn(true);
+    given(source.isAllowPoolSuspension()).willReturn(false);
+    given(source.getConnectionTimeout()).willReturn(5000L);
+    given(source.getHikariPoolMXBean()).willReturn(pool).willThrow(failure);
+    var lifecycle = new HikariCheckpointRestoreLifecycle(source, null);
+
+    assertThatExceptionOfType(IllegalStateException.class).isThrownBy(lifecycle::stop)
+            .withMessage("Failed to close Hikari connections")
+            .satisfies(error -> assertThat(error).getRootCause().isSameAs(failure));
+    then(pool).should().softEvictConnections();
   }
 
   @Test

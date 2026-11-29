@@ -29,6 +29,24 @@ class JdbcConnectionDetailsTests {
   private final JdbcConnectionDetails details = mock(JdbcConnectionDetails.class, CALLS_REAL_METHODS);
 
   @Test
+  void propertyBackedDetailsUseConfiguredCredentialsAndAllowAnXaOverride() {
+    var properties = new DataSourceProperties();
+    properties.setUrl("jdbc:h2:mem:details");
+    properties.setUsername("tester");
+    properties.setPassword("local-test-password");
+    var details = new PropertiesJdbcConnectionDetails(properties);
+
+    assertThat(details.getJdbcUrl()).isEqualTo("jdbc:h2:mem:details");
+    assertThat(details.getUsername()).isEqualTo("tester");
+    assertThat(details.getPassword()).isEqualTo("local-test-password");
+    assertThat(details.getDriverClassName()).isEqualTo("org.h2.Driver");
+    assertThat(details.getXaDataSourceClassName()).isEqualTo("org.h2.jdbcx.JdbcDataSource");
+
+    properties.getXa().setDataSourceClassName("example.CustomXaDataSource");
+    assertThat(details.getXaDataSourceClassName()).isEqualTo("example.CustomXaDataSource");
+  }
+
+  @Test
   void resolvesDriverAndXaDataSourceFromJdbcUrl() {
     given(this.details.getJdbcUrl()).willReturn("jdbc:postgresql://localhost/sample");
 

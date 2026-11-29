@@ -25,13 +25,19 @@ import java.util.function.Consumer;
 
 import infra.core.ResolvableType;
 import infra.core.io.buffer.DataBuffer;
+import infra.core.io.buffer.NettyDataBufferFactory;
 import infra.core.testfixture.codec.AbstractDecoderTests;
+import infra.logging.Logger;
 import infra.util.MimeType;
 import io.netty.buffer.ByteBuf;
+import io.netty.buffer.ByteBufAllocator;
 import io.netty.buffer.Unpooled;
 import reactor.core.publisher.Flux;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author Vladislav Kisel
@@ -82,6 +88,28 @@ class NettyByteBufDecoderTests extends AbstractDecoderTests<NettyByteBufDecoder>
     testDecodeToMonoAll(input, ByteBuf.class, step -> step
             .consumeNextWith(expectByteBuffer(expected))
             .verifyComplete());
+  }
+
+  @Test
+  void transfersTheNativeBufferWithoutCopyingOrReleasingIt() {
+    Logger logger = mock(Logger.class);
+    given(logger.isDebugEnabled()).willReturn(true);
+    this.decoder.setLogger(logger);
+    ByteBuf original = Unpooled.copiedBuffer(this.fooBytes);
+    try {
+      var factory = new NettyDataBufferFactory(ByteBufAllocator.DEFAULT);
+      ByteBuf decoded = this.decoder.decode(factory.wrap(original), ResolvableType.forClass(ByteBuf.class), null, null);
+
+      assertThat(decoded).isSameAs(original);
+      assertThat(decoded.refCnt()).isOne();
+      assertThat(decoded.toString(StandardCharsets.UTF_8)).isEqualTo("foo");
+      then(logger).should().debug("{}Read {} bytes", "", 3);
+    }
+    finally {
+      if (original.refCnt() > 0) {
+        original.release();
+      }
+    }
   }
 
   private Consumer<ByteBuf> expectByteBuffer(ByteBuf expected) {

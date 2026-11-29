@@ -28,10 +28,12 @@ import infra.app.config.ssl.SslAutoConfiguration;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.beans.factory.config.BeanDefinition;
 import infra.context.annotation.Bean;
+import infra.context.annotation.ConditionContext;
 import infra.context.annotation.Configuration;
 import infra.context.annotation.config.AutoConfigurations;
 import infra.core.ssl.SslBundle;
 import infra.core.task.VirtualThreadTaskExecutor;
+import infra.core.type.AnnotatedTypeMetadata;
 import infra.http.client.HttpClientSettings;
 import infra.http.client.HttpRedirects;
 import infra.http.client.config.HttpClientAutoConfiguration;
@@ -44,6 +46,7 @@ import infra.test.util.ReflectionTestUtils;
 import reactor.netty.resources.LoopResources;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 
 /**
@@ -104,6 +107,27 @@ class ReactiveHttpClientAutoConfigurationTests {
   @Test
   void configuresDetectedClientHttpConnectorBuilderBuilder() {
     this.contextRunner.run((context) -> assertThat(context).hasSingleBean(ClientHttpConnectorBuilder.class));
+  }
+
+  @Test
+  void doesNotMatchWhenAnAvailableConnectorCannotBeLinked() {
+    ClassLoader loader = new ClassLoader(getClass().getClassLoader()) {
+      @Override
+      protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+        if (name.equals("reactor.netty.http.client.HttpClient")) {
+          throw new IllegalAccessError("Connector dependency is not readable");
+        }
+        return super.loadClass(name, resolve);
+      }
+    };
+    var context = mock(ConditionContext.class);
+    given(context.getClassLoader()).willReturn(loader);
+
+    var outcome = new ConditionalOnClientHttpConnectorBuilderDetection()
+            .getMatchOutcome(context, mock(AnnotatedTypeMetadata.class));
+
+    assertThat(outcome.isMatch()).isFalse();
+    assertThat(outcome.getMessage()).contains("Unable to detect ClientHttpConnectorBuilder");
   }
 
   @Test

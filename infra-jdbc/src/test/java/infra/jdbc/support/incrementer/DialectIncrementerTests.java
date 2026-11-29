@@ -35,16 +35,27 @@ class DialectIncrementerTests {
             "values nextval for seq");
     assertSequence(new HsqlSequenceMaxValueIncrementer(), new HsqlSequenceMaxValueIncrementer(dataSource, "seq"),
             "call next value for seq");
+    assertSequence(new PostgresSequenceMaxValueIncrementer(), new PostgresSequenceMaxValueIncrementer(dataSource, "seq"),
+            "select nextval('seq')");
+    assertSequence(new HanaSequenceMaxValueIncrementer(), new HanaSequenceMaxValueIncrementer(dataSource, "seq"),
+            "select seq.nextval from dummy");
+    assertSequence(new OracleSequenceMaxValueIncrementer(), new OracleSequenceMaxValueIncrementer(dataSource, "seq"),
+            "select seq.nextval from dual");
   }
 
   @Test
   void identityDialectsGenerateDatabaseSpecificStatements() {
+    assertIdentity(new HsqlMaxValueIncrementer(), new HsqlMaxValueIncrementer(dataSource, "seq", "id"),
+            "insert into seq values(null)", "select max(identity()) from seq");
     assertIdentity(new SybaseMaxValueIncrementer(), new SybaseMaxValueIncrementer(dataSource, "seq", "id"),
-            "insert into seq values()");
+            "insert into seq values()", "select @@identity");
     assertIdentity(new SybaseAnywhereMaxValueIncrementer(), new SybaseAnywhereMaxValueIncrementer(dataSource, "seq", "id"),
-            "insert into seq values(DEFAULT)");
+            "insert into seq values(DEFAULT)", "select @@identity");
     assertIdentity(new SqlServerMaxValueIncrementer(), new SqlServerMaxValueIncrementer(dataSource, "seq", "id"),
-            "insert into seq default values");
+            "insert into seq default values", "select @@identity");
+    assertIdentity(new MySQLIdentityColumnMaxValueIncrementer(),
+            new MySQLIdentityColumnMaxValueIncrementer(dataSource, "seq", "id"),
+            "insert into seq () values ()", "select last_insert_id()");
   }
 
   private void assertSequence(AbstractSequenceMaxValueIncrementer configurable,
@@ -56,12 +67,13 @@ class DialectIncrementerTests {
   }
 
   private void assertIdentity(AbstractIdentityColumnMaxValueIncrementer configurable,
-          AbstractIdentityColumnMaxValueIncrementer initialized, String query) {
+          AbstractIdentityColumnMaxValueIncrementer initialized, String query, String identityQuery) {
     configurable.setDataSource(dataSource);
     configurable.setIncrementerName("seq");
     configurable.setColumnName("id");
     assertThat(configurable.getIncrementStatement()).isEqualTo(query);
     assertThat(initialized.getIncrementStatement()).isEqualTo(query);
-    assertThat(initialized.getIdentityStatement()).isEqualTo("select @@identity");
+    assertThat(configurable.getIdentityStatement()).isEqualTo(identityQuery);
+    assertThat(initialized.getIdentityStatement()).isEqualTo(identityQuery);
   }
 }

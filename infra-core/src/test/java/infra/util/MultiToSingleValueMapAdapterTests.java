@@ -21,6 +21,7 @@ package infra.util;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -73,6 +74,46 @@ class MultiToSingleValueMapAdapterTests {
     assertThat(this.adapter.containsValue("bar")).isTrue();
     assertThat(this.adapter.containsValue("quux")).isTrue();
     assertThat(this.adapter.containsValue("corge")).isFalse();
+  }
+
+  @Test
+  void findsNullOnlyWhenItIsAFirstValue() {
+    assertThat(this.adapter.containsValue(null)).isFalse();
+    this.delegate.add("nullable", null);
+    this.delegate.add("nullable", "later");
+
+    assertThat(this.adapter.containsValue(null)).isTrue();
+    assertThat(this.adapter.containsValue("later")).isFalse();
+  }
+
+  @Test
+  void visitsOnlyTheFirstValueForEachKey() {
+    Map<String, String> visited = new LinkedHashMap<>();
+    this.adapter.forEach(visited::put);
+
+    assertThat(visited).containsExactly(entry("foo", "bar"), entry("qux", "quux"));
+  }
+
+  @Test
+  void comparesFirstValuesAndDistinguishesNullFromAnAbsentKey() {
+    this.delegate.add("nullable", null);
+    Map<String, String> expected = new HashMap<>(Map.of("foo", "bar", "qux", "quux"));
+    expected.put("nullable", null);
+
+    assertThat(this.adapter.equals(this.adapter)).isTrue();
+    assertThat(this.adapter.equals(expected)).isTrue();
+    expected.put("foo", "baz");
+    assertThat(this.adapter.equals(expected)).isFalse();
+    expected.put("foo", "bar");
+    expected.remove("nullable");
+    expected.put("unrelated", null);
+    assertThat(this.adapter.equals(expected)).isFalse();
+    assertThat(this.adapter.equals(List.of())).isFalse();
+  }
+
+  @Test
+  void describesTheBackingValues() {
+    assertThat(this.adapter).hasToString(this.delegate.toString());
   }
 
   @Test

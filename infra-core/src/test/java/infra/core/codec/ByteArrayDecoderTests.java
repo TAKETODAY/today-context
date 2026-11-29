@@ -21,15 +21,20 @@ package infra.core.codec;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import infra.core.ResolvableType;
 import infra.core.io.buffer.DataBuffer;
 import infra.core.testfixture.codec.AbstractDecoderTests;
+import infra.logging.Logger;
 import infra.util.MimeType;
 import reactor.core.publisher.Flux;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author Arjen Poutsma
@@ -83,6 +88,18 @@ class ByteArrayDecoderTests extends AbstractDecoderTests<ByteArrayDecoder> {
     testDecodeToMonoAll(input, byte[].class, step -> step
             .consumeNextWith(expectBytes(expected))
             .verifyComplete());
+  }
+
+  @Test
+  void logsTheNumberOfDecodedBytesWithTheHintPrefix() {
+    var logger = mock(Logger.class);
+    given(logger.isDebugEnabled()).willReturn(true);
+    this.decoder.setLogger(logger);
+    byte[] input = { 1, 2, 3 };
+
+    assertThat(this.decoder.decode(this.bufferFactory.wrap(input), ResolvableType.forClass(byte[].class), null,
+            Map.of(Hints.LOG_PREFIX_HINT, "request: "))).containsExactly(input);
+    then(logger).should().debug("{}Read {} bytes", "request: ", input.length);
   }
 
   private Consumer<byte[]> expectBytes(byte[] expected) {

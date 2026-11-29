@@ -20,14 +20,20 @@ package infra.scheduling.config;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executor;
 import java.util.concurrent.FutureTask;
 
 import infra.beans.DirectFieldAccessor;
 import infra.beans.factory.BeanCreationException;
+import infra.beans.factory.xml.XmlBeanDefinitionReader;
 import infra.context.ApplicationContext;
 import infra.context.support.ClassPathXmlApplicationContext;
+import infra.context.support.GenericApplicationContext;
+import infra.core.io.ByteArrayResource;
 import infra.core.task.TaskExecutor;
 import infra.scheduling.concurrent.ThreadPoolTaskExecutor;
 import infra.util.CustomizableThreadCreator;
@@ -40,6 +46,28 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * @author Juergen Hoeller
  */
 public class ExecutorBeanDefinitionParserTests {
+
+  @ParameterizedTest
+  @CsvSource({ "ABORT,AbortPolicy", "DISCARD,DiscardPolicy", "CALLER_RUNS,CallerRunsPolicy", "DISCARD_OLDEST,DiscardOldestPolicy" })
+  void mapsTheXmlRejectionPolicyToTheExecutorHandler(String policy, String expectedClass) {
+    String xml = """
+            <beans xmlns="http://www.springframework.org/schema/beans"
+                   xmlns:task="http://www.springframework.org/schema/task"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+                                       http://www.springframework.org/schema/task https://www.springframework.org/schema/task/spring-task.xsd">
+              <task:executor id="worker" rejection-policy="%s" />
+            </beans>
+            """.formatted(policy);
+    try (var application = new GenericApplicationContext()) {
+      new XmlBeanDefinitionReader(application).loadBeanDefinitions(new ByteArrayResource(xml.getBytes(StandardCharsets.UTF_8)));
+      application.refresh();
+
+      var executor = application.getBean("worker", ThreadPoolTaskExecutor.class);
+      assertThat(executor.getThreadPoolExecutor().getRejectedExecutionHandler().getClass().getSimpleName())
+              .isEqualTo(expectedClass);
+    }
+  }
 
   private ApplicationContext context;
 

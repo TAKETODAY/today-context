@@ -37,6 +37,33 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 public class BeanPropertySqlParameterSourceTests {
 
   @Test
+  void simpleParameterSourceResolvesGettersAndFieldsAndHonorsTypeOverrides() {
+    var source = new SimplePropertySqlParameterSource(new MixedParameters());
+
+    assertThat(source.hasValue("label")).isTrue();
+    assertThat(source.getValue("label")).isEqualTo("from getter");
+    assertThat(source.getSqlType("label")).isEqualTo(Types.VARCHAR);
+    assertThat(source.getValue("count")).isEqualTo(4);
+    assertThat(source.getSqlType("count")).isEqualTo(Types.INTEGER);
+    source.registerSqlType("count", Types.NUMERIC);
+    assertThat(source.getSqlType("count")).isEqualTo(Types.NUMERIC);
+
+    assertThat(source.hasValue("missing")).isFalse();
+    assertThat(source.getSqlType("missing")).isEqualTo(SqlParameterSource.TYPE_UNKNOWN);
+    assertThatIllegalArgumentException().isThrownBy(() -> source.getValue("missing"))
+            .withMessageContaining("missing");
+  }
+
+  private static final class MixedParameters {
+
+    private final int count = 4;
+
+    public String getLabel() {
+      return "from getter";
+    }
+  }
+
+  @Test
   public void withNullBeanPassedToCtor() {
     assertThatIllegalArgumentException().isThrownBy(() ->
             new BeanPropertySqlParameterSource(null));

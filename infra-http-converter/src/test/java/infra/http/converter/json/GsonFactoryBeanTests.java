@@ -160,6 +160,16 @@ class GsonFactoryBeanTests {
   }
 
   @Test
+  void decodesBase64ByteArraysWhenConfigured() {
+    this.factory.setBase64EncodeByteArrays(true);
+    this.factory.afterPropertiesSet();
+
+    var bean = this.factory.getObject().fromJson("{\"bytes\":\"AQI=\"}", ByteArrayBean.class);
+
+    assertThat(bean.getBytes()).containsExactly((byte) 1, (byte) 2);
+  }
+
+  @Test
   void base64EncodeByteArraysFalse() {
     this.factory.setBase64EncodeByteArrays(false);
     this.factory.afterPropertiesSet();

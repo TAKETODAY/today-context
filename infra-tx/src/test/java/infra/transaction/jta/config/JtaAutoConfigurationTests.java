@@ -48,6 +48,8 @@ import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.test.classpath.ClassPathExclusions;
 import infra.test.util.TestPropertyValues;
+import infra.transaction.config.TransactionManagerCustomizer;
+import infra.transaction.config.TransactionManagerCustomizationAutoConfiguration;
 import infra.transaction.jta.JtaTransactionManager;
 import infra.transaction.jta.UserTransactionAdapter;
 import jakarta.transaction.TransactionManager;
@@ -105,6 +107,16 @@ class JtaAutoConfigurationTests {
   }
 
   @Test
+  @ExtendWith(JndiExtension.class)
+  void appliesCustomizersToTheJndiTransactionManager(InitialContext initialContext) throws NamingException {
+    new JndiEntry("java:comp/UserTransaction", UserTransaction.class).register(initialContext);
+    this.context = new AnnotationConfigApplicationContext(JtaAutoConfiguration.class,
+            TransactionManagerCustomizationAutoConfiguration.class, JtaCustomization.class);
+
+    assertThat(this.context.getBean(JtaTransactionManager.class).getDefaultTimeout()).isEqualTo(30);
+  }
+
+  @Test
   void customTransactionManager() {
     this.context = new AnnotationConfigApplicationContext(CustomTransactionManagerConfig.class,
             JtaAutoConfiguration.class);
@@ -123,6 +135,16 @@ class JtaAutoConfigurationTests {
     this.context.register(JtaAutoConfiguration.class);
     this.context.refresh();
     assertThat(this.context.getBeansOfType(JtaTransactionManager.class)).isEmpty();
+  }
+
+  @Configuration(proxyBeanMethods = false)
+  static class JtaCustomization {
+
+    @Bean
+    TransactionManagerCustomizer<JtaTransactionManager> jtaTimeout() {
+      return manager -> manager.setDefaultTimeout(30);
+    }
+
   }
 
   @Configuration(proxyBeanMethods = false)

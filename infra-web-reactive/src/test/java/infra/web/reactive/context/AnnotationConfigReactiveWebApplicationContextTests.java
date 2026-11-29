@@ -31,6 +31,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 class AnnotationConfigReactiveWebApplicationContextTests {
 
   @Test
+  void packageScanningRegistersWebConfigurationAndFiltersUnprefixedResources() {
+    try (var context = new AnnotationConfigReactiveWebApplicationContext(Config.class.getPackageName())) {
+      assertThat(context.getBean(Config.class)).isNotNull();
+      assertThat(context.getResource("example.txt")).isInstanceOf(FilteredReactiveWebContextResource.class);
+    }
+  }
+
+  @Test
   void shouldCreateContextWithBeanFactory() {
     // given
     StandardBeanFactory beanFactory = new StandardBeanFactory();

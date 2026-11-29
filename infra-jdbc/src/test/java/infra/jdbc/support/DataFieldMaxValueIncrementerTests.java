@@ -44,6 +44,7 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.willThrow;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
@@ -347,6 +348,50 @@ class DataFieldMaxValueIncrementerTests {
     verify(statement, times(2)).executeUpdate("update myseq set seq = last_insert_id(seq + 2) limit 1");
     verify(resultSet, times(2)).close();
     verify(statement, times(2)).close();
+    verify(connection, times(2)).close();
+  }
+
+  @Test
+  void mysqlCanAllocateFromANonTransactionalSequenceWithoutCommittingTheConnection() throws SQLException {
+    var source = mock(DataSource.class);
+    var connection = mock(Connection.class);
+    var statement = mock(Statement.class);
+    var result = mock(ResultSet.class);
+    given(source.getConnection()).willReturn(connection);
+    given(connection.createStatement()).willReturn(statement);
+    given(statement.executeQuery("select last_insert_id()")).willReturn(result);
+    given(result.next()).willReturn(true);
+    given(result.getLong(1)).willReturn(42L);
+    var incrementer = new MySQLMaxValueIncrementer(source, "sequence_table", "value");
+    incrementer.setUseNewConnection(false);
+    incrementer.setCacheSize(2);
+
+    assertThat(incrementer.nextLongValue()).isEqualTo(41L);
+    assertThat(incrementer.nextLongValue()).isEqualTo(42L);
+    verify(statement).executeUpdate("update sequence_table set value = last_insert_id(value + 2) limit 1");
+    verify(connection, never()).commit();
+    verify(connection).close();
+  }
+
+  @Test
+  void mysqlDistinguishesUpdateFailureFromMissingSequenceResult() throws SQLException {
+    var source = mock(DataSource.class);
+    var connection = mock(Connection.class);
+    var statement = mock(Statement.class);
+    var result = mock(ResultSet.class);
+    given(source.getConnection()).willReturn(connection);
+    given(connection.createStatement()).willReturn(statement);
+    given(statement.executeQuery("select last_insert_id()")).willReturn(result);
+    var incrementer = new MySQLMaxValueIncrementer(source, "sequence_table", "value");
+    incrementer.setUseNewConnection(false);
+
+    assertThatExceptionOfType(DataAccessResourceFailureException.class).isThrownBy(incrementer::nextLongValue)
+            .withMessageContaining("last_insert_id() failed");
+    var failure = new SQLException("update failed");
+    given(statement.executeUpdate("update sequence_table set value = last_insert_id(value + 1) limit 1")).willThrow(failure);
+    assertThatExceptionOfType(DataAccessResourceFailureException.class).isThrownBy(incrementer::nextLongValue)
+            .withMessageContaining("Could not increment value for sequence_table").withCause(failure);
+    verify(result).close();
     verify(connection, times(2)).close();
   }
 

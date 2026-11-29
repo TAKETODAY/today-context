@@ -27,12 +27,31 @@ import infra.beans.testfixture.beans.TestBean;
 import infra.context.ApplicationContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author Arjen Poutsma
  * @author Sam Brannen
  */
 class SimpleThreadScopeTests {
+
+  @Test
+  void removesOnlyTheCurrentThreadEntryAndDoesNotInvokeDestructionCallbacks() {
+    var scope = new SimpleThreadScope();
+    var callback = mock(Runnable.class);
+    var original = new Object();
+    var replacement = new Object();
+    assertThat(scope.get("item", () -> original)).isSameAs(original);
+    scope.registerDestructionCallback("item", callback);
+
+    assertThat(scope.remove("item")).isSameAs(original);
+    assertThat(scope.remove("item")).isNull();
+    assertThat(scope.get("item", () -> replacement)).isSameAs(replacement);
+    assertThat(scope.resolveContextualObject("item")).isNull();
+    assertThat(scope.getConversationId()).isEqualTo(Thread.currentThread().getName());
+    then(callback).shouldHaveNoInteractions();
+  }
 
 	private final ApplicationContext applicationContext =
 			new ClassPathXmlApplicationContext("simpleThreadScopeTests.xml", getClass());

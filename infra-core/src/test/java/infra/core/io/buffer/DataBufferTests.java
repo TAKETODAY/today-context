@@ -33,6 +33,7 @@ import infra.core.testfixture.io.buffer.AbstractDataBufferAllocatingTests;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatException;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatIOException;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 /**
@@ -428,6 +429,26 @@ class DataBufferTests extends AbstractDataBufferAllocatingTests {
     assertThat(bytes).isEqualTo(new byte[] { 'a', 'b', 'c', 'd', 'e' });
 
     release(buffer);
+  }
+
+  @ParameterizedDataBufferAllocatingTest
+  void closingOutputStreamIsIdempotentAndDoesNotReleaseTheBuffer(DataBufferFactory bufferFactory) throws IOException {
+    DataBuffer buffer = bufferFactory.allocateBuffer(1);
+    try {
+      OutputStream output = buffer.asOutputStream();
+      output.write('a');
+      output.write(new byte[] { 'b', 'c' }, 1, 1);
+      output.write(new byte[0]);
+      output.close();
+      output.close();
+
+      assertThatIOException().isThrownBy(() -> output.write('z')).withMessageContaining("is closed");
+      assertThatIOException().isThrownBy(() -> output.write(new byte[] { 'z' })).withMessageContaining("is closed");
+      assertThat(buffer.toString(StandardCharsets.UTF_8)).isEqualTo("ac");
+    }
+    finally {
+      buffer.release();
+    }
   }
 
   @ParameterizedDataBufferAllocatingTest

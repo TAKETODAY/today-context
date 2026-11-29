@@ -23,6 +23,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 import infra.core.io.buffer.DataBuffer;
+import infra.core.io.buffer.DataBufferWrapper;
 import infra.core.io.buffer.DefaultDataBuffer;
 import infra.core.io.buffer.DefaultDataBufferFactory;
 import infra.core.io.buffer.NettyDataBuffer;
@@ -141,6 +142,18 @@ class PayloadUtilsTests {
     finally {
       payload.release();
     }
+  }
+
+  @Test
+  void copiesOnlyTheReadableRangeOfACustomDataBuffer() {
+    var delegate = createDefaultDataBuffer("prefix data");
+    delegate.readPosition(7);
+    var buffer = new DataBufferWrapper(delegate);
+
+    Payload payload = PayloadUtils.createPayload(buffer);
+
+    assertThat(payload.getDataUtf8()).isEqualTo("data");
+    assertThat(buffer.readPosition()).isEqualTo(7);
   }
 
   @Test

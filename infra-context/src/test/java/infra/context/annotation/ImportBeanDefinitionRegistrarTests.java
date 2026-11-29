@@ -29,13 +29,11 @@ import infra.beans.BeansException;
 import infra.beans.factory.BeanClassLoaderAware;
 import infra.beans.factory.BeanFactory;
 import infra.beans.factory.BeanFactoryAware;
-import infra.context.BootstrapContext;
 import infra.context.EnvironmentAware;
 import infra.context.MessageSource;
 import infra.context.ResourceLoaderAware;
 import infra.core.env.Environment;
 import infra.core.io.ResourceLoader;
-import infra.core.type.AnnotationMetadata;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -98,10 +96,6 @@ public class ImportBeanDefinitionRegistrarTests {
       SampleRegistrar.environment = environment;
     }
 
-    @Override
-    public void registerBeanDefinitions(AnnotationMetadata importMetadata, BootstrapContext context) {
-
-    }
   }
 
 }

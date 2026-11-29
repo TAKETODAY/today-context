@@ -101,6 +101,16 @@ class ApplicationContextAssertProviderTests {
   }
 
   @Test
+  void exposesAdditionalContextInterfacesThroughTheProxy() {
+    try (var context = ApplicationContextAssertProvider.get(TestAssertProviderApplicationContext.class,
+            ApplicationContext.class, this.mockContextSupplier, ConfigurableApplicationContext.class)) {
+      assertThat(context).isInstanceOf(ConfigurableApplicationContext.class);
+      ((ConfigurableApplicationContext) context).getBeanFactory();
+      then(this.mockContext).should().getBeanFactory();
+    }
+  }
+
+  @Test
   void getWhenContextStartsShouldReturnProxyThatCallsRealMethods() {
     ApplicationContextAssertProvider<ApplicationContext> context = get(this.mockContextSupplier);
     assertThat((Object) context).isNotNull();

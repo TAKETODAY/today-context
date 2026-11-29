@@ -59,6 +59,31 @@ class SourceFilteringListenerTests {
   }
 
   @Test
+  void preservesTheDefaultMetadataOfASmartListener() {
+    Object source = new Object();
+    var events = new ArrayList<ApplicationEvent>();
+    SmartApplicationListener delegate = new SmartApplicationListener() {
+      @Override
+      public boolean supportsEventType(Class<? extends ApplicationEvent> eventType) {
+        return eventType == SampleEvent.class;
+      }
+
+      @Override
+      public void onApplicationEvent(ApplicationEvent event) {
+        events.add(event);
+      }
+    };
+    var listener = new SourceFilteringListener(source, delegate);
+    var event = new SampleEvent(source);
+
+    assertThat(listener.getListenerId()).isEmpty();
+    assertThat(listener.getOrder()).isEqualTo(Ordered.LOWEST_PRECEDENCE);
+    assertThat(listener.supportsSourceType(Object.class)).isTrue();
+    listener.onApplicationEvent(event);
+    assertThat(events).containsExactly(event);
+  }
+
+  @Test
   void delegatesGenericListenerMetadata() {
     var source = new Object();
     var type = ResolvableType.forClass(SampleEvent.class);

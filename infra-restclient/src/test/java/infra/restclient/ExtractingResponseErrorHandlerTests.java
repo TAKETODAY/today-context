@@ -25,6 +25,8 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 import infra.http.HttpHeaders;
 import infra.http.HttpStatus;
@@ -37,6 +39,7 @@ import static infra.restclient.DefaultResponseErrorHandlerHttpStatusTests.mockRe
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.mock;
 
 /**
@@ -58,6 +61,30 @@ public class ExtractingResponseErrorHandlerTests {
             Collections.singletonMap(HttpStatus.I_AM_A_TEAPOT, MyRestClientException.class));
     this.errorHandler.setSeriesMapping(Collections
             .singletonMap(HttpStatus.Series.SERVER_ERROR, MyRestClientException.class));
+  }
+
+  @Test
+  void ignoresAllErrorStatusesWithTheNoOpHandler() throws Exception {
+    var handler = new NoOpResponseErrorHandler();
+
+    assertThat(handler.hasError(this.response)).isFalse();
+    handler.handleError(mockRequest(), this.response);
+
+    then(this.response).shouldHaveNoInteractions();
+  }
+
+  @Test
+  void acceptsAnEmptyMappedErrorBodyWhenConvertersAreConfiguredSeparately() throws Exception {
+    var handler = new ExtractingResponseErrorHandler();
+    handler.setMessageConverters(List.of(new JacksonJsonHttpMessageConverter()));
+    handler.setStatusMapping(Map.of(HttpStatus.I_AM_A_TEAPOT, MyRestClientException.class));
+    handler.setSeriesMapping(Collections.singletonMap(HttpStatus.Series.CLIENT_ERROR, null));
+    given(this.response.getStatusCode()).willReturn(HttpStatus.I_AM_A_TEAPOT);
+    given(this.response.getHeaders()).willReturn(HttpHeaders.forWritable());
+    given(this.response.getBody()).willReturn(new ByteArrayInputStream(new byte[0]));
+
+    assertThat(handler.hasError(this.response)).isTrue();
+    handler.handleError(mockRequest(), this.response);
   }
 
   @Test

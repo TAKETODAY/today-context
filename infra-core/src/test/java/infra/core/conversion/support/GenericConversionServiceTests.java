@@ -155,7 +155,35 @@ class GenericConversionServiceTests {
   @Test
   void converterNotFound() {
     assertThatExceptionOfType(ConverterNotFoundException.class).isThrownBy(() ->
-            conversionService.convert("3", Integer.class));
+            conversionService.convert("3", Integer.class)).satisfies(ex -> {
+      assertThat(ex.getSourceType()).isEqualTo(TypeDescriptor.valueOf(String.class));
+      assertThat(ex.getTargetType()).isEqualTo(TypeDescriptor.valueOf(Integer.class));
+    });
+  }
+
+  @Test
+  void convertiblePairsDescribeTheOrderedSourceAndTargetTypes() {
+    var pair = new GenericConverter.ConvertiblePair(String.class, Integer.class);
+    var equivalent = new GenericConverter.ConvertiblePair(String.class, Integer.class);
+
+    assertThat(pair.equals(pair)).isTrue();
+    assertThat(pair).isEqualTo(equivalent).hasSameHashCodeAs(equivalent)
+            .isNotEqualTo(new GenericConverter.ConvertiblePair(Integer.class, String.class))
+            .isNotEqualTo("java.lang.String -> java.lang.Integer")
+            .hasToString("java.lang.String -> java.lang.Integer");
+  }
+
+  @Test
+  void arrayToObjectConversionPreservesAnAssignableArrayAndHandlesEmptyInput() {
+    var converter = new ArrayToObjectConverter(DefaultConversionService.getSharedInstance());
+    var source = TypeDescriptor.valueOf(String[].class);
+    var target = TypeDescriptor.valueOf(Integer.class);
+    String[] values = { "42", "99" };
+
+    assertThat(converter.convert(values, source, target)).isEqualTo(42);
+    assertThat(converter.convert(values, source, TypeDescriptor.valueOf(Object.class))).isSameAs(values);
+    assertThat(converter.convert(new String[0], source, target)).isNull();
+    assertThat(converter.convert(null, source, target)).isNull();
   }
 
   @Test

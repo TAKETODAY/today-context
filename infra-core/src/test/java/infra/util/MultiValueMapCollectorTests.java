@@ -32,6 +32,24 @@ import static org.assertj.core.api.Assertions.assertThat;
 class MultiValueMapCollectorTests {
 
   @Test
+  void mergesGroupsFromParallelStreamPartitions() {
+    var result = Stream.of("a", "b", "cc", "dd").parallel()
+            .collect(MultiValueMapCollector.indexingBy(String::length));
+
+    assertThat(result.get(1)).containsExactlyInAnyOrder("a", "b");
+    assertThat(result.get(2)).containsExactlyInAnyOrder("cc", "dd");
+  }
+
+  @Test
+  void identityFinisherPreservesTheAccumulatedMap() {
+    var collector = MultiValueMapCollector.indexingBy(String::length);
+    var map = collector.supplier().get();
+    collector.accumulator().accept(map, "value");
+
+    assertThat(collector.finisher().apply(map)).isSameAs(map);
+  }
+
+  @Test
   void ofFactoryMethod() {
     Function<Integer, String> keyFunction = i -> (i % 2 == 0 ? "even" : "odd");
     Function<Integer, Integer> valueFunction = i -> -i;

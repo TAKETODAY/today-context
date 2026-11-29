@@ -48,6 +48,18 @@ import static org.mockito.Mockito.mock;
 class DefaultWebTestClientTests {
 
   @Test
+  void consumesTheStreamingResultWithItsExchangeMetadata() {
+    WebTestClient client = WebTestClient.bindToServer(this.connector).build();
+    var result = client.get().uri("/stream").exchange().returnResult(String.class);
+
+    result.consumeWith(exchange -> {
+      assertThat(exchange).isSameAs(result);
+      assertThat(exchange.getUrl().getPath()).isEqualTo("/stream");
+      assertThat(exchange.getResponseBody().collectList().block(Duration.ofSeconds(5))).containsExactly("done");
+    });
+  }
+
+  @Test
   void cookieMatchersCheckResponseAttributesAndUseDiagnostics() {
     var result = mock(ExchangeResult.class);
     var response = mock(WebTestClient.ResponseSpec.class);

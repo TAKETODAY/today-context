@@ -25,6 +25,7 @@ import org.reactivestreams.Publisher;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Flow;
 
@@ -50,6 +51,30 @@ class ReactiveAdapterRegistryTests {
   private static final Duration ONE_SECOND = Duration.ofSeconds(1);
 
   private final ReactiveAdapterRegistry registry = ReactiveAdapterRegistry.getSharedInstance();
+
+  @Test
+  void resolvesAdaptersFromOptionalValuesAndFallsBackToTheDeclaredType() {
+    var isolated = new ReactiveAdapterRegistry();
+
+    assertThat(isolated.hasAdapters()).isTrue();
+    assertThat(isolated.getAdapter(Flux.class, Optional.of(Mono.just("value"))))
+            .isSameAs(isolated.getAdapter(Mono.class));
+    assertThat(isolated.getAdapter(Flux.class, Optional.empty())).isSameAs(isolated.getAdapter(Flux.class));
+    assertThat(isolated.getAdapter(null, Optional.empty())).isNull();
+    assertThat(isolated.getAdapter(String.class)).isNull();
+  }
+
+  @Test
+  void adaptsEmptyCompletionStagesAndMaybeValues() {
+    var isolated = new ReactiveAdapterRegistry();
+    var stages = isolated.getAdapter(CompletableFuture.class);
+    var maybe = isolated.getAdapter(io.reactivex.rxjava3.core.Maybe.class);
+
+    assertThat(Mono.from(stages.toPublisher(null)).blockOptional(ONE_SECOND)).isEmpty();
+    assertThat(Mono.from(maybe.toPublisher(null)).blockOptional(ONE_SECOND)).isEmpty();
+    assertThat(Mono.from(maybe.toPublisher(io.reactivex.rxjava3.core.Maybe.just("value")))
+            .block(ONE_SECOND)).isEqualTo("value");
+  }
 
   @Test
   void getAdapterForReactiveSubType() {

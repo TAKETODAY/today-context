@@ -43,6 +43,16 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  */
 class ClassPathResourceTests {
 
+  @Test
+  void filePathResolverOnlyReturnsUnprefixedClasspathLocations() {
+    var resolver = new ClassPathResourceFilePathResolver();
+    var resource = new ClassPathResource("sample.txt");
+
+    assertThat(resolver.resolveFilePath("sample.txt", resource)).isEqualTo("sample.txt");
+    assertThat(resolver.resolveFilePath("classpath:sample.txt", resource)).isNull();
+    assertThat(resolver.resolveFilePath("sample.txt", new DescriptiveResource("sample"))).isNull();
+  }
+
   private static final String PACKAGE_PATH = "infra/core/io";
   private static final String NONEXISTENT_RESOURCE_NAME = "nonexistent.xml";
   private static final String ABSOLUTE_PATH_TO_NONEXISTENT_RESOURCE = PACKAGE_PATH + '/' + NONEXISTENT_RESOURCE_NAME;

@@ -52,6 +52,15 @@ class BootstrapUtilsTests {
   private final CacheAwareContextLoaderDelegate delegate = mock(CacheAwareContextLoaderDelegate.class);
 
   @Test
+  void bootstrapContextRetainsTheSuppliedDelegateAndDescribesItsConfiguration() {
+    BootstrapContext context = BootstrapTestUtils.buildBootstrapContext(NonAnnotatedClass.class, this.delegate);
+
+    assertThat(context.getTestClass()).isEqualTo(NonAnnotatedClass.class);
+    assertThat(context.getCacheAwareContextLoaderDelegate()).isSameAs(this.delegate);
+    assertThat(context.toString()).contains(NonAnnotatedClass.class.getName(), this.delegate.getClass().getName());
+  }
+
+  @Test
   void resolveTestContextBootstrapperWithEmptyBootstrapWithAnnotation() {
     BootstrapContext bootstrapContext = BootstrapTestUtils.buildBootstrapContext(EmptyBootstrapWithAnnotationClass.class, delegate);
     assertThatIllegalStateException().isThrownBy(() ->

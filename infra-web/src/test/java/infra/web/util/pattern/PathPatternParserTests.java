@@ -42,6 +42,18 @@ import static org.assertj.core.api.Assertions.fail;
  */
 class PathPatternParserTests {
 
+  @Test
+  void sharedParserRejectsChangesToItsDefaults() {
+    var parser = PathPatternParser.defaultInstance;
+
+    assertThatThrownBy(() -> parser.setMatchOptionalTrailingSeparator(false))
+            .isInstanceOf(UnsupportedOperationException.class).hasMessageContaining("read-only");
+    assertThatThrownBy(() -> parser.setCaseSensitive(false))
+            .isInstanceOf(UnsupportedOperationException.class).hasMessageContaining("read-only");
+    assertThatThrownBy(() -> parser.setPathOptions(parser.getPathOptions()))
+            .isInstanceOf(UnsupportedOperationException.class).hasMessageContaining("read-only");
+  }
+
   private PathPattern pathPattern;
 
   /**

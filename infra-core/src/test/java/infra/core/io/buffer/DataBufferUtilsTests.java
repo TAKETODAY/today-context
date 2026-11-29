@@ -19,14 +19,17 @@
 package infra.core.io.buffer;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.stubbing.Answer;
 import org.reactivestreams.Publisher;
+import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
+import java.io.UncheckedIOException;
 import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.channels.AsynchronousFileChannel;
@@ -46,6 +49,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicReference;
 
 import infra.core.ApplicationTemp;
 import infra.core.io.ByteArrayResource;
@@ -62,10 +66,12 @@ import reactor.util.context.Context;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIOException;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.willAnswer;
 import static org.mockito.Mockito.mock;
 
@@ -614,6 +620,81 @@ class DataBufferUtilsTests extends AbstractDataBufferAllocatingTests {
     StepVerifier.create(publisher)
             .consumeNextWith(stringConsumer("foobarbaz"))
             .verifyComplete();
+  }
+
+  @Test
+  void outputStreamPublisherRejectsNonPositiveChunkSizes() {
+    assertThatIllegalArgumentException().isThrownBy(() -> DataBufferUtils.outputStreamPublisher(
+            stream -> { }, DefaultDataBufferFactory.sharedInstance, Runnable::run, 0))
+            .withMessage("ChunkSize must be larger than 0");
+  }
+
+  @Test
+  void outputStreamPublisherResumesWhenMoreDataIsRequested() {
+    var executor = Executors.newSingleThreadExecutor();
+    try {
+      byte[] content = "foobar".getBytes(StandardCharsets.UTF_8);
+      var publisher = DataBufferUtils.outputStreamPublisher(stream -> {
+        try {
+          stream.write(content, 0, 3);
+          stream.write(content, 3, 3);
+        }
+        catch (IOException ex) {
+          throw new UncheckedIOException(ex);
+        }
+      }, DefaultDataBufferFactory.sharedInstance, executor, 3);
+
+      StepVerifier.create(publisher, 1).consumeNextWith(stringConsumer("foo"))
+              .thenRequest(1).consumeNextWith(stringConsumer("bar"))
+              .expectComplete().verify(Duration.ofSeconds(5));
+    }
+    finally {
+      executor.shutdownNow();
+    }
+  }
+
+  @Test
+  void outputStreamPublisherReportsInvalidDemandEvenWhenTheWriterIsEmpty() {
+    var writer = new AtomicReference<Runnable>();
+    var publisher = DataBufferUtils.outputStreamPublisher(stream -> { },
+            DefaultDataBufferFactory.sharedInstance, writer::set);
+    Subscriber<DataBuffer> subscriber = mock();
+    var subscription = ArgumentCaptor.forClass(Subscription.class);
+    publisher.subscribe(subscriber);
+    then(subscriber).should().onSubscribe(subscription.capture());
+
+    subscription.getValue().request(1);
+    subscription.getValue().request(0);
+    writer.get().run();
+
+    var failure = ArgumentCaptor.forClass(Throwable.class);
+    then(subscriber).should().onError(failure.capture());
+    assertThat(failure.getValue()).isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("request should be a positive number");
+    then(subscriber).shouldHaveNoMoreInteractions();
+  }
+
+  @Test
+  void outputStreamPublisherPropagatesTheOriginalWriteFailureAfterFlushing() {
+    var failure = new IllegalStateException("writer failed");
+    var publisher = new OutputStreamPublisher<>(stream -> {
+      stream.write('x');
+      stream.flush();
+      throw failure;
+    }, new OutputStreamPublisher.ByteMapper<String>() {
+      @Override
+      public String map(int b) {
+        return Character.toString(b);
+      }
+
+      @Override
+      public String map(byte[] bytes, int offset, int length) {
+        return new String(bytes, offset, length, StandardCharsets.UTF_8);
+      }
+    }, Runnable::run, null);
+
+    StepVerifier.create(publisher).expectNext("x")
+            .expectErrorSatisfies(actual -> assertThat(actual).isSameAs(failure)).verify(Duration.ofSeconds(5));
   }
 
   @ParameterizedDataBufferAllocatingTest

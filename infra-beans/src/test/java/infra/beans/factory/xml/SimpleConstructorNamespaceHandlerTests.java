@@ -19,11 +19,18 @@
 package infra.beans.factory.xml;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.nio.charset.StandardCharsets;
+import java.util.stream.Stream;
 
 import infra.beans.factory.BeanDefinitionStoreException;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.beans.testfixture.beans.DummyBean;
 import infra.beans.testfixture.beans.TestBean;
+import infra.core.io.ByteArrayResource;
 import infra.core.io.ClassPathResource;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
@@ -33,6 +40,47 @@ import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
  * @author Costin Leau
  */
 public class SimpleConstructorNamespaceHandlerTests {
+
+  @ParameterizedTest
+  @MethodSource("invalidConstructorArguments")
+  void rejectsInvalidOrConflictingConstructorArguments(String attribute, String arguments, String message) {
+    String xml = """
+            <beans xmlns="http://www.springframework.org/schema/beans" xmlns:c="http://www.springframework.org/schema/c">
+              <bean id="example" class="java.lang.String" %s>%s</bean>
+            </beans>
+            """.formatted(attribute, arguments);
+    var reader = new XmlBeanDefinitionReader(new StandardBeanFactory());
+    reader.setValidating(false);
+    reader.setNamespaceAware(true);
+
+    assertThatExceptionOfType(BeanDefinitionStoreException.class)
+            .isThrownBy(() -> reader.loadBeanDefinitions(new ByteArrayResource(xml.getBytes(StandardCharsets.UTF_8))))
+            .withMessageContaining(message);
+  }
+
+  static Stream<Arguments> invalidConstructorArguments() {
+    return Stream.of(
+            Arguments.of("c:_notANumber='value'", "", "specifies an invalid integer"),
+            Arguments.of("c:_-1='value'", "", "specifies a negative index"),
+            Arguments.of("c:_0='value'", "<constructor-arg index='0' value='other'/>", "with index 0 already defined"),
+            Arguments.of("c:name='value'", "<constructor-arg name='name' value='other'/>", "'name' already defined"));
+  }
+
+  @Test
+  void rejectsCustomElementsInTheConstructorNamespace() {
+    String xml = """
+            <beans xmlns="http://www.springframework.org/schema/beans" xmlns:c="http://www.springframework.org/schema/c">
+              <c:argument />
+            </beans>
+            """;
+    var reader = new XmlBeanDefinitionReader(new StandardBeanFactory());
+    reader.setValidating(false);
+    reader.setNamespaceAware(true);
+
+    assertThatExceptionOfType(BeanDefinitionStoreException.class)
+            .isThrownBy(() -> reader.loadBeanDefinitions(new ByteArrayResource(xml.getBytes(StandardCharsets.UTF_8))))
+            .withMessageContaining("does not support custom elements");
+  }
 
   @Test
   public void simpleValue() throws Exception {

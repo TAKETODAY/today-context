@@ -404,7 +404,11 @@ class ApplicationTests {
     application.setApplicationType(ApplicationType.NORMAL);
     AtomicReference<ApplicationStartedEvent> reference = addListener(application, ApplicationStartedEvent.class);
     this.context = application.run();
-    assertThat(reference.get()).isNotNull().extracting(ApplicationStartedEvent::getTimeTaken).isNotNull();
+    assertThat(reference.get()).isNotNull().satisfies(event -> {
+      assertThat(event.getTimeTaken()).isNotNull();
+      assertThat(event.getApplication()).isSameAs(application);
+      assertThat(event.getSourceArgs()).containsExactly(event.getArguments().getSourceArgs());
+    });
   }
 
   @Test

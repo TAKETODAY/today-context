@@ -21,15 +21,23 @@ package infra.core.codec;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 import infra.core.ResolvableType;
+import infra.core.io.buffer.NettyDataBuffer;
+import infra.core.io.buffer.NettyDataBufferFactory;
 import infra.core.testfixture.codec.AbstractEncoderTests;
+import infra.logging.Logger;
 import infra.util.MimeType;
 import io.netty.buffer.ByteBuf;
+import io.netty.buffer.ByteBufAllocator;
 import io.netty.buffer.Unpooled;
 import reactor.core.publisher.Flux;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author Vladislav Kisel
@@ -64,5 +72,27 @@ class NettyByteBufEncoderTests extends AbstractEncoderTests<NettyByteBufEncoder>
             .consumeNextWith(expectBytes(this.fooBytes))
             .consumeNextWith(expectBytes(this.barBytes))
             .verifyComplete());
+  }
+
+  @Test
+  void transfersTheNativeBufferAndLogsTheReadableSize() {
+    Logger logger = mock(Logger.class);
+    given(logger.isDebugEnabled()).willReturn(true);
+    this.encoder.setLogger(logger);
+    var factory = new NettyDataBufferFactory(ByteBufAllocator.DEFAULT);
+    ByteBuf original = Unpooled.copiedBuffer(this.fooBytes);
+    try {
+      var output = (NettyDataBuffer) this.encoder.encodeValue(original, factory, ResolvableType.forClass(ByteBuf.class),
+              null, Map.of(Hints.LOG_PREFIX_HINT, "request: "));
+
+      assertThat(output.getNativeBuffer()).isSameAs(original);
+      assertThat(original.refCnt()).isOne();
+      then(logger).should().debug("{}Writing {} bytes", "request: ", 3);
+    }
+    finally {
+      if (original.refCnt() > 0) {
+        original.release();
+      }
+    }
   }
 }

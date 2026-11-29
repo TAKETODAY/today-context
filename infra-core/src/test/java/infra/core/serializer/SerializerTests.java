@@ -24,7 +24,10 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InvalidClassException;
+import java.io.ObjectInputFilter;
 import java.io.OutputStream;
+import java.io.Serializable;
 
 import infra.core.serializer.support.SerializationDelegate;
 
@@ -86,6 +89,33 @@ class SerializerTests {
     ClassLoader classLoader = getClass().getClassLoader();
     Assertions.assertThat(new DefaultDeserializer(classLoader).getClassLoader()).isSameAs(classLoader);
   }
+
+  @Test
+  void appliesTheConfiguredObjectInputFilter() throws IOException {
+    var original = new SampleValue("value");
+    byte[] bytes = new DefaultSerializer().serializeToByteArray(original);
+    ObjectInputFilter filter = info -> info.serialClass() == SampleValue.class
+            ? ObjectInputFilter.Status.REJECTED : ObjectInputFilter.Status.UNDECIDED;
+    var deserializer = new DefaultDeserializer(getClass().getClassLoader(), filter);
+
+    Assertions.assertThat(deserializer.getObjectInputFilter()).isSameAs(filter);
+    Assertions.assertThat(new DefaultDeserializer().deserializeFromByteArray(bytes)).isEqualTo(original);
+    Assertions.assertThatExceptionOfType(InvalidClassException.class)
+            .isThrownBy(() -> deserializer.deserializeFromByteArray(bytes));
+  }
+
+  @Test
+  void wrapsAClassLoadingFailureWithTheOriginalCause() throws IOException {
+    byte[] bytes = new DefaultSerializer().serializeToByteArray(new SampleValue("value"));
+    ClassLoader loader = new ClassLoader(null) { };
+
+    Assertions.assertThatIOException()
+            .isThrownBy(() -> new DefaultDeserializer(loader).deserializeFromByteArray(bytes))
+            .withMessage("Failed to deserialize object type")
+            .withCauseInstanceOf(ClassNotFoundException.class);
+  }
+
+  private record SampleValue(String value) implements Serializable { }
 
   @Test
   void serializationDelegateWithExplicitSerializerAndDeserializer() throws IOException {

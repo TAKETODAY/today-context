@@ -18,14 +18,29 @@ package infra.persistence;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 class SliceTests {
+
+  @Test
+  void capturesASnapshotAndReportsPreviousPageAvailability() {
+    var rows = new ArrayList<>(List.of("first"));
+    var first = new Slice<>(rows, 1, 3, true);
+    rows.clear();
+
+    assertThat(first.rows()).containsExactly("first");
+    assertThat(first.hasPrevious()).isFalse();
+    assertThat(new Slice<>(rows, 2, 3, false).hasPrevious()).isTrue();
+    assertThatIllegalArgumentException().isThrownBy(() -> new Slice<>(rows, 0, 3, false));
+    assertThatIllegalArgumentException().isThrownBy(() -> new Slice<>(rows, 1, 0, false));
+  }
 
   @Test
   void jsonRoundTrip() {
