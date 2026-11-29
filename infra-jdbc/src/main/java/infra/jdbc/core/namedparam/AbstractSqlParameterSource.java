@@ -18,6 +18,8 @@
 
 package infra.jdbc.core.namedparam;
 
+import java.sql.SQLType;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -55,6 +57,18 @@ public abstract class AbstractSqlParameterSource implements SqlParameterSource {
   public void registerSqlType(String paramName, int sqlType) {
     Assert.notNull(paramName, "Parameter name is required");
     this.sqlTypes.put(paramName, sqlType);
+  }
+
+  /**
+   * Register an SQL type for the given parameter.
+   *
+   * @param paramName the name of the parameter
+   * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
+   * @since 1.0
+   */
+  public void registerSqlType(String paramName, SQLType sqlType) {
+    Assert.notNull(paramName, "Parameter name is required");
+    this.sqlTypes.put(paramName, sqlType.getVendorTypeNumber());
   }
 
   /**

@@ -22,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.SQLType;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -174,6 +175,11 @@ final class DefaultJdbcClient implements JdbcClient {
     }
 
     @Override
+    public StatementSpec param(int jdbcIndex, @Nullable Object value, SQLType sqlType) {
+      return param(jdbcIndex, new SqlParameterValue(sqlType, value));
+    }
+
+    @Override
     public StatementSpec param(String name, @Nullable Object value) {
       this.namedParams.addValue(name, value);
       return this;
@@ -181,6 +187,12 @@ final class DefaultJdbcClient implements JdbcClient {
 
     @Override
     public StatementSpec param(String name, @Nullable Object value, int sqlType) {
+      this.namedParams.addValue(name, value, sqlType);
+      return this;
+    }
+
+    @Override
+    public StatementSpec param(String name, @Nullable Object value, SQLType sqlType) {
       this.namedParams.addValue(name, value, sqlType);
       return this;
     }

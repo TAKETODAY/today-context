@@ -18,6 +18,8 @@
 
 package infra.jdbc.core;
 
+import java.sql.SQLType;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -61,6 +63,16 @@ public class SqlParameter {
    */
   public SqlParameter(int sqlType) {
     this.sqlType = sqlType;
+  }
+
+  /**
+   * Create a new anonymous SqlParameter, supplying the SQL type.
+   *
+   * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
+   * @since 1.0
+   */
+  public SqlParameter(SQLType sqlType) {
+    this(sqlType.getVendorTypeNumber());
   }
 
   /**

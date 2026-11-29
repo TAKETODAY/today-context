@@ -18,6 +18,8 @@
 
 package infra.jdbc.core.simple;
 
+import java.sql.SQLType;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -208,6 +210,19 @@ public interface JdbcClient {
     StatementSpec param(int jdbcIndex, @Nullable Object value, int sqlType);
 
     /**
+     * Bind a positional JDBC statement parameter for "?" placeholder resolution
+     * by explicit JDBC statement parameter index.
+     *
+     * @param jdbcIndex the JDBC-style index (starting with 1)
+     * @param value the parameter value to bind
+     * @param sqlType the associated SQL type
+     * @return this statement specification (for chaining)
+     * @since 1.0
+     * @see java.sql.PreparedStatement#setObject(int, Object, SQLType)
+     */
+    StatementSpec param(int jdbcIndex, @Nullable Object value, SQLType sqlType);
+
+    /**
      * Bind a named statement parameter for ":x" placeholder resolution,
      * with each "x" name matching a ":x" placeholder in the SQL statement.
      *
@@ -229,6 +244,19 @@ public interface JdbcClient {
      * @see infra.jdbc.core.namedparam.MapSqlParameterSource#addValue(String, Object, int)
      */
     StatementSpec param(String name, @Nullable Object value, int sqlType);
+
+    /**
+     * Bind a named statement parameter for ":x" placeholder resolution,
+     * with each "x" name matching a ":x" placeholder in the SQL statement.
+     *
+     * @param name the parameter name
+     * @param value the parameter value to bind
+     * @param sqlType the associated SQL type
+     * @return this statement specification (for chaining)
+     * @since 1.0
+     * @see infra.jdbc.core.namedparam.MapSqlParameterSource#addValue(String, Object, SQLType)
+     */
+    StatementSpec param(String name, @Nullable Object value, SQLType sqlType);
 
     /**
      * Bind a var-args list of positional parameters for "?" placeholder resolution.
