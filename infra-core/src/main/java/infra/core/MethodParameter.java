@@ -679,12 +679,11 @@ public class MethodParameter implements AnnotatedElement {
     if (discoverer != null) {
       String[] parameterNames = discoverer.getParameterNames(this.executable);
       if (parameterNames != null && this.parameterIndex < parameterNames.length) {
-        parameterName = parameterNames[this.parameterIndex];
-        this.parameterName = parameterName;
+        this.parameterName = parameterNames[this.parameterIndex];
       }
       this.parameterNameDiscoverer = null;
     }
-    return parameterName;
+    return this.parameterName;
   }
 
   /**
