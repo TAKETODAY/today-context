@@ -10,6 +10,7 @@ antora:
 site:
   title: TODAY 框架文档手册
   keys:
+    icp_number: '蜀ICP备17031147号-5'
     navbar_title: TODAY
     navbar_subtitle: INFRASTRUCTURE
     navbar_home_url: https://today-infra.cn/
@@ -48,4 +49,4 @@ runtime:
     failure_level: warn
 ui:
   bundle:
-    url: https://github.com/today-tech/antora-ui/releases/download/v1.0.0/ui-bundle.zip
+    url: https://github.com/today-tech/antora-ui/releases/download/v1.1.0/ui-bundle.zip
