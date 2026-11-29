@@ -24,16 +24,17 @@ import java.net.URI;
 import java.util.Arrays;
 import java.util.Collections;
 
-import infra.core.io.buffer.DefaultDataBufferFactory;
 import infra.http.HttpMethod;
 import infra.http.MediaType;
-import infra.web.mock.MockRequest;
+import infra.mock.http.server.reactive.MockServerHttpRequest;
 import infra.util.MultiValueMap;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.BDDMockito.willReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 
 /**
  * Unit tests for {@link AbstractServerHttpRequest}.
@@ -207,38 +208,18 @@ public class ServerHttpRequestTests {
   }
 
   @Test // gh-26304
-  public void mutateDoesNotPreventAccessToNativeRequest() throws Exception {
-    ServerHttpRequest request = createRequest("/path");
-    request = request.mutate().header("key", "value").build();
+  public void mutateDoesNotPreventAccessToNativeRequest() {
+    Object nativeRequest = new Object();
+    MockServerHttpRequest request = spy(createRequest("/path"));
+    willReturn(nativeRequest).given(request).getNativeRequest();
 
-    Object nativeRequest = DelegatingServerHttpRequest.getNativeRequest(request);
-    assertThat(nativeRequest).isInstanceOf(MockRequest.class);
+    ServerHttpRequest mutated = request.mutate().header("key", "value").build();
+
+    assertThat(DelegatingServerHttpRequest.<Object>getNativeRequest(mutated)).isSameAs(nativeRequest);
   }
 
-  private ServerHttpRequest createRequest(String uriString) throws Exception {
-    URI uri = URI.create(uriString);
-    MockRequest request = new TestMockRequest(uri);
-    return new MockServerHttpRequest(request, "", DefaultDataBufferFactory.sharedInstance, 1024);
-  }
-
-  private static class TestMockRequest extends MockRequest {
-
-    TestMockRequest(URI uri) {
-      super("GET", uri.getRawPath());
-      if (uri.getScheme() != null) {
-        setScheme(uri.getScheme());
-      }
-      if (uri.getHost() != null) {
-        setServerName(uri.getHost());
-      }
-      if (uri.getPort() != -1) {
-        setServerPort(uri.getPort());
-      }
-      if (uri.getRawQuery() != null) {
-        setQueryString(uri.getRawQuery());
-      }
-    }
-
+  private static MockServerHttpRequest createRequest(String uriString) {
+    return MockServerHttpRequest.method(HttpMethod.GET, URI.create(uriString)).build();
   }
 
 }

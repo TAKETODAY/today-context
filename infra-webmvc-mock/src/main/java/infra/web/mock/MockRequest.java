@@ -61,7 +61,6 @@ import infra.util.ObjectUtils;
 import infra.util.StringUtils;
 import infra.web.mock.api.Cookie;
 import infra.web.mock.api.MockContext;
-import infra.web.mock.api.MockDispatchType;
 import infra.web.mock.api.MockException;
 import infra.web.mock.api.MockInputStream;
 import infra.web.multipart.Part;
@@ -197,8 +196,6 @@ public class MockRequest extends DefaultAttributeAccessor {
   private boolean asyncSupported = false;
 
   private volatile @Nullable MockAsyncContext asyncContext;
-
-  private MockDispatchType dispatchType = MockDispatchType.INITIAL;
 
   // ---------------------------------------------------------------------
   // MockRequest properties
@@ -841,17 +838,6 @@ public class MockRequest extends DefaultAttributeAccessor {
   /** Return the lifecycle associated with the most recent async processing. */
   public @Nullable MockAsyncContext getAsyncContext() {
     return this.asyncContext;
-  }
-
-  /** Select how the mock request will enter the processing chain. */
-  public void setDispatchType(MockDispatchType dispatchType) {
-    Assert.notNull(dispatchType, "Dispatch type is required");
-    this.dispatchType = dispatchType;
-  }
-
-  /** Return the selected mode of request processing. */
-  public MockDispatchType getDispatchType() {
-    return this.dispatchType;
   }
 
   public String getRequestId() {

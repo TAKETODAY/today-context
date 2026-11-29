@@ -21,11 +21,8 @@ package infra.test.web.mock.setup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.EnumSet;
-
 import infra.web.ServerHttpExchange;
 import infra.web.mock.MockServerHttpExchange;
-import infra.web.mock.api.MockDispatchType;
 import infra.web.mock.MockResponse;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockFilterChain;
@@ -123,11 +120,6 @@ class MockMvcFilterDecoratorTests {
   }
 
   @Test
-  public void noMatchDispatchType() throws Exception {
-    assertFilterNotInvoked(MockDispatchType.FORWARDED, MockDispatchType.INITIAL, "/test", "/test");
-  }
-
-  @Test
   public void matchExtensionMulti() throws Exception {
     assertFilterInvoked("/test/this/here.html", "*.html");
   }
@@ -209,16 +201,8 @@ class MockMvcFilterDecoratorTests {
   }
 
   private void assertFilterNotInvoked(String requestUri, String pattern) throws Exception {
-    assertFilterNotInvoked(MockDispatchType.INITIAL, MockDispatchType.INITIAL, requestUri, pattern);
-  }
-
-  private void assertFilterNotInvoked(
-          MockDispatchType requestDispatchType, MockDispatchType filterDispatchType,
-          String requestUri, String pattern) throws Exception {
-
-    request.setDispatchType(requestDispatchType);
     request.setRequestURI(requestUri);
-    filter = new MockMvcFilterDecorator(delegate, EnumSet.of(filterDispatchType), pattern);
+    filter = new MockMvcFilterDecorator(delegate, new String[] { pattern });
     filter.doFilter(new MockServerHttpExchange(request, response), filterChain);
 
     assertThat(delegate.request).isNull();

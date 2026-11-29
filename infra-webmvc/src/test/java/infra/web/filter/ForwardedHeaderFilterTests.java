@@ -19,7 +19,6 @@ import infra.web.mock.MockFilterChain;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.mock.MockServerHttpExchange;
-import infra.web.mock.api.MockDispatchType;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -292,7 +291,6 @@ class ForwardedHeaderFilterTests {
     filter.doFilter(new MockServerHttpExchange(request), this.filterChain);
     MockRequest wrappedRequest = this.filterChain.getRequest();
 
-    this.request.setDispatchType(MockDispatchType.FORWARDED);
     this.request.setRequestURI("/bar");
     this.filterChain.reset();
 

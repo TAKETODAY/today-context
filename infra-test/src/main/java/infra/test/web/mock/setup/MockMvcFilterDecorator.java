@@ -18,18 +18,13 @@
 
 package infra.test.web.mock.setup;
 
-import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.List;
 
 import infra.util.Assert;
 import infra.web.Filter;
 import infra.web.FilterChain;
 import infra.web.ServerHttpExchange;
-import infra.web.mock.MockUtils;
-import infra.web.mock.api.MockDispatchType;
 
 /**
  * A Filter that invokes a delegate {@link Filter} only if the request URL
@@ -50,9 +45,6 @@ final class MockMvcFilterDecorator implements Filter {
 
   private final Filter delegate;
 
-  @Nullable
-  private final EnumSet<MockDispatchType> dispatchTypes;
-
   private final boolean hasPatterns;
 
   /** Patterns that require an exact match, e.g. "/test" */
@@ -64,27 +56,11 @@ final class MockMvcFilterDecorator implements Filter {
   /** Patterns that require the request URL to have a specific suffix, e.g. "*.html" */
   private final List<String> endsWithMatches = new ArrayList<>();
 
-  /**
-   * Create instance with URL patterns only.
-   * <p>Note: when this constructor is used, the Filter is not initialized.
-   */
+  /** Create a decorator that matches the given URL patterns. */
   public MockMvcFilterDecorator(Filter delegate, String[] urlPatterns) {
     Assert.notNull(delegate, "filter is required");
     Assert.notNull(urlPatterns, "urlPatterns is required");
     this.delegate = delegate;
-    this.dispatchTypes = null;
-    this.hasPatterns = initPatterns(urlPatterns);
-  }
-
-  /**
-   * Create instance with init parameters to initialize the filter with,
-   * as well as dispatcher types and URL patterns to match.
-   */
-  public MockMvcFilterDecorator(Filter delegate, @Nullable EnumSet<MockDispatchType> dispatchTypes, String... urlPatterns) {
-    Assert.notNull(delegate, "filter is required");
-    Assert.notNull(urlPatterns, "urlPatterns is required");
-    this.delegate = delegate;
-    this.dispatchTypes = dispatchTypes;
     this.hasPatterns = initPatterns(urlPatterns);
   }
 
@@ -114,17 +90,12 @@ final class MockMvcFilterDecorator implements Filter {
   @Override
   public void doFilter(ServerHttpExchange exchange, FilterChain filterChain) throws Exception {
     String requestPath = exchange.getRequestURI();
-    if (matchDispatchType(MockUtils.getMockRequest(exchange).getDispatchType())
-            && matchRequestPath(requestPath)) {
+    if (matchRequestPath(requestPath)) {
       this.delegate.doFilter(exchange, filterChain);
     }
     else {
       filterChain.doFilter(exchange);
     }
-  }
-
-  private boolean matchDispatchType(MockDispatchType dispatchType) {
-    return (this.dispatchTypes == null || this.dispatchTypes.contains(dispatchType));
   }
 
   private boolean matchRequestPath(String requestPath) {
