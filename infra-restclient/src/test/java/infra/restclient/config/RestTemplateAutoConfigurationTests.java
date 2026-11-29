@@ -175,7 +175,7 @@ class RestTemplateAutoConfigurationTests {
   }
 
   @Test
-  void whenServletWebApplicationRestTemplateBuilderIsConfigured() {
+  void whenNonWebApplicationRestTemplateBuilderIsConfigured() {
     new ApplicationContextRunner().withConfiguration(AutoConfigurations.of(RestTemplateAutoConfiguration.class))
             .run((context) -> Assertions.assertThat(context).hasSingleBean(RestTemplateBuilder.class)
                     .hasSingleBean(RestTemplateBuilderConfigurer.class));

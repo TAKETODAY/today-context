@@ -3,9 +3,9 @@
 
 == 介绍
 
-提供了一套类似 `Servlet` 的 `Session` API接口，在 `infra.session` 下。
+`infra.session` 提供 `Session` 接口，用来读取和更新 Web 会话。
 
-提供了 `Session` 没有的 `SessionManager` API 接口用来管理会话，也支持会话事件如下：
+`SessionManager` 负责管理会话。框架还支持以下会话事件：
 
 [source,java]
 ----

@@ -32,11 +32,6 @@ class RequestPathUtilsTests {
 
   @Test
   void parseAndCache() {
-    // basic
-    testParseAndCache("/a/b/c", "/a/b/c");
-
-    // contextPath only, servletPathOnly, contextPath and servletPathOnly
-    testParseAndCache("/a/b/c", "/a/b/c");
     testParseAndCache("/a/b/c", "/a/b/c");
     testParseAndCache("/", "/");
 

@@ -284,7 +284,7 @@ public class ForwardedHeaderFilter implements Filter {
       this.remoteAddress = info.forAddress();
       this.localAddress = info.byAddress();
 
-      // Use Supplier as Tomcat updates delegate request on FORWARD
+      // Read the current request path after an internal forward.
       Supplier<ServerHttpExchange> requestSupplier = this::delegate;
 
       String baseUrl = (scheme != null ? scheme : context.getScheme()) + "://"
@@ -395,7 +395,7 @@ public class ForwardedHeaderFilter implements Filter {
 
       String path = uriComponents.getPath();
       if (path != null) {
-        // Relative to Servlet container root or to current request
+        // Resolve relative paths against the current request URI.
         path = (path.startsWith(FOLDER_SEPARATOR) ? path :
                 StringUtils.applyRelativePath(getRequestURI(), path));
       }
@@ -414,7 +414,7 @@ public class ForwardedHeaderFilter implements Filter {
   /**
    * Responsible for the contextPath, requestURI, and requestURL with forwarded
    * headers in mind, and also taking into account changes to the path of the
-   * underlying delegate request (for example, on a Servlet FORWARD).
+   * underlying request during an internal forward.
    */
   private static class ForwardedPrefixExtractor {
 
@@ -434,8 +434,7 @@ public class ForwardedHeaderFilter implements Filter {
      * Constructor with required information.
      *
      * @param delegate supplier for the current
-     * {@link DelegatingServerHttpExchange#delegate() delegate request} which
-     * may change during a forward (for example, Tomcat.
+     * {@link DelegatingServerHttpExchange#delegate() delegate request}
      * @param baseUrl the host, scheme, and port based on forwarded headers
      * @param useForwardedPrefix whether to use "X-Forwarded-Prefix"
      */
@@ -505,7 +504,7 @@ public class ForwardedHeaderFilter implements Filter {
     }
 
     private void recalculatePathsIfNecessary() {
-      // Path of delegate request changed, for example, FORWARD on Tomcat
+      // The underlying path can change during an internal forward.
       if (!this.actualRequestUri.equals(this.delegate.get().getRequestURI())) {
         this.actualRequestUri = this.delegate.get().getRequestURI();
         // Keep call order

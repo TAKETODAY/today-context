@@ -103,8 +103,8 @@ public class GenericMockWebApplicationContext extends GenericApplicationContext
   }
 
   /**
-   * Register web-specific scopes ("request", "session")
-   * with the given BeanFactory, as used by the WebServletApplicationContext.
+   * Register request and session scopes and expose the current mock request and
+   * response as resolvable dependencies.
    *
    * @param beanFactory the BeanFactory to configure
    */

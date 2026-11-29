@@ -113,7 +113,7 @@ public class AbstractMockResponseAssertTests {
   }
 
   @Test
-  void hasServletErrorMessage() throws Exception {
+  void hasErrorMessage() throws Exception {
     MockResponse response = new MockResponse();
     response.sendError(403, "expected error message");
     assertThat(fromResponse(response)).hasErrorMessage("expected error message");

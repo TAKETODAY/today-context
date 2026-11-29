@@ -1547,8 +1547,7 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * Forward the request to a new path, re-dispatching through the handler
    * pipeline without involving filters.
-   * <p>Similar to Servlet's {@code RequestDispatcher.forward()}.
-   * The response buffer is cleared and the request path is updated before
+   * <p>The response buffer is cleared and the request path is updated before
    * re-dispatching.
    * <p>This is a convenience that delegates to
    * {@link DispatcherHandler#forward(AbstractServerHttpExchange, String)}.

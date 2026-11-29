@@ -79,7 +79,7 @@ Java::
 @ContextConfiguration
 @TestExecutionListeners({
   MyCustomTestExecutionListener.class,
-  ServletTestExecutionListener.class,
+  WebMockTestExecutionListener.class,
   DirtiesContextBeforeModesTestExecutionListener.class,
   DependencyInjectionTestExecutionListener.class,
   DirtiesContextTestExecutionListener.class,

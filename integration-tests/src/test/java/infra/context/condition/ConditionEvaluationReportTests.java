@@ -180,24 +180,6 @@ class ConditionEvaluationReportTests {
     assertThat(outcomes).hasSize(2);
   }
 
-//  @Test
-//  void duplicateOutcomes() {
-//    AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(DuplicateConfig.class);
-//    ConditionEvaluationReport report = ConditionEvaluationReport.get(context.getBeanFactory());
-//    String autoconfigKey = MultipartAutoConfiguration.class.getName();
-//    ConditionAndOutcomes outcomes = report.getConditionAndOutcomesBySource().get(autoconfigKey);
-//    assertThat(outcomes).isNotNull();
-//    assertThat(outcomes).hasSize(2);
-//    List<String> messages = new ArrayList<>();
-//    for (ConditionAndOutcome outcome : outcomes) {
-//      messages.add(outcome.getOutcome().getMessage());
-//    }
-//    assertThat(messages).anyMatch((message) -> message.contains("@ConditionalOnClass found required classes "
-//            + "'infra.mock.api.Mock', 'infra.web.multipart."
-//            + "support.StandardServletMultipartResolver', 'infra.mock.api.MultipartConfigElement'"));
-//    context.close();
-//  }
-
   @Test
   void negativeOuterPositiveInnerBean() {
     AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext();
@@ -251,12 +233,6 @@ class ConditionEvaluationReportTests {
   static class Config {
 
   }
-//
-//  @Configuration(proxyBeanMethods = false)
-//  @Import(MultipartAutoConfiguration.class)
-//  static class DuplicateConfig {
-//
-//  }
 
   @Configuration(proxyBeanMethods = false)
   @Conditional({ MatchParseCondition.class,

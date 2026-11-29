@@ -26,15 +26,11 @@ import infra.web.FilterChain;
 import infra.web.ServerHttpExchange;
 
 /**
- * Overrides {@link ServerHttpExchange#sendRedirect(String)} and handles it by
- * setting the HTTP status and "Location" headers, which keeps the Servlet
- * container from re-writing relative redirect URLs into absolute ones.
- * Servlet containers are required to do that but against the recommendation of
- * <a href="https://tools.ietf.org/html/rfc7231#section-7.1.2"> RFC 7231 Section 7.1.2</a>,
- * and furthermore not necessarily taking into account "X-Forwarded" headers.
+ * Overrides {@link ServerHttpExchange#sendRedirect(String)} to set the response
+ * status and the {@code Location} header directly, preserving relative redirect
+ * targets.
  *
- * <p><strong>Note:</strong> While relative redirects are recommended in the
- * RFC, under some configurations with reverse proxies they may not work.
+ * <p>Under some reverse proxy configurations, relative redirects may not work.
  *
  * @author Rob Winch
  * @author Rossen Stoyanchev

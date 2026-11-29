@@ -27,7 +27,7 @@ class MyWebTests {
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
-@JUnitWebConfig(locations = "my-servlet-context.xml")
+@JUnitWebConfig(locations = "my-web-context.xml")
 class MyWebTests {
 
   MockMvc mockMvc;
@@ -63,7 +63,7 @@ TestContext 框架会缓存可复用的上下文。你也可以通过 Infra 配�
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
-@JUnitWebConfig(locations = "test-servlet-context.xml")
+@JUnitWebConfig(locations = "test-web-context.xml")
 class AccountTests {
 
   @Autowired

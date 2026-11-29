@@ -28,24 +28,24 @@ mockMvc.perform(post("/hotels/{id}", 42).accept(MediaType.APPLICATION_JSON));
 	mockMvc.perform(get("/hotels?thing={thing}", "somewhere"));
 ----
 
-你还可以添加表示查询或表单参数的 Servlet 请求参数，如下例所示：
+你还可以用 `param(...)` 直接添加请求参数：
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
 	mockMvc.perform(get("/hotels").param("thing", "somewhere"));
 ----
 
-如果应用程序代码依赖于 Servlet 请求参数并且没有显式检查查询字符串（通常情况下是这样），那么你使用哪个选项并不重要。
-但是请记住，随 URI 模板提供的查询参数会被解码，而通过 `param(...)` 方法提供的请求参数应该是已经解码的。
+如果应用代码只读取请求参数，这两种写法都可以。如果测试需要检查原始查询字符串，请在 URI 中指定参数。
+随 URI 模板提供的查询参数会被解码，而传给 `param(...)` 的值应已经解码。
 
-在大多数情况下，最好将上下文路径和 Servlet 路径保留在请求 URI 之外。如果你必须使用完整的请求 URI 进行测试，请务必相应地设置 `contextPath` 和 `servletPath`，以便请求映射起作用，如下例所示：
+在 MockMvc 中，使用与控制器映射一致的路径。下例通过 URI 模板请求 `/hotels/42`：
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
-	mockMvc.perform(get("/app/main/hotels/{id}").contextPath("/app").servletPath("/main"))
+mockMvc.perform(get("/hotels/{id}", 42));
 ----
 
-在前面的示例中，为每个执行的请求设置 `contextPath` 和 `servletPath` 会很麻烦。相反，你可以设置默认请求属性，如下例所示：
+如果多个请求需要相同的属性，例如 `Accept` 请求头，可以在构建 MockMvc 时设置默认值：
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
@@ -56,9 +56,8 @@ class MyWebTests {
   @BeforeEach
   void setup() {
     mockMvc = standaloneSetup(new AccountController())
-      .defaultRequest(get("/")
-      .contextPath("/app").servletPath("/main")
-      .accept(MediaType.APPLICATION_JSON)).build();
+      .defaultRequest(get("/").accept(MediaType.APPLICATION_JSON))
+      .build();
   }
 }
 ----

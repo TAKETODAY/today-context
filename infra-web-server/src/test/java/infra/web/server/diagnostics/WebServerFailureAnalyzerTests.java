@@ -43,7 +43,7 @@ class WebServerFailureAnalyzerTests {
   }
 
   @Test
-  void analyzesMissingServletWebServerFactory() {
+  void analyzesMissingGenericWebServerFactory() {
     MissingWebServerFactoryBeanException cause = new MissingWebServerFactoryBeanException(
             GenericWebServerApplicationContext.class, GenericWebServerFactory.class);
 

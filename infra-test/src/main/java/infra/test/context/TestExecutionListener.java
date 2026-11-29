@@ -73,8 +73,7 @@ import infra.test.context.web.WebMockTestExecutionListener;
  * {@code Ordered} and is registered automatically by default.
  *
  * <ul>
- * <li>{@link WebMockTestExecutionListener
- * ServletTestExecutionListener}</li>
+ * <li>{@link WebMockTestExecutionListener}</li>
  * <li>{@link DirtiesContextBeforeModesTestExecutionListener
  * DirtiesContextBeforeModesTestExecutionListener}</li>
  * <li>{@link ApplicationEventsTestExecutionListener

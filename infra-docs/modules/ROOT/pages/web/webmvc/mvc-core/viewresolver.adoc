@@ -22,9 +22,9 @@ Web MVC 定义了 `ViewResolver` 和 `View` 接口，让您可以在浏览器中
   如果您的逻辑名称以直接的方式与视图资源的名称匹配，而不需要任意映射，这是合适的。
 
 | `InternalResourceViewResolver`
-| `UrlBasedViewResolver` 的便捷子类，支持 `InternalResourceView`（实际上是 Servlets 和 JSP）
-  以及诸如 `JstlView` 之类的子类。您可以使用 `setViewClass(..)` 为此解析器生成的所有视图指定视图类。
-  有关详细信息，请参阅 {today-framework-api}/web/view/UrlBasedViewResolver.html[`UrlBasedViewResolver`] javadoc。
+| `UrlBasedViewResolver` 的便捷子类，默认生成 `InternalResourceView`，将模型公开为请求属性并在应用内转发请求。
+  可以使用 `setViewClass(...)` 指定自定义的 `InternalResourceView` 子类。
+  有关详细信息，请参阅 {today-framework-api}/web/view/InternalResourceViewResolver.html[`InternalResourceViewResolver`] 的 Javadoc。
 
 | `FreeMarkerViewResolver`
 | `UrlBasedViewResolver` 的便捷子类，支持 `FreeMarkerView` 及其自定义子类。

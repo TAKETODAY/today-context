@@ -72,8 +72,7 @@ public class MockServerHttpRequest extends AbstractHttpRequest implements Server
   private final HttpMethod method;
 
   /**
-   * Construct a new instance of the ServletServerHttpRequest based on the
-   * given {@link MockRequest}.
+   * Adapt the given {@link MockRequest} to a server HTTP request.
    *
    * @param mockRequest the mock request
    */

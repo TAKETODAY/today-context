@@ -1525,12 +1525,6 @@ class MockAnnotationControllerHandlerMethodTests extends AbstractMockHandlerMeth
     Session session = (infra.session.Session) request.getAttribute("session");
 
     MockServerHttpExchange context = new MockServerHttpExchange(wac, request, response);
-    // POST -> bind error
-//    getServlet().service(request, response);
-//
-//    assertThat(response.getStatus()).isEqualTo(200);
-//    assertThat(response.getForwardedUrl()).isEqualTo("messages/new");
-//    assertThat(WebUtils.getOutputRedirectModel(context).isEmpty()).isTrue();
 
     // POST -> success
     request = new MockRequest("POST", "/messages");

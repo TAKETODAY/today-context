@@ -8,5 +8,4 @@
 
 
 === 默认实现
-自 5.0 开始 Netty 支持，在 `infra-web-netty-server` 模块下的 `infra.web.server.netty` 包。
-在实践过程中我们发现 Netty 无论是 性能还是内存占用都要好于 5.0 之前的 Servlet 容器。
+默认的 Netty Web 服务器实现在 `infra-web-netty-server` 模块的 `infra.web.server.netty` 包中。

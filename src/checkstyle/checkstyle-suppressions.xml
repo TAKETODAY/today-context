@@ -111,7 +111,6 @@
   <suppress files="infra[\\/]web[\\/]bind[\\/]annotation[\\/]CrossOrigin" checks="JavadocStyle" />
   <suppress files="infra[\\/]web[\\/]bind[\\/]annotation[\\/]RequestMethod" checks="JavadocVariable" />
   <suppress files="infra[\\/]web[\\/]bind[\\/]annotation[\\/]ValueConstants" checks="InterfaceIsType" />
-  <suppress files="infra[\\/]web[\\/]util[\\/]ServletContextPropertyUtils" checks="RegexpSinglelineJava" id="systemOutErrPrint" />
   <suppress files="PatternParseException" checks="JavadocVariable" />
   <suppress files="web[\\/]reactive[\\/]socket[\\/]CloseStatus" checks="JavadocStyle" />
   <suppress files="RestClientResponseException" checks="MutableException" />

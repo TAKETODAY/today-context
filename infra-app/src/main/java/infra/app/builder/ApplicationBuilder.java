@@ -211,9 +211,7 @@ public class ApplicationBuilder {
             .additionalProfiles(additionalProfiles);
     child.parent = this;
 
-    // It's not possible if embedded web server are enabled to support web contexts as
-    // parents because the servlets cannot be initialized at the right point in
-    // lifecycle.
+    // Keep the parent context from starting an embedded web server.
     type(ApplicationType.NORMAL);
 
     // Probably not interested in multiple banners

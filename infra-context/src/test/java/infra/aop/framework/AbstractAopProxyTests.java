@@ -1413,7 +1413,6 @@ public abstract class AbstractAopProxyTests {
 
   @Test
   public void testThrowsAdvisorIsInvoked() throws Throwable {
-    // Reacts to ServletException and RemoteException
     MyThrowsHandler th = new MyThrowsHandler();
     @SuppressWarnings("serial")
     Advisor matchesEchoInvocations = new StaticMethodMatcherPointcutAdvisor(th) {
@@ -1447,7 +1446,6 @@ public abstract class AbstractAopProxyTests {
 
   @Test
   public void testAddThrowsAdviceWithoutAdvisor() throws Throwable {
-    // Reacts to ServletException and RemoteException
     MyThrowsHandler th = new MyThrowsHandler();
 
     Echo target = new Echo();

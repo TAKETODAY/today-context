@@ -246,7 +246,7 @@ class RestClientAutoConfigurationTests {
   }
 
   @Test
-  void whenServletWebApplicationRestClientIsConfigured() {
+  void whenNonWebApplicationRestClientIsConfigured() {
     new ApplicationContextRunner().withConfiguration(AutoConfigurations.of(RestClientAutoConfiguration.class))
             .run((context) -> {
               Assertions.assertThat(context).hasSingleBean(RestClientBuilderConfigurer.class);

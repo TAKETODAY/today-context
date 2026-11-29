@@ -43,9 +43,8 @@ public class ProblemDetailsConfigurer {
 
   /**
    * Whether to render exceptions that are not handled by any
-   * {@code @ExceptionHandler} method as problem details, instead of only
-   * setting the response status and leaving the response body to the
-   * Servlet container.
+   * {@code @ExceptionHandler} method as problem details, instead of relying
+   * on the default error response handling.
    * <p>By default, this is set to {@code false}.
    *
    * @param renderUnhandledExceptions whether to render unhandled exceptions
