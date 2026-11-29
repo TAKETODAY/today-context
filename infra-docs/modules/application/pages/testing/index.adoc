@@ -7,6 +7,7 @@ Starter 当前也包含 Hamcrest，但本仓库测试约定使用 AssertJ 和 Mo
 
 基础上下文测试见 xref:ROOT:testing/testcontext-framework.adoc[TestContext Framework]。
 应用级入口是 `infra.test.app.context.InfraTest`，不是 `SpringBootTest`。
+完整上下文、随机端口和测试切片的示例见 xref:testing/testing-applications.adoc[]。
 
 == 按功能划分的测试模块
 

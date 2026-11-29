@@ -1,0 +1,136 @@
+= 测试应用
+
+用 `@InfraTest` 加载完整应用，用测试切片只加载与待测代码相关的配置。若要测试 HTTP 接口，先决定是否需要真实服务器：路由、参数绑定和错误处理通常可以在 MockMvc 中验证；监听端口和实际 HTTP 传输需要启动服务器。
+
+== 用完整应用测试 HTTP 接口
+
+以下示例使用 xref:tutorial:first-application/index.adoc[入门应用]的 `GET /`。在测试范围添加 `cn.infra-tech:infra-starter-test` 和 `cn.infra-tech:infra-starter-webmvc-test`，并将测试放在应用主配置类所在的包或其子包中。
+
+=== 使用 MockMvc
+
+`@InfraTest` 默认使用 `WebEnvironment.MOCK`，不会启动嵌入式服务器。`@AutoConfigureMockMvc` 根据应用上下文配置 MockMvc，可以通过 `MockMvcTester` 用 AssertJ 检查响应。
+
+[source,java]
+----
+import org.junit.jupiter.api.Test;
+
+import infra.app.webmvc.test.config.AutoConfigureMockMvc;
+import infra.beans.factory.annotation.Autowired;
+import infra.test.app.context.InfraTest;
+import infra.test.web.mock.assertj.MockMvcTester;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@InfraTest
+@AutoConfigureMockMvc
+class MockHttpTests {
+
+  @Test
+  void returnsGreeting(@Autowired MockMvcTester mvc) {
+    assertThat(mvc.get().uri("/")).hasStatusOk().hasBodyTextEqualTo("Hello World!");
+  }
+}
+----
+
+=== 使用随机端口
+
+`WebEnvironment.RANDOM_PORT` 将 `server.port` 设为 `0`，让操作系统分配监听端口。测试仍需在类路径中保留应用所用的服务器依赖。
+`@AutoConfigureRestTestClient` 在发现本地测试服务器时会把客户端绑定到该服务器，因此测试可以使用相对 URI。
+
+[source,java]
+----
+import org.junit.jupiter.api.Test;
+
+import infra.app.resttestclient.config.AutoConfigureRestTestClient;
+import infra.beans.factory.annotation.Autowired;
+import infra.test.app.context.InfraTest;
+import infra.test.web.mock.client.RestTestClient;
+import infra.test.web.mock.client.assertj.RestTestClientResponse;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@InfraTest(webEnvironment = InfraTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
+class LiveHttpTests {
+
+  @Test
+  void returnsGreeting(@Autowired RestTestClient client) {
+    var response = RestTestClientResponse.from(client.get().uri("/").exchange());
+    assertThat(response).hasStatusOk().bodyText().isEqualTo("Hello World!");
+  }
+}
+----
+
+需要实际端口时，可将 `infra.test.web.server.LocalServerPort` 标在测试字段上。`DEFINED_PORT` 使用应用配置的端口；`NONE` 则加载非 Web 应用上下文。
+没有本地测试服务器时，`@AutoConfigureRestTestClient` 优先使用已配置的 `MockMvc`，否则从 MVC 应用上下文构建 MockMvc。
+
+NOTE: 通过实际 HTTP 发出的请求由服务器独立处理。测试方法上的 `@Transactional` 不能回滚服务器在请求中提交的数据库变更，请为这类测试准备独立数据或显式清理。
+
+== 使用测试切片
+
+切片只导入当前测试所需的自动配置。普通业务 Bean 不会全部加入上下文；如果待测组件依赖其他 Bean，可以用 `@Import` 显式导入，或用 `@MockitoBean` 提供替身。
+
+=== MVC 控制器
+
+使用 `cn.infra-tech:infra-starter-webmvc-test` 提供的 `infra.app.webmvc.test.config.WebMvcTest` 指定待测控制器。它已包含 MockMvc 配置，可以沿用上面的 `MockMvcTester` 断言：
+
+[source,java]
+----
+@WebMvcTest(controllers = GreetingControllerTests.GreetingController.class)
+class GreetingControllerTests {
+
+  @Test
+  void returnsGreeting(@Autowired MockMvcTester mvc) {
+    assertThat(mvc.get().uri("/greeting")).hasStatusOk().hasBodyTextEqualTo("Hello World!");
+  }
+
+  @RestController
+  static class GreetingController {
+
+    @GET("/greeting")
+    public String greeting() {
+      return "Hello World!";
+    }
+  }
+}
+----
+
+=== JDBC
+
+在测试范围添加 `cn.infra-tech:infra-starter-jdbc-test` 和嵌入式数据库驱动（例如 `com.h2database:h2`）。`infra.jdbc.test.config.JdbcTest` 提供 JDBC 测试配置，测试默认在事务中执行并在结束后回滚。要保留已有数据源，可使用 `@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)`。
+
+以下示例通过 `JdbcClient` 验证嵌入式数据库可用。测试实际表时，可以用 `sql.init.schema-locations` 加载 xref:data/sql.adoc#data-sql-initialization[测试建表脚本]。
+
+[source,java]
+----
+@JdbcTest
+class DatabaseTests {
+
+  @Test
+  void runsQuery(@Autowired JdbcClient jdbc) {
+    assertThat(jdbc.sql("select 1").query(Integer.class).single()).isEqualTo(1);
+  }
+}
+----
+
+=== 出站 REST 客户端
+
+`RestTestClient` 向自己的应用发请求。测试自己的组件如何向远程服务发请求时，使用 `cn.infra-tech:infra-starter-restclient-test` 提供的 `infra.app.restclient.test.config.RestClientTest`。
+以下示例假设 `GreetingClient` 通过注入的 `RestClient.Builder` 构建客户端，`greeting()` 向指定地址发送 GET 请求并读取文本。`MockRestServiceServer` 拦截这个出站请求，无须启动远程服务。
+
+[source,java]
+----
+@RestClientTest(GreetingClient.class)
+class GreetingClientTests {
+
+  @Test
+  void readsRemoteGreeting(@Autowired GreetingClient client, @Autowired MockRestServiceServer server) {
+    server.expect(requestTo("https://example.com/greeting"))
+            .andRespond(withSuccess("hello", MediaType.TEXT_PLAIN));
+    assertThat(client.greeting()).isEqualTo("hello");
+    server.verify();
+  }
+}
+----
+
+示例使用 `infra.test.web.client.MockRestServiceServer`、`MockRestRequestMatchers.requestTo`、`MockRestResponseCreators.withSuccess` 和 `infra.http.MediaType`。构建客户端时请使用注入的 builder，以便测试自动配置接入请求拦截。

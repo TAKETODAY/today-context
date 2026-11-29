@@ -92,5 +92,50 @@ JDK 客户端的主机检查不会把检查结果绑定到实际连接使用的 
 == HTTP 服务接口
 
 可以使用 `infra.http.service.annotation.HttpExchange` 及 `GetExchange`、`PostExchange` 等方法级变体定义 Java 接口，将远程调用建模为服务契约。
-相关接口导入、客户端适配和分组配置见 xref:ROOT:integration/rest-clients.adoc[HTTP 服务客户端说明]。
+若需要手工构建代理或选择客户端适配器，参见 xref:ROOT:integration/rest-clients.adoc#rest-http-interface[HTTP 接口参考]。
 客户端 API 版本策略应显式配置，不能假定服务器的版本设置会自动传播到客户端。
+
+=== 导入接口并按服务分组
+
+同步客户端可使用 `cn.infra-tech:infra-starter-http-service`。在应用配置类上用 `@ImportHttpServices` 注册接口，框架为它们创建代理，并将代理注册为可按接口类型注入的 Bean。把访问同一服务并共享配置的接口放到同一组；服务地址或超时不同时，使用不同组。
+
+[source,java]
+----
+import infra.context.annotation.Configuration;
+import infra.http.service.annotation.GetExchange;
+import infra.http.service.registry.ImportHttpServices;
+
+@Configuration
+@ImportHttpServices(group = "catalog", types = CatalogClient.class)
+@ImportHttpServices(group = "pricing", types = PricingClient.class)
+class RemoteClientsConfig {
+}
+
+interface CatalogClient {
+
+  @GetExchange("/items")
+  String items();
+}
+
+interface PricingClient {
+
+  @GetExchange("/prices")
+  String prices();
+}
+----
+
+使用 `http.service-client.<group>` 为各组指定 `base-uri` 和连接超时。这里的组名与注解中的 `group` 对应；请将示例域名替换成实际服务地址。
+
+[configprops,yaml]
+----
+http:
+  service-client:
+    catalog:
+      base-uri: https://catalog.example.com
+      connect-timeout: 2s
+    pricing:
+      base-uri: https://pricing.example.com
+      connect-timeout: 5s
+----
+
+业务 Bean 可通过构造器注入 `CatalogClient` 或 `PricingClient`，直接调用接口方法。例如 `catalogClient.items()` 使用 `catalog` 组的客户端向配置的基址发出 `GET /items` 请求。

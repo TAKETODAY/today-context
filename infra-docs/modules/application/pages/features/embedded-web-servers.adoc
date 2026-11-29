@@ -1,0 +1,43 @@
+= 内嵌 Web 服务器
+
+MVC 应用可以通过 `cn.infra-tech:infra-starter-webmvc` 和 `cn.infra-tech:infra-starter-netty-server` 使用 Netty；响应式 Web 应用可以通过 `cn.infra-tech:infra-starter-reactor-server` 使用 Reactor Netty。服务器随应用上下文启动和关闭。两种服务器共享部分 `server.*` 配置，也各有专用配置。
+
+== 设置监听地址和端口
+
+默认 HTTP 端口为 `8080`。可以在应用配置中设置 `server.address` 和 `server.port`，例如让本地开发实例只接受本机连接：
+
+[configprops,yaml]
+----
+server:
+  address: 127.0.0.1
+  port: 9090
+----
+
+将 `server.port` 设为 `0` 可让操作系统选择可用端口。服务器启动后，`WebServerInitializedEvent` 可提供 `getWebServer().getPort()`；应用也可以从环境读取 `local.server.port`。该属性在服务器启动之后才可用，不适合在普通 Bean 初始化时读取。测试中使用 xref:testing/testing-applications.adoc[`@LocalServerPort`] 获取端口。
+
+只需运行任务或命令行程序时，可设置 `app.main.application-type=normal`，参见 xref:using/non-web-applications.adoc[]。
+
+== 定制服务器
+
+优先使用配置属性。例如，用 `server.ssl.bundle` 引用 xref:features/ssl.adoc[命名 SSL Bundle]，用 `server.http2.enabled` 启用 HTTP/2。Netty MVC 的事件循环、HTTP 解码和专用配置见 xref:ROOT:web/webmvc/mvc-core/netty-config.adoc[Netty 服务器配置]；Reactor Netty 的专用属性位于 `server.reactor-netty` 下。
+
+如果端口来自程序计算而非应用配置，可注册 `WebServerFactoryCustomizer` Bean，在服务器启动前定制工厂。下面用固定值演示调用方式；固定端口优先用 `server.port` 设置。
+
+[source,java]
+----
+@Bean
+WebServerFactoryCustomizer<ConfigurableWebServerFactory> portCustomizer() {
+  return factory -> factory.setPort(9090);
+}
+----
+
+`WebServerFactoryCustomizer` 和 `ConfigurableWebServerFactory` 均位于 `infra.web.server` 包。
+
+== 优雅停机
+
+正常退出会关闭应用上下文，Web 服务器在 `SmartLifecycle` 停止阶段接到关闭通知。`infra.lifecycle.timeout-per-shutdown-phase` 默认是 `30s`，用于配置容器等待每个生命周期阶段的时间；它与服务器内部的关闭参数是独立的设置。部署环境还应为进程留出完成关闭的时间。
+
+* *Netty MVC*：停止时关闭接收连接和处理连接的两个事件循环组；优雅停机回调会等待两个组终止。`server.netty.shutdown.quiet-period` 默认是 `1`，`timeout` 默认是 `10`，`unit` 默认是 `seconds`。静默期内收到新任务会重新计算静默期，`timeout` 限制事件循环等待时间。这个实现以事件循环终止为准，不能据此保证每个应用请求都会完成。
+* *Reactor Netty*：`server.shutdown=graceful`（默认）启用其优雅停机流程，等待在途 HTTP 请求结束；`server.shutdown=immediate` 跳过该流程。`server.netty.shutdown.*` 不适用于此实现。
+
+部署时如果使用代理或负载均衡，在关闭实例前应停止向它分配新请求，并验证实际客户端在停机期间的行为，尤其是长连接和流式响应。

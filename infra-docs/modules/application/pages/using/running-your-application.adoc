@@ -12,6 +12,8 @@ TODAY INFRA 应用可以像普通 Java 应用一样运行和调试，无需专�
 
 TIP: 如果重复运行 Web 应用，通常会出现端口占用错误。先停止已有实例，再启动新的实例。
 
+监听地址、端口和停机设置见 xref:features/embedded-web-servers.adoc[]。
+
 == 运行打包后的应用
 
 使用 TODAY INFRA 的构建插件生成可执行 JAR 后，可以通过 `java -jar` 运行：

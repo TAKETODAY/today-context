@@ -9,6 +9,7 @@
 ** xref:application:features/external-config.adoc[]
 ** xref:application:features/profiles.adoc[]
 ** xref:application:features/application.adoc[]
+** xref:application:features/embedded-web-servers.adoc[]
 ** xref:application:features/json.adoc[]
 ** xref:application:features/logging.adoc[]
 ** xref:application:features/ssl.adoc[]
@@ -23,4 +24,5 @@
 ** xref:application:io/caching.adoc[]
 ** xref:application:data/sql.adoc[]
 ** xref:application:testing/index.adoc[]
+*** xref:application:testing/testing-applications.adoc[]
 ** xref:application:testing/testcontainers.adoc[]
