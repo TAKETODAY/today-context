@@ -38,7 +38,7 @@ import infra.util.ClassUtils;
 import infra.util.StringUtils;
 
 /**
- * {@link ApplicationListener} that listens for an {@link DockerComposeServicesReadyEvent}
+ * {@link ApplicationListener} that listens for a {@link DockerComposeServicesReadyEvent}
  * in order to establish service connections.
  *
  * @author Moritz Halbritter

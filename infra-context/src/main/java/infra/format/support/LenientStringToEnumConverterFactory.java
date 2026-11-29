@@ -19,7 +19,7 @@
 package infra.format.support;
 
 /**
- * Converts from a String to a {@link Enum} with lenient conversion rules.
+ * Converts from a String to an {@link Enum} with lenient conversion rules.
  * Specifically:
  * <ul>
  * <li>Uses a case insensitive search</li>

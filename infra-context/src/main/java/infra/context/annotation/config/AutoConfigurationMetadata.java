@@ -107,7 +107,7 @@ public class AutoConfigurationMetadata {
   }
 
   /**
-   * Get an {@link String} value from the meta-data.
+   * Get a {@link String} value from the meta-data.
    *
    * @param className the source class
    * @param key the meta-data key
@@ -118,7 +118,7 @@ public class AutoConfigurationMetadata {
   }
 
   /**
-   * Get an {@link String} value from the meta-data.
+   * Get a {@link String} value from the meta-data.
    *
    * @param className the source class
    * @param key the meta-data key

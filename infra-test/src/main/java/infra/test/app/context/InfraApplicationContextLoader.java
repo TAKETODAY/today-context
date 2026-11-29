@@ -381,7 +381,7 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
   }
 
   /**
-   * Adapts a {@link ContextCustomizer} to a {@link ApplicationContextInitializer} so
+   * Adapts a {@link ContextCustomizer} to an {@link ApplicationContextInitializer} so
    * that it can be triggered via {@link Application}.
    */
   private static class ContextCustomizerAdapter implements ApplicationContextInitializer {

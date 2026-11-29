@@ -42,7 +42,7 @@ public interface AssertableWebApplicationContext
    * @param contextSupplier a supplier that will either return a fully configured
    * {@link ConfigurableApplicationContext} or throw an exception if the context
    * fails to start.
-   * @return a {@link AssertableWebApplicationContext} instance
+   * @return an {@link AssertableWebApplicationContext} instance
    */
   static AssertableWebApplicationContext get(Supplier<? extends ConfigurableApplicationContext> contextSupplier) {
     return ApplicationContextAssertProvider.get(AssertableWebApplicationContext.class,

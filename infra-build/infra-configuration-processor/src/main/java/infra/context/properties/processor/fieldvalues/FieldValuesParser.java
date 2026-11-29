@@ -26,7 +26,7 @@ import javax.lang.model.element.TypeElement;
 import infra.context.properties.processor.fieldvalues.javac.JavaCompilerFieldValuesParser;
 
 /**
- * Parser which can be used to obtain the field values from an {@link TypeElement}.
+ * Parser which can be used to obtain the field values from a {@link TypeElement}.
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>

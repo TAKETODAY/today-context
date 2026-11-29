@@ -52,7 +52,7 @@ import infra.app.loader.tools.Packager;
 import infra.app.loader.tools.layer.CustomLayers;
 
 /**
- * Abstract base class for classes that work with an {@link Packager}.
+ * Abstract base class for classes that work with a {@link Packager}.
  *
  * @author Phillip Webb
  * @author Scott Frederick
