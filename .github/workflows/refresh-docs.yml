@@ -1,0 +1,22 @@
+name: Refresh project documentation
+
+on:
+  push:
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  refresh-docs:
+    if: github.repository == 'today-tech/today-infrastructure' && !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the website Pages workflow
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_DEPLOY_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo '::warning::DOCS_DEPLOY_TOKEN is not configured; skipping the documentation refresh.'
+            exit 0
+          fi
+          gh workflow run pages.yml --repo today-tech/today-infra.cn --ref main
