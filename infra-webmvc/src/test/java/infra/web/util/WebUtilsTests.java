@@ -68,11 +68,11 @@ public class WebUtilsTests {
   @Test
   void nativeContextMatchesSelfOrReturnsNull() {
     MockServerHttpExchange context = new MockServerHttpExchange();
-    assertThat(WebUtils.<Object>getNativeContext(context, null)).isNull();
-    assertThat(WebUtils.getNativeContext(context, ServerHttpExchange.class)).isSameAs(context);
-    assertThat(WebUtils.nativeContext(context, MockServerHttpExchange.class)).isSameAs(context);
-    assertThat(WebUtils.getNativeContext(context, String.class)).isNull();
-    assertThatThrownBy(() -> WebUtils.nativeContext(context, String.class))
+    assertThat(WebUtils.<Object>findExchange(context, null)).isNull();
+    assertThat(WebUtils.findExchange(context, ServerHttpExchange.class)).isSameAs(context);
+    assertThat(WebUtils.requireExchange(context, MockServerHttpExchange.class)).isSameAs(context);
+    assertThat(WebUtils.findExchange(context, String.class)).isNull();
+    assertThatThrownBy(() -> WebUtils.requireExchange(context, String.class))
             .isInstanceOf(IllegalStateException.class)
             .hasMessage("No native context of type java.lang.String is available");
   }
@@ -83,13 +83,13 @@ public class WebUtilsTests {
     ServerHttpExchange inner = new DelegatingServerHttpExchange(target);
     ServerHttpExchange outer = new DelegatingServerHttpExchange(inner);
 
-    assertThat(WebUtils.<Object>getNativeContext(outer, null)).isNull();
-    assertThat(WebUtils.getNativeContext(outer, ServerHttpExchange.class)).isSameAs(outer);
-    assertThat(WebUtils.getNativeContext(outer, AbstractDelegatingServerHttpExchange.class)).isSameAs(outer);
-    assertThat(WebUtils.nativeContext(outer, DelegatingServerHttpExchange.class)).isSameAs(outer);
-    assertThat(WebUtils.nativeContext(outer, MockServerHttpExchange.class)).isSameAs(target);
-    assertThat(WebUtils.getNativeContext(outer, String.class)).isNull();
-    assertThatThrownBy(() -> WebUtils.nativeContext(outer, String.class))
+    assertThat(WebUtils.<Object>findExchange(outer, null)).isNull();
+    assertThat(WebUtils.findExchange(outer, ServerHttpExchange.class)).isSameAs(outer);
+    assertThat(WebUtils.findExchange(outer, AbstractDelegatingServerHttpExchange.class)).isSameAs(outer);
+    assertThat(WebUtils.requireExchange(outer, DelegatingServerHttpExchange.class)).isSameAs(outer);
+    assertThat(WebUtils.requireExchange(outer, MockServerHttpExchange.class)).isSameAs(target);
+    assertThat(WebUtils.findExchange(outer, String.class)).isNull();
+    assertThatThrownBy(() -> WebUtils.requireExchange(outer, String.class))
             .isInstanceOf(IllegalStateException.class)
             .hasMessage("No native context of type java.lang.String is available");
   }
@@ -99,9 +99,9 @@ public class WebUtilsTests {
     MockServerHttpExchange target = mock(MockServerHttpExchange.class);
     ServerHttpExchange outer = new DelegatingServerHttpExchange(new DelegatingServerHttpExchange(target));
 
-    assertThat(WebUtils.getNativeContext(outer, MockServerHttpExchange.class)).isSameAs(target);
-    assertThat(WebUtils.getNativeContext(outer, String.class)).isNull();
-    assertThatThrownBy(() -> WebUtils.nativeContext(outer, String.class))
+    assertThat(WebUtils.findExchange(outer, MockServerHttpExchange.class)).isSameAs(target);
+    assertThat(WebUtils.findExchange(outer, String.class)).isNull();
+    assertThatThrownBy(() -> WebUtils.requireExchange(outer, String.class))
             .isInstanceOf(IllegalStateException.class)
             .hasMessage("No native context of type java.lang.String is available");
     then(target).shouldHaveNoMoreInteractions();

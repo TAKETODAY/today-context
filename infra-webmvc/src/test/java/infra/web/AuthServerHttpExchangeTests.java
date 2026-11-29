@@ -85,7 +85,7 @@ class AuthServerHttpExchangeTests {
   void getNativeContextFindsAuthHttpExchangeDirectly() {
     ServerHttpExchange delegate = mock(ServerHttpExchange.class, withSettings().extraInterfaces(AuthHttpExchange.class));
 
-    AuthHttpExchange found = WebUtils.getNativeContext(delegate, AuthHttpExchange.class);
+    AuthHttpExchange found = WebUtils.findExchange(delegate, AuthHttpExchange.class);
 
     assertThat(found).isSameAs(delegate);
   }
@@ -95,7 +95,7 @@ class AuthServerHttpExchangeTests {
     ServerHttpExchange delegate = mock(ServerHttpExchange.class, withSettings().extraInterfaces(AuthHttpExchange.class));
     DelegatingServerHttpExchange wrapper = new DelegatingServerHttpExchange(delegate);
 
-    AuthHttpExchange found = WebUtils.getNativeContext(wrapper, AuthHttpExchange.class);
+    AuthHttpExchange found = WebUtils.findExchange(wrapper, AuthHttpExchange.class);
 
     assertThat(found).isSameAs(delegate);
     assertThat(wrapper).isNotInstanceOf(AuthHttpExchange.class);
@@ -106,7 +106,7 @@ class AuthServerHttpExchangeTests {
     ServerHttpExchange delegate = mock(ServerHttpExchange.class);
     DelegatingServerHttpExchange wrapper = new DelegatingServerHttpExchange(delegate);
 
-    AuthHttpExchange found = WebUtils.getNativeContext(wrapper, AuthHttpExchange.class);
+    AuthHttpExchange found = WebUtils.findExchange(wrapper, AuthHttpExchange.class);
 
     assertThat(found).isNull();
   }

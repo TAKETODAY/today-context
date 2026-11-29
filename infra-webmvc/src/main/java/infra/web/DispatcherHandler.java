@@ -918,7 +918,7 @@ public class DispatcherHandler extends WebLifecycleManager {
     }
 
     try {
-      WebUtils.nativeContext(exchange, AbstractServerHttpExchange.class)
+      WebUtils.requireExchange(exchange, AbstractServerHttpExchange.class)
               .completeRequest(notHandled);
     }
     catch (Throwable ex) {

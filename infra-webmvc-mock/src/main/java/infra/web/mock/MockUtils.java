@@ -46,13 +46,13 @@ public abstract class MockUtils {
    *
    * @param context the context to introspect
    * @return the matching request object
-   * @see WebUtils#getNativeContext(ServerHttpExchange, Class)
+   * @see WebUtils#findExchange(ServerHttpExchange, Class)
    */
   public static MockRequest getMockRequest(ServerHttpExchange context) {
     if (context instanceof MockIndicator mockIndicator) {
       return mockIndicator.getRequest();
     }
-    MockIndicator nativeContext = WebUtils.getNativeContext(context, MockIndicator.class);
+    MockIndicator nativeContext = WebUtils.findExchange(context, MockIndicator.class);
     Assert.state(nativeContext != null, "Not run in mock");
     return nativeContext.getRequest();
   }
@@ -62,13 +62,13 @@ public abstract class MockUtils {
    *
    * @param context the context to introspect
    * @return the matching response object
-   * @see WebUtils#getNativeContext(ServerHttpExchange, Class)
+   * @see WebUtils#findExchange(ServerHttpExchange, Class)
    */
   public static MockResponse getMockResponse(ServerHttpExchange context) {
     if (context instanceof MockIndicator mockIndicator) {
       return mockIndicator.getResponse();
     }
-    MockIndicator nativeContext = WebUtils.getNativeContext(context, MockIndicator.class);
+    MockIndicator nativeContext = WebUtils.findExchange(context, MockIndicator.class);
     Assert.state(nativeContext != null, "Not run in mock");
     return nativeContext.getResponse();
   }

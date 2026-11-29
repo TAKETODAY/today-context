@@ -53,11 +53,11 @@ final class RelativeRedirectResponseWrapper extends DelegatingServerHttpExchange
     flush();
   }
 
-  public static ServerHttpExchange wrapIfNecessary(ServerHttpExchange context, HttpStatusCode redirectStatus) {
-    RelativeRedirectResponseWrapper wrapper = WebUtils.getNativeContext(context, RelativeRedirectResponseWrapper.class);
+  public static ServerHttpExchange wrapIfNecessary(ServerHttpExchange exchange, HttpStatusCode redirectStatus) {
+    RelativeRedirectResponseWrapper wrapper = WebUtils.findExchange(exchange, RelativeRedirectResponseWrapper.class);
 
-    return wrapper != null ? context :
-            new RelativeRedirectResponseWrapper(context, redirectStatus);
+    return wrapper != null ? exchange :
+            new RelativeRedirectResponseWrapper(exchange, redirectStatus);
   }
 
 }
