@@ -24,6 +24,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 
 import infra.context.properties.ConfigurationProperties;
@@ -42,12 +43,12 @@ import infra.format.annotation.DurationUnit;
 public class MessageSourceProperties {
 
   /**
-   * Comma-separated list of basenames (essentially a fully-qualified classpath
-   * location), each following the ResourceBundle convention with relaxed support for
-   * slash based locations. If it doesn't contain a package qualifier (such as
-   * "org.mypackage"), it will be resolved from the classpath root.
+   * List of basenames, each following the ResourceBundle convention with relaxed
+   * support for slash-based locations. Basenames can be configured as a comma-separated
+   * value or as indexed entries. A basename without a package qualifier (such as
+   * "org.mypackage") is resolved from the classpath root.
    */
-  private String basename = "messages";
+  private List<String> basename = new ArrayList<>(List.of("messages"));
 
   /**
    * List of locale-independent property file resources containing common messages.
@@ -85,11 +86,21 @@ public class MessageSourceProperties {
    */
   private boolean useCodeAsDefaultMessage = false;
 
-  public String getBasename() {
+  /**
+   * Return the basenames configured for the message source.
+   *
+   * @return the configured basenames
+   */
+  public List<String> getBasename() {
     return this.basename;
   }
 
-  public void setBasename(String basename) {
+  /**
+   * Set the basenames configured for the message source.
+   *
+   * @param basename the message bundle basenames
+   */
+  public void setBasename(List<String> basename) {
     this.basename = basename;
   }
 

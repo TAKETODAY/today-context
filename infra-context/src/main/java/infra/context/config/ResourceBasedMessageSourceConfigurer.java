@@ -32,7 +32,6 @@ import infra.core.io.PropertiesUtils;
 import infra.core.io.Resource;
 import infra.util.Assert;
 import infra.util.CollectionUtils;
-import infra.util.StringUtils;
 
 /**
  * Configure an {@link AbstractResourceBasedMessageSource} with sensible defaults tuned
@@ -68,8 +67,9 @@ public class ResourceBasedMessageSourceConfigurer {
    */
   public void configure(AbstractResourceBasedMessageSource messageSource) {
     Assert.notNull(messageSource, "'messageSource' is required");
-    if (StringUtils.hasText(this.properties.getBasename())) {
-      messageSource.setBasenames(StringUtils.tokenizeToStringArray(this.properties.getBasename(), ","));
+    List<String> basenames = this.properties.getBasename();
+    if (!basenames.isEmpty()) {
+      messageSource.setBasenames(basenames.toArray(new String[0]));
     }
     if (this.properties.getEncoding() != null) {
       messageSource.setDefaultCharset(this.properties.getEncoding());

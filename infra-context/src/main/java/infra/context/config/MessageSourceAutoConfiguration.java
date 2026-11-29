@@ -21,6 +21,7 @@ package infra.context.config;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -41,9 +42,13 @@ import infra.context.condition.ConditionalOnMissingBean;
 import infra.context.condition.InfraCondition;
 import infra.context.condition.SearchStrategy;
 import infra.context.properties.EnableConfigurationProperties;
+import infra.context.properties.bind.Bindable;
+import infra.context.properties.bind.Binder;
 import infra.context.support.AbstractApplicationContext;
 import infra.context.support.ResourceBundleMessageSource;
 import infra.core.Ordered;
+import infra.core.env.ConfigurableEnvironment;
+import infra.core.env.Environment;
 import infra.core.io.PathMatchingPatternResourceLoader;
 import infra.core.io.Resource;
 import infra.core.type.AnnotatedTypeMetadata;
@@ -87,8 +92,12 @@ public final class MessageSourceAutoConfiguration {
 
     @Override
     public ConditionOutcome getMatchOutcome(ConditionContext context, AnnotatedTypeMetadata metadata) {
-      String basename = context.getEnvironment().getProperty("messages.basename", "messages");
       ClassLoader classLoader = context.getClassLoader();
+      Environment environment = context.getEnvironment();
+      String basename = environment instanceof ConfigurableEnvironment configurable
+              ? StringUtils.collectionToCommaDelimitedString(Binder.get(configurable)
+                      .bind("messages.basename", Bindable.listOf(String.class)).orElse(List.of("messages")))
+              : environment.getProperty("messages.basename", "messages");
       return Cache.forClassLoader(classLoader)
               .computeIfAbsent(basename, () -> getMatchOutcomeForBasename(classLoader, basename));
     }
