@@ -118,6 +118,22 @@ Draft → Alpha → Beta → RC（可选）→ Release
 
 1.0 发布前应明确公共 API、SPI、配置属性、Starter、插件接口、JDK 支持范围及兼容性策略。公共契约一经发布，应按照版本规则演进；内部实现与实验性接口的稳定性范围需在发布前说明。
 
+## 版本化文档结构
+
+`https://today-infra.cn/docs/` 是框架文档的固定入口。参考手册和 Java API 按框架版本一起发布，读者可以根据项目依赖的版本查阅对应的文档。文档源码留在 `today-infrastructure/infra-docs`，由 `today-tech/today-infra.cn` 构建、归档和发布。
+
+| 路径 | 用途 |
+| --- | --- |
+| `/docs/` | 文档中心与版本选择页 |
+| `/docs/versions.json` | 机器可读的版本索引，列出已发布到文档站的版本及入口 |
+| `/docs/snapshot/` | 从 `master` 构建的当前开发版，可随开发更新 |
+| `/docs/<version>/` | 从对应 `v<version>` 标签构建的版本归档，发布后不覆盖 |
+| `/docs/latest/` | 指向显式选定的已归档推荐版本；未选定时不启用 |
+
+开发版和每个归档版本均使用 `reference/` 承载 Antora 参考手册，`api/` 承载 JavaDoc。迁移前已公开的 `/docs/` 下的章节地址保留兼容跳转，指向开发版的对应页面，并保留查询参数和章节锚点。
+
+历史版本补齐、兼容跳转与托管容量的实施进度见 [#409](https://github.com/today-tech/today-infrastructure/issues/409)，具体构建和归档操作见 [官网仓库 README](https://github.com/today-tech/today-infra.cn#readme)。
+
 ## 迁移边界与待办
 
 本文记录 1.0 的目标方案。已发布的 `5.0-Draft.x` 工件继续使用 `cn.taketoday`。以下事项需在实施过程中完成：
