@@ -33,7 +33,8 @@ asciidoc:
 
     # Docs
     today-framework-docs-root: 'https://today-infra.cn/docs'
-    today-framework-api: '{today-framework-docs-root}/snapshot/api/infra'
+    api-documentation: '{today-framework-docs-root}/{today-framework-docs-version}/api'
+    today-framework-api: '{api-documentation}/infra'
 
     # External projects URLs and related attributes
     aspectj-site: 'https://www.eclipse.org/aspectj'
