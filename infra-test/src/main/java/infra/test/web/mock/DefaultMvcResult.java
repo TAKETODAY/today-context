@@ -20,13 +20,10 @@ package infra.test.web.mock;
 
 import org.jspecify.annotations.Nullable;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
-
 import infra.core.Conventions;
 import infra.ui.ModelMap;
 import infra.util.Assert;
+import infra.util.concurrent.Future;
 import infra.web.BindingContext;
 import infra.web.HandlerInterceptor;
 import infra.web.ServerHttpExchange;
@@ -50,13 +47,9 @@ class DefaultMvcResult implements MvcResult {
   static final String MVC_RESULT_ATTRIBUTE = Conventions.getQualifiedAttributeName(
           MvcResult.class, "mvc-result");
 
-  private static final Object RESULT_NONE = new Object();
-
   private final MockRequest mockRequest;
 
   private final MockResponse mockResponse;
-
-  private final AtomicReference<Object> asyncResult = new AtomicReference<>(RESULT_NONE);
 
   private ServerHttpExchange exchange;
 
@@ -69,8 +62,6 @@ class DefaultMvcResult implements MvcResult {
   private @Nullable Throwable resolvedException;
 
   private @Nullable Throwable unresolvedException;
-
-  private @Nullable CountDownLatch asyncDispatchLatch;
 
   /**
    * Create a new instance with the given request and response.
@@ -181,48 +172,38 @@ class DefaultMvcResult implements MvcResult {
     return model;
   }
 
-  public void setAsyncResult(Object asyncResult) {
-    this.asyncResult.set(asyncResult);
-  }
-
   @Override
-  public Object getAsyncResult() {
+  public @Nullable Object getAsyncResult() {
     return getAsyncResult(-1);
   }
 
   @Override
-  public Object getAsyncResult(long timeToWait) {
+  public @Nullable Object getAsyncResult(long timeToWait) {
     MockAsyncContext asyncContext = this.mockRequest.getAsyncContext();
-    if (asyncContext != null && timeToWait == -1) {
+    Assert.state(asyncContext != null, "The request did not start async processing");
+    if (timeToWait == -1) {
       long requestTimeout = asyncContext.getTimeout();
       timeToWait = requestTimeout > 0 ? requestTimeout : Long.MAX_VALUE;
     }
-    if (!awaitAsyncDispatch(timeToWait)) {
+    Future<@Nullable Object> result = asyncContext.getConcurrentResult();
+    if (!awaitAsyncResult(result, timeToWait)) {
       throw new IllegalStateException("Async result for handler [" + this.handler + "]" +
               " was not set during the specified timeToWait=" + timeToWait);
     }
-    Object result = this.asyncResult.get();
-    Assert.state(result != RESULT_NONE, () -> "Async result for handler [" + this.handler + "] was not set");
-    return this.asyncResult.get();
+    if (!result.isSuccess()) {
+      throw new IllegalStateException("Async result for handler [" + this.handler + "] was not set", result.getCause());
+    }
+    return result.getNow();
   }
 
-  /**
-   * True if the latch count reached 0 within the specified timeout.
-   */
-  private boolean awaitAsyncDispatch(long timeout) {
-    Assert.state(this.asyncDispatchLatch != null,
-            "The asyncDispatch CountDownLatch was not set by the TestDispatcherHandler.");
+  private static boolean awaitAsyncResult(Future<@Nullable Object> result, long timeout) {
     try {
-      return this.asyncDispatchLatch.await(timeout, TimeUnit.MILLISECONDS);
+      return result.await(timeout);
     }
     catch (InterruptedException ex) {
       Thread.currentThread().interrupt();
       return false;
     }
-  }
-
-  void setAsyncDispatchLatch(CountDownLatch asyncDispatchLatch) {
-    this.asyncDispatchLatch = asyncDispatchLatch;
   }
 
   void setContext(ServerHttpExchange maybeNew) {

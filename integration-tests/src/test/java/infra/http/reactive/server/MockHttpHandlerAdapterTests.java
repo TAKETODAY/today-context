@@ -145,11 +145,12 @@ class MockHttpHandlerAdapterTests {
 
     adapter.service(request, response);
 
-    assertThat(request.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(request.getAsyncContext().getConcurrentResult().getNow()).isSameAs(failure);
     request.setDispatchType(MockDispatchType.ASYNC_RESUME);
     assertThatExceptionOfType(MockException.class).isThrownBy(() -> adapter.service(request, response))
             .withCause(failure)
             .satisfies(ex -> assertThat(ex.getRootCause()).isSameAs(failure));
+    assertThat(request.isAsyncStarted()).isFalse();
   }
 
   private static MockRequest newRequest() {

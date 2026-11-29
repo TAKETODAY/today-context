@@ -814,6 +814,14 @@ public class MockRequest extends DefaultAttributeAccessor {
     }
   }
 
+  synchronized boolean resumeAsync(MockAsyncContext context) {
+    if (this.asyncContext != context) {
+      return false;
+    }
+    this.asyncStarted = false;
+    return true;
+  }
+
   public boolean isAsyncStarted() {
     return this.asyncStarted;
   }

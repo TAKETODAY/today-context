@@ -31,7 +31,6 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 class MockAsyncContextTests {
@@ -58,32 +57,26 @@ class MockAsyncContextTests {
   }
 
   @Test
-  void dispatchNotifiesHandlersRegisteredBeforeAndAfterResult() {
+  void dispatchPublishesOnlyTheFirstResult() {
     MockAsyncContext context = startAsync();
-    List<String> paths = new ArrayList<>();
-    context.addDispatchHandler(() -> paths.add(context.getDispatchedPath()));
+    var result = context.getConcurrentResult();
+    assertThat(result.isDone()).isFalse();
+    context.dispatch("first");
+    context.dispatch("second");
 
-    assertThat(paths).isEmpty();
-    context.dispatch();
-    context.addDispatchHandler(() -> paths.add(context.getDispatchedPath()));
-    context.dispatch("/another-target");
-
-    assertThat(context.getDispatchedPath()).isEqualTo("/test");
-    assertThat(paths).containsExactly("/test", "/test");
+    assertThat(result.isSuccess()).isTrue();
+    assertThat(result.getNow()).isEqualTo("first");
     assertThat(this.request.isAsyncStarted()).isTrue();
   }
 
   @Test
-  void dispatchWithoutRequestUriStillSignalsReadiness() {
+  void nullIsAValidConcurrentResult() {
     this.request.setRequestURI(null);
     MockAsyncContext context = startAsync();
-    Runnable handler = mock(Runnable.class);
-    context.addDispatchHandler(handler);
+    context.dispatch(null);
 
-    context.dispatch();
-
-    assertThat(context.getDispatchedPath()).isEmpty();
-    verify(handler).run();
+    assertThat(context.getConcurrentResult().isSuccess()).isTrue();
+    assertThat(context.getConcurrentResult().getNow()).isNull();
   }
 
   @Test
@@ -112,18 +105,15 @@ class MockAsyncContextTests {
   }
 
   @Test
-  void completionWithoutDispatchDoesNotInvokeDispatchHandlers() {
+  void completionWithoutDispatchFailsTheResultFuture() {
     MockAsyncContext context = startAsync();
-    Runnable handler = mock(Runnable.class);
-    context.addDispatchHandler(handler);
 
     context.complete();
-    context.dispatch();
-    context.addDispatchHandler(handler);
+    context.dispatch("late result");
 
-    assertThat(context.getDispatchedPath()).isNull();
-    verifyNoInteractions(handler);
-    assertThatIllegalStateException().isThrownBy(() -> context.addCompletionHandler(handler));
+    assertThat(context.getConcurrentResult().getCause()).isInstanceOf(IllegalStateException.class)
+            .hasMessage("Async processing completed without a result");
+    assertThatIllegalStateException().isThrownBy(() -> context.addCompletionHandler(() -> { }));
   }
 
   @Test

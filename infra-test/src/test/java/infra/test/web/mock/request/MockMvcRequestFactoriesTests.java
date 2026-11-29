@@ -73,7 +73,7 @@ class MockMvcRequestFactoriesTests {
   }
 
   @Test
-  void asyncDispatchReusesRequestAndClearsAsyncStarted() {
+  void asyncDispatchReusesRequestWithoutChangingItsState() {
     MvcResult result = mock(MvcResult.class);
     MockRequest request = new MockRequest();
     request.setAsyncStarted(true);
@@ -82,8 +82,8 @@ class MockMvcRequestFactoriesTests {
     var builder = MockMvcRequestBuilders.asyncDispatch(result);
     verify(result).getAsyncResult();
     assertThat(builder.buildRequest(new DefaultMockContext())).isSameAs(request);
-    assertThat(request.getDispatchType()).isEqualTo(MockDispatchType.ASYNC_RESUME);
-    assertThat(request.isAsyncStarted()).isFalse();
+    assertThat(request.getDispatchType()).isEqualTo(MockDispatchType.INITIAL);
+    assertThat(request.isAsyncStarted()).isTrue();
   }
 
 }

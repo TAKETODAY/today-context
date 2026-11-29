@@ -25,7 +25,7 @@ import infra.test.web.mock.MvcResult;
 import infra.test.web.mock.RequestBuilder;
 import infra.web.mock.DefaultMockContext;
 import infra.web.mock.MockRequest;
-import infra.web.mock.api.MockDispatchType;
+import infra.web.mock.api.MockContext;
 
 /**
  * Static factory methods for {@link RequestBuilder RequestBuilders}.
@@ -257,7 +257,7 @@ public abstract class MockMvcRequestBuilders {
   }
 
   /**
-   * Create a {@link RequestBuilder} for an async dispatch from the
+   * Create a {@link RequestBuilder} to resume processing on the exchange from the
    * {@link MvcResult} of the request that started async processing.
    * <p>Usage involves performing a request that starts async processing first:
    * <pre class="code">
@@ -276,16 +276,40 @@ public abstract class MockMvcRequestBuilders {
    * @param mvcResult the result from the request that started async processing
    */
   public static RequestBuilder asyncDispatch(MvcResult mvcResult) {
-
-    // There must be an async result before dispatching
     mvcResult.getAsyncResult();
+    return new AsyncDispatchRequestBuilder(mvcResult);
+  }
 
-    return mockContext -> {
-      MockRequest request = mvcResult.getRequest();
-      request.setDispatchType(MockDispatchType.ASYNC_RESUME);
-      request.setAsyncStarted(false);
-      return request;
-    };
+  /**
+   * Wait for the concurrent result and prepare it for resumption on the
+   * exchange that started async processing.
+   *
+   * @param mvcResult the result from the request that started async processing
+   * @param timeToWait the wait limit in milliseconds, or {@code -1} to use the request timeout
+   */
+  public static RequestBuilder asyncDispatch(MvcResult mvcResult, long timeToWait) {
+    mvcResult.getAsyncResult(timeToWait);
+    return new AsyncDispatchRequestBuilder(mvcResult);
+  }
+
+  /** A request builder that resumes processing on an existing exchange. */
+  public static final class AsyncDispatchRequestBuilder implements RequestBuilder {
+
+    private final MvcResult mvcResult;
+
+    private AsyncDispatchRequestBuilder(MvcResult mvcResult) {
+      this.mvcResult = mvcResult;
+    }
+
+    /** Return the result containing the exchange to resume. */
+    public MvcResult getMvcResult() {
+      return this.mvcResult;
+    }
+
+    @Override
+    public MockRequest buildRequest(MockContext mockContext) {
+      return this.mvcResult.getRequest();
+    }
   }
 
 }

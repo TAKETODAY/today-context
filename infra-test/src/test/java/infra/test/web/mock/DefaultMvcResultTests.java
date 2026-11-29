@@ -20,8 +20,7 @@ package infra.test.web.mock;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.concurrent.CountDownLatch;
-
+import infra.util.concurrent.Future;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
@@ -45,12 +44,7 @@ public class DefaultMvcResultTests {
   @org.junit.jupiter.params.provider.ValueSource(longs = { -5, -1, 0 })
   void getAsyncResultWithInfiniteAsyncRequestTimeout(long timeout) {
     DefaultMvcResult result = createMvcResultWithAsyncRequestTimeout(timeout);
-    CountDownLatch latch = new CountDownLatch(1);
-    result.setAsyncDispatchLatch(latch);
-    java.util.concurrent.CompletableFuture.runAsync(() -> {
-      result.setAsyncResult("Foo");
-      latch.countDown();
-    }, java.util.concurrent.CompletableFuture.delayedExecutor(100, java.util.concurrent.TimeUnit.MILLISECONDS));
+    Future.run(() -> result.getRequest().getAsyncContext().dispatch("Foo"));
     assertThat(result.getAsyncResult()).isEqualTo("Foo");
   }
 
@@ -58,15 +52,16 @@ public class DefaultMvcResultTests {
   @org.junit.jupiter.api.Timeout(5)
   void getAsyncResultWithExplicitTimeToWaitOfZeroDoesNotWait() {
     DefaultMvcResult result = createMvcResultWithAsyncRequestTimeout(0);
-    result.setAsyncDispatchLatch(new CountDownLatch(1));
     assertThatIllegalStateException().isThrownBy(() -> result.getAsyncResult(0))
             .withMessageEndingWith("was not set during the specified timeToWait=0");
+    assertThat(result.getRequest().isAsyncStarted()).isTrue();
+    result.getRequest().getAsyncContext().dispatch(null);
+    assertThat(result.getAsyncResult(0)).isNull();
   }
 
   @Test
   void getAsyncResultWithAsyncRequestTimeoutExceeded() {
     DefaultMvcResult result = createMvcResultWithAsyncRequestTimeout(50);
-    result.setAsyncDispatchLatch(new CountDownLatch(1));
     assertThatIllegalStateException().isThrownBy(result::getAsyncResult)
             .withMessageEndingWith("was not set during the specified timeToWait=50");
   }
@@ -88,9 +83,9 @@ public class DefaultMvcResultTests {
 
   @Test
   public void getAsyncResultSuccess() {
-    this.mvcResult.setAsyncResult("Foo");
-    this.mvcResult.setAsyncDispatchLatch(new CountDownLatch(0));
-    this.mvcResult.getAsyncResult();
+    DefaultMvcResult result = createMvcResultWithAsyncRequestTimeout(1000);
+    result.getRequest().getAsyncContext().dispatch("Foo");
+    assertThat(result.getAsyncResult()).isEqualTo("Foo");
   }
 
   @Test
@@ -101,11 +96,11 @@ public class DefaultMvcResultTests {
 
   @Test
   void getAsyncResultRestoresInterruptStatusWhenInterrupted() {
-    this.mvcResult.setAsyncDispatchLatch(new CountDownLatch(1));
+    DefaultMvcResult result = createMvcResultWithAsyncRequestTimeout(1000);
     Thread.currentThread().interrupt();
     try {
       assertThatIllegalStateException().isThrownBy(() ->
-              this.mvcResult.getAsyncResult(1000));
+              result.getAsyncResult(1000));
       assertThat(Thread.currentThread().isInterrupted()).isTrue();
     }
     finally {
@@ -148,8 +143,10 @@ public class DefaultMvcResultTests {
   @Test
   void redirectModelsAreCreatedOnceAndMissingAsyncResultsAreRejected() {
     assertThat((Object) mvcResult.getOutputRedirectModel()).isSameAs(mvcResult.getOutputRedirectModel());
-    mvcResult.setAsyncDispatchLatch(new CountDownLatch(0));
-    assertThatIllegalStateException().isThrownBy(() -> mvcResult.getAsyncResult(0))
+    DefaultMvcResult result = createMvcResultWithAsyncRequestTimeout(1000);
+    result.getRequest().getAsyncContext().complete();
+    assertThatIllegalStateException().isThrownBy(result::getAsyncResult)
+            .withCauseInstanceOf(IllegalStateException.class)
             .withMessageContaining("was not set");
   }
 

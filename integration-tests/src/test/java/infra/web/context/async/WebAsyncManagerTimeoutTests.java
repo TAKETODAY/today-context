@@ -110,7 +110,7 @@ public class WebAsyncManagerTimeoutTests {
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(7);
-    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -128,7 +128,7 @@ public class WebAsyncManagerTimeoutTests {
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(22);
-    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
 
     verify(interceptor).beforeConcurrentHandling(this.request, callable);
   }
@@ -149,7 +149,7 @@ public class WebAsyncManagerTimeoutTests {
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(exception);
-    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
 
     verify(interceptor).beforeConcurrentHandling(this.request, callable);
   }
@@ -207,7 +207,7 @@ public class WebAsyncManagerTimeoutTests {
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
-    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -222,7 +222,7 @@ public class WebAsyncManagerTimeoutTests {
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
-    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -245,7 +245,7 @@ public class WebAsyncManagerTimeoutTests {
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
-    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -268,7 +268,7 @@ public class WebAsyncManagerTimeoutTests {
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(exception);
-    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   private final class StubCallable implements Callable<Object> {

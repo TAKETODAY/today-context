@@ -26,6 +26,7 @@ import java.util.List;
 import infra.beans.Mergeable;
 import infra.context.ApplicationContext;
 import infra.test.web.mock.request.MockMvcRequestBuilders;
+import infra.test.web.mock.request.MockMvcRequestBuilders.AsyncDispatchRequestBuilder;
 import infra.test.web.mock.result.MockMvcResultMatchers;
 import infra.test.web.mock.setup.MockMvcBuilders;
 import infra.util.Assert;
@@ -39,7 +40,6 @@ import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.mock.api.MockContext;
-import infra.web.mock.api.MockDispatchType;
 
 /**
  * <strong>Main entry point for server-side Web MVC test support.</strong>
@@ -128,6 +128,9 @@ public final class MockMvc {
    * @see MockMvcResultMatchers
    */
   public ResultActions perform(RequestBuilder requestBuilder) throws Exception {
+    if (requestBuilder instanceof AsyncDispatchRequestBuilder dispatch) {
+      return resumeAsync(dispatch.getMvcResult());
+    }
     if (defaultRequestBuilder != null && requestBuilder instanceof Mergeable mergeable) {
       requestBuilder = (RequestBuilder) mergeable.merge(defaultRequestBuilder);
     }
@@ -165,17 +168,26 @@ public final class MockMvc {
         mvcResult.setContext(maybeNew);
       }
 
-      if (request.getDispatchType() == MockDispatchType.ASYNC_RESUME
-              && asyncContext != null && !request.isAsyncStarted()) {
-        asyncContext.complete();
-      }
-
       applyDefaultResultActions(mvcResult);
     }
     finally {
       HttpExchangeHolder.set(previous);
     }
     return ResultActions.forMvcResult(mvcResult);
+  }
+
+  private ResultActions resumeAsync(MvcResult result) throws Exception {
+    ServerHttpExchange previous = HttpExchangeHolder.current();
+    ServerHttpExchange exchange = result.getExchange();
+    HttpExchangeHolder.set(exchange);
+    try {
+      this.mockContext.getDispatcherHandler().dispatchConcurrentResult(exchange);
+      applyDefaultResultActions(result);
+      return ResultActions.forMvcResult(result);
+    }
+    finally {
+      HttpExchangeHolder.set(previous);
+    }
   }
 
   private void applyDefaultResultActions(MvcResult mvcResult) throws Exception {
