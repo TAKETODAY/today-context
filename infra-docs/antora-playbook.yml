@@ -49,4 +49,4 @@ runtime:
     failure_level: warn
 ui:
   bundle:
-    url: https://github.com/today-tech/antora-ui/releases/download/v1.1.0/ui-bundle.zip
+    url: https://github.com/today-tech/antora-ui/releases/download/v1.1.1/ui-bundle.zip
