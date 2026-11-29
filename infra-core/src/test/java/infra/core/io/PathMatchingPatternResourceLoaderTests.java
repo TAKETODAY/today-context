@@ -342,6 +342,22 @@ class PathMatchingPatternResourceLoaderTests {
   class JarResources {
 
     @Test
+    void cachedAndUncachedJarScansExcludeTheRootEntry(@TempDir Path temp) throws IOException {
+      Path archive = temp.resolve("resources.jar");
+      try (JarOutputStream jar = new JarOutputStream(Files.newOutputStream(archive))) {
+        for (String entry : List.of("assets/", "assets/file.txt", "other/file.txt")) {
+          jar.putNextEntry(new ZipEntry(entry));
+          jar.closeEntry();
+        }
+      }
+
+      String pattern = "jar:" + archive.toUri() + "!/assets/**";
+      resolver.setUseCaches(true);
+      assertThat(resolver.getResourcesArray(pattern)).extracting(Resource::getName).containsExactly("file.txt");
+      assertThat(resolver.getResourcesArray(pattern)).extracting(Resource::getName).containsExactly("file.txt");
+    }
+
+    @Test
     void singleResourceInJar() {
       String pattern = "org/reactivestreams/Publisher.class";
       assertExactFilenames(pattern, "Publisher.class");

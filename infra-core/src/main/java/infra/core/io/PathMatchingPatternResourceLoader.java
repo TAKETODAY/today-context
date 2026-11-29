@@ -909,16 +909,18 @@ public class PathMatchingPatternResourceLoader implements PatternResourceLoader 
         rootEntryPath = rootEntryPath + "/";
       }
 
-      NavigableSet<String> entriesCache = new TreeSet<>();
+      TreeSet<String> entriesCache = new TreeSet<>();
       for (Enumeration<JarEntry> entries = jarFile.entries(); entries.hasMoreElements(); ) {
         entriesCache.add(entries.nextElement().getName());
       }
-      for (String entryPath : entriesCache) {
-        if (entryPath.startsWith(rootEntryPath)) {
-          String relativePath = entryPath.substring(rootEntryPath.length());
-          if (pathMatcher.match(subPattern, relativePath)) {
-            consumer.accept(rootDirResource.createRelative(relativePath));
-          }
+      for (String entryPath : entriesCache.tailSet(rootEntryPath, false)) {
+        if (!entryPath.startsWith(rootEntryPath)) {
+          // We are beyond the potential matches in the current TreeSet.
+          break;
+        }
+        String relativePath = entryPath.substring(rootEntryPath.length());
+        if (pathMatcher.match(subPattern, relativePath)) {
+          consumer.accept(rootDirResource.createRelative(relativePath));
         }
       }
       if (this.useCaches == null || this.useCaches) {
