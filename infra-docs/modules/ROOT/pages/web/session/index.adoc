@@ -1,53 +1,153 @@
 [[infra-web-session]]
 = Web 会话
 
-== 介绍
+`infra.session` 是 `infra-webmvc` 模块的服务端会话支持。会话可以在多次 HTTP 请求之间保存属性，例如向导表单的进度或访客偏好。默认情况下，属性保存在服务端内存中，客户端通过 `SESSION` Cookie 携带会话 ID。
 
-`infra.session` 提供 `Session` 接口，用来读取和更新 Web 会话。
+== 启用会话
 
-`SessionManager` 负责管理会话。框架还支持以下会话事件：
+在应用的 MVC 配置类上加上 `@EnableSession`：
 
 [source,java]
 ----
-public interface SessionListener extends EventListener {
+import infra.context.annotation.Configuration;
+import infra.session.config.EnableSession;
 
-  default void sessionCreated(Session se) {
-    // default do nothing
-  }
-
-  default void sessionDestroyed(Session se) {
-    // default do nothing
-  }
-
+@Configuration
+@EnableSession
+class WebSessionConfig {
 }
-
-public interface AttributeBindingListener extends EventListener {
-
-  default void valueBound(Session session, String attributeName) {
-
-  }
-
-  default void valueUnbound(Session session, String attributeName) {
-
-  }
-
-}
-
-public interface SessionAttributeListener extends EventListener {
-
-  default void attributeAdded(Session session, String attributeName, Object value) {
-
-  }
-
-  default void attributeRemoved(Session session, String attributeName, @Nullable Object value) {
-
-  }
-
-  default void attributeReplaced(Session session, String attributeName, Object oldValue, Object newValue) {
-
-  }
-
-}
-
 ----
-这样使得 Web 会话功能更强大。能做更多的事。
+
+`@EnableSession` 注册会话管理、存储和控制器参数解析所需的 Bean。首次创建会话时，默认解析器把 ID 写入 `Set-Cookie` 响应头，客户端在后续请求中带回 Cookie。请在响应提交前创建会话，以便发送新 ID。
+
+== 在控制器中使用会话
+
+声明 `Session` 参数会获取当前会话，必要时创建一个。只需读取已有会话时，可以声明 `@Nullable Session`，或调用 `ServerHttpExchange.getSession(false)`；没有有效会话时会得到 `null`。
+
+下面的控制器在 `POST /preferences/compact` 中保存偏好，在 `GET /preferences/layout` 中读取偏好。读取不会为新访客创建会话。
+
+[source,java]
+----
+import org.jspecify.annotations.Nullable;
+
+import infra.session.Session;
+import infra.web.annotation.GET;
+import infra.web.annotation.POST;
+import infra.web.annotation.RestController;
+import infra.web.annotation.SessionAttribute;
+
+@RestController
+class PreferencesController {
+
+  @POST("/preferences/compact")
+  public String enableCompactLayout(Session session) {
+    session.setAttribute("layout", "compact");
+    return "compact";
+  }
+
+  @GET("/preferences/layout")
+  public String layout(@SessionAttribute(name = "layout", required = false) @Nullable String layout) {
+    return layout != null ? layout : "comfortable";
+  }
+}
+----
+
+* 只读单个属性时，可以使用 xref:web/webmvc/mvc-controller/ann-methods/sessionattribute.adoc[`@SessionAttribute`] 或 `exchange.getSessionAttribute(name)`，两者都不会创建会话。
+* `exchange.setSessionAttribute(name, value)` 在写入非空值时按需创建会话；写入 `null` 只移除已有属性。持有 `Session` 时也可以调用 `removeAttribute(name)`。
+* 需要为每个会话保留一个 Bean 实例时，参见 xref:core/beans/factory-scopes.adoc#beans-factory-scopes-session[`@SessionScope`]。
+
+== 超时与失效
+
+默认仓库在查找到有效会话时更新其最后访问时间。如果空闲时间超过上限，该会话就不能再通过原 ID 取得。全局空闲上限由 `server.session.timeout` 设置；可以通过 `session.setMaxIdleTime(Duration)` 为单个会话覆盖。默认内存实现对负时长关闭空闲超时。
+
+`session.invalidate()` 主动使服务端会话失效并清空属性。客户端已保存的会话 Cookie 不会自动删除；如果需要在同一次响应中清除它，应发送同名、同路径、同域设置且 `Max-Age=0` 的 Cookie。仅删除客户端 Cookie 不会使服务端会话失效。
+
+`exchange.changeSessionId()` 会更换现有会话的 ID 并保留属性；没有会话时会抛出 `IllegalStateException`。如果需要让客户端继续使用该会话，应在提交响应前通过当前 `SessionIdResolver` 的 `setSessionId(exchange, newId)` 发送新 ID。
+
+== 配置属性
+
+`server.session` 配置服务端会话。以下示例适用于通过 HTTPS 访问的应用，并显式配置了 Cookie 的作用范围和安全属性：
+
+[configprops,yaml]
+----
+server:
+  session:
+    timeout: 30m
+    max-sessions: 10000
+    cookie:
+      path: /
+      max-age: 30m
+      http-only: true
+      secure: true
+      same-site: lax
+----
+
+[%header,cols="2,1,3"]
+|===
+| 属性 | 默认值 | 说明
+
+| `server.session.timeout` | `30m` | 服务端空闲上限；纯数字按秒解释。
+| `server.session.max-sessions` | `10000` | 默认内存仓库的会话容量。达到上限时先清理过期会话，仍无空间则拒绝保存新会话。
+| `server.session.session-id-length` | `32` | 默认生成器产生的 ID 长度，必须大于零。
+| `server.session.persistent` | `false` | 启用会话持久化。
+| `server.session.store-dir` | 应用临时目录下的 `server-sessions` | 内置文件持久化的存储目录。相对路径以应用主目录为基准。
+|===
+
+默认 Cookie 解析器使用 `server.session.cookie` 下的属性：
+
+[%header,cols="2,1,3"]
+|===
+| 属性后缀 | 默认值 | 说明
+
+| `name` | `SESSION` | Cookie 名称。
+| `max-age` | `30m` | Cookie 的有效时长；纯数字按秒解释。`0` 使 Cookie 立即过期，负值省略 `Max-Age`。
+| `path`、`domain` | 未设置 | Cookie 的路径和域范围；未设置时由浏览器按默认规则处理。
+| `http-only`、`secure`、`partitioned` | 不发送对应标记 | 设置为 `true` 时发送 `HttpOnly`、`Secure` 或 `Partitioned`。
+| `same-site` | 未设置 | 可选值为 `lax`、`strict` 和 `none`。
+|===
+
+服务端的 `timeout` 从会话最后访问时间计算，Cookie 的 `max-age` 从浏览器收到 Cookie 时计算。默认实现在创建会话时写入 Cookie，不会随每次会话读取刷新其有效期。因此，浏览器可能在服务端会话仍有效时停止发送 ID；反过来，浏览器仍发送 ID 也不代表会话仍然有效。
+
+== 存储与扩展
+
+默认 `DefaultSessionManager` 使用 `SessionIdResolver` 在 HTTP 请求和响应之间传递 ID，并使用 `SessionRepository` 按 ID 查找和保存会话。按需要声明对应类型的 Bean，即可替换默认的解析器、仓库或 `SessionIdGenerator`。
+
+例如，在启用会话的配置类中注册以下 Bean，可改用 HTTP 请求头。新会话的 ID 通过 `X-Session-Id` 响应头返回，客户端需要在后续请求中带上同名请求头。此时 `server.session.cookie.*` 不参与默认会话 ID 的传递。
+
+[source,java]
+----
+@Bean
+SessionIdResolver sessionIdResolver() {
+  return SessionIdResolver.forHeader("X-Session-Id");
+}
+----
+
+本例使用 `infra.context.annotation.Bean` 和 `infra.session.SessionIdResolver`。浏览器应用通常使用 Cookie；需要由客户端显式管理会话 ID 时可以使用请求头。尽量避免在 URL 中传递会话 ID，以免它出现在日志或浏览历史中。
+
+=== 文件持久化
+
+设置 `server.session.persistent=true` 后，默认仓库仍在内存中处理请求，在应用正常关闭时把有效会话写入文件。重启后，首次收到对应 ID 且内存未命中时，仓库才会从文件恢复会话，过期会话不会恢复。
+
+配置 `server.session.store-dir` 可为同一实例指定跨重启保留的可写目录。需要恢复的属性应可序列化，包括其引用的对象。文件持久化适用于单实例正常重启后的恢复，不保证异常退出时的数据保留。需要跨实例共享或在每次修改后写入外部存储时，应实现符合所需保存语义的 `SessionRepository`。
+
+也可以提供 `SessionPersister` Bean 替换文件读写。使用默认仓库配置时，提供该 Bean 本身就会启用持久化，其写入时机仍由 `PersistenceSessionRepository` 决定。
+
+== 会话事件
+
+默认配置会收集 `SessionListener` 和 `SessionAttributeListener` Bean，并通过 `SessionEventDispatcher` 同步通知。按事件来源选择接口：
+
+[%header,cols="2,3"]
+|===
+| 接口 | 用法
+
+| `SessionListener`
+| 监听会话创建、失效和 ID 变更，分别实现 `sessionCreated`、`sessionDestroyed` 或 `sessionIdChanged`。
+
+| `SessionAttributeListener`
+| 监听会话属性的添加、移除和替换，分别实现 `attributeAdded`、`attributeRemoved` 或 `attributeReplaced`。
+
+| `AttributeBindingListener`
+| 由存入会话的属性值实现，在该值绑定或解除绑定时接收 `valueBound` 或 `valueUnbound` 回调。
+|===
+
+空闲超时由仓库在查找或清理时检查。`sessionDestroyed` 是失效回调，不能用作在空闲时间到点时触发的定时任务。

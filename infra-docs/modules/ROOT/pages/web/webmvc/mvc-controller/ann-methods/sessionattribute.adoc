@@ -1,11 +1,12 @@
 [[mvc-ann-sessionattribute]]
 = `@SessionAttribute`
 
-如果您需要访问全局管理的（即在控制器之外——例如，由过滤器管理）且可能存在也可能不存在的预先存在的会话属性，
-您可以在方法参数上使用 `@SessionAttribute` 注解，如下例所示：
+使用 `infra.web.annotation.SessionAttribute` 将已有的会话属性绑定到控制器参数，例如读取过滤器写入的用户信息。该注解只查找已有会话，不会创建新会话。会话支持的启用和配置见 xref:web/session/index.adoc[]。
 
 [tabs]
 ======
+
+默认情况下，缺少会话或属性会导致参数解析失败。允许属性缺失时，使用 `@SessionAttribute(name = "user", required = false) @Nullable User user`。使用 `name` 可显式指定属性名；省略时从方法参数名推断。
 Java::
 +
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
