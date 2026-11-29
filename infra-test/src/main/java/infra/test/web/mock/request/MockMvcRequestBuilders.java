@@ -25,7 +25,7 @@ import infra.test.web.mock.MvcResult;
 import infra.test.web.mock.RequestBuilder;
 import infra.web.mock.DefaultMockContext;
 import infra.web.mock.MockRequest;
-import infra.web.mock.api.DispatcherType;
+import infra.web.mock.api.MockDispatchType;
 
 /**
  * Static factory methods for {@link RequestBuilder RequestBuilders}.
@@ -282,7 +282,7 @@ public abstract class MockMvcRequestBuilders {
 
     return mockContext -> {
       MockRequest request = mvcResult.getRequest();
-      request.setDispatcherType(DispatcherType.ASYNC);
+      request.setDispatchType(MockDispatchType.ASYNC_RESUME);
       request.setAsyncStarted(false);
       return request;
     };

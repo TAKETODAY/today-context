@@ -1,13 +1,11 @@
 /*
- * Copyright (c) 1997, 2023 Oracle and/or its affiliates and others.
- * All rights reserved.
- * Copyright 2004 The Apache Software Foundation
+ * Copyright 2017 - 2026 the TODAY authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,75 +14,42 @@
  * limitations under the License.
  */
 
-// Modifications Copyright 2017 - 2026 the TODAY authors.
-
 package infra.web.mock.api;
 
+import org.jspecify.annotations.Nullable;
+
+import java.io.Serial;
+
 /**
- * Defines a general exception a mock can throw when it encounters difficulty.
- *
- * @author Various
+ * Checked failure raised while processing a mock request.
+ * The underlying failure is available through the standard Java cause chain.
  */
 public class MockException extends Exception {
 
+  @Serial
   private static final long serialVersionUID = 4221302886851315160L;
 
-  private Throwable rootCause;
+  /** Create a failure with no detail message. */
+  public MockException() { }
 
-  /**
-   * Constructs a new mock exception.
-   */
-  public MockException() {
-    super();
-  }
-
-  /**
-   * Constructs a new mock exception with the specified message. The message can be written to the server log and/or
-   * displayed for the user.
-   *
-   * @param message a <code>String</code> specifying the text of the exception message
-   */
-  public MockException(String message) {
+  /** Create a failure with a diagnostic message. */
+  public MockException(@Nullable String message) {
     super(message);
   }
 
-  /**
-   * Constructs a new mock exception when the mock needs to throw an exception and include a message about the "root
-   * cause" exception that interfered with its normal operation, including a description message.
-   *
-   * @param message a <code>String</code> containing the text of the exception message
-   * @param rootCause the <code>Throwable</code> exception that interfered with the mock's normal operation, making
-   * this mock exception necessary
-   */
-  public MockException(String message, Throwable rootCause) {
-    super(message, rootCause);
-    this.rootCause = rootCause;
+  /** Create a failure that wraps another exception or error. */
+  public MockException(@Nullable Throwable cause) {
+    super(cause);
   }
 
-  /**
-   * Constructs a new mock exception when the mock needs to throw an exception and include a message about the "root
-   * cause" exception that interfered with its normal operation. The exception's message is based on the localized message
-   * of the underlying exception.
-   *
-   * <p>
-   * This method calls the <code>getLocalizedMessage</code> method on the <code>Throwable</code> exception to get a
-   * localized exception message. When subclassing <code>ServletException</code>, this method can be overridden to create
-   * an exception message designed for a specific locale.
-   *
-   * @param rootCause the <code>Throwable</code> exception that interfered with the mock's normal operation, making the
-   * mock exception necessary
-   */
-  public MockException(Throwable rootCause) {
-    super(rootCause);
-    this.rootCause = rootCause;
+  /** Create a failure with a diagnostic message and an underlying cause. */
+  public MockException(@Nullable String message, @Nullable Throwable cause) {
+    super(message, cause);
   }
 
-  /**
-   * Returns the exception that caused this mock exception.
-   *
-   * @return the <code>Throwable</code> that caused this mock exception
-   */
-  public Throwable getRootCause() {
-    return rootCause;
+  /** Return the direct cause, equivalent to {@link #getCause()}. */
+  public @Nullable Throwable getRootCause() {
+    return getCause();
   }
+
 }

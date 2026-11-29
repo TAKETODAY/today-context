@@ -26,7 +26,7 @@ import infra.web.DispatcherHandler;
 import infra.web.ServerHttpExchange;
 import infra.web.HttpExchangeHolder;
 import infra.web.async.WebAsyncManager;
-import infra.web.mock.api.DispatcherType;
+import infra.web.mock.api.MockDispatchType;
 import infra.web.mock.api.MockException;
 import infra.web.mock.api.MockHandler;
 
@@ -48,7 +48,7 @@ public class MockDispatcherHandler extends DispatcherHandler implements MockHand
 
   @Override
   public void service(MockRequest request, MockResponse response) throws MockException {
-    if (request.getDispatcherType() == DispatcherType.ASYNC) {
+    if (request.getDispatchType() == MockDispatchType.ASYNC_RESUME) {
       // send async results
       Object concurrentResult = request.getAttribute(WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE);
       ServerHttpExchange context = (ServerHttpExchange) request.getAttribute(WebAsyncManager.WEB_ASYNC_REQUEST_ATTRIBUTE);

@@ -57,7 +57,7 @@ public class MockCookie extends Cookie {
    * @param value the value
    * @see Cookie#Cookie(String, String)
    */
-  public MockCookie(String name, String value) {
+  public MockCookie(String name, @Nullable String value) {
     super(name, value);
   }
 

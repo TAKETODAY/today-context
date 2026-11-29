@@ -32,14 +32,14 @@ import infra.util.Assert;
 import infra.web.Filter;
 import infra.web.ServerHttpExchange;
 import infra.web.HttpExchangeHolder;
+import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockDispatcherHandler;
 import infra.web.mock.MockFilterChain;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.DispatcherType;
 import infra.web.mock.api.MockContext;
+import infra.web.mock.api.MockDispatchType;
 
 /**
  * <strong>Main entry point for server-side Web MVC test support.</strong>
@@ -134,12 +134,9 @@ public final class MockMvc {
 
     MockRequest request = requestBuilder.buildRequest(mockContext);
 
-    AsyncContext asyncContext = request.getAsyncContext();
-    MockResponse response;
-    if (asyncContext != null) {
-      response = asyncContext.getResponse();
-    }
-    else {
+    MockAsyncContext asyncContext = request.getAsyncContext();
+    MockResponse response = (asyncContext != null ? asyncContext.getResponse() : null);
+    if (response == null) {
       response = new MockResponse();
     }
 
@@ -168,7 +165,7 @@ public final class MockMvc {
         mvcResult.setContext(maybeNew);
       }
 
-      if (DispatcherType.ASYNC.equals(request.getDispatcherType())
+      if (request.getDispatchType() == MockDispatchType.ASYNC_RESUME
               && asyncContext != null && !request.isAsyncStarted()) {
         asyncContext.complete();
       }

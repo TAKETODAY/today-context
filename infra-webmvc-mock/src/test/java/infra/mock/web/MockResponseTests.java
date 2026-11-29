@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.io.CharConversionException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.ZonedDateTime;
@@ -39,6 +40,7 @@ import static infra.http.HttpHeaders.LAST_MODIFIED;
 import static infra.http.HttpHeaders.LOCATION;
 import static infra.http.HttpHeaders.SET_COOKIE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
@@ -326,6 +328,31 @@ class MockResponseTests {
     response.getOutputStream().flush();
     assertThat(response.isCommitted()).isTrue();
     assertThat(response.getContentAsByteArray().length).isEqualTo(1);
+  }
+
+  @Test
+  void outputStreamPrintUsesLatin1AndCrLf() throws IOException {
+    var output = response.getOutputStream();
+    output.print(true);
+    output.println('é');
+    output.println(42);
+    output.println(43L);
+    output.println(1.5f);
+    output.println(2.5d);
+    output.println((String) null);
+    output.println();
+
+    assertThat(response.getContentAsByteArray())
+            .containsExactly("trueé\r\n42\r\n43\r\n1.5\r\n2.5\r\nnull\r\n\r\n".getBytes(StandardCharsets.ISO_8859_1));
+  }
+
+  @Test
+  void outputStreamRejectsUnmappableTextBeforeWriting() throws IOException {
+    var output = response.getOutputStream();
+    output.print("existing");
+
+    assertThatExceptionOfType(CharConversionException.class).isThrownBy(() -> output.println("prefix€"));
+    assertThat(response.getContentAsByteArray()).containsExactly("existing".getBytes(StandardCharsets.ISO_8859_1));
   }
 
   @Test

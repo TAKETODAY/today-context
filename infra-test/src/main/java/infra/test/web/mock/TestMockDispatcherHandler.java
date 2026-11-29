@@ -25,7 +25,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 
 import infra.context.ApplicationContext;
-import infra.util.Assert;
 import infra.web.ServerHttpExchange;
 import infra.web.HttpExchangeHolder;
 import infra.web.ReturnValueHandler;
@@ -84,20 +83,8 @@ public final class TestMockDispatcherHandler extends MockDispatcherHandler {
 
     super.service(request, response);
 
-    if (request.getAsyncContext() != null) {
-      MockAsyncContext asyncContext;
-      if (request.getAsyncContext() instanceof MockAsyncContext mockAsyncContext) {
-        asyncContext = mockAsyncContext;
-      }
-      else {
-        Assert.notNull(request, "Expected MockRequest");
-        asyncContext = (MockAsyncContext) request.getAsyncContext();
-        Assert.notNull(asyncContext, () ->
-                "Outer request wrapper " + request.getClass().getName() + " has an AsyncContext," +
-                        "but it is not a MockAsyncContext, while the nested " +
-                        request.getClass().getName() + " does not have an AsyncContext at all.");
-      }
-
+    MockAsyncContext asyncContext = request.getAsyncContext();
+    if (asyncContext != null) {
       CountDownLatch dispatchLatch = new CountDownLatch(1);
       asyncContext.addDispatchHandler(dispatchLatch::countDown);
 

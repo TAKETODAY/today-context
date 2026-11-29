@@ -46,7 +46,7 @@ import infra.test.web.mock.setup.StandaloneMockMvcBuilder;
 import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockDispatcherHandler;
 import infra.web.mock.MockRequest;
-import infra.web.mock.api.DispatcherType;
+import infra.web.mock.api.MockDispatchType;
 
 /**
  * {@code MockMvcTester} provides support for testing Web MVC applications
@@ -455,10 +455,10 @@ public final class MockMvcTester {
         long waitMs = (timeToWait != null ? timeToWait.toMillis() : -1);
         result.getMvcResult().getAsyncResult(waitMs);
 
-        // Perform ASYNC dispatch
+        // Resume processing with the asynchronous result.
         RequestBuilder dispatchRequest = mockContext -> {
           MockRequest request = result.getMvcResult().getRequest();
-          request.setDispatcherType(DispatcherType.ASYNC);
+          request.setDispatchType(MockDispatchType.ASYNC_RESUME);
           request.setAsyncStarted(false);
           return request;
         };

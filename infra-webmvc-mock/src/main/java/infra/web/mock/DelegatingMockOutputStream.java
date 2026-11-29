@@ -23,7 +23,6 @@ import java.io.OutputStream;
 
 import infra.util.Assert;
 import infra.web.mock.api.MockOutputStream;
-import infra.web.mock.api.WriteListener;
 
 /**
  * Delegating implementation of {@link MockOutputStream}.
@@ -40,7 +39,7 @@ public class DelegatingMockOutputStream extends MockOutputStream {
   private final OutputStream targetStream;
 
   /**
-   * Create a DelegatingServletOutputStream for the given target stream.
+   * Create a delegating mock output stream for the given target stream.
    *
    * @param targetStream the target stream (never {@code null})
    */
@@ -76,11 +75,6 @@ public class DelegatingMockOutputStream extends MockOutputStream {
   @Override
   public boolean isReady() {
     return true;
-  }
-
-  @Override
-  public void setWriteListener(WriteListener writeListener) {
-    throw new UnsupportedOperationException();
   }
 
 }

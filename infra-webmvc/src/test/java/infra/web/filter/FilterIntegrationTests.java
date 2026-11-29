@@ -31,12 +31,11 @@ import infra.web.Filter;
 import infra.web.FilterChain;
 import infra.web.HandlerAdapter;
 import infra.web.HandlerMapping;
-import infra.web.ServerHttpExchange;
 import infra.web.HttpRequestHandler;
 import infra.web.RequestCompletedListener;
+import infra.web.ServerHttpExchange;
 import infra.web.handler.ReturnValueHandlerManager;
 import infra.web.mock.MockServerHttpExchange;
-import infra.web.mock.MockAsyncContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -481,7 +480,7 @@ class FilterIntegrationTests {
       request.getRequest().setAsyncSupported(true);
       if (async) {
         request.asyncRequest().startAsync();
-        ((MockAsyncContext) request.getRequest().getAsyncContext()).addDispatchHandler(() -> {
+        request.getRequest().getAsyncContext().addDispatchHandler(() -> {
           request.getRequest().setAsyncStarted(false);
           try {
             handler.handleConcurrentResult(request, null,
@@ -545,7 +544,7 @@ class FilterIntegrationTests {
       request.getRequest().setAsyncSupported(true);
       if (async) {
         request.asyncRequest().startAsync();
-        ((MockAsyncContext) request.getRequest().getAsyncContext()).addDispatchHandler(() -> {
+        request.getRequest().getAsyncContext().addDispatchHandler(() -> {
           request.getRequest().setAsyncStarted(false);
           try {
             handler.handleConcurrentResult(request, null,

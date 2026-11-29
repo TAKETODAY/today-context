@@ -178,7 +178,7 @@ class ResponseBodyEmitterReturnValueHandlerTests {
             "{\"id\":2,\"name\":\"John\"}\n" +
             "{\"id\":3,\"name\":\"Jason\"}"));
 
-    MockAsyncContext asyncContext = (MockAsyncContext) this.request.getAsyncContext();
+    MockAsyncContext asyncContext = this.request.getAsyncContext();
     assertThat(asyncContext.getDispatchedPath()).isNull();
 
     emitter.complete();

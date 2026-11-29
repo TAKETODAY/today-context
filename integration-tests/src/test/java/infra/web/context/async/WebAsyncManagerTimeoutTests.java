@@ -24,9 +24,7 @@ import org.junit.jupiter.api.Test;
 import java.util.concurrent.Callable;
 
 import infra.core.task.AsyncTaskExecutor;
-import infra.web.mock.api.AsyncEvent;
 import infra.web.mock.MockRequest;
-import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockResponse;
 import infra.util.concurrent.Future;
 import infra.web.ServerHttpExchange;
@@ -54,8 +52,6 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
  * @author Rossen Stoyanchev
  */
 public class WebAsyncManagerTimeoutTests {
-
-  private static final AsyncEvent ASYNC_EVENT = null;
 
   private WebAsyncManager asyncManager;
 
@@ -91,8 +87,8 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerCallableInterceptor("interceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    this.asyncRequest.onTimeout(ASYNC_EVENT);
-    this.asyncRequest.onComplete(ASYNC_EVENT);
+    this.mockRequest.getAsyncContext().signalTimeout();
+    this.mockRequest.getAsyncContext().complete();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult().getClass()).isEqualTo(AsyncRequestTimeoutException.class);
@@ -110,11 +106,11 @@ public class WebAsyncManagerTimeoutTests {
 
     this.asyncManager.startCallableProcessing(webAsyncTask);
 
-    this.asyncRequest.onTimeout(ASYNC_EVENT);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(7);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
   }
 
   @Test
@@ -128,11 +124,11 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerCallableInterceptor("timeoutInterceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    this.asyncRequest.onTimeout(ASYNC_EVENT);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(22);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
 
     verify(interceptor).beforeConcurrentHandling(this.request, callable);
   }
@@ -149,11 +145,11 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerCallableInterceptor("timeoutInterceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    this.asyncRequest.onTimeout(ASYNC_EVENT);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(exception);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
 
     verify(interceptor).beforeConcurrentHandling(this.request, callable);
   }
@@ -171,7 +167,7 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.setTaskExecutor(executor);
     this.asyncManager.startCallableProcessing(callable);
 
-    this.asyncRequest.onTimeout(ASYNC_EVENT);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
 
@@ -190,8 +186,8 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerDeferredResultInterceptor("interceptor", interceptor);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    this.asyncRequest.onTimeout(ASYNC_EVENT);
-    this.asyncRequest.onComplete(ASYNC_EVENT);
+    this.mockRequest.getAsyncContext().signalTimeout();
+    this.mockRequest.getAsyncContext().complete();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult().getClass()).isEqualTo(AsyncRequestTimeoutException.class);
@@ -207,12 +203,11 @@ public class WebAsyncManagerTimeoutTests {
     DeferredResult<Integer> deferredResult = new DeferredResult<>(null, 23);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    AsyncEvent event = null;
-    this.asyncRequest.onTimeout(event);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
   }
 
   @Test
@@ -223,12 +218,11 @@ public class WebAsyncManagerTimeoutTests {
 
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    AsyncEvent event = null;
-    this.asyncRequest.onTimeout(event);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
   }
 
   @Test
@@ -247,12 +241,11 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerDeferredResultInterceptor("interceptor", interceptor);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    AsyncEvent event = null;
-    this.asyncRequest.onTimeout(event);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
   }
 
   @Test
@@ -271,12 +264,11 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerDeferredResultInterceptor("interceptor", interceptor);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    AsyncEvent event = null;
-    this.asyncRequest.onTimeout(event);
+    this.mockRequest.getAsyncContext().signalTimeout();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(exception);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
   }
 
   private final class StubCallable implements Callable<Object> {

@@ -31,6 +31,7 @@ import infra.web.BindingContext;
 import infra.web.HandlerInterceptor;
 import infra.web.ServerHttpExchange;
 import infra.web.RedirectModel;
+import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.util.WebUtils;
@@ -191,8 +192,9 @@ class DefaultMvcResult implements MvcResult {
 
   @Override
   public Object getAsyncResult(long timeToWait) {
-    if (this.mockRequest.getAsyncContext() != null && timeToWait == -1) {
-      long requestTimeout = this.mockRequest.getAsyncContext().getTimeout();
+    MockAsyncContext asyncContext = this.mockRequest.getAsyncContext();
+    if (asyncContext != null && timeToWait == -1) {
+      long requestTimeout = asyncContext.getTimeout();
       timeToWait = requestTimeout > 0 ? requestTimeout : Long.MAX_VALUE;
     }
     if (!awaitAsyncDispatch(timeToWait)) {

@@ -1,13 +1,11 @@
 /*
- * Copyright (c) 1997, 2023 Oracle and/or its affiliates and others.
- * All rights reserved.
- * Copyright 2004 The Apache Software Foundation
+ * Copyright 2017 - 2026 the TODAY authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,100 +14,107 @@
  * limitations under the License.
  */
 
-// Modifications Copyright 2017 - 2026 the TODAY authors.
-
 package infra.web.mock.api;
+
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Objects;
+import java.util.function.Consumer;
 
+import infra.util.Assert;
 import infra.web.mock.MockRequest;
 
 /**
- * Provides an input stream for reading binary data from a client request, including an efficient <code>readLine</code>
- * method for reading data one line at a time. With some protocols, such as HTTP POST and PUT, a
- * <code>MockInputStream</code> object can be used to read data sent from the client.
+ * Byte input for mock requests, with optional notifications driven by test streams.
  *
- * <p>
- * A <code>MockInputStream</code> object is normally retrieved via the {@link MockRequest#getInputStream} method.
- *
- *
- * <p>
- * This is an abstract class that a mock container implements. Subclasses of this class must implement the
- * <code>java.io.InputStream.read()</code> method.
- *
- * @author Various
- * @see MockRequest
+ * @see MockRequest#getInputStream()
  */
 public abstract class MockInputStream extends InputStream {
 
-  /**
-   * Does nothing, because this is an abstract class.
-   */
+  private volatile @Nullable ReadCallbacks callbacks;
+
+  /** Initialize a mock input stream without callbacks. */
   protected MockInputStream() {
   }
 
   /**
-   * Reads the input stream, one line at a time. Starting at an offset, reads bytes into an array, until it reads a
-   * certain number of bytes or reaches a newline character, which it reads into the array as well.
+   * Read into the requested byte range, stopping after the first LF byte or
+   * when the range is full. The LF byte, if read, is included in the result.
    *
-   * <p>
-   * This method returns -1 if it reaches the end of the input stream before reading the maximum number of bytes.
-   *
-   * @param b an array of bytes into which data is read
-   * @param off an integer specifying the character at which this method begins reading
-   * @param len an integer specifying the maximum number of bytes to read
-   * @return an integer specifying the actual number of bytes read, or -1 if the end of the stream is reached
-   * @throws IOException if an input or output exception has occurred
+   * @return bytes stored, {@code 0} for a nonpositive length, or {@code -1}
+   * if the input ends before a byte is stored
+   * @throws IndexOutOfBoundsException if a positive-length range does not fit the buffer
+   * @throws IOException if reading fails
    */
-  public int readLine(byte[] b, int off, int len) throws IOException {
-
-    if (len <= 0) {
+  public int readLine(byte[] buffer, int offset, int length) throws IOException {
+    if (length <= 0) {
       return 0;
     }
-    int count = 0, c;
-
-    while ((c = read()) != -1) {
-      b[off++] = (byte) c;
-      count++;
-      if (c == '\n' || count == len) {
-        break;
+    Objects.checkFromIndexSize(offset, length, buffer.length);
+    for (int count = 0; count < length; count++) {
+      int next = read();
+      if (next == -1) {
+        return count == 0 ? -1 : count;
+      }
+      buffer[offset + count] = (byte) next;
+      if (next == '\n') {
+        return count + 1;
       }
     }
-    return count > 0 ? count : -1;
+    return length;
   }
 
-  /**
-   * Returns true when all the data from the stream has been read else it returns false.
-   *
-   * @return <code>true</code> when all data for this particular request has been read, otherwise returns
-   * <code>false</code>.
-   */
+  /** Return whether the stream has reached the end of input. */
   public abstract boolean isFinished();
 
-  /**
-   * Returns true if data can be read without blocking else returns false.
-   * <p>
-   * If this method returns false and a {@link ReadListener} has been set via {@link #setReadListener(ReadListener)}, then
-   * the container will subsequently invoke {@link ReadListener#onDataAvailable()} (or
-   * {@link ReadListener#onAllDataRead()}) once data (or EOF) has become available. Other than the initial call,
-   * {@link ReadListener#onDataAvailable()} will only be called if and only if this method is called and returns false.
-   *
-   * @return <code>true</code> if data can be obtained without blocking, otherwise returns <code>false</code>.
-   * @see ReadListener
-   */
+  /** Return whether the mock currently allows a read to proceed. */
   public abstract boolean isReady();
 
   /**
-   * Instructs the <code>MockInputStream</code> to invoke the provided {@link ReadListener} when it is possible to read
+   * Replace the actions used by this stream to notify the consumer.
+   * Installing callbacks neither reads input nor sends a notification.
    *
-   * @param readListener the {@link ReadListener} that should be notified when it's possible to read.
-   * @throws IllegalStateException if one of the following conditions is true
-   * <ul>
-   * <li>the associated request is neither upgraded nor the async started
-   * <li>setReadListener is called more than once within the scope of the same request.
-   * </ul>
-   * @throws NullPointerException if readListener is null
+   * @param readable action to invoke when reading may proceed
+   * @param endOfInput action to invoke when the input is exhausted
+   * @param failureHandler action to receive an input failure
+   * @see #signalReadable()
+   * @see #signalEndOfInput()
+   * @see #signalReadFailure(Throwable)
    */
-  public abstract void setReadListener(ReadListener readListener);
+  public void setReadCallbacks(Runnable readable, Runnable endOfInput, Consumer<Throwable> failureHandler) {
+    Assert.notNull(readable, "Readable callback is required");
+    Assert.notNull(endOfInput, "End of input callback is required");
+    Assert.notNull(failureHandler, "Failure handler is required");
+    this.callbacks = new ReadCallbacks(readable, endOfInput, failureHandler);
+  }
+
+  /** Notify the registered consumer that input is ready to be read. */
+  protected final void signalReadable() {
+    ReadCallbacks callbacks = this.callbacks;
+    if (callbacks != null) {
+      callbacks.readable().run();
+    }
+  }
+
+  /** Notify the registered consumer that no further input will arrive. */
+  protected final void signalEndOfInput() {
+    ReadCallbacks callbacks = this.callbacks;
+    if (callbacks != null) {
+      callbacks.endOfInput().run();
+    }
+  }
+
+  /** Deliver a simulated input failure to the registered handler. */
+  protected final void signalReadFailure(Throwable failure) {
+    Assert.notNull(failure, "Failure is required");
+    ReadCallbacks callbacks = this.callbacks;
+    if (callbacks != null) {
+      callbacks.failureHandler().accept(failure);
+    }
+  }
+
+  private record ReadCallbacks(Runnable readable, Runnable endOfInput, Consumer<Throwable> failureHandler) { }
+
 }

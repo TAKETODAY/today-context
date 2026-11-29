@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 - 2026 the TODAY authors.
+ * Copyright 2002-2021 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,37 +14,32 @@
  * limitations under the License.
  */
 
+// Modifications Copyright 2017 - 2026 the TODAY authors.
+
 package infra.web.mock;
 
 import org.jspecify.annotations.Nullable;
 
-import java.io.IOException;
 import java.util.function.Consumer;
 
 import infra.util.Assert;
 import infra.web.async.WebAsyncRequest;
 import infra.web.async.WebAsyncManager;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.AsyncEvent;
-import infra.web.mock.api.AsyncListener;
 
 /**
- * A Mock implementation of {@link WebAsyncRequest}.
- *
- * <p>The mock and all filters involved in an async request must have async
- * support enabled using the Mock API or by adding an
- * <code>&lt;async-supported&gt;true&lt;/async-supported&gt;</code> element to Mock and filter
- * declarations in {@code web.xml}.
+ * Connects {@link WebAsyncRequest} callbacks to the lifecycle of a mock
+ * request. Enable async support on the {@link MockRequest} before starting
+ * processing.
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 4.0
  */
 @SuppressWarnings("NullAway")
-public class StandardMockWebAsyncRequest extends WebAsyncRequest implements AsyncListener {
+public class StandardMockWebAsyncRequest extends WebAsyncRequest {
 
   @Nullable
-  private AsyncContext asyncContext;
+  private volatile MockAsyncContext asyncContext;
 
   private final MockServerHttpExchange request;
 
@@ -72,66 +67,52 @@ public class StandardMockWebAsyncRequest extends WebAsyncRequest implements Asyn
 
   @Override
   public boolean isAsyncStarted() {
-    return asyncContext != null && mockRequest.isAsyncStarted();
+    return !isAsyncComplete() && this.asyncContext != null && this.mockRequest.isAsyncStarted();
   }
 
   @Override
-  public void startAsync() {
-    Assert.state(mockRequest.isAsyncSupported(),
-            "Async support must be enabled on a mock and for all filters involved " +
-                    "in async request processing. This is done in Java code using the Mock API " +
-                    "or by adding \"<async-supported>true</async-supported>\" to mock and " +
-                    "filter declarations in web.xml.");
+  public synchronized void startAsync() {
+    Assert.state(mockRequest.isAsyncSupported(), "Async support must be enabled on the mock request");
     Assert.state(!isAsyncComplete(), "Async processing has already completed");
 
     if (isAsyncStarted()) {
       return;
     }
-    this.asyncContext = mockRequest.startAsync(mockRequest, mockResponse);
-    asyncContext.addListener(this);
+    MockAsyncContext context = mockRequest.startAsync(mockResponse);
+    context.addTimeoutHandler(this::handleTimeout);
+    context.addErrorHandler(this::handleError);
+    context.addCompletionHandler(this::handleCompletion);
     if (timeout != null) {
-      asyncContext.setTimeout(this.timeout.toMillis());
+      context.setTimeout(this.timeout.toMillis());
     }
+    this.asyncContext = context;
   }
 
   @Override
-  public void dispatch(Object concurrentResult) {
+  public void dispatch(@Nullable Object concurrentResult) {
     if (isAsyncComplete()) {
       return;
     }
-    Assert.notNull(asyncContext, "Cannot dispatch without an AsyncContext");
+    MockAsyncContext context = this.asyncContext;
+    Assert.notNull(context, "Cannot dispatch before starting asynchronous processing");
 
-    mockRequest.setAttribute(WebAsyncManager.WEB_ASYNC_REQUEST_ATTRIBUTE, request);
-    mockRequest.setAttribute(WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE, concurrentResult);
-
-    asyncContext.dispatch();
+    context.dispatchResult(() -> {
+      this.mockRequest.setAttribute(WebAsyncManager.WEB_ASYNC_REQUEST_ATTRIBUTE, this.request);
+      this.mockRequest.setAttribute(WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE, concurrentResult);
+    });
   }
 
-  // ---------------------------------------------------------------------
-  // Implementation of AsyncListener methods
-  // ---------------------------------------------------------------------
-
-  @Override
-  public void onStartAsync(AsyncEvent event) {
-    // no-op
-  }
-
-  @Override
-  public void onError(AsyncEvent event) throws IOException {
-    Throwable throwable = event.getThrowable();
+  private void handleError(Throwable throwable) {
     for (Consumer<Throwable> exceptionHandler : exceptionHandlers) {
       exceptionHandler.accept(throwable);
     }
   }
 
-  @Override
-  public void onTimeout(AsyncEvent event) throws IOException {
+  private void handleTimeout() {
     dispatchEvent(timeoutHandlers);
   }
 
-  @Override
-  public void onComplete(AsyncEvent event) throws IOException {
-    this.asyncContext = null;
+  private void handleCompletion() {
     if (asyncCompleted.compareAndSet(false, true)) {
       dispatchEvent(completionHandlers);
     }
