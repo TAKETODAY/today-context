@@ -237,6 +237,35 @@ class FormHttpMessageConverterTests {
   }
 
   @Test
+  void writeFormFromMultiValueMapWithNonStringValues() throws IOException {
+    MultiValueMap<String, Object> body = MultiValueMap.forLinkedHashMap();
+    body.add("string", "value 1");
+    body.add("int", 1);
+    body.add("long", 10L);
+    body.add("boolean", true);
+    body.add("null", null);
+    MockHttpOutputMessage outputMessage = new MockHttpOutputMessage();
+    this.converter.write(body, MediaType.APPLICATION_FORM_URLENCODED, outputMessage);
+
+    assertThat(outputMessage.getBodyAsString(UTF_8))
+            .isEqualTo("string=value+1&int=1&long=10&boolean=true&null");
+    assertThat(outputMessage.getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_FORM_URLENCODED);
+  }
+
+  @Test
+  void writeFormFromMapWithNonStringValues() throws IOException {
+    LinkedHashMap<String, Object> body = new LinkedHashMap<>();
+    body.put("string", "value 1");
+    body.put("int", 1);
+    body.put("boolean", true);
+    MockHttpOutputMessage outputMessage = new MockHttpOutputMessage();
+    this.converter.write(body, MediaType.APPLICATION_FORM_URLENCODED, outputMessage);
+
+    assertThat(outputMessage.getBodyAsString(UTF_8))
+            .isEqualTo("string=value+1&int=1&boolean=true");
+  }
+
+  @Test
   public void writeMultipart() throws Exception {
 
     MultiValueMap<String, Object> parts = new LinkedMultiValueMap<>();
