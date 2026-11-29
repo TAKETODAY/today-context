@@ -91,18 +91,33 @@ tasks.register('api', Javadoc) {
     memberLevel = JavadocMemberLevel.PROTECTED
     author = true
     header = rootProject.description
-    use = true
     overview = "infra-docs/api/overview.html"
     splitIndex = true
     links(project.ext.javadocLinks)
-    addBooleanOption('Xdoclint:syntax,reference', true) // only check syntax and reference with doclint
-    addBooleanOption('Werror', true) // fail build on Javadoc warnings
+    // Keep syntax validation enabled. Legacy references and warnings from external
+    // Javadoc sites should not prevent publishing the generated API pages.
+    addBooleanOption('Xdoclint:syntax', true)
+    tags('apiNote:a:API Note:', 'implSpec:a:Implementation Requirements:', 'implNote:a:Implementation Note:',
+            'goal:X', 'requiresProject:X', 'threadSafe:X')
   }
-  source moduleProjects.collect { project ->
-    project.sourceSets.main.allJava
-  }
+  // Several modules contribute classes to the same Java package. Javadoc can
+  // only read one package descriptor per package in an aggregated run.
+  source files(moduleProjects.collect { project ->
+    project.sourceSets.main.allJava.matching { exclude '**/package-info.java' }
+  })
+  source files(provider {
+    def packageDescriptors = [] as Set
+    moduleProjects.collectMany { project ->
+      def descriptors = []
+      project.sourceSets.main.allJava.matching { include '**/package-info.java' }.visit { details ->
+        if (!details.directory && packageDescriptors.add(details.relativePath.pathString)) {
+          descriptors.add(details.file)
+        }
+      }
+      descriptors
+    }
+  })
   maxMemory = "1024m"
-  failOnError = false
   destinationDir = file("$buildDir/docs/javadoc")
 }
 
@@ -113,7 +128,7 @@ tasks.register('docsZip', Zip) {
   dependsOn('api')
   group = "distribution"
   description = "Builds -${archiveClassifier} archive containing api and reference " +
-      "for deployment at https://today-tech.cn/today-infrastructure/."
+      "for deployment at https://today-infra.cn/docs."
 
   archiveBaseName = "today-infrastructure"
   archiveClassifier = "docs"

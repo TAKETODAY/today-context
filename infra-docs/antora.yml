@@ -32,9 +32,8 @@ asciidoc:
     today-framework-wiki: '{today-framework-github}/wiki'
 
     # Docs
-    docs-site: 'https://docs.today-tech.cn'
-    today-framework-docs-root: '{docs-site}/today-infrastructure/docs'
-    today-framework-api: '{today-framework-docs-root}/{infra-version}/javadoc-api/infra'
+    today-framework-docs-root: 'https://today-infra.cn/docs'
+    today-framework-api: '{today-framework-docs-root}/snapshot/api/infra'
 
     # External projects URLs and related attributes
     aspectj-site: 'https://www.eclipse.org/aspectj'

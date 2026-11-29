@@ -12,8 +12,8 @@
 :maven-publish-plugin: {gradle-userguide}/maven_publish_plugin.html
 :software-component: {gradle-userguide}/software_model_extend.html
 :kotlin-plugin: https://kotlinlang.org/docs/reference/using-gradle.html
-:infra-docs: {today-framework-docs-root}/{infra-version}
-:api-documentation: {infra-docs}/gradle-plugin/api
+:infra-docs: {today-framework-docs-root}/snapshot
+:api-documentation: {infra-docs}/api
 :infra-reference: {infra-docs}/reference/htmlsingle
 :infra-application-api: {infra-docs}/api/infra/app
 :version-properties-appendix: {infra-reference}/#dependency-versions-properties

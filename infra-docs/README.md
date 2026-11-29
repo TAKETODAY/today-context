@@ -2,6 +2,8 @@
 
 本目录包含 TODAY Infrastructure 的参考文档及文档站点构建配置。
 
+在线参考手册位于 <https://today-infra.cn/docs>。[`today-tech/today-infra.cn`](https://github.com/today-tech/today-infra.cn/blob/main/.github/workflows/pages.yml) 定期从本仓库的 `master` 构建并发布文档，也支持手动触发。
+
 ## Gradle 插件文档
 
 插件参考手册统一维护在 `modules/gradle-plugin`，通过站点的「Gradle 插件」导航访问。
