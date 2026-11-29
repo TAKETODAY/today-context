@@ -19,7 +19,7 @@ TODAY Infrastructure 经过长期研发，现使用 `cn.taketoday` 发布 Maven 
 | 组织官网            | `https://today-tech.cn`                              | 技术品牌入口，待建设                    |
 | 基础技术线入口      | `https://infra-tech.cn`                              | Infra Tech 生态入口                     |
 | 框架项目入口        | `https://today-infra.cn`                             | TODAY Infrastructure 专属入口           |
-| 官方文档            | `https://today-tech.cn/today-infrastructure`         | 保留现有地址                            |
+| 官方文档            | `https://today-infra.cn/docs`                       | 框架参考手册与版本化文档入口            |
 | GitHub 组织         | `https://github.com/today-tech`                      | 推荐作为主组织，仓库迁移待确认          |
 | GitHub 仓库         | `https://github.com/today-tech/today-infrastructure` | 目标地址                                |
 | Maven groupId       | `cn.infra-tech`                                      | 1.0 系列目标发布命名空间                |
@@ -39,7 +39,8 @@ github.com/today-tech
 │
 ├── today-infrastructure       核心框架
 ├── today-tech.github.io       技术品牌官网（如果使用 GitHub Pages）
-├── infra-website              Infra Tech 或框架网站（未来）
+├── infra-tech.cn              Infra Tech 技术生态官网
+├── today-infra.cn             框架入口与文档发布
 ├── infra-examples             独立示例项目
 ├── infra-initializr           项目初始化工具（未来）
 ├── infra-benchmarks           性能基准测试（未来）
@@ -48,7 +49,8 @@ github.com/today-tech
 
 - `today-infrastructure`：继续维护框架源码、Starter、构建插件及版本化参考文档，保留现有多模块结构。
 - `today-tech.github.io`：若采用 GitHub Pages 托管组织官网，则使用该仓库承载 `today-tech.cn`。
-- `infra-website`：若独立建设 Infra Tech 或框架网站，则承载 `infra-tech.cn` 或 `today-infra.cn` 的项目介绍、快速开始和生态导航，链接至统一技术文档。
+- `infra-tech.cn`：承载 Infra Tech 技术生态、项目与工具介绍，链接到各项目的文档。
+- `today-infra.cn`：承载 TODAY Infrastructure 项目首页，`/docs/` 直接发布框架仓库构建的文档。Infra Tech 原项目路径 `/projects/today-infrastructure/` 跳转到该域名的首页。
 - `infra-examples`：面向框架使用者的独立示例应用，验证已发布版本的实际使用体验。
 - `infra-initializr`：未来提供面向 TODAY Infrastructure 的项目生成与初始化服务。
 - `infra-benchmarks`：未来维护跨版本、可重复执行的性能基准测试。
@@ -60,7 +62,7 @@ github.com/today-tech
 
 ## Maven 命名空间选择
 
-采用 `cn.infra-tech` 作为 Infra Tech 基础技术线的 Maven groupId，反转域名 `infra-tech.cn`。`infra-tech.cn` 和 `today-tech.cn` 是独立域名；Infra Tech 拥有独立的发布命名空间，仍是 TODAY Tech 旗下技术线。`today-infra.cn` 是框架产品入口，不单独决定 Maven 命名空间；框架官网和文档托管方式可以独立演进。
+采用 `cn.infra-tech` 作为 Infra Tech 基础技术线的 Maven groupId，反转域名 `infra-tech.cn`。`infra-tech.cn` 和 `today-tech.cn` 是独立域名；Infra Tech 拥有独立的发布命名空间，仍是 TODAY Tech 旗下技术线。`today-infra.cn/docs/` 是框架文档的规范地址，文档发布域名不改变 Maven 命名空间。
 
 Maven groupId 与 Java 包名承担不同职责。[Maven Central 命名空间注册规范](https://central.sonatype.org/register/namespace/#for-dns) 明确允许 groupId 中存在连字符，并且不要求 Java 包名与之匹配。因此无需为了迁移 Maven 坐标而重命名 `infra.*` Java 包。
 

@@ -38,7 +38,7 @@ import infra.web.annotation.RequestMapping;
  * external clients. Therefore the design and use of data binding should be considered
  * carefully with regard to security. For more details, please refer to the dedicated
  * section on
- * <a href="https://today-tech.cn/today-infrastructure/web/webmvc/mvc-controller/ann-initbinder.html#mvc-ann-initbinder-model-design">Infra Web MVC data binding</a>
+ * <a href="https://today-infra.cn/docs/web/webmvc/mvc-controller/ann-initbinder.html#mvc-ann-initbinder-model-design">Infra Web MVC data binding</a>
  * in the reference manual.
  *
  * <p>{@code @InitBinder} methods support all arguments that
