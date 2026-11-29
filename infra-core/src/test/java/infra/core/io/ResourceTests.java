@@ -565,6 +565,19 @@ class ResourceTests {
     }
 
     @Test
+    void useUserInfoToSetBasicAuthWithStandardBase64Alphabet() throws Exception {
+      startServer(true);
+      String userInfo = String.join(":", "qa", "ab~");
+      URI uri = new URI("http", userInfo, "localhost", this.server.getPort(), "/resource", null, null);
+      UrlResource resource = new UrlResource(uri);
+      assertThat(resource.getInputStream()).hasContent("Infra");
+      RecordedRequest request = this.server.takeRequest();
+      String expected = Base64.getEncoder().encodeToString(userInfo.getBytes(StandardCharsets.US_ASCII));
+      assertThat(expected).endsWith("+");
+      assertThat(request.getHeader("Authorization")).isEqualTo("Basic " + expected);
+    }
+
+    @Test
     void createUrlResourceWithFileProtocol() throws Exception {
       UrlResource resource = new UrlResource("file", "/path/to/file.txt");
       assertThat(resource.getURL().toString()).isEqualTo("file:/path/to/file.txt");
