@@ -19,11 +19,19 @@
 package infra.cache.interceptor;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
+import java.lang.reflect.Method;
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import infra.aop.support.StaticMethodMatcherPointcut;
+import infra.beans.factory.support.StandardBeanFactory;
+import infra.cache.Cache;
 import infra.cache.annotation.EnableCaching;
+import infra.cache.concurrent.ConcurrentMapCache;
 import infra.cache.concurrent.ConcurrentMapCacheManager;
 import infra.context.annotation.AnnotationConfigApplicationContext;
 import infra.context.annotation.Bean;
@@ -56,6 +64,50 @@ public class CacheProxyFactoryBeanTests {
     assertThat(greeter.isCacheMiss()).isTrue();
     assertThat(greeter.greet()).isEqualTo("Hello World!");
     assertThat(greeter.isCacheMiss()).isFalse();
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = { false, true })
+  void customKeyGeneratorAndPointcutWithExplicitCacheSelection(boolean useCustomResolver) {
+    ConcurrentMapCacheManager cacheManager = new ConcurrentMapCacheManager("greetings");
+    Cache cache = useCustomResolver ? new ConcurrentMapCache("greetings") : cacheManager.getCache("greetings");
+    StandardBeanFactory beanFactory = new StandardBeanFactory();
+    CacheableOperation.Builder operation = new CacheableOperation.Builder();
+    operation.setCacheName("greetings");
+    NameMatchCacheOperationSource source = new NameMatchCacheOperationSource();
+    source.addCacheMethod("greet", List.of(operation.build()));
+
+    CacheProxyFactoryBean factoryBean = new CacheProxyFactoryBean();
+    factoryBean.setTarget(new SimpleGreeter());
+    factoryBean.setBeanFactory(beanFactory);
+    factoryBean.setCacheOperationSources(source);
+    factoryBean.setCacheManager(cacheManager);
+    if (useCustomResolver) {
+      factoryBean.setCacheResolver(context -> List.of(cache));
+    }
+    factoryBean.setKeyGenerator((target, method, params) -> "greeting:" + params[0]);
+    factoryBean.setPointcut(new StaticMethodMatcherPointcut() {
+      @Override
+      public boolean matches(Method method, Class<?> targetClass) {
+        return method.getName().equals("greet") && method.getParameterCount() == 1;
+      }
+    });
+
+    factoryBean.afterPropertiesSet();
+    factoryBean.afterSingletonsInstantiated(beanFactory);
+
+    Greeter greeter = (Greeter) factoryBean.getObject();
+    assertThat(greeter.greet("John")).isEqualTo("Hello John!");
+    assertThat(greeter.isCacheMiss()).isTrue();
+    assertThat(greeter.greet("John")).isEqualTo("Hello John!");
+    assertThat(greeter.isCacheMiss()).isFalse();
+    assertThat(cache.get("greeting:John", String.class)).isEqualTo("Hello John!");
+
+    assertThat(greeter.greet()).isEqualTo("Hello World!");
+    assertThat(greeter.isCacheMiss()).isTrue();
+    assertThat(greeter.greet()).isEqualTo("Hello World!");
+    assertThat(greeter.isCacheMiss()).isTrue();
+    assertThat(cache.get("greeting:World")).isNull();
   }
 
   @Configuration

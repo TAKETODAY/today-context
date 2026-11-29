@@ -18,8 +18,10 @@ package infra.beans.factory.support;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 
+import infra.beans.TypeConverter;
 import infra.beans.factory.config.DependencyDescriptor;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -34,6 +36,30 @@ import static org.mockito.Mockito.when;
  * @since 1.0
  */
 class DependencyResolvingStrategiesTests {
+
+  @Test
+  void contextTracksUniqueDependentBeansAndReportsTheRequestingBean() {
+    var dependentBeans = new LinkedHashSet<String>();
+    TypeConverter typeConverter = mock(TypeConverter.class);
+    var context = new DependencyResolvingStrategy.Context("requester", dependentBeans, typeConverter);
+
+    context.addDependentBean("repository");
+    context.addDependentBean("service");
+    context.addDependentBean("repository");
+
+    assertThat(dependentBeans).containsExactly("repository", "service");
+    assertThat(context.typeConverter).isSameAs(typeConverter);
+    assertThat(context.toString()).contains("requestingBeanName", "requester", "dependentBeans", "repository");
+  }
+
+  @Test
+  void contextAllowsResolutionWithoutTrackingDependencies() {
+    var context = new DependencyResolvingStrategy.Context(null, null, null);
+
+    context.addDependentBean("repository");
+
+    assertThat(context.dependentBeans).isNull();
+  }
 
   @Test
   void defaultConstructorCreatesEmptyStrategies() {

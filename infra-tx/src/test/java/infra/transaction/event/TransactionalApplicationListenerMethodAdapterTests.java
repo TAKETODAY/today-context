@@ -24,6 +24,7 @@ import java.lang.reflect.Method;
 
 import infra.context.PayloadApplicationEvent;
 import infra.context.event.ApplicationListenerMethodAdapter;
+import infra.context.event.EventListener;
 import infra.core.ResolvableType;
 import infra.core.annotation.AnnotatedElementUtils;
 import infra.scheduling.annotation.Async;
@@ -46,6 +47,28 @@ import static org.assertj.core.api.Assertions.assertThatRuntimeException;
  * @author Oliver Drotbohm
  */
 class TransactionalApplicationListenerMethodAdapterTests {
+
+  @Test
+  void rejectsAnOrdinaryEventListener() throws NoSuchMethodException {
+    var method = SampleEvents.class.getMethod("ordinaryListener", String.class);
+
+    assertThatIllegalStateException().isThrownBy(() -> createTestInstance(method))
+            .withMessageContaining("No TransactionalEventListener annotation found", "ordinaryListener");
+  }
+
+  @Test
+  void onlyInvokesFallbackListenersOutsideATransaction() throws NoSuchMethodException {
+    var target = new SampleEvents();
+    var event = new PayloadApplicationEvent<>(this, "outside transaction");
+
+    var defaultMethod = SampleEvents.class.getMethod("defaultPhase", String.class);
+    createTestInstance(defaultMethod, target).onApplicationEvent(event);
+    assertThat(target.received).isNull();
+
+    var fallbackMethod = SampleEvents.class.getMethod("rollbackFallback", String.class);
+    createTestInstance(fallbackMethod, target).onApplicationEvent(event);
+    assertThat(target.received).isEqualTo("outside transaction");
+  }
 
   @Test
   void defaultPhase() {
@@ -207,10 +230,14 @@ class TransactionalApplicationListenerMethodAdapterTests {
   }
 
   private static TransactionalApplicationListenerMethodAdapter createTestInstance(Method m) {
+    return createTestInstance(m, new SampleEvents());
+  }
+
+  private static TransactionalApplicationListenerMethodAdapter createTestInstance(Method m, SampleEvents target) {
     return new TransactionalApplicationListenerMethodAdapter("test", SampleEvents.class, m) {
       @Override
       protected Object getTargetBean() {
-        return new SampleEvents();
+        return target;
       }
     };
   }
@@ -238,8 +265,21 @@ class TransactionalApplicationListenerMethodAdapterTests {
 
   static class SampleEvents {
 
+    private String received;
+
+    @EventListener
+    public void ordinaryListener(String data) {
+      this.received = data;
+    }
+
     @TransactionalEventListener
     public void defaultPhase(String data) {
+      this.received = data;
+    }
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_ROLLBACK, fallbackExecution = true)
+    public void rollbackFallback(String data) {
+      this.received = data;
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_ROLLBACK)

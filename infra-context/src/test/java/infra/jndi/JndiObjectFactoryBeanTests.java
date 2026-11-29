@@ -46,6 +46,59 @@ import static org.mockito.Mockito.verify;
 public class JndiObjectFactoryBeanTests {
 
   @Test
+  void exposesMultipleProxyInterfacesBeforeAndAfterInitialization() throws Exception {
+    var target = new TestBean("sample", 42);
+    var factory = new JndiObjectFactoryBean();
+    factory.setJndiName("sample");
+    factory.setJndiTemplate(new ExpectedLookupTemplate("sample", target));
+    factory.setProxyInterfaces(ITestBean.class, Comparable.class);
+
+    assertThat(factory.getObjectType().getInterfaces()).contains(ITestBean.class, Comparable.class);
+
+    factory.afterPropertiesSet();
+
+    assertThat(factory.getObject()).isInstanceOf(ITestBean.class).isInstanceOf(Comparable.class);
+    assertThat(((ITestBean) factory.getObject()).getName()).isEqualTo("sample");
+    assertThat(factory.isSingleton()).isTrue();
+  }
+
+  @Test
+  void infersProxyInterfacesFromTheLookedUpObject() throws Exception {
+    var factory = new JndiObjectFactoryBean();
+    factory.setJndiName("sample");
+    factory.setJndiTemplate(new ExpectedLookupTemplate("sample", new TestBean("sample", 42)));
+    factory.setCache(false);
+
+    assertThat(factory.getObjectType()).isNull();
+
+    factory.afterPropertiesSet();
+
+    assertThat(factory.getObjectType()).isEqualTo(factory.getObject().getClass());
+    assertThat(((ITestBean) factory.getObject()).getAge()).isEqualTo(42);
+  }
+
+  @Test
+  void restoresTheThreadContextClassLoaderAfterUsingAFallback() throws Exception {
+    var original = Thread.currentThread().getContextClassLoader();
+    var supplied = new ClassLoader(original) { };
+    var factory = new JndiObjectFactoryBean() {
+      @Override
+      protected Object lookup() throws NamingException {
+        assertThat(Thread.currentThread().getContextClassLoader()).isSameAs(supplied);
+        throw new NamingException("sample is not bound");
+      }
+    };
+    factory.setJndiName("sample");
+    factory.setBeanClassLoader(supplied);
+    factory.setDefaultObject("fallback");
+
+    factory.afterPropertiesSet();
+
+    assertThat(factory.getObject()).isEqualTo("fallback");
+    assertThat(Thread.currentThread().getContextClassLoader()).isSameAs(original);
+  }
+
+  @Test
   public void testNoJndiName() throws NamingException {
     JndiObjectFactoryBean jof = new JndiObjectFactoryBean();
     assertThatIllegalArgumentException().isThrownBy(jof::afterPropertiesSet);

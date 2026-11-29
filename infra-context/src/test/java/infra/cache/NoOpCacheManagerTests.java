@@ -21,6 +21,7 @@ package infra.cache;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 import infra.cache.support.NoOpCacheManager;
 
@@ -35,6 +36,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class NoOpCacheManagerTests {
 
   private final CacheManager manager = new NoOpCacheManager();
+
+  @Test
+  void resetRemovesAllCacheNamesAndSubsequentLookupCreatesANewCache() {
+    Cache first = this.manager.getCache("items");
+    this.manager.getCache("users");
+
+    this.manager.resetCaches();
+
+    assertThat(this.manager.getCacheNames()).isEmpty();
+    assertThat(this.manager.getCache("items")).isNotNull().isNotSameAs(first);
+  }
+
+  @Test
+  void doesNotRetainValuesFromConditionalWritesOrAsynchronousLoads() {
+    Cache cache = this.manager.getCache("items");
+    var loaded = CompletableFuture.completedFuture("value");
+
+    assertThat(cache.putIfAbsent("key", "stored")).isNull();
+    assertThat(cache.retrieve("key")).isNull();
+    assertThat(cache.retrieve("key", () -> loaded)).isSameAs(loaded);
+    assertThat(cache.retrieve("key")).isNull();
+
+    cache.evict("key");
+    assertThat(cache.evictIfPresent("key")).isFalse();
+    cache.clear();
+    assertThat(cache.invalidate()).isFalse();
+  }
 
   @Test
   public void testGetCache() throws Exception {

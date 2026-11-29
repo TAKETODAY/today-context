@@ -23,7 +23,10 @@ import org.junit.jupiter.api.Test;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
+import infra.aop.interceptor.AsyncUncaughtExceptionHandler;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
 
 /**
  * Unit tests for {@link AnnotationAsyncExecutionInterceptor}.
@@ -32,6 +35,13 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @since 1.0
  */
 public class AnnotationAsyncExecutionInterceptorTests {
+
+  @Test
+  void unannotatedMethodHasNoExecutorQualifier() throws NoSuchMethodException {
+    var interceptor = new AnnotationAsyncExecutionInterceptor(Runnable::run, mock(AsyncUncaughtExceptionHandler.class));
+
+    assertThat(interceptor.getExecutorQualifier(Object.class.getMethod("toString"))).isNull();
+  }
 
   @Test
   @SuppressWarnings("unused")

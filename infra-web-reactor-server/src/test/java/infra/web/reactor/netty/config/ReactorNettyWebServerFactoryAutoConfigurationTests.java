@@ -20,6 +20,8 @@ package infra.web.reactor.netty.config;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
+
 import infra.app.config.ssl.SslAutoConfiguration;
 import infra.context.ApplicationContextException;
 import infra.context.annotation.Bean;
@@ -30,6 +32,7 @@ import infra.core.ssl.NoSuchSslBundleException;
 import infra.http.reactive.server.HttpHandler;
 import infra.test.context.runner.ReactiveWebApplicationContextRunner;
 import infra.web.reactive.server.ForwardedHeaderTransformer;
+import infra.web.reactor.netty.NettyRouteProvider;
 import infra.web.reactor.netty.ReactorNettyReactiveWebServerFactory;
 import infra.web.reactor.netty.ReactorNettyServerCustomizer;
 import infra.web.server.WebServerFactoryCustomizer;
@@ -38,6 +41,8 @@ import infra.web.server.reactive.ConfigurableReactiveWebServerFactory;
 import infra.web.server.reactive.MockReactiveWebServerFactory;
 import infra.web.server.reactive.ReactiveWebServerFactory;
 import infra.web.server.reactive.context.AnnotationConfigReactiveWebServerApplicationContext;
+import reactor.core.publisher.Mono;
+import reactor.netty.http.client.HttpClient;
 import reactor.netty.http.server.HttpServer;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -54,6 +59,22 @@ import static org.mockito.Mockito.mock;
  * @author Madhura Bhave
  */
 class ReactorNettyWebServerFactoryAutoConfigurationTests {
+
+  @Test
+  void registersRouteProviderBeansBeforeTheApplicationHandler() {
+    this.contextRunner.withUserConfiguration(HttpHandlerConfiguration.class)
+            .withBean(NettyRouteProvider.class, () -> routes -> routes.get("/custom", (request, response) ->
+                    response.sendString(Mono.just("custom route"))))
+            .withPropertyValues("server.address=127.0.0.1", "server.port=0")
+            .run(context -> {
+              var applicationContext = (AnnotationConfigReactiveWebServerApplicationContext) context.getSourceApplicationContext();
+              var server = applicationContext.getWebServer();
+              var body = HttpClient.create().host("127.0.0.1").port(server.getPort())
+                      .get().uri("/custom").responseSingle((response, content) -> content.asString())
+                      .block(Duration.ofSeconds(5));
+              assertThat(body).isEqualTo("custom route");
+            });
+  }
 
   private final ReactiveWebApplicationContextRunner contextRunner = new ReactiveWebApplicationContextRunner(
           AnnotationConfigReactiveWebServerApplicationContext::new)

@@ -285,6 +285,15 @@ public class ScriptUtilsUnitTests {
   }
 
   @Test
+  void parseExceptionRetainsTheResourceAndUnderlyingCause() {
+    var cause = new IllegalArgumentException("unexpected token");
+    var resource = new EncodedResource(script("SELECT"));
+
+    assertThat(new ScriptParseException("incomplete statement", resource, cause))
+            .hasMessageContaining("migration.sql", "incomplete statement").hasCause(cause);
+  }
+
+  @Test
   void rejectsUnclosedBlockCommentBeforeOpeningAStatement() {
     var connection = mock(Connection.class);
 

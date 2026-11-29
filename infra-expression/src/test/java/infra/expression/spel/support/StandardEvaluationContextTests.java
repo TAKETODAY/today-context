@@ -24,10 +24,12 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import infra.expression.ConstructorResolver;
+import infra.expression.EvaluationContext;
 import infra.expression.MethodResolver;
 import infra.expression.PropertyAccessor;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
 
 /**
@@ -35,6 +37,16 @@ import static org.mockito.Mockito.mock;
  * @since 1.0
  */
 class StandardEvaluationContextTests {
+
+  @Test
+  void customContextsHaveNoDefaultAccessorsOrResolvers() {
+    var context = mock(EvaluationContext.class, CALLS_REAL_METHODS);
+
+    assertThat(context.getPropertyAccessors()).isEmpty();
+    assertThat(context.getIndexAccessors()).isEmpty();
+    assertThat(context.getConstructorResolvers()).isEmpty();
+    assertThat(context.getMethodResolvers()).isEmpty();
+  }
 
   private final infra.expression.spel.support.StandardEvaluationContext evaluationContext = new StandardEvaluationContext();
 

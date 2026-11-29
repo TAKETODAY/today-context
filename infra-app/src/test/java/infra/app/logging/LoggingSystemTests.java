@@ -19,13 +19,16 @@
 package infra.app.logging;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import infra.app.logging.LoggingSystem.NoOpLoggingSystem;
 import infra.app.logging.logback.LogbackLoggingSystem;
+import infra.core.env.StandardEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 /**
  * Tests for {@link LoggingSystem}.
@@ -34,13 +37,26 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  */
 class LoggingSystemTests {
 
+  private String previousLoggingSystem;
+
+  @BeforeEach
+  void captureSystemProperty() {
+    this.previousLoggingSystem = System.getProperty(LoggingSystem.SYSTEM_PROPERTY);
+  }
+
 	@AfterEach
 	void clearSystemProperty() {
-		System.clearProperty(LoggingSystem.SYSTEM_PROPERTY);
+    if (this.previousLoggingSystem == null) {
+      System.clearProperty(LoggingSystem.SYSTEM_PROPERTY);
+    }
+    else {
+      System.setProperty(LoggingSystem.SYSTEM_PROPERTY, this.previousLoggingSystem);
+    }
 	}
 
 	@Test
 	void logbackIsTheDefaultLoggingSystem() {
+		System.clearProperty(LoggingSystem.SYSTEM_PROPERTY);
 		assertThat(LoggingSystem.get(getClass().getClassLoader())).isInstanceOf(LogbackLoggingSystem.class);
 	}
 
@@ -49,7 +65,41 @@ class LoggingSystemTests {
 		System.setProperty(LoggingSystem.SYSTEM_PROPERTY, LoggingSystem.NONE);
 		LoggingSystem loggingSystem = LoggingSystem.get(getClass().getClassLoader());
 		assertThat(loggingSystem).isInstanceOf(NoOpLoggingSystem.class);
+		loggingSystem.beforeInitialize();
+		loggingSystem.setLogLevel("example", LogLevel.DEBUG);
+		assertThat(loggingSystem.getLoggerConfigurations()).isEmpty();
+		assertThat(loggingSystem.getLoggerConfiguration("example")).isNull();
 	}
+
+  @Test
+  void explicitLoggingSystemReceivesTheProvidedClassLoader() {
+    System.setProperty(LoggingSystem.SYSTEM_PROPERTY, StubLoggingSystem.class.getName());
+    var loader = getClass().getClassLoader();
+
+    assertThat(LoggingSystem.get(loader)).isInstanceOfSatisfying(StubLoggingSystem.class,
+            system -> assertThat(system.classLoader).isSameAs(loader));
+  }
+
+  @Test
+  void reportsAnUnknownLoggingSystemClass() {
+    System.setProperty(LoggingSystem.SYSTEM_PROPERTY, "example.UnknownLoggingSystem");
+
+    assertThatIllegalStateException().isThrownBy(() -> LoggingSystem.get(getClass().getClassLoader()))
+            .withCauseInstanceOf(ClassNotFoundException.class);
+  }
+
+  @Test
+  void exposesDefaultLoggingSystemCapabilities() {
+    var system = new StubLoggingSystem();
+    var environment = new StandardEnvironment();
+    system.initialize(new LoggingStartupContext(environment), null, null);
+
+    assertThat(system.getShutdownHandler()).isNull();
+    assertThat(system.getSupportedLogLevels()).containsExactly(LogLevel.values());
+    assertThat(system.getSystemProperties(environment)).isExactlyInstanceOf(LoggingSystemProperties.class);
+    assertThatExceptionOfType(UnsupportedOperationException.class)
+            .isThrownBy(() -> system.setLogLevel("example", LogLevel.DEBUG));
+  }
 
 	@Test
 	void getLoggerConfigurationIsUnsupported() {
@@ -65,13 +115,18 @@ class LoggingSystemTests {
 
 	private static final class StubLoggingSystem extends LoggingSystem {
 
-		@Override
-		public void beforeInitialize() {
-			// Stub implementation
-		}
+    private final ClassLoader classLoader;
+
+    private StubLoggingSystem() {
+      this(StubLoggingSystem.class.getClassLoader());
+    }
+
+    private StubLoggingSystem(ClassLoader classLoader) {
+      this.classLoader = classLoader;
+    }
 
 		@Override
-		public void setLogLevel(String loggerName, LogLevel level) {
+		public void beforeInitialize() {
 			// Stub implementation
 		}
 

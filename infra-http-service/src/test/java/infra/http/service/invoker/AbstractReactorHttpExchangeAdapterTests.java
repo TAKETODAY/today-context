@@ -21,6 +21,7 @@ package infra.http.service.invoker;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
+import java.util.concurrent.TimeUnit;
 
 import infra.core.ParameterizedTypeReference;
 import infra.core.ReactiveAdapterRegistry;
@@ -31,6 +32,9 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
 
 /**
@@ -38,6 +42,43 @@ import static org.mockito.Mockito.mock;
  * @since 1.0
  */
 class AbstractReactorHttpExchangeAdapterTests {
+
+  @Test
+  void adaptsReactiveResponsesToSynchronousAndFutureResults() throws Exception {
+    var adapter = mock(AbstractReactorHttpExchangeAdapter.class, CALLS_REAL_METHODS);
+    var request = mock(HttpRequestValues.class);
+    var bodyType = new ParameterizedTypeReference<String>() { };
+    ResponseEntity<String> entity = ResponseEntity.ok("value");
+    ResponseEntity<Void> bodiless = ResponseEntity.ok().header("Example", "header").build();
+    given(adapter.exchangeForMono(request)).willReturn(Mono.empty());
+    given(adapter.exchangeForBodyMono(request, bodyType)).willReturn(Mono.just("value"));
+    given(adapter.exchangeForEntityMono(request, bodyType)).willReturn(Mono.just(entity));
+    given(adapter.exchangeForBodilessEntityMono(request)).willReturn(Mono.just(bodiless));
+
+    adapter.setBlockTimeout(Duration.ofSeconds(1));
+    adapter.exchange(request);
+    assertThat(adapter.exchangeForBody(request, bodyType)).isEqualTo("value");
+    assertThat(adapter.exchangeForEntity(request, bodyType)).isSameAs(entity);
+    assertThat(adapter.exchangeForHeaders(request)).isEqualTo(bodiless.headers());
+    assertThat(adapter.exchangeForEntityAsync(request, bodyType).get(1, TimeUnit.SECONDS)).isSameAs(entity);
+    assertThat(adapter.exchangeForBodilessEntityAsync(request).get(1, TimeUnit.SECONDS)).isSameAs(bodiless);
+  }
+
+  @Test
+  void rejectsEmptyEntityResultsButAllowsAnEmptyBody() {
+    var adapter = mock(AbstractReactorHttpExchangeAdapter.class, CALLS_REAL_METHODS);
+    var request = mock(HttpRequestValues.class);
+    var bodyType = new ParameterizedTypeReference<String>() { };
+    given(adapter.exchangeForBodyMono(request, bodyType)).willReturn(Mono.empty());
+    given(adapter.exchangeForEntityMono(request, bodyType)).willReturn(Mono.empty());
+    given(adapter.exchangeForBodilessEntityMono(request)).willReturn(Mono.empty());
+
+    assertThat(adapter.exchangeForBody(request, bodyType)).isNull();
+    assertThatIllegalStateException().isThrownBy(() -> adapter.exchangeForEntity(request, bodyType))
+            .withMessage("Expected ResponseEntity");
+    assertThatIllegalStateException().isThrownBy(() -> adapter.exchangeForBodilessEntity(request))
+            .withMessage("Expected ResponseEntity");
+  }
 
   @Test
   void blockTimeoutZeroSpecifiesInfiniteTimeout() {

@@ -24,24 +24,109 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+import java.nio.charset.StandardCharsets;
 
 import example.profilescan.ProfileAnnotatedComponent;
 import example.scannable.AutowiredQualifierFooService;
 import infra.beans.factory.annotation.Autowired;
+import infra.beans.factory.config.BeanDefinition;
+import infra.beans.factory.parsing.BeanDefinitionParsingException;
+import infra.beans.factory.support.BeanDefinitionRegistry;
+import infra.beans.factory.support.BeanNameGenerator;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.support.ClassPathXmlApplicationContext;
 import infra.context.support.GenericXmlApplicationContext;
+import infra.core.io.ByteArrayResource;
 import infra.core.type.classreading.MetadataReader;
 import infra.core.type.classreading.MetadataReaderFactory;
 import infra.core.type.filter.TypeFilter;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 1.0
  */
 public class ComponentScanParserTests {
+
+  @Test
+  void appliesCustomNamingScopeAndRegexFilteringWhileIgnoringMissingFilterTypes() {
+    try (var context = new GenericXmlApplicationContext()) {
+      context.load(componentScan("name-generator=\"" + FixedNameGenerator.class.getName() + "\" " +
+              "scope-resolver=\"" + PrototypeScopeResolver.class.getName() + "\" " +
+              "annotation-config=\"false\" use-default-filters=\"false\"",
+              """
+              <context:include-filter type="assignable" expression="example.optional.Missing"/>
+              <context:include-filter type="regex" expression="example[.]scannable[.]FooServiceImpl"/>
+              """));
+
+      assertThat(context.getBeanFactory().getBeanDefinition("customService").isPrototype()).isTrue();
+      assertThat(context.containsBeanDefinition("fooServiceImpl")).isFalse();
+    }
+  }
+
+  @Test
+  void reportsInvalidStrategiesAndConflictingScopeOptions() {
+    assertInvalidScan("name-generator=\"example.optional.Missing\"", "", "not found");
+    assertInvalidScan("name-generator=\"java.lang.Integer\"", "", "a zero-argument constructor is required");
+    assertInvalidScan("name-generator=\"java.lang.Object\"", "", "must be an implementation of");
+    assertInvalidScan("scope-resolver=\"" + PrototypeScopeResolver.class.getName() + "\" scoped-proxy=\"no\"",
+            "", "Cannot define both 'scope-resolver' and 'scoped-proxy'");
+    assertInvalidScan("", "<context:include-filter type=\"custom\" expression=\"java.lang.Object\"/>",
+            "Class is not assignable to");
+  }
+
+  @Test
+  void acceptsEachExplicitScopedProxyMode() {
+    for (String mode : new String[] { "no", "interfaces", "targetClass" }) {
+      try (var context = new GenericXmlApplicationContext()) {
+        context.load(componentScan("scoped-proxy=\"" + mode + "\" use-default-filters=\"false\"", ""));
+        assertThat(context.getBeanFactory().getBeanDefinitionNames())
+                .contains(AnnotationConfigUtils.CONFIGURATION_ANNOTATION_PROCESSOR_BEAN_NAME);
+      }
+    }
+  }
+
+  private static void assertInvalidScan(String attributes, String filters, String message) {
+    try (var context = new GenericXmlApplicationContext()) {
+      assertThatExceptionOfType(BeanDefinitionParsingException.class)
+              .isThrownBy(() -> context.load(componentScan(attributes, filters)))
+              .withMessageContaining(message);
+    }
+  }
+
+  private static ByteArrayResource componentScan(String attributes, String filters) {
+    return new ByteArrayResource("""
+            <beans xmlns="http://www.springframework.org/schema/beans"
+                xmlns:context="http://www.springframework.org/schema/context"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="http://www.springframework.org/schema/beans
+                    https://www.springframework.org/schema/beans/spring-beans.xsd
+                    http://www.springframework.org/schema/context
+                    https://www.springframework.org/schema/context/spring-context.xsd">
+              <context:component-scan base-package="example.scannable" %s>
+                %s
+              </context:component-scan>
+            </beans>
+            """.formatted(attributes, filters).getBytes(StandardCharsets.UTF_8));
+  }
+
+  static class FixedNameGenerator implements BeanNameGenerator {
+    @Override
+    public String generateBeanName(BeanDefinition definition, BeanDefinitionRegistry registry) {
+      return "customService";
+    }
+  }
+
+  static class PrototypeScopeResolver implements ScopeMetadataResolver {
+    @Override
+    public ScopeMetadata resolveScopeMetadata(BeanDefinition definition) {
+      ScopeMetadata metadata = new ScopeMetadata();
+      metadata.setScopeName(BeanDefinition.SCOPE_PROTOTYPE);
+      return metadata;
+    }
+  }
 
   private ClassPathXmlApplicationContext loadContext(String path) {
     return new ClassPathXmlApplicationContext(path, getClass());

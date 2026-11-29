@@ -52,6 +52,12 @@ class TypeHandlerManagerTests {
   final TypeHandlerManager manager = new TypeHandlerManager();
 
   @Test
+  void typeExceptionCanReportADiagnosticWithoutAnUnderlyingCause() {
+    assertThat(new TypeException("Unsupported JDBC type"))
+            .hasMessage("Unsupported JDBC type").hasNoCause();
+  }
+
+  @Test
   void addHandlerResolver() {
     assertThatThrownBy(() -> manager.addHandlerResolver(null))
             .isInstanceOf(IllegalArgumentException.class)

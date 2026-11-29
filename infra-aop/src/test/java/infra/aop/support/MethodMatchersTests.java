@@ -35,6 +35,8 @@ import infra.beans.testfixture.beans.TestBean;
 import infra.core.testfixture.io.SerializationTestUtils;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 
 /**
@@ -150,6 +152,67 @@ public class MethodMatchersTests {
     };
     MethodMatcher awareUnion = MethodMatcher.union(aware, getter);
     assertThat(MethodMatcher.matches(awareUnion, ITESTBEAN_GETAGE, TestBean.class, true)).isTrue();
+    assertThat(MethodMatcher.matches(awareUnion, ITESTBEAN_GETAGE, TestBean.class, false)).isTrue();
+    assertThat(MethodMatcher.matches(awareUnion, ITESTBEAN_SETAGE, TestBean.class, false)).isFalse();
+
+    MethodMatcher filteredAwareUnion = MethodMatcher.union(aware, onlyTestBean, getter, ClassFilter.TRUE);
+    assertThat(MethodMatcher.matches(filteredAwareUnion, ITESTBEAN_SETAGE, TestBean.class, true)).isTrue();
+    assertThat(MethodMatcher.matches(filteredAwareUnion, ITESTBEAN_SETAGE, String.class, true)).isFalse();
+    assertThat(MethodMatcher.matches(filteredAwareUnion, ITESTBEAN_GETAGE, String.class, false)).isTrue();
+
+    MethodMatcher awareIntersection = MethodMatcher.intersection(aware, getter);
+    assertThat(MethodMatcher.matches(awareIntersection, ITESTBEAN_GETAGE, TestBean.class, true)).isTrue();
+    assertThat(MethodMatcher.matches(awareIntersection, ITESTBEAN_GETAGE, TestBean.class, false)).isFalse();
+    assertThat(MethodMatcher.matches(awareIntersection, ITESTBEAN_SETAGE, TestBean.class, true)).isFalse();
+  }
+
+  @Test
+  void staticMatchersRejectRuntimeInvocationMatching() {
+    var matcher = new StartsWithMatcher("get");
+    assertThat(matcher.isRuntime()).isFalse();
+    assertThat(matcher.matches(ITESTBEAN_GETAGE, TestBean.class)).isTrue();
+    assertThatExceptionOfType(UnsupportedOperationException.class)
+            .isThrownBy(() -> matcher.matches(mock(MethodInvocation.class)))
+            .withMessage("Illegal MethodMatcher usage");
+  }
+
+  @Test
+  void combinesAndNegatesRuntimeResults() {
+    var first = mock(MethodMatcher.class);
+    var second = mock(MethodMatcher.class);
+    var invocation = mock(MethodInvocation.class);
+    given(first.isRuntime()).willReturn(true);
+    given(second.matches(invocation)).willReturn(true);
+
+    MethodMatcher union = MethodMatcher.union(first, second);
+    assertThat(union.isRuntime()).isTrue();
+    assertThat(union.matches(invocation)).isTrue();
+
+    MethodMatcher negate = MethodMatcher.negate(union);
+    assertThat(negate.isRuntime()).isTrue();
+    assertThat(negate.matches(invocation)).isFalse();
+  }
+
+  @Test
+  void composedMatchersCompareTheirOperandsAndClassFilters() {
+    MethodMatcher getter = new StartsWithMatcher("get");
+    MethodMatcher setter = new StartsWithMatcher("set");
+    MethodMatcher union = MethodMatcher.union(getter, setter);
+    MethodMatcher filtered = MethodMatcher.union(getter, ClassFilter.TRUE, setter, ClassFilter.TRUE);
+    MethodMatcher equivalent = MethodMatcher.union(getter, ClassFilter.TRUE, setter, ClassFilter.TRUE);
+    MethodMatcher intersection = MethodMatcher.intersection(getter, setter);
+
+    assertThat(filtered.equals(filtered)).isTrue();
+    assertThat(filtered).isEqualTo(equivalent).hasSameHashCodeAs(equivalent)
+            .isEqualTo(union).hasSameHashCodeAs(union)
+            .isNotEqualTo(MethodMatcher.union(getter, ClassFilter.TRUE, setter, type -> false));
+    assertThat(filtered.toString()).contains(getter.toString(), setter.toString(), ClassFilter.TRUE.toString());
+    assertThat(union.equals(union)).isTrue();
+    assertThat(union.toString()).contains(getter.toString(), setter.toString());
+    assertThat(intersection.equals(intersection)).isTrue();
+    var sameIntersection = MethodMatcher.intersection(getter, setter);
+    assertThat(intersection).isEqualTo(sameIntersection).hasSameHashCodeAs(sameIntersection).isNotEqualTo(union);
+    assertThat(intersection.toString()).contains(getter.toString(), setter.toString());
   }
 
   @Test

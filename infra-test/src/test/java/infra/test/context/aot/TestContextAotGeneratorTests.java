@@ -123,8 +123,8 @@ class TestContextAotGeneratorTests extends AbstractAotTests {
     assertThat(sourceFiles).containsExactlyInAnyOrder(expectedSourceFiles);
 
     TestCompiler.forSystem().with(CompilerFiles.from(generatedFiles)).compile(ThrowingConsumer.of(compiled -> {
+      String previous = System.setProperty(AotDetector.AOT_ENABLED, "true");
       try {
-        System.setProperty(AotDetector.AOT_ENABLED, "true");
         AotTestAttributesFactory.reset();
         AotTestContextInitializersFactory.reset();
 
@@ -145,6 +145,7 @@ class TestContextAotGeneratorTests extends AbstractAotTests {
           ApplicationContextInitializer contextInitializer =
                   aotContextInitializers.getContextInitializer(testClass);
           assertThat(contextInitializer).isNotNull();
+          assertThat(aotContextInitializers.getContextInitializerClass(testClass)).isEqualTo(contextInitializer.getClass());
           ApplicationContext context = ((AotContextLoader) mergedConfig.getContextLoader())
                   .loadContextForAotRuntime(mergedConfig, contextInitializer);
           if (context instanceof GenericMockWebApplicationContext wac) {
@@ -159,8 +160,14 @@ class TestContextAotGeneratorTests extends AbstractAotTests {
         }
       }
       finally {
-        System.clearProperty(AotDetector.AOT_ENABLED);
+        if (previous != null) {
+          System.setProperty(AotDetector.AOT_ENABLED, previous);
+        }
+        else {
+          System.clearProperty(AotDetector.AOT_ENABLED);
+        }
         AotTestAttributesFactory.reset();
+        AotTestContextInitializersFactory.reset();
       }
     }));
   }

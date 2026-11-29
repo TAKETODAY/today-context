@@ -27,12 +27,31 @@ import javax.sql.DataSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.mock;
 
 /**
  * @author Juergen Hoeller
  */
 public class UserCredentialsDataSourceAdapterTests {
+
+  @Test
+  void appliesCatalogAndSchemaToDefaultConnectionsAndKeepsExplicitCredentials() throws SQLException {
+    var source = mock(DataSource.class);
+    var configured = mock(Connection.class);
+    var explicit = mock(Connection.class);
+    given(source.getConnection()).willReturn(configured);
+    given(source.getConnection("explicit", "sample")).willReturn(explicit);
+    var adapter = new UserCredentialsDataSourceAdapter();
+    adapter.setTargetDataSource(source);
+    adapter.setCatalog("catalog");
+    adapter.setSchema("schema");
+
+    assertThat(adapter.getConnection()).isSameAs(configured);
+    then(configured).should().setCatalog("catalog");
+    then(configured).should().setSchema("schema");
+    assertThat(adapter.getConnection("explicit", "sample")).isSameAs(explicit);
+  }
 
   @Test
   public void testStaticCredentials() throws SQLException {

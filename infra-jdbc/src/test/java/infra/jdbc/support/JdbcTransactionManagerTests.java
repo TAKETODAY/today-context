@@ -37,13 +37,41 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.willThrow;
 import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author Juergen Hoeller
  * @see DataSourceTransactionManagerTests
  */
 public class JdbcTransactionManagerTests extends DataSourceTransactionManagerTests {
+
+  @Test
+  void eagerlyInitializesTheDefaultTranslatorWhenRequested() {
+    var source = mock(DataSource.class);
+    var manager = new JdbcTransactionManager(source);
+    assertThat(manager.isLazyInit()).isTrue();
+    manager.setLazyInit(false);
+
+    manager.afterPropertiesSet();
+
+    assertThat(manager.isLazyInit()).isFalse();
+    assertThat(manager.getExceptionTranslator()).isInstanceOf(SQLExceptionSubclassTranslator.class)
+            .isSameAs(manager.getExceptionTranslator());
+    verifyNoInteractions(source);
+  }
+
+  @Test
+  void setsTheDefaultTranslatorUsingTheDatabaseNameWithoutOpeningAConnection() {
+    var source = mock(DataSource.class);
+    var manager = new JdbcTransactionManager(source);
+
+    manager.setDatabaseProductName("H2");
+
+    assertThat(manager.getExceptionTranslator()).isInstanceOf(SQLExceptionSubclassTranslator.class);
+    verifyNoInteractions(source);
+  }
 
   @Override
   protected JdbcTransactionManager createTransactionManager(DataSource ds) {

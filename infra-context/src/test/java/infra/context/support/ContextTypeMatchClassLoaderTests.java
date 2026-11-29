@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import infra.core.OverridingClassLoader;
 
@@ -30,6 +31,35 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * Tests for {@link ContextTypeMatchClassLoader}
  */
 class ContextTypeMatchClassLoaderTests {
+
+  @Test
+  void cachesClassBytesButRedefinesTheClassForEachTypeMatch() throws ClassNotFoundException {
+    String name = getClass().getName() + "$AnotherTestClass";
+    String resource = name.replace('.', '/') + ".class";
+    var reads = new AtomicInteger();
+    var resourceLoader = getClass().getClassLoader();
+    var parent = new ClassLoader(null) {
+      @Override
+      public InputStream getResourceAsStream(String requestedResource) {
+        if (requestedResource.equals(resource)) {
+          reads.incrementAndGet();
+        }
+        return resourceLoader.getResourceAsStream(requestedResource);
+      }
+    };
+    var loader = new ContextTypeMatchClassLoader(parent);
+
+    Class<?> first = loader.loadClass(name);
+    Class<?> second = loader.loadClass(name);
+
+    assertThat(first.getName()).isEqualTo(name);
+    assertThat(second.getName()).isEqualTo(name);
+    assertThat(first).isNotSameAs(second);
+    assertThat(loader.isClassReloadable(first)).isTrue();
+    assertThat(loader.isClassReloadable(second)).isTrue();
+    assertThat(loader.isClassReloadable(String.class)).isFalse();
+    assertThat(reads).hasValue(1);
+  }
 
   @Test
   void testBasicClassLoading() throws Exception {

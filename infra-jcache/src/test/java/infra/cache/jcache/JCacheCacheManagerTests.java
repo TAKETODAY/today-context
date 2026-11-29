@@ -19,22 +19,64 @@
 package infra.cache.jcache;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.cache.Cache;
 import javax.cache.CacheManager;
+import javax.cache.Caching;
+import javax.cache.spi.CachingProvider;
 
 import infra.cache.jcache.transaction.AbstractTransactionSupportingCacheManagerTests;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
 
 /**
  * @author Stephane Nicoll
  */
 public class JCacheCacheManagerTests extends AbstractTransactionSupportingCacheManagerTests<JCacheCacheManager> {
+
+  @Test
+  void initializesFromTheDefaultProviderWhenNoManagerIsConfigured() {
+    var provider = mock(CachingProvider.class);
+    var nativeManager = cacheManagerMock.getCacheManager();
+    given(provider.getCacheManager()).willReturn(nativeManager);
+    var manager = new JCacheCacheManager();
+    manager.setAllowNullValues(false);
+
+    try (var caching = mockStatic(Caching.class)) {
+      caching.when(Caching::getCachingProvider).thenReturn(provider);
+      manager.afterPropertiesSet();
+    }
+
+    assertThat(manager.getCacheManager()).isSameAs(nativeManager);
+    assertThat(manager.isAllowNullValues()).isFalse();
+    assertThat(manager.getCacheNames()).containsExactly(CACHE_NAME);
+  }
+
+  @Test
+  void resetsOnlyOpenCachesAndLeavesAClosedManagerAlone() {
+    var nativeManager = cacheManagerMock.getCacheManager();
+    var active = nativeManager.getCache(CACHE_NAME);
+    cacheManagerMock.addCache("closed");
+    var closed = nativeManager.getCache("closed");
+    given(closed.isClosed()).willReturn(true);
+    given(nativeManager.getCacheNames()).willReturn(List.of(CACHE_NAME, "missing", "closed"));
+
+    cacheManager.resetCaches();
+    given(nativeManager.isClosed()).willReturn(true);
+    cacheManager.resetCaches();
+
+    then(active).should().clear();
+    then(closed).should(never()).clear();
+  }
 
   private CacheManagerMock cacheManagerMock;
 

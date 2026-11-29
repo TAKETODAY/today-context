@@ -118,6 +118,15 @@ class PayloadMethodArgumentResolverTests {
   }
 
   @Test
+  void reportsAnInvalidArgumentWithoutBindingResults() {
+    Message<?> message = MessageBuilder.withPayload("sample").build();
+    var failure = new MethodArgumentNotValidException(message, this.paramAnnotated);
+
+    assertThat(failure.getBindingResult()).isNull();
+    assertThat(failure.getFailedMessage()).isSameAs(message);
+  }
+
+  @Test
   void resolveRequiredEmptyNonAnnotatedParameter() {
     Message<?> message = MessageBuilder.withPayload("").build();
     // required but empty

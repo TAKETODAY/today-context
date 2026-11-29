@@ -23,7 +23,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
 
+import java.nio.charset.StandardCharsets;
+
+import infra.core.io.ByteArrayResource;
 import infra.core.io.ClassRelativeResourceLoader;
+import infra.core.io.ResourceLoader;
 import infra.jdbc.core.JdbcTemplate;
 import infra.jdbc.datasource.init.CannotReadScriptException;
 import infra.jdbc.datasource.init.ScriptStatementFailedException;
@@ -31,6 +35,8 @@ import infra.transaction.support.TransactionSynchronizationManager;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
 
 /**
  * Integration tests for {@link EmbeddedDatabaseBuilder}.
@@ -40,6 +46,56 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
  */
 @Execution(ExecutionMode.SAME_THREAD)
 public class EmbeddedDatabaseBuilderTests {
+
+  @Test
+  void appliesCustomScriptOptionsAndContinuesAfterStatementErrors() throws Exception {
+    var sql = """
+            # first comment
+            ~ second comment
+            DROP TABLE absent@@
+            CREATE TABLE messages (text_value VARCHAR(20))@@
+            INSERT INTO absent VALUES (1)@@
+            INSERT INTO messages VALUES ('杭州')@@
+            """;
+    ResourceLoader loader = mock();
+    given(loader.getResource("custom.sql")).willReturn(new ByteArrayResource(sql.getBytes(StandardCharsets.UTF_16LE)));
+    EmbeddedDatabase database = new EmbeddedDatabaseBuilder(loader)
+            .setType(EmbeddedDatabaseType.H2)
+            .setName("script_options")
+            .setDataSourceFactory(new SimpleDriverDataSourceFactory())
+            .setScriptEncoding("UTF-16LE")
+            .setSeparator("@@")
+            .setCommentPrefixes("#", "~")
+            .continueOnError(true)
+            .addScript("custom.sql")
+            .build();
+    try {
+      assertThat(new JdbcTemplate(database).queryForObject("SELECT text_value FROM messages", String.class))
+              .isEqualTo("杭州");
+      try (var connection = database.getConnection()) {
+        assertThat(connection.getMetaData().getURL()).contains("script_options");
+      }
+    }
+    finally {
+      database.shutdown();
+    }
+  }
+
+  @Test
+  void ignoresFailedDropStatementsWhenPopulatingTheDatabase() {
+    ResourceLoader loader = mock();
+    given(loader.getResource("schema.sql")).willReturn(new ByteArrayResource(
+            "DROP TABLE absent; CREATE TABLE messages (id INT);".getBytes(StandardCharsets.UTF_8)));
+    var database = new EmbeddedDatabaseBuilder(loader)
+            .setType(EmbeddedDatabaseType.H2).generateUniqueName(true)
+            .ignoreFailedDrops(true).addScript("schema.sql").build();
+    try {
+      assertThat(new JdbcTemplate(database).queryForObject("SELECT COUNT(*) FROM messages", Integer.class)).isZero();
+    }
+    finally {
+      database.shutdown();
+    }
+  }
 
   private final EmbeddedDatabaseBuilder builder = new EmbeddedDatabaseBuilder(
           new ClassRelativeResourceLoader(getClass()));

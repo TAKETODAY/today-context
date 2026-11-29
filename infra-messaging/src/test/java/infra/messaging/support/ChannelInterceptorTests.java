@@ -265,6 +265,18 @@ class ChannelInterceptorTests {
   }
 
   @Test
+  void defaultReceiveInterceptorPassesThroughTheMessage() {
+    TestChannel channel = new TestChannel();
+    channel.addInterceptor(new ChannelInterceptor() { });
+    Message<String> message = MessageBuilder.withPayload("payload").build();
+    var chain = channel.new ChannelInterceptorChain();
+
+    assertThat(chain.applyPreReceive(channel)).isTrue();
+    assertThat(chain.applyPostReceive(message, channel)).isSameAs(message);
+    chain.triggerAfterReceiveCompletion(message, channel, null);
+  }
+
+  @Test
   void receiveInterceptorChain() {
     TestChannel testChannel = new TestChannel();
     AtomicBoolean firstAfterReceive = new AtomicBoolean();

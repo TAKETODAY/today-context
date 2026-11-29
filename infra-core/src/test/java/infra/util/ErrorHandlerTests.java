@@ -119,6 +119,15 @@ class ErrorHandlerTests {
   }
 
   @Test
+  void propagatesAnErrorWithoutWrappingIt(CapturedOutput output) {
+    ErrorHandler handler = ErrorHandler.forPropagating("Task failed", "task.error");
+    var failure = new AssertionError("unexpected task state");
+
+    assertThatThrownBy(() -> handler.handleError(failure)).isSameAs(failure);
+    assertThat(output.toString()).contains("Task failed", "unexpected task state");
+  }
+
+  @Test
   void handleErrorWrapsCheckedExceptions(CapturedOutput output) {
     PropagatingErrorHandler handler = new PropagatingErrorHandler("Test message", "test.logger");
     IOException exception = new IOException("IO error");

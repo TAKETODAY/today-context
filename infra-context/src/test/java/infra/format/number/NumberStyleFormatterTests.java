@@ -21,11 +21,15 @@ package infra.format.number;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 
 /**
  * @author Keith Donald
@@ -54,6 +58,29 @@ public class NumberStyleFormatterTests {
   public void parsePercentValueNotLenientFailure() throws ParseException {
     assertThatExceptionOfType(ParseException.class).isThrownBy(() ->
             formatter.parse("23.56bogus", Locale.US));
+  }
+
+  @Test
+  void appliesPatternsFromTheConstructorAndSetterUsingTheRequestedLocale() throws ParseException {
+    var patterned = new NumberStyleFormatter("#,##0.00");
+    assertThat(patterned.print(new BigDecimal("1234.5"), Locale.GERMANY)).isEqualTo("1.234,50");
+    assertThat(patterned.parse("1.234,50", Locale.GERMANY)).isEqualTo(new BigDecimal("1234.50"));
+
+    patterned.setPattern("0.000");
+    assertThat(patterned.print(new BigDecimal("1234.5"), Locale.GERMANY)).isEqualTo("1234,500");
+  }
+
+  @Test
+  void acceptsAProviderSpecificNumberFormatOnlyWithoutAPattern() {
+    var providerFormat = mock(NumberFormat.class);
+    try (var formats = mockStatic(NumberFormat.class)) {
+      formats.when(() -> NumberFormat.getInstance(Locale.US)).thenReturn(providerFormat);
+
+      assertThat(formatter.getNumberFormat(Locale.US)).isSameAs(providerFormat);
+      formatter.setPattern("0.00");
+      assertThatIllegalStateException().isThrownBy(() -> formatter.getNumberFormat(Locale.US))
+              .withMessageContaining("Cannot support pattern for non-DecimalFormat");
+    }
   }
 
 }

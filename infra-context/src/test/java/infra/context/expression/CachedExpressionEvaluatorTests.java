@@ -25,6 +25,7 @@ import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import infra.context.expression.CachedExpressionEvaluator.ExpressionKey;
 import infra.expression.Expression;
 import infra.expression.spel.standard.SpelExpressionParser;
 import infra.util.ReflectionUtils;
@@ -41,6 +42,24 @@ import static org.mockito.Mockito.verify;
 class CachedExpressionEvaluatorTests {
 
   private final TestExpressionEvaluator expressionEvaluator = new TestExpressionEvaluator();
+
+  @Test
+  void expressionKeysCompareByElementThenExpression() {
+    var firstElement = new AnnotatedElementKey(Integer.class, null);
+    var secondElement = new AnnotatedElementKey(String.class, null);
+    var first = new ExpressionKey(firstElement, "'z'");
+    var equal = new ExpressionKey(firstElement, "'z'");
+    var differentExpression = new ExpressionKey(firstElement, "'a'");
+    var differentElement = new ExpressionKey(secondElement, "'a'");
+
+    assertThat(first.equals(first)).isTrue();
+    assertThat(first).isEqualTo(equal).hasSameHashCodeAs(equal)
+            .isNotEqualTo("'z'").isNotEqualTo(differentExpression).isNotEqualTo(differentElement)
+            .hasToString(firstElement + " with expression \"'z'\"");
+    assertThat(first.compareTo(equal)).isZero();
+    assertThat(first.compareTo(differentExpression)).isPositive();
+    assertThat(first.compareTo(differentElement)).isNegative();
+  }
 
   @Test
   public void parseNewExpression() {

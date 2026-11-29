@@ -72,3 +72,11 @@ reporting {
 }
 
 testCodeCoverageReport.dependsOn(check)
+
+// The standard test suite uses the base classes directory. Virtual-thread tests
+// run against the multi-release JAR and also cover shared classes such as the executor.
+def coreVirtualThreadTests = evaluationDependsOn(':infra-core').tasks.named('java21Test', Test)
+testCodeCoverageReport.configure {
+  dependsOn(coreVirtualThreadTests)
+  executionData(coreVirtualThreadTests.get())
+}

@@ -58,6 +58,14 @@ class GenericApplicationListenerTests extends AbstractApplicationEventListenerTe
   }
 
   @Test
+  void supportsEventTypeWithClassUsesTheSameMatchingRules() {
+    GenericApplicationListener listener = GenericApplicationListener.forEventType(StringEvent.class, event -> { });
+
+    assertThat(listener.supportsEventType(StringEvent.class)).isTrue();
+    assertThat(listener.supportsEventType(GenericTestEvent.class)).isFalse();
+  }
+
+  @Test
   @SuppressWarnings("unchecked")
   void forEventTypeInvokesConsumer() {
     Consumer<StringEvent> consumer = mock(Consumer.class);

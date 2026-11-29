@@ -68,6 +68,22 @@ class ScheduledTaskRegistrarTests {
   }
 
   @Test
+  void registersMillisecondAndDurationIntervalsWithTheExpectedInitialDelay() {
+    var rate = new FixedRateTask(no_op, 80, 20);
+    var delay = new FixedDelayTask(no_op, 100, 30);
+    var interval = new IntervalTask(no_op, 60);
+    taskRegistrar.addFixedRateTask(rate);
+    taskRegistrar.addFixedRateTask(no_op, Duration.ofMillis(40));
+    taskRegistrar.addFixedDelayTask(delay);
+    taskRegistrar.addFixedDelayTask(interval);
+
+    assertThat(taskRegistrar.getFixedRateTaskList()).extracting(IntervalTask::getInterval).containsExactly(80L, 40L);
+    assertThat(taskRegistrar.getFixedRateTaskList()).extracting(IntervalTask::getInitialDelay).containsExactly(20L, 0L);
+    assertThat(taskRegistrar.getFixedDelayTaskList()).extracting(IntervalTask::getInterval).containsExactly(100L, 60L);
+    assertThat(taskRegistrar.getFixedDelayTaskList()).extracting(IntervalTask::getInitialDelay).containsExactly(30L, 0L);
+  }
+
+  @Test
   void getTriggerTasks() {
     TriggerTask mockTriggerTask = mock(TriggerTask.class);
     this.taskRegistrar.setTriggerTasksList(Collections.singletonList(mockTriggerTask));

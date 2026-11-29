@@ -223,6 +223,21 @@ class EntityEventMulticasterTests {
   }
 
   @Test
+  void defaultUpdateCallbacksPreserveTheStrategyAndOriginalFailure() {
+    registry.addListener(new UpdateEventListener<UserModel>() { });
+    UserModel entity = UserModel.male("example", 10);
+    var strategy = PropertyUpdateStrategy.noneNull();
+    var failure = new IllegalStateException("update failed");
+
+    assertThat(multicaster.onPreUpdate(entity, metadata, strategy)).isSameAs(strategy);
+    multicaster.onPostUpdate(entity, metadata, List.of(), 1);
+    multicaster.onUpdateFailed(entity, new EntityFailureContext(metadata, EntityOperationPhase.EXECUTION,
+            null, null, failure));
+
+    assertThat(failure.getSuppressed()).isEmpty();
+  }
+
+  @Test
   void postUpdateEventCarriesAffectedRows() {
     List<Integer> received = new ArrayList<>();
 

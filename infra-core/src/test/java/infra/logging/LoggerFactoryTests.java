@@ -18,6 +18,12 @@ package infra.logging;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.charset.StandardCharsets;
+
 import infra.test.classpath.ClassPathExclusions;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -76,6 +82,73 @@ class LoggerFactoryTests {
 
     assertThat(logger).isInstanceOf(JavaLoggingLogger.class);
     assertThat(logger.getName()).isEqualTo("test.fallback");
+  }
+
+  @Test
+  void usesAnExplicitLoggerFactoryBeforeDetectingBackends() throws Exception {
+    withFactoryProperty(ConfiguredFactory.class.getName(), factory -> {
+      Object logger = factory.getMethod("getLogger", String.class).invoke(null, "test.explicit");
+      assertThat(logger.getClass().getName()).isEqualTo(NoOpLogger.class.getName());
+    });
+  }
+
+  @Test
+  void reportsAnInvalidFactoryAndStillDetectsTheDefaultBackend() throws Exception {
+    var error = new ByteArrayOutputStream();
+    PrintStream previous = System.err;
+    try (var capture = new PrintStream(error, true, StandardCharsets.UTF_8)) {
+      System.setErr(capture);
+      withFactoryProperty("example.MissingLoggerFactory", factory -> {
+        Object logger = factory.getMethod("getLogger", String.class).invoke(null, "test.fallback");
+        assertThat(factory.getClassLoader().loadClass(Slf4jLogger.class.getName()).isInstance(logger)).isTrue();
+      });
+    }
+    finally {
+      System.setErr(previous);
+    }
+    assertThat(error.toString(StandardCharsets.UTF_8)).contains("Could not find valid log-type",
+            LoggerFactory.LOG_TYPE_SYSTEM_PROPERTY, "example.MissingLoggerFactory");
+  }
+
+  private void withFactoryProperty(String value, FactoryAction action) throws Exception {
+    String key = LoggerFactory.LOG_TYPE_SYSTEM_PROPERTY;
+    URL[] locations = { LoggerFactory.class.getProtectionDomain().getCodeSource().getLocation(),
+            getClass().getProtectionDomain().getCodeSource().getLocation() };
+    String previous = System.setProperty(key, value);
+    try (var loader = new URLClassLoader(locations, getClass().getClassLoader()) {
+      @Override
+      protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+        if (name.startsWith("infra.logging.")) {
+          Class<?> loaded = findLoadedClass(name);
+          return loaded != null ? loaded : findClass(name);
+        }
+        return super.loadClass(name, resolve);
+      }
+    }) {
+      action.run(loader.loadClass(LoggerFactory.class.getName()));
+    }
+    finally {
+      if (previous != null) {
+        System.setProperty(key, previous);
+      }
+      else {
+        System.clearProperty(key);
+      }
+    }
+  }
+
+  @FunctionalInterface
+  private interface FactoryAction {
+    void run(Class<?> factory) throws Exception;
+  }
+
+  public static class ConfiguredFactory extends LoggerFactory {
+
+    @Override
+    protected Logger createLogger(String name) {
+      return new NoOpLogger();
+    }
+
   }
 
 }

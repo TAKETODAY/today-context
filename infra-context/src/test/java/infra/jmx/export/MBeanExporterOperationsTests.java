@@ -41,6 +41,12 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 class MBeanExporterOperationsTests extends AbstractMBeanServerTests {
 
   @Test
+  void registrationFailureCanReportANameConflictWithoutAnUnderlyingCause() {
+    assertThat(new UnableToRegisterMBeanException("Object name already registered"))
+            .hasMessage("Object name already registered").hasNoCause();
+  }
+
+  @Test
   void registerManagedResourceWithUserSuppliedObjectName() throws Exception {
     ObjectName objectName = ObjectNameManager.getInstance("infra:name=Foo");
 

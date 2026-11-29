@@ -27,10 +27,13 @@ import ch.qos.logback.core.Context;
 import ch.qos.logback.core.ContextBase;
 import ch.qos.logback.core.model.processor.ModelHandlerException;
 import ch.qos.logback.core.model.processor.ModelInterpretationContext;
+import ch.qos.logback.core.spi.ScanException;
 import infra.core.env.Environment;
 import infra.core.env.Profiles;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.mock;
 
@@ -40,6 +43,39 @@ import static org.mockito.Mockito.mock;
  * @author Andy Wilkinson
  */
 class InfraProfileModelHandlerTests {
+
+  @Test
+  void skipsProfilesWithoutAnEnvironmentOrAProfileName() throws ModelHandlerException {
+    var named = new InfraProfileModel();
+    named.setName("dev");
+    new InfraProfileModelHandler(this.context, null).handle(this.interpretationContext, named);
+
+    var unnamed = new InfraProfileModel();
+    unnamed.setName("");
+    this.action.handle(this.interpretationContext, unnamed);
+
+    assertThat(named.isSkipped()).isTrue();
+    assertThat(unnamed.isSkipped()).isTrue();
+    then(this.environment).shouldHaveNoInteractions();
+  }
+
+  @Test
+  void rejectsAnUnclosedProfilePlaceholder() {
+    var model = new InfraProfileModel();
+    model.setName("${profile");
+
+    assertThatIllegalArgumentException().isThrownBy(() -> this.action.handle(this.interpretationContext, model));
+    then(this.environment).shouldHaveNoInteractions();
+  }
+
+  @Test
+  void propagatesScanFailureForMalformedNestedPlaceholders() {
+    var model = new InfraProfileModel();
+    model.setName("${{:-dev}}");
+
+    assertThatExceptionOfType(ScanException.class).isThrownBy(() -> this.action.handle(this.interpretationContext, model));
+    then(this.environment).shouldHaveNoInteractions();
+  }
 
 	private final Environment environment = mock(Environment.class);
 

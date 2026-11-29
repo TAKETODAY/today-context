@@ -55,6 +55,22 @@ class CronExpressionTests {
   };
 
   @Test
+  void combinesOrdinaryAndLastDaysOfMonth() {
+    CronField field = CronField.parseDaysOfMonth("L,15");
+    var fifteenth = LocalDateTime.of(2026, 2, 15, 0, 0);
+    var last = LocalDateTime.of(2026, 2, 28, 0, 0);
+
+    assertThat(field.nextOrSame(fifteenth.minusDays(1))).isEqualTo(fifteenth);
+    assertThat(field.nextOrSame(fifteenth.plusDays(1))).isEqualTo(last);
+    assertThat(field.equals(field)).isTrue();
+    assertThat(field).isEqualTo(CronField.parseDaysOfMonth("L,15"))
+            .hasSameHashCodeAs(CronField.parseDaysOfMonth("L,15"))
+            .isNotEqualTo(CronField.parseDaysOfMonth("L,16"))
+            .isNotEqualTo(CronField.parseDaysOfMonth("15"))
+            .hasToString("DayOfMonth 'L,15'");
+  }
+
+  @Test
   void isValidExpression() {
     assertThat(CronExpression.isValidExpression(null)).isFalse();
     assertThat(CronExpression.isValidExpression("")).isFalse();

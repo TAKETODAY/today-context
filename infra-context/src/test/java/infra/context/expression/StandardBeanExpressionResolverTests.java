@@ -22,10 +22,12 @@ import infra.beans.factory.BeanExpressionException;
 import infra.beans.factory.config.BeanExpressionContext;
 import infra.beans.factory.config.ConfigurableBeanFactory;
 import infra.core.conversion.ConversionService;
+import infra.expression.ExpressionParser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -101,6 +103,20 @@ class StandardBeanExpressionResolverTests {
     assertThatExceptionOfType(BeanExpressionException.class)
             .isThrownBy(() -> resolver.evaluate("#{invalid", context))
             .withMessageContaining("Expression parsing failed");
+  }
+
+  @Test
+  void customParserCanReportAnExpressionFailureWithoutAnUnderlyingCause() {
+    StandardBeanExpressionResolver resolver = new StandardBeanExpressionResolver();
+    ExpressionParser parser = mock(ExpressionParser.class);
+    BeanExpressionException failure = new BeanExpressionException("Expressions are disabled");
+    given(parser.parseExpression("#{1}", resolver)).willThrow(failure);
+    resolver.setExpressionParser(parser);
+
+    assertThatExceptionOfType(BeanExpressionException.class)
+            .isThrownBy(() -> resolver.evaluate("#{1}", mock(BeanExpressionContext.class)))
+            .withCause(failure);
+    assertThat(failure).hasMessage("Expressions are disabled").hasNoCause();
   }
 
   @Test

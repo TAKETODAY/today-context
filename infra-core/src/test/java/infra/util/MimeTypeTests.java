@@ -51,6 +51,14 @@ class MimeTypeTests {
   class InvalidMimeTypeTests {
 
     @Test
+    void preservesTheInvalidMimeTypeWithoutAnAdditionalReason() {
+      var exception = new InvalidMimeTypeException("text/", null);
+
+      assertThat(exception.getMimeType()).isEqualTo("text/");
+      assertThat(exception).hasMessage("Invalid mime type \"text/\"");
+    }
+
+    @Test
     void parseMimeTypeNull() {
       assertThatExceptionOfType(InvalidMimeTypeException.class).isThrownBy(() ->
               MimeType.valueOf(null));

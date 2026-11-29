@@ -127,6 +127,20 @@ public class AspectJExpressionPointcutTests {
     testThisOrTarget("target");
   }
 
+  @Test
+  void distinguishesProxyAndTargetTypesInRuntimeResidues() {
+    var expression = getPointcut("this(java.io.Serializable) && target(java.lang.Cloneable)");
+    var shadowMatch = expression.getPointcutExpression().matchesMethodExecution(getAge);
+
+    assertThat(shadowMatch.maybeMatches()).isTrue();
+    var walker = new RuntimeTestWalker(shadowMatch);
+    assertThat(walker.testsSubtypeSensitiveVars()).isTrue();
+    assertThat(walker.testThisInstanceOfResidue(String.class)).isTrue();
+    assertThat(walker.testThisInstanceOfResidue(Object.class)).isFalse();
+    assertThat(walker.testTargetInstanceOfResidue(int[].class)).isTrue();
+    assertThat(walker.testTargetInstanceOfResidue(Object.class)).isFalse();
+  }
+
   /**
    * This and target are equivalent. Really instanceof pointcuts.
    *

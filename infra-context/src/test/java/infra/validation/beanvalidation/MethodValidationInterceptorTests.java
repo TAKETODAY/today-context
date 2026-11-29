@@ -24,18 +24,32 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.lang.reflect.Method;
+import java.util.List;
 
 import infra.aop.ProxyMethodInvocation;
+import infra.aop.framework.ProxyFactory;
 import infra.beans.factory.FactoryBean;
 import infra.beans.factory.SmartFactoryBean;
+import infra.logging.Logger;
+import infra.logging.LoggerFactory;
 import infra.validation.annotation.Validated;
+import infra.validation.method.MethodValidationException;
+import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Valid;
+import jakarta.validation.Validation;
 import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import reactor.test.StepVerifier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.times;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -45,6 +59,94 @@ import static org.mockito.Mockito.when;
  */
 @ExtendWith(MockitoExtension.class)
 class MethodValidationInterceptorTests {
+
+  @Test
+  void validatesMonoElementsOnSubscriptionUsingParameterGroups() {
+    try (var factory = Validation.buildDefaultValidatorFactory()) {
+      var service = reactiveProxy(new MethodValidationInterceptor(factory));
+      var valid = new ReactiveInput("ok", "custom");
+      StepVerifier.create(service.grouped(Mono.just(valid))).expectNext(valid).verifyComplete();
+      StepVerifier.create(service.grouped(Mono.just(new ReactiveInput("ok", ""))))
+              .expectErrorSatisfies(error -> assertThat(error).isInstanceOfSatisfying(ConstraintViolationException.class,
+                      ex -> assertThat(ex.getConstraintViolations()).singleElement()
+                              .satisfies(violation -> assertThat(violation.getPropertyPath().toString()).isEqualTo("custom"))))
+              .verify();
+    }
+  }
+
+  @Test
+  void adaptsFluxElementFailuresToMethodValidationResults() {
+    var service = reactiveProxy(new MethodValidationInterceptor(true));
+    var valid = new ReactiveInput("ok", "custom");
+    var invalid = new ReactiveInput("", "custom");
+
+    StepVerifier.create(service.cascaded(Flux.just(valid, invalid))).expectNext(valid)
+            .expectErrorSatisfies(error -> assertThat(error).isInstanceOfSatisfying(MethodValidationException.class,
+                    ex -> assertThat(ex.getParameterValidationResults()).singleElement()
+                            .satisfies(result -> assertThat(result.getArgument()).isSameAs(invalid))))
+            .verify();
+  }
+
+  @Test
+  void leavesUnannotatedReactiveArgumentsUntouched() {
+    try (var factory = Validation.buildDefaultValidatorFactory()) {
+      var service = reactiveProxy(new MethodValidationInterceptor(factory::getValidator));
+      var input = Mono.just(new ReactiveInput("", ""));
+
+      assertThat(service.unannotated(input)).isSameAs(input);
+    }
+  }
+
+  private static ReactiveService reactiveProxy(MethodValidationInterceptor advice) {
+    var factory = new ProxyFactory(new ReactiveService());
+    factory.setProxyTargetClass(true);
+    factory.addAdvice(advice);
+    return (ReactiveService) factory.getProxy();
+  }
+
+  static class ReactiveService {
+
+    public Mono<ReactiveInput> grouped(@Validated(Special.class) Mono<ReactiveInput> input) {
+      return input;
+    }
+
+    public Flux<ReactiveInput> cascaded(@Valid Flux<ReactiveInput> input) {
+      return input;
+    }
+
+    public Mono<ReactiveInput> unannotated(Mono<ReactiveInput> input) {
+      return input;
+    }
+
+  }
+
+  record ReactiveInput(@NotBlank String standard, @NotBlank(groups = Special.class) String custom) {
+  }
+
+  @Test
+  void optionalValidatorSurvivesMissingProvider() {
+    var logger = mock(Logger.class);
+    when(logger.isDebugEnabled()).thenReturn(true, false);
+    when(logger.isInfoEnabled()).thenReturn(true);
+    try (var factory = mockStatic(LoggerFactory.class, org.mockito.Mockito.CALLS_REAL_METHODS)) {
+      factory.when(() -> LoggerFactory.getLogger(OptionalValidatorFactoryBean.class)).thenReturn(logger);
+      var validator = new OptionalValidatorFactoryBean();
+      validator.setValidationProviderResolver(List::of);
+      validator.afterPropertiesSet();
+      validator.afterPropertiesSet();
+      assertThat(validator.supports(String.class)).isFalse();
+      verify(logger, times(1)).debug(anyString(), any(Throwable.class));
+      verify(logger, times(1)).info(anyString());
+    }
+  }
+
+  @Test
+  void optionalValidatorInitializesWhenProviderIsAvailable() {
+    try (var validator = new OptionalValidatorFactoryBean()) {
+      validator.afterPropertiesSet();
+      assertThat(validator.supports(String.class)).isTrue();
+    }
+  }
 
   @Mock
   private MethodInvocation methodInvocation;

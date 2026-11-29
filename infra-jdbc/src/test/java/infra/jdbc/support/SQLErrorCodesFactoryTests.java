@@ -20,6 +20,8 @@ package infra.jdbc.support;
 
 import org.junit.jupiter.api.Test;
 
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
@@ -28,12 +30,17 @@ import javax.sql.DataSource;
 
 import infra.core.io.ClassPathResource;
 import infra.core.io.Resource;
+import infra.logging.Logger;
+import infra.logging.LoggerFactory;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * Tests for SQLErrorCodes loading.
@@ -44,6 +51,49 @@ import static org.mockito.Mockito.verify;
  * @author Juergen Hoeller
  */
 class SQLErrorCodesFactoryTests {
+
+  @Test
+  void cachesCodesByDataSourceAndUsesTheLatestRegisteredTranslator() throws Exception {
+    var type = SQLErrorCodesFactory.class;
+    var location = type.getProtectionDomain().getCodeSource().getLocation();
+    var logger = mock(Logger.class);
+    given(logger.isTraceEnabled()).willReturn(true);
+    given(logger.isDebugEnabled()).willReturn(true);
+    var registry = mock(CustomSQLExceptionTranslatorRegistry.class);
+    var original = mock(SQLExceptionTranslator.class);
+    var replacement = mock(SQLExceptionTranslator.class);
+    given(registry.findTranslatorForDatabase("Oracle")).willReturn(original, replacement);
+    var dataSource = mock(DataSource.class);
+
+    // Isolating the factory avoids changing either its static logger or the shared error codes.
+    try (var loader = new URLClassLoader(new URL[] { location }, type.getClassLoader()) {
+      Class<?> loadFactory() throws ClassNotFoundException {
+        return findClass(type.getName());
+      }
+    }; var loggers = mockStatic(LoggerFactory.class, CALLS_REAL_METHODS);
+            var registries = mockStatic(CustomSQLExceptionTranslatorRegistry.class)) {
+      var isolatedType = loader.loadFactory();
+      loggers.when(() -> LoggerFactory.getLogger(isolatedType)).thenReturn(logger);
+      registries.when(CustomSQLExceptionTranslatorRegistry::getInstance).thenReturn(registry);
+      var factory = isolatedType.getMethod("of").invoke(null);
+      var lookup = isolatedType.getMethod("getErrorCodes", String.class);
+      var register = isolatedType.getMethod("registerDatabase", DataSource.class, String.class);
+      var resolve = isolatedType.getMethod("resolveErrorCodes", DataSource.class);
+      var unregister = isolatedType.getMethod("unregisterDatabase", DataSource.class);
+
+      var codes = (SQLErrorCodes) lookup.invoke(factory, "Oracle");
+      assertThat(codes.getCustomSqlExceptionTranslator()).isSameAs(original);
+      assertIsEmpty((SQLErrorCodes) lookup.invoke(factory, "UnknownDatabase"));
+
+      assertThat(register.invoke(factory, dataSource, "Oracle")).isSameAs(codes);
+      assertThat(resolve.invoke(factory, dataSource)).isSameAs(codes);
+      assertThat(codes.getCustomSqlExceptionTranslator()).isSameAs(replacement);
+      verifyNoInteractions(dataSource);
+
+      assertThat(unregister.invoke(factory, dataSource)).isSameAs(codes);
+      assertThat(unregister.invoke(factory, dataSource)).isNull();
+    }
+  }
 
   /**
    * Check that a default instance returns empty error codes for an unknown database.

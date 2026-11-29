@@ -20,7 +20,8 @@ package infra.core.task;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -31,116 +32,54 @@ import static org.assertj.core.api.Assertions.assertThat;
 class VirtualThreadTaskExecutorTests {
 
   @Test
-  void virtualThreadsWithoutName() {
-    final Object monitor = new Object();
-    VirtualThreadTaskExecutor executor = new VirtualThreadTaskExecutor();
-    ThreadNameHarvester task = new ThreadNameHarvester(monitor);
-    executeAndWait(executor, task, monitor);
-    assertThat(task.getThreadName()).isEmpty();
-    assertThat(task.isVirtual()).isTrue();
-    assertThat(task.runCount()).isOne();
+  void exposedThreadFactoryCreatesVirtualThreadsWithConfiguredPrefix() {
+    var executor = new VirtualThreadTaskExecutor("worker-");
+    var thread = executor.getVirtualThreadFactory().newThread(() -> { });
+    assertThat(thread.isVirtual()).isTrue();
+    assertThat(thread.getName()).isEqualTo("worker-0");
+    assertThat(thread.getState()).isEqualTo(Thread.State.NEW);
   }
 
   @Test
-  void virtualThreadsWithNamePrefix() {
-    final Object monitor = new Object();
+  void virtualThreadsWithoutName() throws Exception {
+    Thread thread = executeAndGetThread(new VirtualThreadTaskExecutor());
+    assertThat(thread.getName()).isEmpty();
+    assertThat(thread.isVirtual()).isTrue();
+  }
+
+  @Test
+  void virtualThreadsWithNamePrefix() throws Exception {
     VirtualThreadTaskExecutor executor = new VirtualThreadTaskExecutor("test-");
-    ThreadNameHarvester task = new ThreadNameHarvester(monitor);
-    executeAndWait(executor, task, monitor);
-    assertThat(task.getThreadName()).isEqualTo("test-0");
-    assertThat(task.isVirtual()).isTrue();
-    assertThat(task.runCount()).isOne();
+    Thread first = executeAndGetThread(executor);
+    Thread second = executeAndGetThread(executor);
+    assertThat(first.getName()).isEqualTo("test-0");
+    assertThat(second.getName()).isEqualTo("test-1");
+    assertThat(first.isVirtual()).isTrue();
+    assertThat(second.isVirtual()).isTrue();
   }
 
   @Test
-  void simpleWithVirtualThreadFactory() {
-    final Object monitor = new Object();
+  void simpleWithVirtualThreadFactory() throws Exception {
     SimpleAsyncTaskExecutor executor = new SimpleAsyncTaskExecutor(Thread.ofVirtual().name("test").factory());
-    ThreadNameHarvester task = new ThreadNameHarvester(monitor);
-    executeAndWait(executor, task, monitor);
-    assertThat(task.getThreadName()).isEqualTo("test");
-    assertThat(task.isVirtual()).isTrue();
-    assertThat(task.runCount()).isOne();
+    Thread thread = executeAndGetThread(executor);
+    assertThat(thread.getName()).isEqualTo("test");
+    assertThat(thread.isVirtual()).isTrue();
   }
 
   @Test
-  void simpleWithVirtualThreadFlag() {
+  void simpleWithVirtualThreadFlag() throws Exception {
     final String customPrefix = "chankPop#";
-    final Object monitor = new Object();
     SimpleAsyncTaskExecutor executor = new SimpleAsyncTaskExecutor(customPrefix);
     executor.setVirtualThreads(true);
-    ThreadNameHarvester task = new ThreadNameHarvester(monitor);
-    executeAndWait(executor, task, monitor);
-    assertThat(task.getThreadName()).startsWith(customPrefix);
-    assertThat(task.isVirtual()).isTrue();
-    assertThat(task.runCount()).isOne();
+    Thread thread = executeAndGetThread(executor);
+    assertThat(thread.getName()).startsWith(customPrefix);
+    assertThat(thread.isVirtual()).isTrue();
   }
 
-  private void executeAndWait(TaskExecutor executor, Runnable task, Object monitor) {
-    synchronized(monitor) {
-      executor.execute(task);
-      try {
-        monitor.wait();
-      }
-      catch (InterruptedException ignored) {
-      }
-    }
-  }
-
-  private static abstract class AbstractNotifyingRunnable implements Runnable {
-
-    private final Object monitor;
-
-    protected AbstractNotifyingRunnable(Object monitor) {
-      this.monitor = monitor;
-    }
-
-    @Override
-    public final void run() {
-      synchronized(this.monitor) {
-        try {
-          doRun();
-        }
-        finally {
-          this.monitor.notifyAll();
-        }
-      }
-    }
-
-    protected abstract void doRun();
-  }
-
-  private static final class ThreadNameHarvester extends AbstractNotifyingRunnable {
-
-    private final AtomicInteger runCount = new AtomicInteger();
-
-    private String threadName;
-
-    private boolean virtual;
-
-    protected ThreadNameHarvester(Object monitor) {
-      super(monitor);
-    }
-
-    public String getThreadName() {
-      return this.threadName;
-    }
-
-    public boolean isVirtual() {
-      return this.virtual;
-    }
-
-    public int runCount() {
-      return this.runCount.get();
-    }
-
-    @Override
-    protected void doRun() {
-      Thread thread = Thread.currentThread();
-      this.threadName = thread.getName();
-      this.virtual = thread.isVirtual();
-      runCount.incrementAndGet();
-    }
+  private static Thread executeAndGetThread(TaskExecutor executor) throws Exception {
+    CompletableFuture<Thread> result = new CompletableFuture<>();
+    executor.execute(() -> result.complete(Thread.currentThread()));
+    return result.get(5, TimeUnit.SECONDS);
   }
 
 }

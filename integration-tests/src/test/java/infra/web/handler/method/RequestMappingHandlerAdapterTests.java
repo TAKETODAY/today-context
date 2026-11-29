@@ -78,6 +78,15 @@ import static org.mockito.Mockito.when;
  */
 class RequestMappingHandlerAdapterTests {
 
+  @Test
+  void registeredAdapterUsesTheConfiguredOrderAndRejectsNonMethodHandlers() {
+    var adapter = new RequestMappingHandlerAdapter();
+    adapter.setOrder(-10);
+
+    assertThat(adapter.getOrder()).isEqualTo(-10);
+    assertThat(adapter.supports(new Object())).isFalse();
+  }
+
   private RequestMappingHandlerAdapter handlerAdapter;
 
   private MockRequest request;

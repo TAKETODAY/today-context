@@ -24,12 +24,15 @@ import com.google.gson.GsonBuilder;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.function.Supplier;
 
 import infra.core.ResolvableType;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 /**
  * Tests for {@link GsonTester}.
@@ -37,6 +40,37 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * @author Phillip Webb
  */
 class GsonTesterTests extends AbstractJsonMarshalTesterTests {
+
+  @Test
+  void readsGenericValuesWithTestersInitializedByASupplier() throws IOException {
+    var fields = new InitFieldsTestClass();
+    var existing = fields.testSet;
+    Supplier<Gson> gson = Gson::new;
+
+    GsonTester.initFields(fields, gson);
+
+    assertThat(fields.testSet).isSameAs(existing);
+    assertThat(fields.test).isNotNull();
+    assertThat(fields.test.parseObject("[{}]")).singleElement().isInstanceOf(ExampleObject.class);
+  }
+
+  @Test
+  void subclassCanInitializeATesterWithASuppliedGson() throws IOException {
+    var tester = new StringGsonTester(new Gson());
+    assertThatIllegalStateException().isThrownBy(() -> tester.parseObject("\"sample\""))
+            .withMessageContaining("Uninitialized JsonMarshalTester");
+
+    tester.initialize(getClass(), ResolvableType.forClass(String.class));
+
+    assertThat(tester.parseObject("\"sample\"")).isEqualTo("sample");
+  }
+
+  private static final class StringGsonTester extends GsonTester<String> {
+
+    StringGsonTester(Gson gson) {
+      super(gson);
+    }
+  }
 
   @Test
   @SuppressWarnings("NullAway")

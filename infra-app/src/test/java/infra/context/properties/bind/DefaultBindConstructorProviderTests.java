@@ -39,6 +39,17 @@ class DefaultBindConstructorProviderTests {
   private final DefaultBindConstructorProvider provider = new DefaultBindConstructorProvider();
 
   @Test
+  void classOverloadPreservesTypeAndNestedBindingForCustomProvider() throws NoSuchMethodException {
+    Constructor<?> expected = OneConstructorWithoutAnnotations.class.getDeclaredConstructor(String.class, int.class);
+    BindConstructorProvider customProvider = (bindable, nested) ->
+            nested && bindable.getType().toClass() == OneConstructorWithoutAnnotations.class ? expected : null;
+
+    assertThat(customProvider.getBindConstructor(OneConstructorWithoutAnnotations.class, true)).isEqualTo(expected);
+    assertThat(customProvider.getBindConstructor(OneConstructorWithoutAnnotations.class, false)).isNull();
+    assertThat(customProvider.getBindConstructor(OnlyDefaultConstructor.class, true)).isNull();
+  }
+
+  @Test
   void getBindConstructorWhenHasOnlyDefaultConstructorReturnsNull() {
     Constructor<?> constructor = this.provider.getBindConstructor(OnlyDefaultConstructor.class, false);
     assertThat(constructor).isNull();

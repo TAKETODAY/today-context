@@ -19,6 +19,8 @@
 package infra.http.support;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerator;
+import com.fasterxml.jackson.annotation.ObjectIdResolver;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -29,6 +31,7 @@ import java.util.Map;
 
 import infra.beans.factory.annotation.Autowired;
 import infra.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor;
+import infra.beans.factory.config.AutowireCapableBeanFactory;
 import infra.beans.factory.support.RootBeanDefinition;
 import infra.beans.factory.support.StandardBeanFactory;
 import tools.jackson.core.JsonGenerator;
@@ -39,6 +42,7 @@ import tools.jackson.databind.JavaType;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.KeyDeserializer;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.PropertyNamingStrategy;
 import tools.jackson.databind.SerializationContext;
 import tools.jackson.databind.ValueDeserializer;
 import tools.jackson.databind.ValueSerializer;
@@ -46,14 +50,20 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.annotation.JsonSerialize;
 import tools.jackson.databind.annotation.JsonTypeIdResolver;
 import tools.jackson.databind.annotation.JsonTypeResolver;
+import tools.jackson.databind.deser.ValueInstantiator;
+import tools.jackson.databind.introspect.Annotated;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.jsontype.NamedType;
 import tools.jackson.databind.jsontype.TypeDeserializer;
 import tools.jackson.databind.jsontype.TypeIdResolver;
 import tools.jackson.databind.jsontype.TypeSerializer;
 import tools.jackson.databind.jsontype.impl.StdTypeResolverBuilder;
+import tools.jackson.databind.ser.VirtualBeanPropertyWriter;
+import tools.jackson.databind.util.Converter;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
@@ -108,6 +118,34 @@ class JacksonHandlerInstantiatorTests {
   void applicationContextAwareTypeIdResolver() {
     this.objectMapper.writeValueAsString(new Group());
     assertThat(CustomTypeIdResolver.isAutowiredFiledInitialized).isTrue();
+  }
+
+  @Test
+  void delegatesOptionalHandlerFactoriesToTheBeanFactory() {
+    var beans = mock(AutowireCapableBeanFactory.class);
+    var handlers = new JacksonHandlerInstantiator(beans);
+    var deserialization = objectMapper.deserializationConfig();
+    var serialization = objectMapper.serializationConfig();
+    var target = mock(Annotated.class);
+    var valueFactory = mock(ValueInstantiator.class);
+    var generator = mock(ObjectIdGenerator.class);
+    var resolver = mock(ObjectIdResolver.class);
+    var naming = mock(PropertyNamingStrategy.class);
+    var converter = mock(Converter.class);
+    var writer = mock(VirtualBeanPropertyWriter.class);
+    given(beans.createBean(ValueInstantiator.class)).willReturn(valueFactory);
+    given(beans.createBean(ObjectIdGenerator.class)).willReturn(generator);
+    given(beans.createBean(ObjectIdResolver.class)).willReturn(resolver);
+    given(beans.createBean(PropertyNamingStrategy.class)).willReturn(naming);
+    given(beans.createBean(Converter.class)).willReturn(converter);
+    given(beans.createBean(VirtualBeanPropertyWriter.class)).willReturn(writer);
+
+    assertThat(handlers.valueInstantiatorInstance(deserialization, target, ValueInstantiator.class)).isSameAs(valueFactory);
+    assertThat(handlers.objectIdGeneratorInstance(serialization, target, ObjectIdGenerator.class)).isSameAs(generator);
+    assertThat(handlers.resolverIdGeneratorInstance(deserialization, target, ObjectIdResolver.class)).isSameAs(resolver);
+    assertThat(handlers.namingStrategyInstance(serialization, target, PropertyNamingStrategy.class)).isSameAs(naming);
+    assertThat(handlers.converterInstance(serialization, target, Converter.class)).isSameAs(converter);
+    assertThat(handlers.virtualPropertyWriterInstance(serialization, VirtualBeanPropertyWriter.class)).isSameAs(writer);
   }
 
   public static class UserDeserializer extends ValueDeserializer<User> {

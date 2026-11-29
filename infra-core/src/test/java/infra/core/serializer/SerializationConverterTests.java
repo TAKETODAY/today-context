@@ -85,6 +85,13 @@ class SerializationConverterTests {
   }
 
   @Test
+  void serializationFailureWithoutUnderlyingCauseRetainsItsDiagnostic() {
+    assertThat(new SerializationFailedException("Unsupported serialized format"))
+            .hasMessage("Unsupported serialized format")
+            .hasNoCause();
+  }
+
+  @Test
   void deserializationWithExplicitClassLoader() {
     DeserializingConverter fromBytes = new DeserializingConverter(getClass().getClassLoader());
     SerializingConverter toBytes = new SerializingConverter();

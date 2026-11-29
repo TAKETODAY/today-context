@@ -56,6 +56,7 @@ import infra.bytecode.tree.InvokeDynamicInsnNode;
 import infra.bytecode.tree.LdcInsnNode;
 import infra.bytecode.util.CheckMethodAdapter;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -67,6 +68,28 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * @author Eric Bruneton
  */
 class ClassRemapperTests extends AsmTest {
+
+  @Test
+  void respectsDownstreamVisitorsThatSkipOrReuseNestedAttributes() {
+    var skipped = new AnnotationRemapper("Lpkg/A;", new AnnotationVisitor() { }, new SimpleRemapper(Map.of()));
+    assertThat(skipped.visitAnnotation("nested", "Lpkg/B;")).isNull();
+    assertThat(skipped.visitArray("items")).isNull();
+
+    var reused = new AnnotationVisitor() {
+      @Override
+      public AnnotationVisitor visitAnnotation(String name, String descriptor) {
+        return this;
+      }
+
+      @Override
+      public AnnotationVisitor visitArray(String name) {
+        return this;
+      }
+    };
+    var remapper = new AnnotationRemapper("Lpkg/A;", reused, new SimpleRemapper(Map.of()));
+    assertThat(remapper.visitAnnotation("nested", "Lpkg/B;")).isSameAs(remapper);
+    assertThat(remapper.visitArray("items")).isSameAs(remapper);
+  }
 
   @Test
   void testVisit() {
