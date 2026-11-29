@@ -122,7 +122,7 @@ public interface MvcResult {
    *
    * @throws IllegalStateException if the async result was not set
    */
-  Object getAsyncResult();
+  @Nullable Object getAsyncResult();
 
   /**
    * Get the result of async execution and wait if necessary.
@@ -134,6 +134,6 @@ public interface MvcResult {
    * {@link #getAsyncResult()}
    * @throws IllegalStateException if the async result was not set
    */
-  Object getAsyncResult(long timeToWait);
+  @Nullable Object getAsyncResult(long timeToWait);
 
 }

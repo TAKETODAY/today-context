@@ -51,7 +51,6 @@ public class MockHttpHandlerAdapter implements MockHandler {
   private static final Logger logger = HttpLogging.forLogName(MockHttpHandlerAdapter.class);
 
   private static final int DEFAULT_BUFFER_SIZE = 8192;
-  private static final String WRITE_ERROR_ATTRIBUTE_NAME = MockHttpHandlerAdapter.class.getName() + ".ERROR";
 
   private final HttpHandler httpHandler;
   private int bufferSize = DEFAULT_BUFFER_SIZE;
@@ -89,10 +88,12 @@ public class MockHttpHandlerAdapter implements MockHandler {
 
   @Override
   public void service(MockRequest request, MockResponse response) throws MockException, IOException {
-    // Check for existing error attribute first
     if (request.getDispatchType() == MockDispatchType.ASYNC_RESUME) {
-      Throwable ex = (Throwable) request.getAttribute(WRITE_ERROR_ATTRIBUTE_NAME);
-      throw new MockException("Failed to create response content", ex);
+      MockAsyncContext context = request.getAsyncContext();
+      Assert.state(context != null, "Async context is required");
+      Throwable failure = (Throwable) context.getConcurrentResult().getNow();
+      context.complete();
+      throw new MockException("Failed to create response content", failure);
     }
 
     MockAsyncContext asyncContext = request.startAsync(response);
@@ -186,8 +187,7 @@ public class MockHttpHandlerAdapter implements MockHandler {
         Assert.state(response != null, "Async response is required");
         if (response.isCommitted()) {
           logger.trace("{}Request further mock dispatch to report the error", this.logPrefix);
-          this.asyncContext.getRequest().setAttribute(WRITE_ERROR_ATTRIBUTE_NAME, ex);
-          this.asyncContext.dispatch();
+          this.asyncContext.dispatch(ex);
         }
         else {
           try {

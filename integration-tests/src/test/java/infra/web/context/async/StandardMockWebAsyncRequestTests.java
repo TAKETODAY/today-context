@@ -24,7 +24,6 @@ import org.junit.jupiter.api.Test;
 import java.time.Duration;
 import java.util.function.Consumer;
 
-import infra.web.async.WebAsyncManager;
 import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
@@ -193,7 +192,6 @@ class StandardMockWebAsyncRequestTests {
     this.request.getAsyncContext().complete();
     this.asyncRequest.dispatch("late");
 
-    assertThat(this.request.getAsyncContext().getDispatchedPath()).isEqualTo("/test");
-    assertThat(this.request.getAttribute(WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE)).isEqualTo("first");
+    assertThat(this.request.getAsyncContext().getConcurrentResult().getNow()).isEqualTo("first");
   }
 }

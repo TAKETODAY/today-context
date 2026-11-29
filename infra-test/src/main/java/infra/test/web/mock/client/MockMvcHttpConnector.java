@@ -103,7 +103,6 @@ public class MockMvcHttpConnector implements ClientHttpConnector {
     try {
       MvcResult mvcResult = this.mockMvc.perform(requestBuilder).andReturn();
       if (mvcResult.getRequest().isAsyncStarted()) {
-        mvcResult.getAsyncResult();
         mvcResult = this.mockMvc.perform(MockMvcRequestBuilders.asyncDispatch(mvcResult)).andReturn();
       }
       return Mono.just(adaptResponse(mvcResult));

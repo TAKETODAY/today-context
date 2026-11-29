@@ -24,7 +24,6 @@ import java.util.function.Consumer;
 
 import infra.util.Assert;
 import infra.web.async.WebAsyncRequest;
-import infra.web.async.WebAsyncManager;
 
 /**
  * Connects {@link WebAsyncRequest} callbacks to the lifecycle of a mock
@@ -41,16 +40,12 @@ public class StandardMockWebAsyncRequest extends WebAsyncRequest {
   @Nullable
   private volatile MockAsyncContext asyncContext;
 
-  private final MockServerHttpExchange request;
-
   private final MockRequest mockRequest;
 
   private final MockResponse mockResponse;
 
   public StandardMockWebAsyncRequest(MockServerHttpExchange context) {
-    this.request = context;
-    this.mockRequest = context.getRequest();
-    this.mockResponse = context.getResponse();
+    this(context.getRequest(), context.getResponse());
   }
 
   /**
@@ -60,7 +55,6 @@ public class StandardMockWebAsyncRequest extends WebAsyncRequest {
    * @param response current HTTP response
    */
   public StandardMockWebAsyncRequest(MockRequest request, MockResponse response) {
-    this.request = new MockServerHttpExchange(null, request, response);
     this.mockRequest = request;
     this.mockResponse = response;
   }
@@ -75,7 +69,7 @@ public class StandardMockWebAsyncRequest extends WebAsyncRequest {
     Assert.state(mockRequest.isAsyncSupported(), "Async support must be enabled on the mock request");
     Assert.state(!isAsyncComplete(), "Async processing has already completed");
 
-    if (isAsyncStarted()) {
+    if (this.asyncContext != null) {
       return;
     }
     MockAsyncContext context = mockRequest.startAsync(mockResponse);
@@ -96,10 +90,7 @@ public class StandardMockWebAsyncRequest extends WebAsyncRequest {
     MockAsyncContext context = this.asyncContext;
     Assert.notNull(context, "Cannot dispatch before starting asynchronous processing");
 
-    context.dispatchResult(() -> {
-      this.mockRequest.setAttribute(WebAsyncManager.WEB_ASYNC_REQUEST_ATTRIBUTE, this.request);
-      this.mockRequest.setAttribute(WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE, concurrentResult);
-    });
+    context.dispatch(concurrentResult);
   }
 
   private void handleError(Throwable throwable) {

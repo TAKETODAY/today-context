@@ -32,7 +32,7 @@ import infra.web.config.annotation.EnableWebMvc;
 import infra.web.mock.MockDispatcherHandler;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
-import infra.web.mock.api.MockDispatchType;
+import infra.web.mock.MockServerHttpExchange;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -91,15 +91,15 @@ class RouterFunctionIntegrationTests {
     MockRequest request = new MockRequest("GET", "/async");
     request.setAsyncSupported(true);
     MockResponse response = new MockResponse();
-    this.dispatcherHandler.service(request, response);
+    var exchange = new MockServerHttpExchange(request, response, this.dispatcherHandler);
+    this.dispatcherHandler.handleRequest(exchange);
 
     assertThat(request.isAsyncStarted()).isTrue();
 
     this.context.getBean(WebConfig.class).asyncResponse
             .complete(ServerResponse.ok().body("async"));
 
-    request.setDispatchType(MockDispatchType.ASYNC_RESUME);
-    this.dispatcherHandler.service(request, response);
+    this.dispatcherHandler.dispatchConcurrentResult(exchange);
 
     assertThat(response.getStatus()).isEqualTo(200);
     assertThat(response.getContentAsString()).isEqualTo("async");

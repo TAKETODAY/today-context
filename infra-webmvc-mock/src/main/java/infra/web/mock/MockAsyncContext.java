@@ -25,11 +25,13 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import infra.util.Assert;
+import infra.util.concurrent.Future;
+import infra.util.concurrent.Promise;
 
 /**
- * Tracks asynchronous processing for a mock request. Tests can signal a
- * timeout or failure directly and observe when a result is ready for another
- * pass through the mock dispatcher. No background timer is created.
+ * Tracks asynchronous processing for a mock request and publishes its result
+ * through a {@link Future}. Tests can signal a timeout or failure directly;
+ * no background timer is created.
  *
  * <p>Register callbacks before signaling events. Each signal invokes a snapshot
  * of the registered handlers in registration order, outside the lifecycle lock.
@@ -52,14 +54,13 @@ public class MockAsyncContext {
 
   private final List<Runnable> completionHandlers = new ArrayList<>();
 
-  @Nullable
-  private volatile String dispatchedPath;
+  private final Promise<@Nullable Object> concurrentResult = Future.forPromise();
 
   private volatile long timeout = 10_000L;
 
   private boolean completed;
 
-  private final List<Runnable> dispatchHandlers = new ArrayList<>();
+  private boolean resuming;
 
   /**
    * Create a lifecycle for the given mock request and its optional response.
@@ -68,24 +69,6 @@ public class MockAsyncContext {
     Assert.notNull(request, "Request is required");
     this.request = request;
     this.response = response;
-  }
-
-  /**
-   * Run a handler once the dispatch path is recorded, or immediately if a
-   * result is already ready for dispatch. If processing finishes without a
-   * dispatch, the handler is not invoked.
-   */
-  public void addDispatchHandler(Runnable handler) {
-    Assert.notNull(handler, "Dispatch handler is required");
-    synchronized(this) {
-      if (this.dispatchedPath == null) {
-        if (!this.completed) {
-          this.dispatchHandlers.add(handler);
-        }
-        return;
-      }
-    }
-    handler.run();
   }
 
   /** Return the request associated with this lifecycle. */
@@ -99,50 +82,35 @@ public class MockAsyncContext {
     return this.response;
   }
 
-  /** Record the request URI for dispatch, using an empty path if none was set. */
-  public void dispatch() {
-    dispatch(requestPath());
+  /**
+   * Publish the first concurrent result for the test to resume processing.
+   * A {@code null} value or a handler exception is a valid result.
+   */
+  public synchronized void dispatch(@Nullable Object result) {
+    if (!this.completed) {
+      this.concurrentResult.trySuccess(result);
+    }
   }
 
   /**
-   * Record the target path and notify the waiting test. Dispatch itself is
-   * performed separately by the test harness. Only the first dispatch in
-   * this lifecycle is recorded.
+   * Return the future for the concurrent result. Finishing without publishing
+   * a result completes the future exceptionally. Awaiting it does not resume
+   * processing or change the request state.
    */
-  public void dispatch(String path) {
-    recordDispatch(path, null);
+  public Future<@Nullable Object> getConcurrentResult() {
+    return this.concurrentResult;
   }
 
-  void dispatchResult(Runnable prepareResult) {
-    recordDispatch(requestPath(), prepareResult);
+  synchronized void beginResume() {
+    checkNotCompleted();
+    Assert.state(!this.resuming, "Async processing is already resuming");
+    Assert.state(this.concurrentResult.isSuccess(), "No concurrent result is ready");
+    Assert.state(this.request.resumeAsync(this), "The async context is no longer current");
+    this.resuming = true;
   }
 
-  private String requestPath() {
-    String path = this.request.getRequestURI();
-    return path != null ? path : "";
-  }
-
-  private void recordDispatch(String path, @Nullable Runnable prepareResult) {
-    Assert.notNull(path, "Dispatch path is required");
-    List<Runnable> handlers;
-    synchronized(this) {
-      if (this.completed || this.dispatchedPath != null) {
-        return;
-      }
-      if (prepareResult != null) {
-        prepareResult.run();
-      }
-      this.dispatchedPath = path;
-      handlers = List.copyOf(this.dispatchHandlers);
-      this.dispatchHandlers.clear();
-    }
-    notifyHandlers(handlers, Runnable::run);
-  }
-
-  /** Return the recorded dispatch path, or {@code null} before dispatch. */
-  @Nullable
-  public String getDispatchedPath() {
-    return this.dispatchedPath;
+  void finishResume() {
+    finish(true);
   }
 
   /**
@@ -151,9 +119,13 @@ public class MockAsyncContext {
    * a newer lifecycle has already been started for the request.
    */
   public void complete() {
+    finish(false);
+  }
+
+  private void finish(boolean afterResume) {
     List<Runnable> handlers;
     synchronized(this) {
-      if (this.completed) {
+      if (this.completed || (this.resuming && !afterResume)) {
         return;
       }
       this.completed = true;
@@ -162,7 +134,9 @@ public class MockAsyncContext {
       this.completionHandlers.clear();
       this.timeoutHandlers.clear();
       this.errorHandlers.clear();
-      this.dispatchHandlers.clear();
+      if (!this.concurrentResult.isDone()) {
+        this.concurrentResult.tryFailure(new IllegalStateException("Async processing completed without a result"));
+      }
     }
     notifyHandlers(handlers, Runnable::run);
   }
@@ -191,12 +165,12 @@ public class MockAsyncContext {
   /**
    * Deliver a timeout to the registered handlers on the calling thread.
    * A handler may produce a result for dispatch or finish the request.
-   * Signals after completion are ignored.
+   * Signals after a result is published or processing completes are ignored.
    */
   public void signalTimeout() {
     List<Runnable> handlers;
     synchronized(this) {
-      if (this.completed) {
+      if (this.concurrentResult.isSuccess() || this.completed) {
         return;
       }
       handlers = List.copyOf(this.timeoutHandlers);
@@ -206,13 +180,13 @@ public class MockAsyncContext {
 
   /**
    * Deliver the supplied failure to the registered handlers on the calling
-   * thread. Signals after completion are ignored.
+   * thread. Signals after a result is published or processing completes are ignored.
    */
   public void signalError(Throwable failure) {
     Assert.notNull(failure, "Failure is required");
     List<Consumer<Throwable>> handlers;
     synchronized(this) {
-      if (this.completed) {
+      if (this.concurrentResult.isSuccess() || this.completed) {
         return;
       }
       handlers = List.copyOf(this.errorHandlers);

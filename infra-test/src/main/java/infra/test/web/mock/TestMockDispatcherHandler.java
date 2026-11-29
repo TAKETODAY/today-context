@@ -21,18 +21,12 @@ package infra.test.web.mock;
 import org.jspecify.annotations.Nullable;
 
 import java.io.Serial;
-import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
 
 import infra.context.ApplicationContext;
 import infra.web.ServerHttpExchange;
 import infra.web.HttpExchangeHolder;
 import infra.web.ReturnValueHandler;
-import infra.web.async.CallableProcessingInterceptor;
-import infra.web.async.DeferredResult;
-import infra.web.async.DeferredResultProcessingInterceptor;
 import infra.web.handler.HandlerExecutionChain;
-import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockDispatcherHandler;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
@@ -58,8 +52,6 @@ public final class TestMockDispatcherHandler extends MockDispatcherHandler {
   @Serial
   private static final long serialVersionUID = 1L;
 
-  private static final String KEY = TestMockDispatcherHandler.class.getName() + ".interceptor";
-
   /**
    * Create a new instance with the given web application context.
    */
@@ -79,24 +71,7 @@ public final class TestMockDispatcherHandler extends MockDispatcherHandler {
       HttpExchangeHolder.set(context);
     }
 
-    registerAsyncResultInterceptors(context);
-
     super.service(request, response);
-
-    MockAsyncContext asyncContext = request.getAsyncContext();
-    if (asyncContext != null) {
-      CountDownLatch dispatchLatch = new CountDownLatch(1);
-      asyncContext.addDispatchHandler(dispatchLatch::countDown);
-
-      getMvcResult(context).setAsyncDispatchLatch(dispatchLatch);
-    }
-
-  }
-
-  private void registerAsyncResultInterceptors(ServerHttpExchange context) {
-    var interceptor = new MvcResultProcessingInterceptor();
-    context.asyncManager().registerCallableInterceptor(KEY, interceptor);
-    context.asyncManager().registerDeferredResultInterceptor(KEY, interceptor);
   }
 
   private DefaultMvcResult getMvcResult(ServerHttpExchange request) {
@@ -151,22 +126,6 @@ public final class TestMockDispatcherHandler extends MockDispatcherHandler {
       }
     }
     super.handleReturnValue(selected, request, handler, returnValue);
-  }
-
-  class MvcResultProcessingInterceptor
-          implements CallableProcessingInterceptor, DeferredResultProcessingInterceptor {
-
-    @Override
-    public <T> void postProcess(ServerHttpExchange context, Callable<T> task, Object value) {
-      // We got the result, must also wait for the dispatch
-      getMvcResult(context).setAsyncResult(value);
-    }
-
-    @Override
-    public <T> void postProcess(ServerHttpExchange context, DeferredResult<T> result, Object value) {
-      getMvcResult(context).setAsyncResult(value);
-    }
-
   }
 
 }
