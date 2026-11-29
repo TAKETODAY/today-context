@@ -24,12 +24,10 @@ import org.junit.jupiter.api.Test;
 import java.util.concurrent.Callable;
 
 import infra.core.task.AsyncTaskExecutor;
-import infra.web.mock.MockHttpContext;
-import infra.web.mock.api.AsyncEvent;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
-import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockResponse;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.async.CallableProcessingInterceptor;
 import infra.web.async.DeferredResult;
 import infra.web.async.DeferredResultProcessingInterceptor;
@@ -60,7 +58,7 @@ public class WebAsyncManagerErrorTests {
 
   private MockResponse mockResponse;
 
-  private MockHttpContext request;
+  private MockServerHttpExchange request;
 
   @BeforeEach
   public void setup() {
@@ -69,7 +67,7 @@ public class WebAsyncManagerErrorTests {
     this.mockResponse = new MockResponse();
 
     AsyncTaskExecutor executor = mock(AsyncTaskExecutor.class);
-    request = new MockHttpContext(null, mockRequest, mockResponse);
+    request = new MockServerHttpExchange(null, mockRequest, mockResponse);
 
     this.asyncRequest = (StandardMockWebAsyncRequest) request.asyncRequest();
     this.asyncManager = request.asyncManager();
@@ -89,9 +87,8 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.registerCallableInterceptor("interceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
-    this.asyncRequest.onComplete(event);
+    this.mockRequest.getAsyncContext().signalError(e);
+    this.mockRequest.getAsyncContext().complete();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
@@ -110,12 +107,11 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.startCallableProcessing(webAsyncTask);
 
     Exception e = new Exception();
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(7);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -130,12 +126,11 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.registerCallableInterceptor("errorInterceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(22);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
 
     verify(interceptor).beforeConcurrentHandling(this.request, callable);
   }
@@ -153,12 +148,11 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.registerCallableInterceptor("errorInterceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(exception);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
 
     verify(interceptor).beforeConcurrentHandling(this.request, callable);
   }
@@ -175,9 +169,8 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.registerDeferredResultInterceptor("interceptor", interceptor);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
-    this.asyncRequest.onComplete(event);
+    this.mockRequest.getAsyncContext().signalError(e);
+    this.mockRequest.getAsyncContext().complete();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
@@ -194,12 +187,11 @@ public class WebAsyncManagerErrorTests {
     DeferredResult<Throwable> deferredResult = new DeferredResult<>(null, e);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -211,12 +203,11 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
     Exception e = new Exception();
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -226,7 +217,7 @@ public class WebAsyncManagerErrorTests {
 
     DeferredResultProcessingInterceptor interceptor = new DeferredResultProcessingInterceptor() {
       @Override
-      public <T> boolean handleError(HttpContext request, DeferredResult<T> result, Throwable t)
+      public <T> boolean handleError(ServerHttpExchange request, DeferredResult<T> result, Throwable t)
               throws Exception {
         result.setErrorResult(t);
         return true;
@@ -237,12 +228,11 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
     Exception e = new Exception();
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
@@ -254,7 +244,7 @@ public class WebAsyncManagerErrorTests {
     DeferredResultProcessingInterceptor interceptor = new DeferredResultProcessingInterceptor() {
       @Override
       public <T> boolean handleError(
-              HttpContext request, DeferredResult<T> deferredResult, Throwable t) throws Exception {
+              ServerHttpExchange request, DeferredResult<T> deferredResult, Throwable t) throws Exception {
         throw exception;
       }
     };
@@ -263,12 +253,11 @@ public class WebAsyncManagerErrorTests {
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
     Exception e = new Exception();
-    AsyncEvent event = new AsyncEvent(new MockAsyncContext(this.mockRequest, this.mockResponse), e);
-    this.asyncRequest.onError(event);
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
-    assertThat(((MockAsyncContext) this.mockRequest.getAsyncContext()).getDispatchedPath()).isEqualTo("/test");
+    assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   private final class StubCallable implements Callable<Object> {

@@ -23,11 +23,11 @@ import org.jspecify.annotations.Nullable;
 import java.util.Set;
 
 import infra.http.HttpMethod;
-import infra.util.Assert;
 import infra.lang.Constant;
+import infra.util.Assert;
 import infra.util.ObjectUtils;
 import infra.util.StringUtils;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.accept.ApiVersionStrategy;
 import infra.web.accept.ContentNegotiationManager;
 import infra.web.handler.condition.ConsumesRequestCondition;
@@ -274,7 +274,7 @@ public final class RequestMappingInfo implements RequestCondition<RequestMapping
    * @return a new instance in case of a match; or {@code null} otherwise
    */
   @Override
-  public @Nullable RequestMappingInfo getMatchingCondition(HttpContext request) {
+  public @Nullable RequestMappingInfo getMatchingCondition(ServerHttpExchange request) {
     RequestMethodsRequestCondition methods = methodsCondition.getMatchingCondition(request);
     if (methods == null) {
       return null;
@@ -316,11 +316,11 @@ public final class RequestMappingInfo implements RequestCondition<RequestMapping
    * Compares "this" info (i.e. the current instance) with another info in the
    * context of a request.
    * <p>Note: It is assumed both instances have been obtained via
-   * {@link #getMatchingCondition(HttpContext)} to ensure they have
+   * {@link #getMatchingCondition(ServerHttpExchange)} to ensure they have
    * conditions with content relevant to current request.
    */
   @Override
-  public int compareTo(RequestMappingInfo other, HttpContext request) {
+  public int compareTo(RequestMappingInfo other, ServerHttpExchange request) {
     int result;
     // Automatic vs explicit HTTP HEAD mapping
     if (HttpMethod.HEAD == request.getMethod()) {

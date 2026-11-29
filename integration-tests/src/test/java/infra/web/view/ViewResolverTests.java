@@ -27,7 +27,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.AnnotationConfigApplicationContext;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -44,29 +44,29 @@ public class ViewResolverTests {
   private final ConfigurableApplicationContext wac = new AnnotationConfigApplicationContext();
 
   @Test
-  public void urlBasedViewResolverOverridesCustomHttpContextAttributeWithNonNullValue() throws Exception {
-    Assertions.assertThat(new TestView().getHttpContextAttribute())
-            .as("httpContextAttribute when instantiated directly")
-            .isEqualTo("testHttpContext");
+  public void urlBasedViewResolverOverridesCustomExchangeAttributeWithNonNullValue() throws Exception {
+    Assertions.assertThat(new TestView().getExchangeAttribute())
+            .as("exchangeAttribute when instantiated directly")
+            .isEqualTo("testHttpExchange");
 
     UrlBasedViewResolver vr = new UrlBasedViewResolver();
     vr.setViewClass(TestView.class);
     vr.setApplicationContext(this.wac);
-    vr.setHttpContextAttribute("viewResolverHttpContext");
+    vr.setExchangeAttribute("viewResolverHttpExchange");
     this.wac.refresh();
 
     View view = vr.resolveViewName("example", Locale.getDefault());
     assertThat(view).isInstanceOf(TestView.class);
-    Assertions.assertThat(((TestView) view).getHttpContextAttribute())
-            .as("httpContextAttribute when instantiated dynamically by UrlBasedViewResolver")
-            .isEqualTo("viewResolverHttpContext");
+    Assertions.assertThat(((TestView) view).getExchangeAttribute())
+            .as("exchangeAttribute when instantiated dynamically by UrlBasedViewResolver")
+            .isEqualTo("viewResolverHttpExchange");
   }
 
   @Test
-  public void urlBasedViewResolverDoesNotOverrideCustomHttpContextAttributeWithNull() throws Exception {
-    Assertions.assertThat(new TestView().getHttpContextAttribute())
-            .as("httpContextAttribute when instantiated directly")
-            .isEqualTo("testHttpContext");
+  public void urlBasedViewResolverDoesNotOverrideCustomExchangeAttributeWithNull() throws Exception {
+    Assertions.assertThat(new TestView().getExchangeAttribute())
+            .as("exchangeAttribute when instantiated directly")
+            .isEqualTo("testHttpExchange");
 
     UrlBasedViewResolver vr = new UrlBasedViewResolver();
     vr.setViewClass(TestView.class);
@@ -75,9 +75,9 @@ public class ViewResolverTests {
 
     View view = vr.resolveViewName("example", Locale.getDefault());
     assertThat(view).isInstanceOf(TestView.class);
-    Assertions.assertThat(((TestView) view).getHttpContextAttribute())
-            .as("httpContextAttribute when instantiated dynamically by UrlBasedViewResolver")
-            .isEqualTo("testHttpContext");
+    Assertions.assertThat(((TestView) view).getExchangeAttribute())
+            .as("exchangeAttribute when instantiated dynamically by UrlBasedViewResolver")
+            .isEqualTo("testHttpExchange");
   }
 
   @Test
@@ -153,11 +153,11 @@ public class ViewResolverTests {
   public static class TestView extends AbstractUrlBasedView {
 
     public TestView() {
-      setHttpContextAttribute("testHttpContext");
+      setExchangeAttribute("testHttpExchange");
     }
 
     @Override
-    protected void renderMergedOutputModel(Map<String, Object> model, HttpContext http) throws Exception {
+    protected void renderMergedOutputModel(Map<String, Object> model, ServerHttpExchange http) throws Exception {
 
     }
   }

@@ -20,17 +20,15 @@ package infra.test.web.mock;
 
 import org.jspecify.annotations.Nullable;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
-
 import infra.core.Conventions;
 import infra.ui.ModelMap;
 import infra.util.Assert;
+import infra.util.concurrent.Future;
 import infra.web.BindingContext;
 import infra.web.HandlerInterceptor;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.RedirectModel;
+import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.util.WebUtils;
@@ -49,15 +47,11 @@ class DefaultMvcResult implements MvcResult {
   static final String MVC_RESULT_ATTRIBUTE = Conventions.getQualifiedAttributeName(
           MvcResult.class, "mvc-result");
 
-  private static final Object RESULT_NONE = new Object();
-
   private final MockRequest mockRequest;
 
   private final MockResponse mockResponse;
 
-  private final AtomicReference<Object> asyncResult = new AtomicReference<>(RESULT_NONE);
-
-  private HttpContext httpContext;
+  private ServerHttpExchange exchange;
 
   private @Nullable Object handler;
 
@@ -69,16 +63,14 @@ class DefaultMvcResult implements MvcResult {
 
   private @Nullable Throwable unresolvedException;
 
-  private @Nullable CountDownLatch asyncDispatchLatch;
-
   /**
    * Create a new instance with the given request and response.
    */
-  public DefaultMvcResult(MockRequest request, MockResponse response, HttpContext httpContext) {
+  public DefaultMvcResult(MockRequest request, MockResponse response, ServerHttpExchange exchange) {
     this.mockRequest = request;
     this.mockResponse = response;
-    this.httpContext = httpContext;
-    httpContext.setAttribute(MVC_RESULT_ATTRIBUTE, this);
+    this.exchange = exchange;
+    exchange.setAttribute(MVC_RESULT_ATTRIBUTE, this);
   }
 
   @Override
@@ -92,8 +84,8 @@ class DefaultMvcResult implements MvcResult {
   }
 
   @Override
-  public HttpContext getContext() {
-    return httpContext;
+  public ServerHttpExchange getExchange() {
+    return exchange;
   }
 
   public void setHandler(@Nullable Object handler) {
@@ -141,23 +133,23 @@ class DefaultMvcResult implements MvcResult {
   @Override
   public @Nullable ModelAndView getModelAndView() {
     if (modelAndView == null) {
-      Object attribute = httpContext.getAttribute(MODEL_AND_VIEW_ATTRIBUTE);
+      Object attribute = exchange.getAttribute(MODEL_AND_VIEW_ATTRIBUTE);
       if (attribute instanceof ModelAndView view) {
         this.modelAndView = view;
       }
-      else if (BindingContext.has(httpContext)) {
-        BindingContext bindingContext = BindingContext.obtain(httpContext);
+      else if (BindingContext.has(exchange)) {
+        BindingContext bindingContext = BindingContext.obtain(exchange);
         if (bindingContext.hasModelAndView()) {
           ModelAndView modelAndView = bindingContext.getModelAndView();
           setModelAndView(modelAndView);
         }
         else {
           ModelMap model = bindingContext.getModel();
-          Object viewNameAttribute = httpContext.getAttribute(VIEW_NAME_ATTRIBUTE);
+          Object viewNameAttribute = exchange.getAttribute(VIEW_NAME_ATTRIBUTE);
           if (viewNameAttribute instanceof String viewName) {
             modelAndView = new ModelAndView(viewName, model);
           }
-          else if (httpContext.getAttribute(VIEW_ATTRIBUTE) instanceof View view) {
+          else if (exchange.getAttribute(VIEW_ATTRIBUTE) instanceof View view) {
             modelAndView = new ModelAndView(view, model);
           }
           else {
@@ -172,46 +164,41 @@ class DefaultMvcResult implements MvcResult {
 
   @Override
   public RedirectModel getOutputRedirectModel() {
-    RedirectModel model = WebUtils.getOutputRedirectModel(this.httpContext);
+    RedirectModel model = WebUtils.getOutputRedirectModel(this.exchange);
     if (model == null) {
       model = new RedirectModel();
-      httpContext.setAttribute(RedirectModel.OUTPUT_ATTRIBUTE, model);
+      exchange.setAttribute(RedirectModel.OUTPUT_ATTRIBUTE, model);
     }
     return model;
   }
 
-  public void setAsyncResult(Object asyncResult) {
-    this.asyncResult.set(asyncResult);
-  }
-
   @Override
-  public Object getAsyncResult() {
+  public @Nullable Object getAsyncResult() {
     return getAsyncResult(-1);
   }
 
   @Override
-  public Object getAsyncResult(long timeToWait) {
-    if (this.mockRequest.getAsyncContext() != null && timeToWait == -1) {
-      long requestTimeout = this.mockRequest.getAsyncContext().getTimeout();
+  public @Nullable Object getAsyncResult(long timeToWait) {
+    MockAsyncContext asyncContext = this.mockRequest.getAsyncContext();
+    Assert.state(asyncContext != null, "The request did not start async processing");
+    if (timeToWait == -1) {
+      long requestTimeout = asyncContext.getTimeout();
       timeToWait = requestTimeout > 0 ? requestTimeout : Long.MAX_VALUE;
     }
-    if (!awaitAsyncDispatch(timeToWait)) {
+    Future<@Nullable Object> result = asyncContext.getConcurrentResult();
+    if (!awaitAsyncResult(result, timeToWait)) {
       throw new IllegalStateException("Async result for handler [" + this.handler + "]" +
               " was not set during the specified timeToWait=" + timeToWait);
     }
-    Object result = this.asyncResult.get();
-    Assert.state(result != RESULT_NONE, () -> "Async result for handler [" + this.handler + "] was not set");
-    return this.asyncResult.get();
+    if (!result.isSuccess()) {
+      throw new IllegalStateException("Async result for handler [" + this.handler + "] was not set", result.getCause());
+    }
+    return result.getNow();
   }
 
-  /**
-   * True if the latch count reached 0 within the specified timeout.
-   */
-  private boolean awaitAsyncDispatch(long timeout) {
-    Assert.state(this.asyncDispatchLatch != null,
-            "The asyncDispatch CountDownLatch was not set by the TestDispatcherHandler.");
+  private static boolean awaitAsyncResult(Future<@Nullable Object> result, long timeout) {
     try {
-      return this.asyncDispatchLatch.await(timeout, TimeUnit.MILLISECONDS);
+      return result.await(timeout);
     }
     catch (InterruptedException ex) {
       Thread.currentThread().interrupt();
@@ -219,15 +206,11 @@ class DefaultMvcResult implements MvcResult {
     }
   }
 
-  void setAsyncDispatchLatch(CountDownLatch asyncDispatchLatch) {
-    this.asyncDispatchLatch = asyncDispatchLatch;
+  void setContext(ServerHttpExchange maybeNew) {
+    this.exchange = maybeNew;
   }
 
-  void setContext(HttpContext maybeNew) {
-    this.httpContext = maybeNew;
-  }
-
-  static DefaultMvcResult forContext(HttpContext request) {
+  static DefaultMvcResult forContext(ServerHttpExchange request) {
     Object attribute = request.getAttribute(MVC_RESULT_ATTRIBUTE);
     if (attribute instanceof DefaultMvcResult mvcResult) {
       return mvcResult;

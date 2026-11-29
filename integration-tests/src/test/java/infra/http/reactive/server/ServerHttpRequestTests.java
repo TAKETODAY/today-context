@@ -20,7 +20,6 @@ package infra.http.reactive.server;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayInputStream;
 import java.net.URI;
 import java.util.Arrays;
 import java.util.Collections;
@@ -28,14 +27,7 @@ import java.util.Collections;
 import infra.core.io.buffer.DefaultDataBufferFactory;
 import infra.http.HttpMethod;
 import infra.http.MediaType;
-import infra.lang.Constant;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.MockInputStream;
-import infra.web.mock.api.ReadListener;
 import infra.web.mock.MockRequest;
-import infra.web.mock.DelegatingMockInputStream;
-import infra.web.mock.MockAsyncContext;
-import infra.web.mock.MockResponse;
 import infra.util.MultiValueMap;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -226,8 +218,7 @@ public class ServerHttpRequestTests {
   private ServerHttpRequest createRequest(String uriString) throws Exception {
     URI uri = URI.create(uriString);
     MockRequest request = new TestMockRequest(uri);
-    AsyncContext asyncContext = new MockAsyncContext(request, new MockResponse());
-    return new MockServerHttpRequest(request, asyncContext, "", DefaultDataBufferFactory.sharedInstance, 1024);
+    return new MockServerHttpRequest(request, "", DefaultDataBufferFactory.sharedInstance, 1024);
   }
 
   private static class TestMockRequest extends MockRequest {
@@ -248,15 +239,6 @@ public class ServerHttpRequestTests {
       }
     }
 
-    @Override
-    public MockInputStream getInputStream() {
-      return new DelegatingMockInputStream(new ByteArrayInputStream(Constant.EMPTY_BYTES)) {
-        @Override
-        public void setReadListener(ReadListener readListener) {
-          // Ignore
-        }
-      };
-    }
   }
 
 }

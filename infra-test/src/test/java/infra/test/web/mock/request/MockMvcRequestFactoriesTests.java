@@ -25,7 +25,7 @@ import infra.http.HttpMethod;
 import infra.test.web.mock.MvcResult;
 import infra.web.mock.DefaultMockContext;
 import infra.web.mock.MockRequest;
-import infra.web.mock.api.DispatcherType;
+import infra.web.mock.api.MockDispatchType;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -73,7 +73,7 @@ class MockMvcRequestFactoriesTests {
   }
 
   @Test
-  void asyncDispatchReusesRequestAndClearsAsyncStarted() {
+  void asyncDispatchReusesRequestWithoutChangingItsState() {
     MvcResult result = mock(MvcResult.class);
     MockRequest request = new MockRequest();
     request.setAsyncStarted(true);
@@ -82,8 +82,8 @@ class MockMvcRequestFactoriesTests {
     var builder = MockMvcRequestBuilders.asyncDispatch(result);
     verify(result).getAsyncResult();
     assertThat(builder.buildRequest(new DefaultMockContext())).isSameAs(request);
-    assertThat(request.getDispatcherType()).isEqualTo(DispatcherType.ASYNC);
-    assertThat(request.isAsyncStarted()).isFalse();
+    assertThat(request.getDispatchType()).isEqualTo(MockDispatchType.INITIAL);
+    assertThat(request.isAsyncStarted()).isTrue();
   }
 
 }

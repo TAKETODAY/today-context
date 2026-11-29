@@ -45,15 +45,15 @@ import infra.http.MediaType;
 import infra.http.converter.HttpMessageConverter;
 import infra.http.server.PathContainer;
 import infra.http.server.RequestPath;
-import infra.util.Assert;
 import infra.logging.Logger;
 import infra.logging.LoggerFactory;
+import infra.util.Assert;
 import infra.util.MimeTypeUtils;
 import infra.util.MultiValueMap;
 import infra.util.StringUtils;
 import infra.validation.BindException;
 import infra.web.HandlerMapping;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.accept.ApiVersionStrategy;
 import infra.web.bind.WebDataBinder;
 import infra.web.multipart.Part;
@@ -1153,8 +1153,8 @@ public abstract class RequestPredicates {
     }
 
     @Override
-    public String methodName() {
-      return this.request.methodName();
+    public String methodAsString() {
+      return this.request.methodAsString();
     }
 
     @Override
@@ -1257,7 +1257,7 @@ public abstract class RequestPredicates {
     }
 
     @Override
-    public HttpContext exchange() {
+    public ServerHttpExchange exchange() {
       return request.exchange();
     }
 

@@ -111,6 +111,25 @@ class MockHttpRequestTests {
   }
 
   @Test
+  void readLineStopsAtLfOrTheRequestedLength() throws IOException {
+    request.setContent(new byte[] { 'a', '\r', '\n', 'b', 'c', 'd' });
+    var input = request.getInputStream();
+    byte[] buffer = new byte[5];
+
+    assertThat(input.readLine(buffer, 0, 0)).isZero();
+    assertThat(input.readLine(buffer, 0, -1)).isZero();
+    assertThatExceptionOfType(IndexOutOfBoundsException.class).isThrownBy(() -> input.readLine(buffer, 4, 2));
+    assertThat(input.readLine(buffer, 1, 4)).isEqualTo(3);
+    assertThat(buffer).containsExactly(0, 'a', '\r', '\n', 0);
+    assertThat(input.readLine(buffer, 0, 2)).isEqualTo(2);
+    assertThat(buffer).startsWith((byte) 'b', (byte) 'c');
+    assertThat(input.readLine(buffer, 0, buffer.length)).isEqualTo(1);
+    assertThat(buffer[0]).isEqualTo((byte) 'd');
+    assertThat(input.readLine(buffer, 0, buffer.length)).isEqualTo(-1);
+    assertThat(input.isFinished()).isTrue();
+  }
+
+  @Test
   void readEmptyInputStreamWorksAcrossRequests() throws IOException {
     MockRequest firstRequest = new MockRequest();
     firstRequest.getInputStream().readAllBytes();

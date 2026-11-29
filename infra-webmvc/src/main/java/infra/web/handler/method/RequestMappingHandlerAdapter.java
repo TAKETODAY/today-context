@@ -25,9 +25,9 @@ import infra.http.HttpHeaders;
 import infra.session.Session;
 import infra.validation.method.MethodValidator;
 import infra.web.BindingContext;
-import infra.web.HttpContext;
 import infra.web.RedirectModel;
 import infra.web.RedirectModelManager;
+import infra.web.ServerHttpExchange;
 import infra.web.annotation.RequestMapping;
 import infra.web.bind.support.WebBindingInitializer;
 import infra.web.handler.method.support.ModelAttributeMethodProcessor;
@@ -155,37 +155,33 @@ public class RequestMappingHandlerAdapter extends AbstractHandlerMethodAdapter i
   }
 
   @Override
-  protected @Nullable Object handleInternal(HttpContext request, HandlerMethod handlerMethod) throws Exception {
+  protected @Nullable Object handleInternal(ServerHttpExchange exchange, HandlerMethod handlerMethod) throws Exception {
     Object returnValue;
 
     // Execute invokeHandlerMethod in synchronized block if required.
     if (synchronizeOnSession) {
-      Session session = getSession(request);
+      Session session = exchange.getSession(false);
       if (session != null) {
         Object mutex = WebUtils.getSessionMutex(session);
         synchronized(mutex) {
-          returnValue = invokeHandlerMethod(request, handlerMethod);
+          returnValue = invokeHandlerMethod(exchange, handlerMethod);
         }
       }
       else {
         // No Session available -> no mutex necessary
-        returnValue = invokeHandlerMethod(request, handlerMethod);
+        returnValue = invokeHandlerMethod(exchange, handlerMethod);
       }
     }
     else {
       // No synchronization on session demanded at all...
-      returnValue = invokeHandlerMethod(request, handlerMethod);
+      returnValue = invokeHandlerMethod(exchange, handlerMethod);
     }
 
-    if (!request.containsResponseHeader(HttpHeaders.CACHE_CONTROL)) {
-      prepareResponse(request);
+    if (!exchange.containsResponseHeader(HttpHeaders.CACHE_CONTROL)) {
+      prepareResponse(exchange);
     }
 
     return returnValue;
-  }
-
-  private @Nullable Session getSession(HttpContext request) {
-    return request.getSession(false);
   }
 
   /**
@@ -194,21 +190,21 @@ public class RequestMappingHandlerAdapter extends AbstractHandlerMethodAdapter i
    *
    * @see ControllerMethodResolver#createHandlerMethod(HandlerMethod)
    */
-  protected @Nullable Object invokeHandlerMethod(HttpContext request, HandlerMethod handlerMethod) throws Exception {
+  protected @Nullable Object invokeHandlerMethod(ServerHttpExchange exchange, HandlerMethod handlerMethod) throws Exception {
     InvocableHandlerMethod invocableMethod = methodResolver.createHandlerMethod(handlerMethod);
 
     var binding = new InitBinderBindingContext(modelHandler, webBindingInitializer, methodResolver, invocableMethod);
     binding.setMethodValidationApplicable(methodValidator != null && handlerMethod.shouldValidateArguments());
-    BindingContext.set(request, binding);
+    BindingContext.set(exchange, binding);
 
     // add last RedirectModel to this request
-    var inputRedirectModel = RedirectModel.findInputModel(request, redirectModelManager);
+    var inputRedirectModel = RedirectModel.findInputModel(exchange, redirectModelManager);
     if (inputRedirectModel != null) {
       binding.addAllAttributes(inputRedirectModel);
     }
 
-    binding.initModel(request);
-    return invocableMethod.invokeAndHandle(request, methodValidator, null);
+    binding.initModel(exchange);
+    return invocableMethod.invokeAndHandle(exchange, methodValidator, null);
   }
 
 }

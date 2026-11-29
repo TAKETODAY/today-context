@@ -26,19 +26,19 @@ import java.util.List;
 import infra.beans.Mergeable;
 import infra.context.ApplicationContext;
 import infra.test.web.mock.request.MockMvcRequestBuilders;
+import infra.test.web.mock.request.MockMvcRequestBuilders.AsyncDispatchRequestBuilder;
 import infra.test.web.mock.result.MockMvcResultMatchers;
 import infra.test.web.mock.setup.MockMvcBuilders;
 import infra.util.Assert;
 import infra.web.Filter;
-import infra.web.HttpContext;
-import infra.web.HttpContextHolder;
+import infra.web.ServerHttpExchange;
+import infra.web.HttpExchangeHolder;
+import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockDispatcherHandler;
 import infra.web.mock.MockFilterChain;
-import infra.web.mock.MockHttpContext;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.DispatcherType;
 import infra.web.mock.api.MockContext;
 
 /**
@@ -128,18 +128,18 @@ public final class MockMvc {
    * @see MockMvcResultMatchers
    */
   public ResultActions perform(RequestBuilder requestBuilder) throws Exception {
+    if (requestBuilder instanceof AsyncDispatchRequestBuilder dispatch) {
+      return resumeAsync(dispatch.getMvcResult());
+    }
     if (defaultRequestBuilder != null && requestBuilder instanceof Mergeable mergeable) {
       requestBuilder = (RequestBuilder) mergeable.merge(defaultRequestBuilder);
     }
 
     MockRequest request = requestBuilder.buildRequest(mockContext);
 
-    AsyncContext asyncContext = request.getAsyncContext();
-    MockResponse response;
-    if (asyncContext != null) {
-      response = asyncContext.getResponse();
-    }
-    else {
+    MockAsyncContext asyncContext = request.getAsyncContext();
+    MockResponse response = (asyncContext != null ? asyncContext.getResponse() : null);
+    if (response == null) {
       response = new MockResponse();
     }
 
@@ -147,9 +147,9 @@ public final class MockMvc {
       response.setDefaultCharacterEncoding(this.defaultResponseCharacterEncoding.name());
     }
 
-    HttpContext previous = HttpContextHolder.current();
+    ServerHttpExchange previous = HttpExchangeHolder.current();
 
-    var context = new MockHttpContext(mockContext.getApplicationContext(),
+    var context = new MockServerHttpExchange(mockContext.getApplicationContext(),
             request, response, mockContext.getDispatcherHandler());
     DefaultMvcResult mvcResult = new DefaultMvcResult(request, response, context);
 
@@ -157,28 +157,37 @@ public final class MockMvc {
       smartRequestBuilder.customize(request, context);
     }
 
-    HttpContextHolder.set(context);
+    HttpExchangeHolder.set(context);
 
     try {
       MockFilterChain filterChain = new MockFilterChain(mockContext.getDispatcherHandler(), this.filters);
       filterChain.doFilter(context);
 
-      HttpContext maybeNew = HttpContextHolder.required();
+      ServerHttpExchange maybeNew = HttpExchangeHolder.required();
       if (maybeNew != context) {
         mvcResult.setContext(maybeNew);
-      }
-
-      if (DispatcherType.ASYNC.equals(request.getDispatcherType())
-              && asyncContext != null && !request.isAsyncStarted()) {
-        asyncContext.complete();
       }
 
       applyDefaultResultActions(mvcResult);
     }
     finally {
-      HttpContextHolder.set(previous);
+      HttpExchangeHolder.set(previous);
     }
     return ResultActions.forMvcResult(mvcResult);
+  }
+
+  private ResultActions resumeAsync(MvcResult result) throws Exception {
+    ServerHttpExchange previous = HttpExchangeHolder.current();
+    ServerHttpExchange exchange = result.getExchange();
+    HttpExchangeHolder.set(exchange);
+    try {
+      this.mockContext.getDispatcherHandler().dispatchConcurrentResult(exchange);
+      applyDefaultResultActions(result);
+      return ResultActions.forMvcResult(result);
+    }
+    finally {
+      HttpExchangeHolder.set(previous);
+    }
   }
 
   private void applyDefaultResultActions(MvcResult mvcResult) throws Exception {

@@ -4,7 +4,7 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>cn.taketoday</groupId>
+  <groupId>cn.infra-tech</groupId>
   <artifactId>infra-maven-plugin</artifactId>
 
   <version>{{version}}</version>
@@ -12,7 +12,7 @@
 
   <name>Maven plugin for Today Infrastructure Applications</name>
 
-  <url>https://github.com/TAKETODAY/today-infrastructure</url>
+  <url>https://github.com/today-tech/today-infrastructure</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -30,7 +30,7 @@
 
   <organization>
     <name>TODAY Tech</name>
-    <url>https://taketoday.cn</url>
+    <url>https://today-tech.cn</url>
   </organization>
 
   <developers>
@@ -42,14 +42,14 @@
   </developers>
 
   <scm>
-    <url>https://github.com/TAKETODAY/today-infrastructure.git</url>
+    <url>https://github.com/today-tech/today-infrastructure.git</url>
     <developerConnection>Harry Yang</developerConnection>
     <tag>dependency-injection, aspect-oriented-programing, web-framework</tag>
   </scm>
 
   <issueManagement>
     <system>Github Issues</system>
-    <url>https://github.com/TAKETODAY/today-infrastructure/issues</url>
+    <url>https://github.com/today-tech/today-infrastructure/issues</url>
   </issueManagement>
 
   <build>

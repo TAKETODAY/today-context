@@ -20,18 +20,59 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 
-import infra.web.HttpContext;
-import infra.web.mock.MockHttpContext;
+import infra.web.ServerHttpExchange;
+import infra.web.mock.MockServerHttpExchange;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @since 5.0 2025/10/10 15:41
  */
 class CallableInterceptorChainTests {
+
+  @Test
+  void stopsTimeoutInterceptorsWhenResponseIsHandledEvenIfCancellationFails() throws Exception {
+    var request = new MockServerHttpExchange();
+    Callable<String> task = () -> "unused";
+    Future<?> future = mock(Future.class);
+    given(future.cancel(true)).willThrow(new IllegalStateException("cannot cancel"));
+    CallableProcessingInterceptor first = mock(CallableProcessingInterceptor.class);
+    CallableProcessingInterceptor second = mock(CallableProcessingInterceptor.class);
+    given(first.handleTimeout(request, task)).willReturn(CallableProcessingInterceptor.RESPONSE_HANDLED);
+    var interceptors = new ArrayList<CallableProcessingInterceptor>();
+    interceptors.add(first);
+    interceptors.add(second);
+    var chain = new CallableInterceptorChain(interceptors);
+    chain.setTaskFuture(future);
+
+    assertThat(chain.triggerAfterTimeout(request, task)).isSameAs(CallableProcessingInterceptor.RESULT_NONE);
+    then(future).should().cancel(true);
+    then(second).shouldHaveNoInteractions();
+  }
+
+  @Test
+  void stopsErrorInterceptorsWhenResponseIsHandled() throws Exception {
+    var request = new MockServerHttpExchange();
+    Callable<String> task = () -> "unused";
+    Exception failure = new Exception("request failure");
+    CallableProcessingInterceptor first = mock(CallableProcessingInterceptor.class);
+    CallableProcessingInterceptor second = mock(CallableProcessingInterceptor.class);
+    given(first.handleError(request, task, failure)).willReturn(CallableProcessingInterceptor.RESPONSE_HANDLED);
+    var interceptors = new ArrayList<CallableProcessingInterceptor>();
+    interceptors.add(first);
+    interceptors.add(second);
+    var chain = new CallableInterceptorChain(interceptors);
+
+    assertThat(chain.triggerAfterError(request, task, failure)).isSameAs(CallableProcessingInterceptor.RESULT_NONE);
+    then(second).shouldHaveNoInteractions();
+  }
 
   @Test
   void setTaskFutureStoresFuture() throws Exception {
@@ -53,7 +94,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
 
     chain.applyBeforeConcurrentHandling(request, task);
@@ -71,7 +112,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
 
     chain.applyPreProcess(request, task);
@@ -90,7 +131,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
     chain.preProcessIndex = 1; // Simulate preProcess having been called
 
@@ -110,7 +151,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
     chain.preProcessIndex = 1; // Simulate preProcess having been called
 
@@ -131,7 +172,7 @@ class CallableInterceptorChainTests {
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
     FutureTask<String> future = new FutureTask<>(() -> "test");
     chain.setTaskFuture(future);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
 
     Object result = chain.triggerAfterTimeout(request, task);
@@ -151,7 +192,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
 
     Object result = chain.triggerAfterTimeout(request, task);
@@ -170,7 +211,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
 
     Object result = chain.triggerAfterTimeout(request, task);
@@ -190,7 +231,7 @@ class CallableInterceptorChainTests {
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
     FutureTask<String> future = new FutureTask<>(() -> "test");
     chain.setTaskFuture(future);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
     RuntimeException error = new RuntimeException("test error");
 
@@ -211,7 +252,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
 
     chain.triggerAfterCompletion(request, task);
@@ -229,7 +270,7 @@ class CallableInterceptorChainTests {
     interceptors.add(interceptor2);
 
     CallableInterceptorChain chain = new CallableInterceptorChain(interceptors);
-    HttpContext request = new MockHttpContext();
+    ServerHttpExchange request = new MockServerHttpExchange();
     Callable<String> task = () -> "test";
 
     // Should not throw exception
@@ -247,66 +288,66 @@ class CallableInterceptorChainTests {
     boolean afterCompletionInvoked = false;
 
     @Override
-    public <T> void beforeConcurrentHandling(HttpContext request, Callable<T> task) throws Exception {
+    public <T> void beforeConcurrentHandling(ServerHttpExchange request, Callable<T> task) throws Exception {
       beforeConcurrentHandlingInvoked = true;
     }
 
     @Override
-    public <T> void preProcess(HttpContext request, Callable<T> task) throws Exception {
+    public <T> void preProcess(ServerHttpExchange request, Callable<T> task) throws Exception {
       preProcessInvoked = true;
     }
 
     @Override
-    public <T> void postProcess(HttpContext request, Callable<T> task, Object concurrentResult) throws Exception {
+    public <T> void postProcess(ServerHttpExchange request, Callable<T> task, Object concurrentResult) throws Exception {
       postProcessInvoked = true;
     }
 
     @Override
-    public <T> Object handleTimeout(HttpContext request, Callable<T> task) throws Exception {
+    public <T> Object handleTimeout(ServerHttpExchange request, Callable<T> task) throws Exception {
       handleTimeoutInvoked = true;
       return RESULT_NONE;
     }
 
     @Override
-    public <T> Object handleError(HttpContext request, Callable<T> task, Throwable t) throws Exception {
+    public <T> Object handleError(ServerHttpExchange request, Callable<T> task, Throwable t) throws Exception {
       handleErrorInvoked = true;
       return RESULT_NONE;
     }
 
     @Override
-    public <T> void afterCompletion(HttpContext request, Callable<T> task) throws Exception {
+    public <T> void afterCompletion(ServerHttpExchange request, Callable<T> task) throws Exception {
       afterCompletionInvoked = true;
     }
   }
 
   static class FailingCallableProcessingInterceptor implements CallableProcessingInterceptor {
     @Override
-    public <T> void beforeConcurrentHandling(HttpContext request, Callable<T> task) throws Exception {
+    public <T> void beforeConcurrentHandling(ServerHttpExchange request, Callable<T> task) throws Exception {
       throw new RuntimeException("Test exception");
     }
 
     @Override
-    public <T> void preProcess(HttpContext request, Callable<T> task) throws Exception {
+    public <T> void preProcess(ServerHttpExchange request, Callable<T> task) throws Exception {
       throw new RuntimeException("Test exception");
     }
 
     @Override
-    public <T> void postProcess(HttpContext request, Callable<T> task, Object concurrentResult) throws Exception {
+    public <T> void postProcess(ServerHttpExchange request, Callable<T> task, Object concurrentResult) throws Exception {
       throw new RuntimeException("Test exception");
     }
 
     @Override
-    public <T> Object handleTimeout(HttpContext request, Callable<T> task) throws Exception {
+    public <T> Object handleTimeout(ServerHttpExchange request, Callable<T> task) throws Exception {
       throw new RuntimeException("Test exception");
     }
 
     @Override
-    public <T> Object handleError(HttpContext request, Callable<T> task, Throwable t) throws Exception {
+    public <T> Object handleError(ServerHttpExchange request, Callable<T> task, Throwable t) throws Exception {
       throw new RuntimeException("Test exception");
     }
 
     @Override
-    public <T> void afterCompletion(HttpContext request, Callable<T> task) throws Exception {
+    public <T> void afterCompletion(ServerHttpExchange request, Callable<T> task) throws Exception {
       throw new RuntimeException("Test exception");
     }
   }
@@ -315,7 +356,7 @@ class CallableInterceptorChainTests {
     boolean handleTimeoutInvoked = false;
 
     @Override
-    public <T> Object handleTimeout(HttpContext request, Callable<T> task) throws Exception {
+    public <T> Object handleTimeout(ServerHttpExchange request, Callable<T> task) throws Exception {
       handleTimeoutInvoked = true;
       return RESPONSE_HANDLED;
     }
@@ -325,7 +366,7 @@ class CallableInterceptorChainTests {
     boolean handleTimeoutInvoked = false;
 
     @Override
-    public <T> Object handleTimeout(HttpContext request, Callable<T> task) throws Exception {
+    public <T> Object handleTimeout(ServerHttpExchange request, Callable<T> task) throws Exception {
       handleTimeoutInvoked = true;
       return "custom result";
     }

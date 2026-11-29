@@ -1,13 +1,11 @@
 /*
- * Copyright (c) 1997, 2023 Oracle and/or its affiliates and others.
- * All rights reserved.
- * Copyright 2004 The Apache Software Foundation
+ * Copyright 2017 - 2026 the TODAY authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,228 +14,163 @@
  * limitations under the License.
  */
 
-// Modifications Copyright 2017 - 2026 the TODAY authors.
-
 package infra.web.mock.api;
+
+import org.jspecify.annotations.Nullable;
 
 import java.io.CharConversionException;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.StandardCharsets;
+import java.util.function.Consumer;
 
+import infra.util.Assert;
 import infra.web.mock.MockResponse;
 
 /**
- * Provides an output stream for sending binary data to the client. A <code>ServletOutputStream</code> object is
- * normally retrieved via the {@link MockResponse#getOutputStream} method.
+ * Byte output for mock responses, with optional notifications driven by test streams.
+ * The text convenience methods use ISO-8859-1 and CRLF line endings.
  *
- * <p>
- * This is an abstract class that the mock container implements. Subclasses of this class must implement the
- * <code>java.io.OutputStream.write(int)</code> method.
- *
- * @author Various
- * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @see MockResponse
+ * @see MockResponse#getOutputStream()
  */
 public abstract class MockOutputStream extends OutputStream {
 
-  /**
-   * Does nothing, because this is an abstract class.
-   */
-  protected MockOutputStream() {
-  }
+  private static final String LINE_ENDING = "\r\n";
+
+  private volatile @Nullable WriteCallbacks callbacks;
+
+  /** Initialize a mock output stream without callbacks. */
+  protected MockOutputStream() { }
 
   /**
-   * Writes a <code>String</code> to the client, without a carriage return-line feed (CRLF) character at the end.
+   * Write text as ISO-8859-1 bytes, rendering a null reference as {@code "null"}.
    *
-   * @param s the <code>String</code> to send to the client
-   * @throws IOException if an input or output exception occurred
+   * @throws CharConversionException if the text cannot be represented in ISO-8859-1
+   * @throws IOException if writing fails
    */
-  public void print(String s) throws IOException {
-    if (s == null)
-      s = "null";
-    int len = s.length();
-    byte[] out = new byte[len];
-    for (int i = 0; i < len; i++) {
-      char c = s.charAt(i);
-
-      //
-      // XXX NOTE: This is clearly incorrect for many strings,
-      // but is the only consistent approach within the current
-      // mock framework. It must suffice until mock output
-      // streams properly encode their output.
-      //
-      if ((c & 0xff00) != 0) { // high order byte must be zero
-        throw new CharConversionException("Not an ISO 8859-1 character: %s".formatted(c));
-      }
-      out[i] = (byte) (0xff & c);
+  public void print(@Nullable String text) throws IOException {
+    ByteBuffer encoded;
+    try {
+      encoded = StandardCharsets.ISO_8859_1.newEncoder().encode(CharBuffer.wrap(String.valueOf(text)));
     }
-    write(out, 0, len);
+    catch (CharacterCodingException ex) {
+      var failure = new CharConversionException("Text cannot be encoded as ISO-8859-1");
+      failure.initCause(ex);
+      throw failure;
+    }
+    byte[] bytes = new byte[encoded.remaining()];
+    encoded.get(bytes);
+    write(bytes, 0, bytes.length);
   }
 
-  /**
-   * Writes a <code>boolean</code> value to the client, with no carriage return-line feed (CRLF) character at the end.
-   *
-   * @param b the <code>boolean</code> value to send to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void print(boolean b) throws IOException {
-    print(Boolean.toString(b));
+  /** Write the textual representation of a boolean. */
+  public void print(boolean value) throws IOException {
+    print(String.valueOf(value));
   }
 
-  /**
-   * Writes a character to the client, with no carriage return-line feed (CRLF) at the end.
-   *
-   * @param c the character to send to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void print(char c) throws IOException {
-    print(String.valueOf(c));
+  /** Encode and write a single character. */
+  public void print(char value) throws IOException {
+    print(String.valueOf(value));
   }
 
-  /**
-   * Writes an int to the client, with no carriage return-line feed (CRLF) at the end.
-   *
-   * @param i the int to send to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void print(int i) throws IOException {
-    print(String.valueOf(i));
+  /** Write the textual representation of an integer. */
+  public void print(int value) throws IOException {
+    print(String.valueOf(value));
   }
 
-  /**
-   * Writes a <code>long</code> value to the client, with no carriage return-line feed (CRLF) at the end.
-   *
-   * @param l the <code>long</code> value to send to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void print(long l) throws IOException {
-    print(String.valueOf(l));
+  /** Write the textual representation of a long integer. */
+  public void print(long value) throws IOException {
+    print(String.valueOf(value));
   }
 
-  /**
-   * Writes a <code>float</code> value to the client, with no carriage return-line feed (CRLF) at the end.
-   *
-   * @param f the <code>float</code> value to send to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void print(float f) throws IOException {
-    print(String.valueOf(f));
+  /** Write the textual representation of a float. */
+  public void print(float value) throws IOException {
+    print(String.valueOf(value));
   }
 
-  /**
-   * Writes a <code>double</code> value to the client, with no carriage return-line feed (CRLF) at the end.
-   *
-   * @param d the <code>double</code> value to send to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void print(double d) throws IOException {
-    print(String.valueOf(d));
+  /** Write the textual representation of a double. */
+  public void print(double value) throws IOException {
+    print(String.valueOf(value));
   }
 
-  /**
-   * Writes a carriage return-line feed (CRLF) to the client.
-   *
-   * @throws IOException if an input or output exception occurred
-   */
+  /** Write an empty line. */
   public void println() throws IOException {
-    print("\r\n");
+    print(LINE_ENDING);
   }
 
-  /**
-   * Writes a <code>String</code> to the client, followed by a carriage return-line feed (CRLF).
-   *
-   * @param s the <code>String</code> to write to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void println(String s) throws IOException {
-    print(s == null ? "null\r\n" : (s + "\r\n"));
+  /** Write text followed by CRLF. */
+  public void println(@Nullable String text) throws IOException {
+    print(String.valueOf(text) + LINE_ENDING);
   }
 
-  /**
-   * Writes a <code>boolean</code> value to the client, followed by a carriage return-line feed (CRLF).
-   *
-   * @param b the <code>boolean</code> value to write to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void println(boolean b) throws IOException {
-    println(Boolean.toString(b));
+  /** Write a boolean followed by CRLF. */
+  public void println(boolean value) throws IOException {
+    println(String.valueOf(value));
   }
 
-  /**
-   * Writes a character to the client, followed by a carriage return-line feed (CRLF).
-   *
-   * @param c the character to write to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void println(char c) throws IOException {
-    println(String.valueOf(c));
+  /** Write a character followed by CRLF. */
+  public void println(char value) throws IOException {
+    println(String.valueOf(value));
   }
 
-  /**
-   * Writes an int to the client, followed by a carriage return-line feed (CRLF) character.
-   *
-   * @param i the int to write to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void println(int i) throws IOException {
-    println(String.valueOf(i));
+  /** Write an integer followed by CRLF. */
+  public void println(int value) throws IOException {
+    println(String.valueOf(value));
   }
 
-  /**
-   * Writes a <code>long</code> value to the client, followed by a carriage return-line feed (CRLF).
-   *
-   * @param l the <code>long</code> value to write to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void println(long l) throws IOException {
-    println(String.valueOf(l));
+  /** Write a long integer followed by CRLF. */
+  public void println(long value) throws IOException {
+    println(String.valueOf(value));
   }
 
-  /**
-   * Writes a <code>float</code> value to the client, followed by a carriage return-line feed (CRLF).
-   *
-   * @param f the <code>float</code> value to write to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void println(float f) throws IOException {
-    println(String.valueOf(f));
+  /** Write a float followed by CRLF. */
+  public void println(float value) throws IOException {
+    println(String.valueOf(value));
   }
 
-  /**
-   * Writes a <code>double</code> value to the client, followed by a carriage return-line feed (CRLF).
-   *
-   * @param d the <code>double</code> value to write to the client
-   * @throws IOException if an input or output exception occurred
-   */
-  public void println(double d) throws IOException {
-    println(String.valueOf(d));
+  /** Write a double followed by CRLF. */
+  public void println(double value) throws IOException {
+    println(String.valueOf(value));
   }
 
-  /**
-   * Returns true if data can be written without blocking else returns false.
-   * <p>
-   * If this method returns false and a {@link WriteListener} has been set with {@link #setWriteListener(WriteListener)},
-   * then container will subsequently invoke {@link WriteListener#onWritePossible()} once a write operation becomes
-   * possible without blocking. Other than the initial call, {@link WriteListener#onWritePossible()} will only be called
-   * if and only if this method is called and returns false.
-   *
-   * @return <code>true</code> if data can be written without blocking, otherwise returns <code>false</code>.
-   * @see WriteListener
-   */
+  /** Return whether the mock currently allows a write to proceed. */
   public abstract boolean isReady();
 
   /**
-   * Instructs the <code>ServletOutputStream</code> to invoke the provided {@link WriteListener} when it is possible to
-   * write
+   * Replace the actions used by this stream to notify the consumer.
+   * Installing callbacks neither writes output nor sends a notification.
    *
-   * @param writeListener the {@link WriteListener} that should be notified when it's possible to write
-   * @throws IllegalStateException if one of the following conditions is true
-   * <ul>
-   * <li>the associated request is neither upgraded nor the async started
-   * <li>setWriteListener is called more than once within the scope of the same request.
-   * </ul>
-   * @throws NullPointerException if writeListener is null
+   * @param writable action to invoke when writing may proceed
+   * @param failureHandler action to receive an output failure
+   * @see #signalWritable()
+   * @see #signalWriteFailure(Throwable)
    */
-  public abstract void setWriteListener(WriteListener writeListener);
+  public void setWriteCallbacks(Runnable writable, Consumer<Throwable> failureHandler) {
+    Assert.notNull(writable, "Writable callback is required");
+    Assert.notNull(failureHandler, "Failure handler is required");
+    this.callbacks = new WriteCallbacks(writable, failureHandler);
+  }
+
+  /** Notify the registered consumer that output is ready for another write. */
+  protected final void signalWritable() {
+    WriteCallbacks callbacks = this.callbacks;
+    if (callbacks != null) {
+      callbacks.writable().run();
+    }
+  }
+
+  /** Deliver a simulated output failure to the registered handler. */
+  protected final void signalWriteFailure(Throwable failure) {
+    Assert.notNull(failure, "Failure is required");
+    WriteCallbacks callbacks = this.callbacks;
+    if (callbacks != null) {
+      callbacks.failureHandler().accept(failure);
+    }
+  }
+
+  private record WriteCallbacks(Runnable writable, Consumer<Throwable> failureHandler) { }
 
 }

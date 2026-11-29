@@ -1,6 +1,6 @@
 /**
  * Test annotations support for
- * {@link infra.boot.context.TypeExcludeFilter}.
+ * {@link infra.context.annotation.config.TypeExcludeFilter}.
  */
 @NullMarked
 package infra.test.context.filter.annotation;

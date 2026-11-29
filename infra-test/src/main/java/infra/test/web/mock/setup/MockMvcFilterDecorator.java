@@ -27,9 +27,9 @@ import java.util.List;
 import infra.util.Assert;
 import infra.web.Filter;
 import infra.web.FilterChain;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.mock.MockUtils;
-import infra.web.mock.api.DispatcherType;
+import infra.web.mock.api.MockDispatchType;
 
 /**
  * A Filter that invokes a delegate {@link Filter} only if the request URL
@@ -51,7 +51,7 @@ final class MockMvcFilterDecorator implements Filter {
   private final Filter delegate;
 
   @Nullable
-  private final EnumSet<DispatcherType> dispatcherTypes;
+  private final EnumSet<MockDispatchType> dispatchTypes;
 
   private final boolean hasPatterns;
 
@@ -72,7 +72,7 @@ final class MockMvcFilterDecorator implements Filter {
     Assert.notNull(delegate, "filter is required");
     Assert.notNull(urlPatterns, "urlPatterns is required");
     this.delegate = delegate;
-    this.dispatcherTypes = null;
+    this.dispatchTypes = null;
     this.hasPatterns = initPatterns(urlPatterns);
   }
 
@@ -80,11 +80,11 @@ final class MockMvcFilterDecorator implements Filter {
    * Create instance with init parameters to initialize the filter with,
    * as well as dispatcher types and URL patterns to match.
    */
-  public MockMvcFilterDecorator(Filter delegate, @Nullable EnumSet<DispatcherType> dispatcherTypes, String... urlPatterns) {
+  public MockMvcFilterDecorator(Filter delegate, @Nullable EnumSet<MockDispatchType> dispatchTypes, String... urlPatterns) {
     Assert.notNull(delegate, "filter is required");
     Assert.notNull(urlPatterns, "urlPatterns is required");
     this.delegate = delegate;
-    this.dispatcherTypes = dispatcherTypes;
+    this.dispatchTypes = dispatchTypes;
     this.hasPatterns = initPatterns(urlPatterns);
   }
 
@@ -112,20 +112,19 @@ final class MockMvcFilterDecorator implements Filter {
   }
 
   @Override
-  public void doFilter(HttpContext http, FilterChain filterChain) throws Exception {
-    String requestPath = http.getRequestURI();
-    if (matchDispatcherType(MockUtils.getMockRequest(http).getDispatcherType())
+  public void doFilter(ServerHttpExchange exchange, FilterChain filterChain) throws Exception {
+    String requestPath = exchange.getRequestURI();
+    if (matchDispatchType(MockUtils.getMockRequest(exchange).getDispatchType())
             && matchRequestPath(requestPath)) {
-      this.delegate.doFilter(http, filterChain);
+      this.delegate.doFilter(exchange, filterChain);
     }
     else {
-      filterChain.doFilter(http);
+      filterChain.doFilter(exchange);
     }
   }
 
-  private boolean matchDispatcherType(DispatcherType dispatcherType) {
-    return (this.dispatcherTypes == null ||
-            this.dispatcherTypes.stream().anyMatch(type -> type == dispatcherType));
+  private boolean matchDispatchType(MockDispatchType dispatchType) {
+    return (this.dispatchTypes == null || this.dispatchTypes.contains(dispatchType));
   }
 
   private boolean matchRequestPath(String requestPath) {

@@ -20,12 +20,12 @@ package infra.web.async;
 
 import org.jspecify.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
-import java.time.Duration;
 
 import infra.core.task.AsyncTaskExecutor;
 import infra.core.task.SimpleAsyncTaskExecutor;
@@ -33,10 +33,11 @@ import infra.logging.Logger;
 import infra.logging.LoggerFactory;
 import infra.util.Assert;
 import infra.web.HandlerMatchingMetadata;
-import infra.web.HttpContext;
-import infra.web.HttpContextHolder;
+import infra.web.ServerHttpExchange;
 import infra.web.util.DisconnectedClientHelper;
 import infra.web.util.TimeoutUtils;
+
+import static infra.web.HttpExchangeHolder.wrap;
 
 /**
  * The central class for managing asynchronous request processing, mainly intended
@@ -58,16 +59,6 @@ import infra.web.util.TimeoutUtils;
  * @since 4.0
  */
 public final class WebAsyncManager {
-
-  /**
-   * The name attribute of the {@link HttpContext}.
-   */
-  public static final String WEB_ASYNC_REQUEST_ATTRIBUTE = WebAsyncManager.class.getName() + ".WEB_REQUEST";
-
-  /**
-   * The name attribute containing the result.
-   */
-  public static final String WEB_ASYNC_RESULT_ATTRIBUTE = WebAsyncManager.class.getName() + ".WEB_ASYNC_RESULT";
 
   private static final Object RESULT_NONE = new Object();
 
@@ -107,10 +98,10 @@ public final class WebAsyncManager {
 
   private @Nullable LinkedHashMap<Object, DeferredResultProcessingInterceptor> deferredResultInterceptors;
 
-  private final HttpContext httpContext;
+  private final ServerHttpExchange exchange;
 
-  public WebAsyncManager(HttpContext httpContext) {
-    this.httpContext = httpContext;
+  public WebAsyncManager(ServerHttpExchange exchange) {
+    this.exchange = exchange;
   }
 
   /**
@@ -318,7 +309,7 @@ public final class WebAsyncManager {
       if (logger.isDebugEnabled()) {
         logger.debug("Async request timeout for {}", formatRequestUri());
       }
-      Object result = interceptorChain.triggerAfterTimeout(httpContext, callable);
+      Object result = interceptorChain.triggerAfterTimeout(exchange, callable);
       if (result != CallableProcessingInterceptor.RESULT_NONE) {
         setConcurrentResultAndDispatch(result);
       }
@@ -329,49 +320,46 @@ public final class WebAsyncManager {
         if (logger.isDebugEnabled()) {
           logger.debug("Async request error for {}: {}", formatRequestUri(), ex);
         }
-        Object result = interceptorChain.triggerAfterError(httpContext, callable, ex);
+        Object result = interceptorChain.triggerAfterError(exchange, callable, ex);
         result = result != CallableProcessingInterceptor.RESULT_NONE ? result : ex;
         setConcurrentResultAndDispatch(result);
       }
     });
 
     asyncRequest.addCompletionHandler(
-            () -> interceptorChain.triggerAfterCompletion(httpContext, callable));
+            () -> interceptorChain.triggerAfterCompletion(exchange, callable));
 
-    interceptorChain.applyBeforeConcurrentHandling(httpContext, callable);
+    interceptorChain.applyBeforeConcurrentHandling(exchange, callable);
     startAsyncProcessing(asyncRequest, processingContext);
     try {
-      Future<?> future = taskExecutor.submit(() -> {
-        // context aware
-        HttpContextHolder.set(httpContext);
+      Future<?> future = taskExecutor.submit(wrap(exchange, () -> {
         Object result = null;
         try {
-          interceptorChain.applyPreProcess(httpContext, callable);
+          interceptorChain.applyPreProcess(exchange, callable);
           result = callable.call();
         }
         catch (Throwable ex) {
           result = ex;
         }
         finally {
-          result = interceptorChain.applyPostProcess(httpContext, callable, result);
+          result = interceptorChain.applyPostProcess(exchange, callable, result);
         }
         setConcurrentResultAndDispatch(result);
-        HttpContextHolder.cleanup();
-      });
+      }));
       interceptorChain.setTaskFuture(future);
     }
     catch (Throwable ex) {
-      Object result = interceptorChain.applyPostProcess(httpContext, callable, ex);
+      Object result = interceptorChain.applyPostProcess(exchange, callable, ex);
       setConcurrentResultAndDispatch(result);
     }
   }
 
   private WebAsyncRequest getAsyncRequest() {
-    return httpContext.asyncRequest();
+    return exchange.asyncRequest();
   }
 
   private String formatRequestUri() {
-    return httpContext.getRequestURI();
+    return exchange.getRequestURI();
   }
 
   private void setConcurrentResultAndDispatch(@Nullable Object result) {
@@ -438,7 +426,7 @@ public final class WebAsyncManager {
     var chain = new DeferredResultInterceptorChain(interceptors);
     asyncRequest.addTimeoutHandler(() -> {
       try {
-        chain.triggerAfterTimeout(httpContext, deferred);
+        chain.triggerAfterTimeout(exchange, deferred);
       }
       catch (Throwable ex) {
         setConcurrentResultAndDispatch(ex);
@@ -448,7 +436,7 @@ public final class WebAsyncManager {
     asyncRequest.addErrorHandler(ex -> {
       if (!errorHandlingInProgress) {
         try {
-          if (!chain.triggerAfterError(httpContext, deferred, ex)) {
+          if (!chain.triggerAfterError(exchange, deferred, ex)) {
             return;
           }
           deferred.setErrorResult(ex);
@@ -460,15 +448,15 @@ public final class WebAsyncManager {
     });
 
     asyncRequest.addCompletionHandler(() ->
-            chain.triggerAfterCompletion(httpContext, deferred));
+            chain.triggerAfterCompletion(exchange, deferred));
 
-    chain.applyBeforeConcurrentHandling(httpContext, deferred);
+    chain.applyBeforeConcurrentHandling(exchange, deferred);
     startAsyncProcessing(asyncRequest, processingContext);
 
     try {
-      chain.applyPreProcess(httpContext, deferred);
+      chain.applyPreProcess(exchange, deferred);
       deferred.setResultHandler(result -> {
-        result = chain.applyPostProcess(httpContext, deferred, result);
+        result = chain.applyPostProcess(exchange, deferred, result);
         setConcurrentResultAndDispatch(result);
       });
     }
@@ -492,7 +480,7 @@ public final class WebAsyncManager {
 
   //
 
-  public static @Nullable Object findHttpRequestHandler(HttpContext request) {
+  public static @Nullable Object findHttpRequestHandler(ServerHttpExchange request) {
     @Nullable Object[] concurrentResultContext = request.asyncManager().getConcurrentResultContext();
     if (concurrentResultContext != null && concurrentResultContext.length == 1) {
       return concurrentResultContext[0];

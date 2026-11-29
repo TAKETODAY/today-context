@@ -36,11 +36,11 @@ import infra.beans.testfixture.beans.DerivedTestBean;
 import infra.beans.testfixture.beans.TestBean;
 import infra.context.expression.StandardBeanExpressionResolver;
 import infra.core.io.ClassPathResource;
-import infra.web.HttpContext;
-import infra.web.mock.MockHttpContext;
+import infra.web.ServerHttpExchange;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
-import infra.web.HttpContextHolder;
+import infra.web.HttpExchangeHolder;
 
 import static infra.beans.factory.config.AutowireCapableBeanFactory.AUTOWIRE_CONSTRUCTOR;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -72,14 +72,14 @@ public class RequestScopeTests {
 
   @AfterEach
   public void reset() {
-    HttpContextHolder.set(null);
+    HttpExchangeHolder.set(null);
   }
 
   @Test
   public void getFromScope() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, null);
-    HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, null);
+    HttpExchangeHolder.set(requestAttributes);
 
     String name = "requestScopedObject";
     assertThat(request.getAttribute(name)).isNull();
@@ -92,8 +92,8 @@ public class RequestScopeTests {
   @Test
   public void destructionAtRequestCompletion() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, new MockResponse());
-    HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, new MockResponse());
+    HttpExchangeHolder.set(requestAttributes);
 
     String name = "requestScopedDisposableObject";
     assertThat(request.getAttribute(name)).isNull();
@@ -108,8 +108,8 @@ public class RequestScopeTests {
   @Test
   public void getFromFactoryBeanInScope() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, null);
-    HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, null);
+    HttpExchangeHolder.set(requestAttributes);
 
     String name = "requestScopedFactoryBean";
     assertThat(request.getAttribute(name)).isNull();
@@ -122,8 +122,8 @@ public class RequestScopeTests {
   @Test
   public void circleLeadsToException() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, null);
-    HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, null);
+    HttpExchangeHolder.set(requestAttributes);
 
     String name = "requestScopedObjectCircle1";
     assertThat(request.getAttribute(name)).isNull();
@@ -135,7 +135,7 @@ public class RequestScopeTests {
   @Test
   public void innerBeanInheritsContainingBeanScopeByDefault() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, new MockResponse()); HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, new MockResponse()); HttpExchangeHolder.set(requestAttributes);
 
     String outerBeanName = "requestScopedOuterBean";
     assertThat(request.getAttribute(outerBeanName)).isNull();
@@ -147,8 +147,8 @@ public class RequestScopeTests {
     assertThat(outer1.wasDestroyed()).isTrue();
     assertThat(inner1.wasDestroyed()).isTrue();
     request = new MockRequest();
-    requestAttributes = new MockHttpContext(null, request, null);
-    HttpContextHolder.set(requestAttributes);
+    requestAttributes = new MockServerHttpExchange(null, request, null);
+    HttpExchangeHolder.set(requestAttributes);
     TestBean outer2 = (TestBean) this.beanFactory.getBean(outerBeanName);
     assertThat(outer2).isNotSameAs(outer1);
     assertThat(outer2.getSpouse()).isNotSameAs(inner1);
@@ -157,7 +157,7 @@ public class RequestScopeTests {
   @Test
   public void requestScopedInnerBeanDestroyedWhileContainedBySingleton() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, new MockResponse()); HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, new MockResponse()); HttpExchangeHolder.set(requestAttributes);
 
     String outerBeanName = "singletonOuterBean";
     TestBean outer1 = (TestBean) this.beanFactory.getBean(outerBeanName);
@@ -200,8 +200,8 @@ public class RequestScopeTests {
   @Test
   void getReturnsBeanFromRequestScope() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, null);
-    HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, null);
+    HttpExchangeHolder.set(requestAttributes);
 
     RequestScope requestScope = new RequestScope();
     String beanName = "requestScopedObject";
@@ -219,8 +219,8 @@ public class RequestScopeTests {
   @Test
   void getReturnsExistingBeanFromRequestScope() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, null);
-    HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, null);
+    HttpExchangeHolder.set(requestAttributes);
 
     RequestScope requestScope = new RequestScope();
     String beanName = "requestScopedObject";
@@ -237,8 +237,8 @@ public class RequestScopeTests {
   @Test
   void removeReturnsAndRemovesBeanFromRequestScope() {
     MockRequest request = new MockRequest();
-    MockHttpContext requestAttributes = new MockHttpContext(null, request, null);
-    HttpContextHolder.set(requestAttributes);
+    MockServerHttpExchange requestAttributes = new MockServerHttpExchange(null, request, null);
+    HttpExchangeHolder.set(requestAttributes);
 
     RequestScope requestScope = new RequestScope();
     String beanName = "requestScopedObject";
@@ -253,18 +253,18 @@ public class RequestScopeTests {
 
   @Test
   void resolveContextualObjectWithRequestKey() {
-    MockHttpContext httpContext = new MockHttpContext(null, new MockRequest(), null);
-    HttpContextHolder.set(httpContext);
+    MockServerHttpExchange exchange = new MockServerHttpExchange(null, new MockRequest(), null);
+    HttpExchangeHolder.set(exchange);
 
     RequestScope requestScope = new RequestScope();
-    Object result = requestScope.resolveContextualObject(HttpContext.SCOPE_REQUEST);
+    Object result = requestScope.resolveContextualObject(ServerHttpExchange.SCOPE_REQUEST);
 
-    assertThat(result).isSameAs(httpContext);
+    assertThat(result).isSameAs(exchange);
   }
 
   @Test
   void resolveContextualObjectWithInvalidKey() {
-    HttpContextHolder.set(new MockHttpContext(null, new MockRequest(), null));
+    HttpExchangeHolder.set(new MockServerHttpExchange(null, new MockRequest(), null));
 
     RequestScope requestScope = new RequestScope();
     Object result = requestScope.resolveContextualObject("invalidKey");
@@ -273,19 +273,19 @@ public class RequestScopeTests {
   }
 
   @Test
-  void resolveContextualObjectWithSessionKeyAndNoHttpContext() {
-    HttpContextHolder.set(null);
+  void resolveContextualObjectWithSessionKeyAndNoHttpExchange() {
+    HttpExchangeHolder.set(null);
 
     RequestScope requestScope = new RequestScope();
-    Object result = requestScope.resolveContextualObject(HttpContext.SCOPE_SESSION);
+    Object result = requestScope.resolveContextualObject(ServerHttpExchange.SCOPE_SESSION);
 
     assertThat(result).isNull();
   }
 
   @Test
   void registerDestructionCallbackRegistersCallback() {
-    MockHttpContext httpContext = new MockHttpContext(null, new MockRequest(), new MockResponse());
-    HttpContextHolder.set(httpContext);
+    MockServerHttpExchange exchange = new MockServerHttpExchange(null, new MockRequest(), new MockResponse());
+    HttpExchangeHolder.set(exchange);
 
     RequestScope requestScope = new RequestScope();
     Runnable callback = mock(Runnable.class);
@@ -293,7 +293,7 @@ public class RequestScopeTests {
     requestScope.registerDestructionCallback("testBean", callback);
 
     // Verification through request completion
-    httpContext.flush();
+    exchange.flush();
     // If no exception is thrown, the callback was registered properly
   }
 

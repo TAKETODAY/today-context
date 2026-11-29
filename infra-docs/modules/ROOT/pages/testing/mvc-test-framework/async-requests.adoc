@@ -4,7 +4,7 @@
 本节展示了如何单独使用 MockMvc 测试异步请求处理。
 如果通过 xref:testing/webtestclient.adoc[WebTestClient] 使用 MockMvc，则无需执行任何特殊操作即可使异步请求工作，因为 `WebTestClient` 会自动执行本节中描述的操作。
 
-Servlet 异步请求（xref:web/webmvc/mvc-ann-async.adoc[在 Web MVC 中受支持]）的工作原理是退出 Servlet 容器线程并允许应用程序异步计算响应，之后进行异步分派以在 Servlet 容器线程上完成处理。
+xref:web/webmvc/mvc-ann-async.adoc[Web MVC 异步处理]会在应用程序生成结果期间保持响应打开。结果就绪后，Netty 在原有的 `ServerHttpExchange` 上恢复处理。MockMvc 的 `asyncDispatch(...)` 采用同样的流程，不会再次执行请求过滤器链。
 
 在 Web MVC Test 中，可以通过首先断言生成的异步值，然后手动执行异步分派，最后验证响应来测试异步请求。
 下面是一个针对返回 `DeferredResult`、`Callable` 或响应式类型（如 Reactor `Mono`）的控制器方法的示例测试：
@@ -29,5 +29,7 @@ void test() throws Exception {
 <1> 检查响应状态仍然未更改
 <2> 异步处理必须已开始
 <3> 等待并断言异步结果
-<4> 手动执行 ASYNC 分派（因为没有运行容器）
+<4> 在原有的 exchange 上处理异步结果
 <5> 验证最终响应
+
+可以通过 `asyncDispatch(mvcResult, timeToWait)` 指定测试等待结果的毫秒数。等待超时只影响调用方；需要测试请求处理超时时，使用 `mvcResult.getRequest().getAsyncContext().signalTimeout()` 显式触发。

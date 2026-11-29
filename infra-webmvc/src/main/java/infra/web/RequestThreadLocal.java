@@ -19,8 +19,8 @@ package infra.web;
 import org.jspecify.annotations.Nullable;
 
 import infra.core.NamedThreadLocal;
-import infra.util.InfraStrategies;
 import infra.lang.VisibleForTesting;
+import infra.util.InfraStrategies;
 
 /**
  * Abstract base class for managing request context in a thread-local manner.
@@ -41,24 +41,30 @@ public abstract class RequestThreadLocal {
    *
    * @return the current request context, or {@code null} if none is bound
    */
-  public abstract @Nullable HttpContext get();
+  public abstract @Nullable ServerHttpExchange get();
 
   /**
-   * Set the current request context in the thread local storage.
+   * Set the current exchange in the thread local storage.
    *
-   * @param context the request context to bind, or {@code null} to clear
+   * @param exchange the request context to bind, or {@code null} to clear
    */
-  public abstract void set(@Nullable HttpContext context);
+  public abstract void set(@Nullable ServerHttpExchange exchange);
 
   /**
-   * Static factory method to lookup and create an appropriate RequestThreadLocal instance.
+   * Look up the {@link RequestThreadLocal} implementation to use.
    * <p>
-   * This method first attempts to find an implementation via {@link InfraStrategies}.
-   * If none is found, it checks for the presence of Netty's FastThreadLocal class.
-   * If available, it returns a Netty-based implementation; otherwise, it falls back
-   * to a default implementation using NamedThreadLocal.
+   * Implementations are discovered through {@link InfraStrategies}, i.e. by
+   * declaring a {@code RequestThreadLocal} entry in
+   * {@code META-INF/infra.strategies}; the first registered implementation wins.
+   * If none is registered, this method falls back to {@link Default}, which is
+   * backed by a {@link NamedThreadLocal}.
+   * <p>
+   * The lookup is performed on every invocation, so callers should cache the
+   * returned instance (as {@link HttpExchangeHolder} does) instead of calling
+   * this method on each access.
    *
-   * @return an appropriate RequestThreadLocal instance
+   * @return the first registered {@link RequestThreadLocal} implementation,
+   * or a {@link Default} instance if none is registered
    */
   public static RequestThreadLocal lookup() {
     RequestThreadLocal ret = InfraStrategies.findFirst(RequestThreadLocal.class, null);
@@ -74,7 +80,7 @@ public abstract class RequestThreadLocal {
   @VisibleForTesting
   static final class Default extends RequestThreadLocal {
 
-    private final NamedThreadLocal<@Nullable HttpContext> threadLocal = new NamedThreadLocal<>("Current Request Context");
+    private final NamedThreadLocal<@Nullable ServerHttpExchange> threadLocal = new NamedThreadLocal<>("Current Request Context");
 
     @Override
     public void remove() {
@@ -82,17 +88,17 @@ public abstract class RequestThreadLocal {
     }
 
     @Override
-    public @Nullable HttpContext get() {
+    public @Nullable ServerHttpExchange get() {
       return threadLocal.get();
     }
 
     @Override
-    public void set(@Nullable HttpContext context) {
-      if (context == null) {
+    public void set(@Nullable ServerHttpExchange exchange) {
+      if (exchange == null) {
         threadLocal.remove();
       }
       else {
-        threadLocal.set(context);
+        threadLocal.set(exchange);
       }
     }
   }

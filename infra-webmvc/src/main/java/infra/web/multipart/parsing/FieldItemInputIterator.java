@@ -31,8 +31,8 @@ import infra.http.HttpHeaders;
 import infra.http.MediaType;
 import infra.util.Assert;
 import infra.util.StreamUtils;
-import infra.web.HttpContext;
 import infra.web.MultipartException;
+import infra.web.ServerHttpExchange;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
@@ -93,7 +93,7 @@ class FieldItemInputIterator {
    * @throws MultipartException An error occurred while parsing the request.
    * @throws IOException An I/O error occurred.
    */
-  FieldItemInputIterator(final DefaultMultipartParser parser, final HttpContext context) throws MultipartException, IOException {
+  FieldItemInputIterator(final DefaultMultipartParser parser, final ServerHttpExchange context) throws MultipartException, IOException {
     MediaType contentType = context.getContentType();
     Assert.state(contentType != null, "No contentType");
 

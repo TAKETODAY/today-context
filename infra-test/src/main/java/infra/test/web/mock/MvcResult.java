@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
 import infra.core.Conventions;
 import infra.web.HandlerExceptionHandler;
 import infra.web.HandlerInterceptor;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.RedirectModel;
 import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockRequest;
@@ -62,7 +62,7 @@ public interface MvcResult {
    */
   MockResponse getResponse();
 
-  HttpContext getContext();
+  ServerHttpExchange getExchange();
 
   /**
    * Return the executed handler.
@@ -122,7 +122,7 @@ public interface MvcResult {
    *
    * @throws IllegalStateException if the async result was not set
    */
-  Object getAsyncResult();
+  @Nullable Object getAsyncResult();
 
   /**
    * Get the result of async execution and wait if necessary.
@@ -134,6 +134,6 @@ public interface MvcResult {
    * {@link #getAsyncResult()}
    * @throws IllegalStateException if the async result was not set
    */
-  Object getAsyncResult(long timeToWait);
+  @Nullable Object getAsyncResult(long timeToWait);
 
 }

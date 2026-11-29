@@ -41,7 +41,7 @@ import infra.cache.annotation.Cacheable;
  * <strong>Users should favor the {@code cache:} XML namespace
  * {@link Cacheable @Cacheable} annotation.</strong>
  * See the
- * <a href="https://docs.today-tech.cn/today-infrastructure/integration.html#cache-annotations">declarative annotation-based caching</a>
+ * <a href="https://today-infra.cn/docs/integration/cache/annotations.html">declarative annotation-based caching</a>
  * section of the Framework reference documentation for more information.
  *
  * @author Costin Leau

@@ -27,7 +27,7 @@ import java.util.function.Consumer;
 import infra.session.Session;
 import infra.test.web.mock.MvcResult;
 import infra.test.web.mock.ResultMatcher;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.async.DeferredResult;
 import infra.web.async.WebAsyncTask;
 import infra.web.mock.MockRequest;
@@ -143,7 +143,7 @@ public class RequestResultMatchers {
 
   private static Session getSession(MvcResult result) {
     Session httpSession = result.getRequest().getSession();
-    Session session = result.getContext().getSession();
+    Session session = result.getExchange().getSession();
     if (httpSession != null) {
       // 暂时使用合并的方式
       for (String attr : httpSession.attributeNames()) {
@@ -176,10 +176,10 @@ public class RequestResultMatchers {
   }
 
   /**
-   * Assert the given HttpContext.
+   * Assert the given ServerHttpExchange.
    */
-  public ResultMatcher request(Consumer<HttpContext> contextConsumer) {
-    return result -> contextConsumer.accept(result.getContext());
+  public ResultMatcher request(Consumer<ServerHttpExchange> contextConsumer) {
+    return result -> contextConsumer.accept(result.getExchange());
   }
 
   private static void assertAsyncStarted(MockRequest request) {

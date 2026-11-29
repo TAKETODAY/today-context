@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 - 2026 the TODAY authors.
+ * Copyright 2002-2019 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+// Modifications Copyright 2017 - 2026 the TODAY authors.
+
 package infra.web.context.async;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -26,12 +28,12 @@ import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.mock.StandardMockWebAsyncRequest;
-import infra.web.mock.api.AsyncEvent;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
@@ -65,23 +67,28 @@ class StandardMockWebAsyncRequestTests {
   public void startAsync() throws Exception {
     this.asyncRequest.startAsync();
 
-    MockAsyncContext context = (MockAsyncContext) this.request.getAsyncContext();
+    MockAsyncContext context = this.request.getAsyncContext();
     assertThat(context).isNotNull();
     assertThat(context.getTimeout()).as("Timeout value not set").isEqualTo((44 * 1000));
-    assertThat(context.getListeners().size()).isEqualTo(1);
-    assertThat(context.getListeners().get(0)).isSameAs(this.asyncRequest);
+    assertThat(context.getRequest()).isSameAs(this.request);
+    assertThat(context.getResponse()).isSameAs(this.response);
   }
 
   @Test
   public void startAsyncMultipleTimes() throws Exception {
+    Runnable timeoutHandler = mock(Runnable.class);
+    this.asyncRequest.addTimeoutHandler(timeoutHandler);
     this.asyncRequest.startAsync();
+    MockAsyncContext context = this.request.getAsyncContext();
     this.asyncRequest.startAsync();
     this.asyncRequest.startAsync();
     this.asyncRequest.startAsync();  // idempotent
 
-    MockAsyncContext context = (MockAsyncContext) this.request.getAsyncContext();
     assertThat(context).isNotNull();
-    assertThat(context.getListeners().size()).isEqualTo(1);
+    assertThat(this.request.getAsyncContext()).isSameAs(context);
+    context.signalTimeout();
+    verify(timeoutHandler).run();
+    verifyNoMoreInteractions(timeoutHandler);
   }
 
   @Test
@@ -94,7 +101,8 @@ class StandardMockWebAsyncRequestTests {
 
   @Test
   public void startAsyncAfterCompleted() throws Exception {
-    this.asyncRequest.onComplete(new AsyncEvent(new MockAsyncContext(this.request, this.response)));
+    this.asyncRequest.startAsync();
+    this.request.getAsyncContext().complete();
     assertThatIllegalStateException().isThrownBy(
                     this.asyncRequest::startAsync)
             .withMessage("Async processing has already completed");
@@ -102,7 +110,8 @@ class StandardMockWebAsyncRequestTests {
 
   @Test
   public void onTimeoutDefaultBehavior() throws Exception {
-    this.asyncRequest.onTimeout(new AsyncEvent(new MockAsyncContext(this.request, this.response)));
+    this.asyncRequest.startAsync();
+    this.request.getAsyncContext().signalTimeout();
     assertThat(this.response.getStatus()).isEqualTo(200);
   }
 
@@ -110,7 +119,8 @@ class StandardMockWebAsyncRequestTests {
   public void onTimeoutHandler() throws Exception {
     Runnable timeoutHandler = mock(Runnable.class);
     this.asyncRequest.addTimeoutHandler(timeoutHandler);
-    this.asyncRequest.onTimeout(new AsyncEvent(new MockAsyncContext(this.request, this.response)));
+    this.asyncRequest.startAsync();
+    this.request.getAsyncContext().signalTimeout();
     verify(timeoutHandler).run();
   }
 
@@ -120,7 +130,8 @@ class StandardMockWebAsyncRequestTests {
     Consumer<Throwable> errorHandler = mock(Consumer.class);
     this.asyncRequest.addErrorHandler(errorHandler);
     Exception e = new Exception();
-    this.asyncRequest.onError(new AsyncEvent(new MockAsyncContext(this.request, this.response), e));
+    this.asyncRequest.startAsync();
+    this.request.getAsyncContext().signalError(e);
     verify(errorHandler).accept(e);
   }
 
@@ -137,34 +148,50 @@ class StandardMockWebAsyncRequestTests {
     this.asyncRequest.addCompletionHandler(handler);
 
     this.asyncRequest.startAsync();
-    this.asyncRequest.onComplete(new AsyncEvent(this.request.getAsyncContext()));
+    this.request.getAsyncContext().complete();
 
     verify(handler).run();
     assertThat(this.asyncRequest.isAsyncComplete()).isTrue();
+    assertThat(this.request.isAsyncStarted()).isFalse();
   }
 
   @SuppressWarnings("unchecked")
   @Test
-  public void onErrorHandlerAfterOnErrorEvent() throws Exception {
+  public void onErrorHandlerReceivesFailure() throws Exception {
     Consumer<Throwable> handler = mock(Consumer.class);
     this.asyncRequest.addErrorHandler(handler);
 
     this.asyncRequest.startAsync();
     Exception e = new Exception();
-    this.asyncRequest.onError(new AsyncEvent(this.request.getAsyncContext(), e));
+    this.request.getAsyncContext().signalError(e);
 
     verify(handler).accept(e);
   }
 
   @Test
-  public void onCompletionHandlerAfterOnCompleteEvent() throws Exception {
+  public void onCompletionHandlerRunsOnlyOnce() throws Exception {
     Runnable handler = mock(Runnable.class);
     this.asyncRequest.addCompletionHandler(handler);
 
     this.asyncRequest.startAsync();
-    this.asyncRequest.onComplete(new AsyncEvent(this.request.getAsyncContext()));
+    this.request.getAsyncContext().complete();
+    this.request.getAsyncContext().complete();
 
     verify(handler).run();
+    verifyNoMoreInteractions(handler);
     assertThat(this.asyncRequest.isAsyncComplete()).isTrue();
+  }
+
+  @Test
+  void dispatchPreservesFirstResult() {
+    this.request.setRequestURI("/test");
+    this.asyncRequest.startAsync();
+
+    this.asyncRequest.dispatch("first");
+    this.asyncRequest.dispatch("second");
+    this.request.getAsyncContext().complete();
+    this.asyncRequest.dispatch("late");
+
+    assertThat(this.request.getAsyncContext().getConcurrentResult().getNow()).isEqualTo("first");
   }
 }

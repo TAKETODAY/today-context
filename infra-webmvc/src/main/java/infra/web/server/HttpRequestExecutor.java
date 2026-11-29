@@ -18,7 +18,7 @@ package infra.web.server;
 
 import java.io.IOException;
 
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 
 /**
  * Executes HTTP request handling tasks dispatched from I/O worker threads.
@@ -42,10 +42,10 @@ public interface HttpRequestExecutor {
    * may execute in a new thread, in a pooled thread, or in the calling
    * thread, at the discretion of the {@code Executor} implementation.
    *
-   * @param ctx the request context
+   * @param exchange the exchange
    * @param command the runnable task
    * @throws IOException if an I/O error occurs during execution
    */
-  void execute(HttpContext ctx, Runnable command) throws IOException;
+  void execute(ServerHttpExchange exchange, Runnable command) throws IOException;
 
 }

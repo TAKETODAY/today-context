@@ -35,14 +35,14 @@ import infra.validation.DataBinder;
  * Special {@link DataBinder} for data binding from web request parameters
  * to JavaBean objects. Designed for web environments, but not dependent on
  * the Web API; serves as base class for more specific DataBinder variants,
- * such as {@link infra.web.bind.HttpContextDataBinder}.
+ * such as {@link infra.web.bind.HttpExchangeDataBinder}.
  *
  * <p><strong>WARNING</strong>: Data binding can lead to security issues by exposing
  * parts of the object graph that are not meant to be accessed or modified by
  * external clients. Therefore the design and use of data binding should be considered
  * carefully with regard to security. For more details, please refer to the dedicated
  * section on
- * <a href="https://docs.today-tech.cn/today-infrastructure/reference/web/webmvc/mvc-controller/ann-initbinder.html#mvc-ann-initbinder-model-design">Infra Web MVC data binding</a>
+ * <a href="https://today-infra.cn/docs/web/webmvc/mvc-controller/ann-initbinder.html#mvc-ann-initbinder-model-design">Infra Web MVC data binding</a>
  * in the reference manual.
  *
  * <p>Includes support for field markers which address a common problem with
@@ -60,7 +60,7 @@ import infra.validation.DataBinder;
  * @see #setRequiredFields
  * @see #setFieldMarkerPrefix
  * @see #setFieldDefaultPrefix
- * @see infra.web.bind.HttpContextDataBinder
+ * @see infra.web.bind.HttpExchangeDataBinder
  * @since 4.0 2022/3/2 16:28
  */
 public class WebDataBinder extends DataBinder {

@@ -7,10 +7,10 @@
 A modular Java application framework with dependency injection, auto-configuration, Web MVC, Netty and data access support.
 
 ![Java 17+](https://img.shields.io/badge/JDK-17+-success.svg)
-[![Apache License 2.0](https://img.shields.io/github/license/TAKETODAY/today-infrastructure?color=blue)](LICENSE)
-[![CI](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/ci.yaml/badge.svg)](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/ci.yaml)
+[![Apache License 2.0](https://img.shields.io/github/license/today-tech/today-infrastructure?color=blue)](LICENSE)
+[![CI](https://github.com/today-tech/today-infrastructure/actions/workflows/ci.yaml/badge.svg)](https://github.com/today-tech/today-infrastructure/actions/workflows/ci.yaml)
 
-[Quick start](#quick-start) · [Project setup](#project-setup) · [Real-world application](#real-world-application-today-blog) · [Documentation](https://docs.today-tech.cn/today-infrastructure/) · [AI-assisted development](#ai-assisted-development) · [Samples](infra-samples) · [Contributing](#contributing) · [Discussions](https://github.com/TAKETODAY/today-infrastructure/discussions)
+[Quick start](#quick-start) · [Project setup](#project-setup) · [Real-world application](#real-world-application-today-blog) · [Documentation](https://today-infra.cn/docs) · [AI-assisted development](#ai-assisted-development) · [Samples](infra-samples) · [Contributing](#contributing) · [Discussions](https://github.com/today-tech/today-infrastructure/discussions)
 
 ## Overview
 
@@ -93,12 +93,14 @@ Runtime requirements:
 - **Framework source build toolchain**: building the full source tree has its own JDK requirements and is separate from running the sample; see the project build configuration rather than the quick start.
 
 ```bash
-git clone https://github.com/TAKETODAY/today-infrastructure.git
+git clone https://github.com/today-tech/today-infrastructure.git
 cd today-infrastructure/infra-samples
 ./gradlew :netty-app:infraRun --args='--server.port=8080'
 ```
 
 On Windows, use `gradlew.bat` instead of `./gradlew`. The first run downloads dependencies. The framework version is read from the repository's root `gradle.properties`, and artifacts are resolved through the configured Maven repositories.
+
+If the remote snapshot does not yet contain the plugin changes from the current checkout, run `./gradlew :infra-build:infra-gradle-plugin:publishToMavenLocal` from the repository root before running the sample. If the framework dependencies are not published either, run `./gradlew publishToMavenLocal` from the root first.
 
 Once the server starts, run in another terminal:
 
@@ -169,13 +171,13 @@ Expected response: `Hello, TODAY!`. If port 8080 is occupied, change `server.por
 | Parameters, response objects and SSE | [web-api](infra-samples/web-api) |
 | Netty application configuration | [netty-app](infra-samples/netty-app) |
 | A complete business application | [TODAY BLOG](#real-world-application-today-blog) |
-| Module usage and API documentation | [Online documentation](https://docs.today-tech.cn/today-infrastructure/) |
+| Module usage and API documentation | [Online documentation](https://today-infra.cn/docs) |
 
 Some documentation and contribution instructions are currently in Chinese.
 
 ## AI-assisted development
 
-[TODAY Infrastructure Skill](https://github.com/TAKETODAY/today-infra-skill) is an Agent Skill for AI coding assistants that guides application development using the framework's real APIs:
+[TODAY Infrastructure Skill](https://github.com/today-tech/today-infra-skill) is an Agent Skill for AI coding assistants that guides application development using the framework's real APIs:
 
 - Project setup, the `@InfraApplication` bootstrap model, and the `infra.application` Gradle plugin
 - Controllers and request mapping, argument binding, exception handling, MVC configuration
@@ -185,7 +187,7 @@ Some documentation and contribution instructions are currently in Chinese.
 The content is generated from the `infra-docs` AsciiDoc sources and re-synced with each framework version, rather than being hand-picked snippets.
 
 ```bash
-git clone https://github.com/TAKETODAY/today-infra-skill
+git clone https://github.com/today-tech/today-infra-skill
 cd today-infra-skill
 ./install.sh
 ```
@@ -193,6 +195,8 @@ cd today-infra-skill
 The skill is installed at `~/.config/opencode/skills/infra-app-dev` for [OpenCode](https://opencode.ai). Other agents that follow the `SKILL.md` convention can link it the same way.
 
 ## Project setup
+
+The 1.0 development line uses the Maven group `cn.infra-tech`; Java packages remain under `infra.*`. Published 5.0-Draft artifacts keep `cn.taketoday`. When upgrading, switch the BOM, plugin, and starters together to avoid mixing the two sets of artifacts. The new Gradle plugin ID, `cn.infra-tech.application`, is available from the Plugin Portal only after the corresponding release is approved.
 
 The sample build provides a reference for Gradle integration:
 
@@ -204,9 +208,9 @@ For a Web MVC application using Netty, the main starters are:
 
 ```groovy
 dependencies {
-  implementation 'cn.taketoday:infra-starter-application'
-  implementation 'cn.taketoday:infra-starter-webmvc'
-  implementation 'cn.taketoday:infra-starter-netty-server'
+  implementation 'cn.infra-tech:infra-starter-application'
+  implementation 'cn.infra-tech:infra-starter-webmvc'
+  implementation 'cn.infra-tech:infra-starter-netty-server'
 }
 ```
 
@@ -223,7 +227,7 @@ Contributions can include:
 - Discussing framework design and module boundaries.
 - Fixing bugs and proposing improvements.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing. Browse [good first issues](https://github.com/TAKETODAY/today-infrastructure/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22), report problems in [Issues](https://github.com/TAKETODAY/today-infrastructure/issues), or join [Discussions](https://github.com/TAKETODAY/today-infrastructure/discussions).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing. Browse [good first issues](https://github.com/today-tech/today-infrastructure/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22), report problems in [Issues](https://github.com/today-tech/today-infrastructure/issues), or join [Discussions](https://github.com/today-tech/today-infrastructure/discussions).
 
 ## Performance measurements
 

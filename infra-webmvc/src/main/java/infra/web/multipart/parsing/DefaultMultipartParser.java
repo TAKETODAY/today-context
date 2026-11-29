@@ -30,8 +30,8 @@ import infra.http.MediaType;
 import infra.util.Assert;
 import infra.util.MultiValueMap;
 import infra.util.StreamUtils;
-import infra.web.HttpContext;
 import infra.web.MultipartException;
+import infra.web.ServerHttpExchange;
 import infra.web.multipart.MultipartParser;
 import infra.web.multipart.MultipartRequest;
 import infra.web.multipart.Part;
@@ -259,7 +259,7 @@ public class DefaultMultipartParser implements MultipartParser {
   }
 
   @Override
-  public MultipartRequest parse(HttpContext context) throws MultipartException {
+  public MultipartRequest parse(ServerHttpExchange context) throws MultipartException {
     return new DefaultMultipartRequest(this, context);
   }
 
@@ -270,7 +270,7 @@ public class DefaultMultipartParser implements MultipartParser {
    * @return A Map of {@code Part} instances parsed from the request, in the order that they were transmitted.
    * @throws MultipartException if there are problems reading/parsing the request or storing files.
    */
-  public MultiValueMap<String, Part> parseRequest(final HttpContext context) throws MultipartException {
+  public MultiValueMap<String, Part> parseRequest(final ServerHttpExchange context) throws MultipartException {
     if (!context.isMultipart()) {
       throw new NotMultipartRequestException("the request doesn't contain a %s or %s stream, content type header is %s"
               .formatted(MediaType.MULTIPART_FORM_DATA_VALUE, MediaType.MULTIPART_MIXED_VALUE, context.getContentType()), null);

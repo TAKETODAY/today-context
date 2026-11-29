@@ -16,8 +16,8 @@
 
 package infra.web.multipart;
 
-import infra.web.HttpContext;
 import infra.web.MultipartException;
+import infra.web.ServerHttpExchange;
 
 /**
  * Strategy interface for parsing multipart requests.
@@ -38,6 +38,6 @@ public interface MultipartParser {
    * @return the parsed MultipartRequest
    * @throws MultipartException if parsing fails
    */
-  MultipartRequest parse(HttpContext context) throws MultipartException;
+  MultipartRequest parse(ServerHttpExchange context) throws MultipartException;
 
 }

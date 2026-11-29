@@ -28,7 +28,7 @@ import java.util.function.Function;
 import infra.core.io.ClassPathResource;
 import infra.core.io.FileSystemResource;
 import infra.core.io.Resource;
-import infra.web.mock.MockHttpContext;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.view.PathPatternsTestUtils;
@@ -105,9 +105,9 @@ class PathResourceLookupFunctionTests {
 
   private ServerRequest initRequest(String httpMethod, String requestUri) {
     MockRequest request = PathPatternsTestUtils.initRequest(httpMethod, requestUri, true);
-    var httpContext = new MockHttpContext(null, request, new MockResponse());
+    var exchange = new MockServerHttpExchange(null, request, new MockResponse());
     return new DefaultServerRequest(
-            httpContext,
+            exchange,
             Collections.emptyList());
   }
 

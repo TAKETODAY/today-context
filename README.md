@@ -5,17 +5,17 @@
 ![Logo](./logo.svg) A modular Java application framework with dependency injection, auto-configuration, Web MVC, Netty and DATA Access support.
 
 ![Java17](https://img.shields.io/badge/JDK-17+-success.svg)
-[![Apache License 2.0](https://img.shields.io/github/license/TAKETODAY/today-infrastructure?color=blue)](./LICENSE)
-[![Deploy](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/deploy-snapshots.yml/badge.svg)](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/deploy-snapshots.yml)
-[![Codecov](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/codecov.yaml/badge.svg)](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/codecov.yaml)
-[![Coveralls](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/coveralls.yaml/badge.svg)](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/coveralls.yaml)
-[![CI](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/ci.yaml/badge.svg)](https://github.com/TAKETODAY/today-infrastructure/actions/workflows/ci.yaml)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/3ad5eed64065496fba9244d149820f67)](https://app.codacy.com/gh/TAKETODAY/today-infrastructure/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-[![Coverage Status](https://codecov.io/gh/TAKETODAY/today-infrastructure/branch/master/graph/badge.svg?token=OUMKSYNTDC)](https://codecov.io/gh/TAKETODAY/today-infrastructure)
-[![Coverage Status](https://coveralls.io/repos/github/TAKETODAY/today-infrastructure/badge.svg)](https://coveralls.io/github/TAKETODAY/today-infrastructure)
+[![Apache License 2.0](https://img.shields.io/github/license/today-tech/today-infrastructure?color=blue)](./LICENSE)
+[![Deploy](https://github.com/today-tech/today-infrastructure/actions/workflows/deploy-snapshots.yml/badge.svg)](https://github.com/today-tech/today-infrastructure/actions/workflows/deploy-snapshots.yml)
+[![Codecov](https://github.com/today-tech/today-infrastructure/actions/workflows/codecov.yaml/badge.svg)](https://github.com/today-tech/today-infrastructure/actions/workflows/codecov.yaml)
+[![Coveralls](https://github.com/today-tech/today-infrastructure/actions/workflows/coveralls.yaml/badge.svg)](https://github.com/today-tech/today-infrastructure/actions/workflows/coveralls.yaml)
+[![CI](https://github.com/today-tech/today-infrastructure/actions/workflows/ci.yaml/badge.svg)](https://github.com/today-tech/today-infrastructure/actions/workflows/ci.yaml)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/3ad5eed64065496fba9244d149820f67)](https://app.codacy.com/gh/today-tech/today-infrastructure/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Coverage Status](https://codecov.io/gh/today-tech/today-infrastructure/branch/master/graph/badge.svg)](https://codecov.io/gh/today-tech/today-infrastructure)
+[![Coverage Status](https://coveralls.io/repos/github/today-tech/today-infrastructure/badge.svg)](https://coveralls.io/github/today-tech/today-infrastructure)
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FTAKETODAY%2Ftoday-infrastructure.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FTAKETODAY%2Ftoday-infrastructure?ref=badge_shield)
 
-[快速开始](#快速开始) · [安装配置](#installation) · [真实应用](#today-blog) · [在线文档](https://docs.today-tech.cn/today-infrastructure/) · [AI 辅助开发](#ai-辅助开发) · [示例工程](infra-samples) · [贡献指南](CONTRIBUTING.md) · [交流讨论](https://github.com/TAKETODAY/today-infrastructure/discussions)
+[快速开始](#快速开始) · [安装配置](#installation) · [真实应用](#today-blog) · [在线文档](https://today-infra.cn/docs) · [AI 辅助开发](#ai-辅助开发) · [示例工程](infra-samples) · [贡献指南](CONTRIBUTING.md) · [交流讨论](https://github.com/today-tech/today-infrastructure/discussions)
 
 ## 概述
 
@@ -194,6 +194,8 @@ SUM:                                  11400         241178         462464       
 
 ## 🛠️ 安装
 
+1.0 开发线使用 `cn.infra-tech`，框架 Java 包名保持 `infra.*`。历史 5.0-Draft 工件继续使用 `cn.taketoday`；升级时请同时更新 BOM、插件和 Starter，避免在同一应用里混用两套工件。新的 Gradle 插件 ID `cn.infra-tech.application` 需在对应版本通过插件门户审核后才能从门户解析。
+
 ### Gradle
 
 推荐方式：[buildSrc/build.gradle](infra-samples/buildSrc/build.gradle)
@@ -211,8 +213,8 @@ repositories {
 }
 
 dependencies {
-  implementation(platform("cn.taketoday:infra-bom:$infraVersion"))
-  implementation "cn.taketoday:infra-gradle-plugin"
+  implementation(platform("cn.infra-tech:infra-bom:$infraVersion"))
+  implementation "cn.infra-tech:infra-gradle-plugin"
   
 }
 ```
@@ -230,7 +232,7 @@ buildscript {
   }
 
   dependencies {
-    classpath "cn.taketoday:infra-gradle-plugin:$infraVersion"
+    classpath "cn.infra-tech:infra-gradle-plugin:$infraVersion"
   }
 }
 
@@ -254,8 +256,8 @@ repositories {
 }
 
 dependencies {
-  implementation 'cn.taketoday:infra-starter-netty-server'
-  implementation 'cn.taketoday:infra-starter-webmvc'
+  implementation 'cn.infra-tech:infra-starter-netty-server'
+  implementation 'cn.infra-tech:infra-starter-webmvc'
 }
 
 ```
@@ -277,13 +279,14 @@ dependencies {
 - **框架源码构建 toolchain**：与示例应用运行环境不同，完整源码构建的 JDK 要求见项目构建配置，不在快速开始中推导。
 
 ```bash
-git clone https://github.com/TAKETODAY/today-infrastructure.git
+git clone https://github.com/today-tech/today-infrastructure.git
 cd today-infrastructure/infra-samples
 ./gradlew infraRun --args='--server.port=8080'
 ```
 
 Windows 下使用 `gradlew.bat` 替代 `./gradlew`。
 示例使用的框架版本从仓库根目录的 `gradle.properties` 读取，依赖通过配置的 Maven 仓库解析。
+如果该版本的远端快照尚未包含当前源码中的插件变更，可先在仓库根目录运行 `./gradlew :infra-build:infra-gradle-plugin:publishToMavenLocal`，再运行示例。若框架依赖也尚未发布，可先在根目录运行 `./gradlew publishToMavenLocal`。
 
 服务启动后，在另一个终端执行：
 
@@ -379,11 +382,11 @@ Hello, TODAY!
 | 请求参数、响应对象、SSE 等 Web API | [web-api](infra-samples/web-api)                             |
 | Netty 应用启动与工程配置           | [netty-app](infra-samples/netty-app)                         |
 | 完整业务应用与框架使用实践         | [真实应用：TODAY BLOG](#today-blog)                          |
-| 模块用法与 API 文档                | [在线文档](https://docs.today-tech.cn/today-infrastructure)  |
+| 模块用法与 API 文档                | [在线文档](https://today-infra.cn/docs) |
 
 ## AI 辅助开发
 
-[TODAY Infrastructure Skill](https://github.com/TAKETODAY/today-infra-skill) 是一个面向 AI 编码代理的 Agent Skill，按框架的真实 API 提供应用开发指引：
+[TODAY Infrastructure Skill](https://github.com/today-tech/today-infra-skill) 是一个面向 AI 编码代理的 Agent Skill，按框架的真实 API 提供应用开发指引：
 
 - 工程搭建、`@InfraApplication` 启动模型、`infra.application` Gradle 插件
 - 控制器与请求映射、参数绑定、异常处理、MVC 配置
@@ -393,7 +396,7 @@ Hello, TODAY!
 内容由 `infra-docs` 的 asciidoc 原文生成，随框架版本重新同步，不是手工摘抄的片段。
 
 ```bash
-git clone https://github.com/TAKETODAY/today-infra-skill
+git clone https://github.com/today-tech/today-infra-skill
 cd today-infra-skill
 ./install.sh
 ```
@@ -411,7 +414,7 @@ cd today-infra-skill
 - 讨论 Web 和模块设计；
 - 提交 Bug 修复或功能改进。
 
-开始贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。建议先查看带有 [`good first issue`](https://github.com/TAKETODAY/today-infrastructure/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) 标签的 Issue。
+开始贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。建议先查看带有 [`good first issue`](https://github.com/today-tech/today-infrastructure/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) 标签的 Issue。
 
 
 ## ⚡ 性能表现
@@ -491,7 +494,7 @@ Native Image 测试还需记录 GraalVM 版本、构建参数和可执行文件�
 * [Spring Framework](https://github.com/spring-projects/spring-framework)
 * [Spring Boot](https://github.com/spring-projects/spring-boot)
 * [ASM Bytecode Manipulation Framework](https://asm.ow2.io/)
-* [JetBrains](https://www.jetbrains.com/?from=https://github.com/TAKETODAY/today-infrastructure): 感谢 JetBrains 提供免费 IDE 开源授权
+* [JetBrains](https://www.jetbrains.com/?from=https://github.com/today-tech/today-infrastructure): 感谢 JetBrains 提供免费 IDE 开源授权
 
 ## 📄 开源协议
 

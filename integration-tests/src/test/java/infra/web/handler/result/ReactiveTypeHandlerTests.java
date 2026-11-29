@@ -39,12 +39,12 @@ import infra.core.ResolvableType;
 import infra.core.task.SyncTaskExecutor;
 import infra.http.MediaType;
 import infra.http.ServerSentEvent;
-import infra.web.mock.MockHttpContext;
+import infra.web.ServerHttpExchange;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.BindingContext;
 import infra.web.HandlerMatchingMetadata;
-import infra.web.HttpContext;
 import infra.web.accept.ContentNegotiationManager;
 import infra.web.accept.ContentNegotiationManagerFactoryBean;
 import io.reactivex.rxjava3.core.Single;
@@ -69,7 +69,7 @@ class ReactiveTypeHandlerTests {
 
   private MockResponse mockResponse;
 
-  private HttpContext webRequest;
+  private ServerHttpExchange webRequest;
 
   @BeforeEach
   public void setup() throws Exception {
@@ -84,7 +84,7 @@ class ReactiveTypeHandlerTests {
   private void resetRequest() {
     this.mockRequest = new MockRequest();
     this.mockResponse = new MockResponse();
-    this.webRequest = new MockHttpContext(null, this.mockRequest, this.mockResponse);
+    this.webRequest = new MockServerHttpExchange(null, this.mockRequest, this.mockResponse);
 
     this.mockRequest.setAsyncSupported(true);
   }
@@ -276,8 +276,8 @@ class ReactiveTypeHandlerTests {
     EmitterHandler emitterHandler = new EmitterHandler();
     emitter.initialize(emitterHandler);
 
-    MockHttpContext httpContext = new MockHttpContext(null, null, mockResponse);
-    emitter.extendResponse(httpContext);
+    MockServerHttpExchange exchange = new MockServerHttpExchange(null, null, mockResponse);
+    emitter.extendResponse(exchange);
 
     Bar bar1 = new Bar("foo");
     Bar bar2 = new Bar("bar");
@@ -286,7 +286,7 @@ class ReactiveTypeHandlerTests {
     sink.tryEmitNext(bar2);
     sink.tryEmitComplete();
 
-    assertThat(httpContext.responseHeaders().getContentType()).hasToString(mediaType);
+    assertThat(exchange.responseHeaders().getContentType()).hasToString(mediaType);
     assertThat(emitterHandler.getValues()).isEqualTo(Arrays.asList(bar1, "\n", bar2, "\n"));
   }
 
@@ -302,8 +302,8 @@ class ReactiveTypeHandlerTests {
     EmitterHandler emitterHandler = new EmitterHandler();
     emitter.initialize(emitterHandler);
 
-    MockHttpContext httpContext = new MockHttpContext(null, null, mockResponse);
-    emitter.extendResponse(httpContext);
+    MockServerHttpExchange exchange = new MockServerHttpExchange(null, null, mockResponse);
+    emitter.extendResponse(exchange);
 
     Bar bar1 = new Bar("foo");
     Bar bar2 = new Bar("bar");
@@ -312,7 +312,7 @@ class ReactiveTypeHandlerTests {
     sink.tryEmitNext(bar2);
     sink.tryEmitComplete();
 
-    assertThat(httpContext.getResponseContentType()).isEqualTo("application/vnd.myapp.v1+x-ndjson");
+    assertThat(exchange.getResponseContentType()).isEqualTo("application/vnd.myapp.v1+x-ndjson");
     assertThat(emitterHandler.getValues()).isEqualTo(Arrays.asList(bar1, "\n", bar2, "\n"));
   }
 

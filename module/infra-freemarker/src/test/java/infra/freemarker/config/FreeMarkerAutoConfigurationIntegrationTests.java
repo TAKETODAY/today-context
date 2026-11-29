@@ -29,7 +29,7 @@ import infra.context.annotation.config.ImportAutoConfiguration;
 import infra.test.classpath.resources.WithResource;
 import infra.test.util.TestPropertyValues;
 import infra.web.config.WebMvcAutoConfiguration;
-import infra.web.mock.MockHttpContext;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.server.MockWebServerFactory;
@@ -78,6 +78,34 @@ class FreeMarkerAutoConfigurationIntegrationTests {
     assertThat(this.context.getBean(FreeMarkerConfigurer.class)).isNotNull();
     assertThat(this.context.getBean(FreeMarkerConfig.class)).isNotNull();
     assertThat(this.context.getBean(freemarker.template.Configuration.class)).isNotNull();
+  }
+
+  @Test
+  void disablingViewResolutionKeepsTemplateConfiguration() {
+    load("freemarker.enabled=false");
+
+    assertThat(this.context.getBean(FreeMarkerProperties.class).isEnabled()).isFalse();
+    assertThat(this.context.getBeansOfType(FreeMarkerViewResolver.class)).isEmpty();
+    assertThat(this.context.getBean(freemarker.template.Configuration.class))
+            .isSameAs(this.context.getBean(FreeMarkerConfig.class).getConfiguration());
+  }
+
+  @Test
+  @WithResource(name = "templates/home.ftl", content = "home")
+  void appliesViewNameFilterAndAttributeExposureSettings() throws Exception {
+    load("freemarker.view-names=home",
+            "freemarker.expose-request-attributes=true",
+            "freemarker.allow-request-override=true",
+            "freemarker.expose-session-attributes=true",
+            "freemarker.exchange-attribute=webContext");
+
+    var resolver = this.context.getBean(FreeMarkerViewResolver.class);
+    assertThat(resolver.resolveViewName("other", Locale.UK)).isNull();
+    assertThat(resolver.resolveViewName("home", Locale.UK))
+            .hasFieldOrPropertyWithValue("exposeRequestAttributes", true)
+            .hasFieldOrPropertyWithValue("allowRequestOverride", true)
+            .hasFieldOrPropertyWithValue("exposeSessionAttributes", true)
+            .hasFieldOrPropertyWithValue("exchangeAttribute", "webContext");
   }
 
   @Test
@@ -198,9 +226,9 @@ class FreeMarkerAutoConfigurationIntegrationTests {
     MockRequest request = new MockRequest();
     MockResponse response = new MockResponse();
 
-    MockHttpContext httpContext = new MockHttpContext(request, response);
-    view.render(null, httpContext);
-    httpContext.flush();
+    MockServerHttpExchange exchange = new MockServerHttpExchange(request, response);
+    view.render(null, exchange);
+    exchange.flush();
     return response;
   }
 

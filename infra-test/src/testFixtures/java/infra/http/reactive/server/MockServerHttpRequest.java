@@ -44,12 +44,8 @@ import infra.util.LinkedCaseInsensitiveMap;
 import infra.util.MultiValueMap;
 import infra.util.StringUtils;
 import infra.web.mock.MockRequest;
-import infra.web.mock.api.AsyncContext;
-import infra.web.mock.api.AsyncEvent;
-import infra.web.mock.api.AsyncListener;
 import infra.web.mock.api.Cookie;
 import infra.web.mock.api.MockInputStream;
-import infra.web.mock.api.ReadListener;
 import reactor.core.publisher.Flux;
 
 /**
@@ -69,25 +65,23 @@ class MockServerHttpRequest extends AbstractServerHttpRequest {
 
   private final MockRequest request;
 
-  private final AsyncListener asyncListener;
-
   private final MockInputStream inputStream;
 
   private final DataBufferFactory bufferFactory;
 
   private final RequestBodyPublisher bodyPublisher;
 
-  public MockServerHttpRequest(MockRequest request, AsyncContext asyncContext,
-          String servletPath, DataBufferFactory bufferFactory, int bufferSize)
+  public MockServerHttpRequest(MockRequest request,
+          String contextPath, DataBufferFactory bufferFactory, int bufferSize)
           throws IOException, URISyntaxException {
-    this(createDefaultHttpHeaders(request), request, asyncContext, servletPath, bufferFactory, bufferSize);
+    this(createDefaultHttpHeaders(request), request, contextPath, bufferFactory, bufferSize);
   }
 
   public MockServerHttpRequest(MultiValueMap<String, String> headers, MockRequest request,
-          AsyncContext asyncContext, String servletPath, DataBufferFactory bufferFactory, int bufferSize)
+          String contextPath, DataBufferFactory bufferFactory, int bufferSize)
           throws IOException, URISyntaxException {
 
-    super(initMethod(request), initUri(request), servletPath, HttpHeaders.forWritable(initHeaders(headers, request)).asReadOnly());
+    super(initMethod(request), initUri(request), contextPath, HttpHeaders.forWritable(initHeaders(headers, request)).asReadOnly());
 
     Assert.notNull(bufferFactory, "'bufferFactory' is required");
     Assert.isTrue(bufferSize > 0, "'bufferSize' must be higher than 0");
@@ -96,12 +90,10 @@ class MockServerHttpRequest extends AbstractServerHttpRequest {
     this.bufferFactory = bufferFactory;
     this.buffer = new byte[bufferSize];
 
-    this.asyncListener = new RequestAsyncListener();
-
-    // Tomcat expects ReadListener registration on initial thread
     this.inputStream = request.getInputStream();
     this.bodyPublisher = new RequestBodyPublisher(inputStream);
-    this.bodyPublisher.registerReadListener();
+    this.inputStream.setReadCallbacks(this.bodyPublisher::onDataAvailable,
+            this.bodyPublisher::onAllDataRead, this.bodyPublisher::onError);
   }
 
   private static MultiValueMap<String, String> createDefaultHttpHeaders(MockRequest request) {
@@ -215,18 +207,18 @@ class MockServerHttpRequest extends AbstractServerHttpRequest {
     return (T) this.request;
   }
 
-  /**
-   * Return an {@link RequestAsyncListener} that completes the request body
-   * Publisher when the Mock container notifies that request input has ended.
-   * The listener is not actually registered but is rather exposed for
-   * {@link MockHttpHandlerAdapter} to ensure events are delegated.
-   */
-  AsyncListener getAsyncListener() {
-    return this.asyncListener;
+  /** Notify the request body publisher of a failure in async processing. */
+  void failBody(Throwable failure) {
+    this.bodyPublisher.onError(failure);
+  }
+
+  /** Finish the request body when async processing ends. */
+  void completeBody() {
+    this.bodyPublisher.onAllDataRead();
   }
 
   /**
-   * Return the {@link MockInputStream} for the current response.
+   * Return the {@link MockInputStream} for the current request.
    */
   protected final MockInputStream getInputStream() {
     return this.inputStream;
@@ -265,29 +257,6 @@ class MockServerHttpRequest extends AbstractServerHttpRequest {
     }
   }
 
-  private final class RequestAsyncListener implements AsyncListener {
-
-    @Override
-    public void onStartAsync(AsyncEvent event) { }
-
-    @Override
-    public void onTimeout(AsyncEvent event) {
-      Throwable ex = event.getThrowable();
-      ex = ex != null ? ex : new IllegalStateException("Async operation timeout.");
-      bodyPublisher.onError(ex);
-    }
-
-    @Override
-    public void onError(AsyncEvent event) {
-      bodyPublisher.onError(event.getThrowable());
-    }
-
-    @Override
-    public void onComplete(AsyncEvent event) {
-      bodyPublisher.onAllDataRead();
-    }
-  }
-
   private class RequestBodyPublisher extends AbstractListenerReadPublisher<DataBuffer> {
     private final MockInputStream inputStream;
 
@@ -296,30 +265,41 @@ class MockServerHttpRequest extends AbstractServerHttpRequest {
       this.inputStream = inputStream;
     }
 
-    public void registerReadListener() throws IOException {
-      this.inputStream.setReadListener(new RequestBodyPublisherReadListener());
-    }
-
     @Override
     protected void checkOnDataAvailable() {
-      if (this.inputStream.isReady() && !this.inputStream.isFinished()) {
+      if (this.inputStream.isFinished()) {
+        onAllDataRead();
+      }
+      else if (this.inputStream.isReady()) {
         onDataAvailable();
       }
     }
 
     @Override
     @Nullable
-    protected DataBuffer read() throws IOException {
-      if (this.inputStream.isReady()) {
+    protected DataBuffer read() {
+      if (this.inputStream.isFinished()) {
+        onAllDataRead();
+        return null;
+      }
+      if (!this.inputStream.isReady()) {
+        return null;
+      }
+      try {
         DataBuffer dataBuffer = readFromInputStream();
         if (dataBuffer == EOF_BUFFER) {
-          // No need to wait for container callback...
           onAllDataRead();
-          dataBuffer = null;
+          return null;
+        }
+        if (this.inputStream.isFinished()) {
+          onAllDataRead();
         }
         return dataBuffer;
       }
-      return null;
+      catch (IOException ex) {
+        onError(ex);
+        return null;
+      }
     }
 
     @Override
@@ -330,24 +310,6 @@ class MockServerHttpRequest extends AbstractServerHttpRequest {
     @Override
     protected void discardData() {
       // Nothing to discard since we pass data buffers on immediately..
-    }
-
-    private class RequestBodyPublisherReadListener implements ReadListener {
-
-      @Override
-      public void onDataAvailable() throws IOException {
-        RequestBodyPublisher.this.onDataAvailable();
-      }
-
-      @Override
-      public void onAllDataRead() throws IOException {
-        RequestBodyPublisher.this.onAllDataRead();
-      }
-
-      @Override
-      public void onError(Throwable throwable) {
-        RequestBodyPublisher.this.onError(throwable);
-      }
     }
   }
 

@@ -2,7 +2,7 @@ TODAY Infrastructure ${version}
 Copyright 2017 - ${copyright} the TODAY authors.
 
 The "TODAY authors" refer to the contributors to the repository
-at https://github.com/TAKETODAY/today-infrastructure.
+at https://github.com/today-tech/today-infrastructure.
 
 ===============================================================================
 This product includes portions of software developed at:
@@ -48,24 +48,11 @@ included within the JAR file of the ‘infra-jdbc’ module.
 ===============================================================================
 
 ===============================================================================
-The module “infra-webmvc-mock” within this distribution contains modified portions
-of the Eclipse Project for Servlet API.
-
-It is made available under the terms of a multi-license: (EPL-2.0 OR GPL-2.0 WITH
-Classpath-exception-2.0) AND Apache-2.0.
-
-The complete copyright notices and license texts are included within the JAR file
-of that module.
-===============================================================================
-
-===============================================================================
 The full text of the Apache License, Version 2.0 (applicable to Spring, etc.) can be
 found in the file `LICENSE` in the root directory of this distribution.
 
 For the license texts of other third-party components:
 - The BSD 3-Clause License (for ASM) is included within the ‘infra-core’ module JAR.
-- The (EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0) AND Apache-2.0 licenses
-  (for Servlet API) are included within the ‘infra-webmvc-mock’ module JAR.
 ===============================================================================
 
 The original copyright notices have been retained within the respective source files.

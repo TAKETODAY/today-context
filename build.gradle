@@ -1,5 +1,5 @@
-import cn.taketoday.publishing.BundleFormat
-import cn.taketoday.publishing.PublishingType
+import infra.publishing.BundleFormat
+import infra.publishing.PublishingType
 
 plugins {
   id 'com.gradleup.shadow' version "9.1.0" apply false
@@ -11,8 +11,8 @@ plugins {
 }
 
 ext {
-  isSnapshot = version.endsWith('SNAPSHOT')
-  isReleaseVersion = !isSnapshot
+  isSnapshot = version.endsWith('-SNAPSHOT')
+  isNonSnapshotVersion = !isSnapshot
   starterProjects = subprojects.findAll { it.name.startsWith("infra-starter") }
   moduleProjects = subprojects.findAll { it.name.startsWith("infra-") && !it.name.startsWith("infra-starter") } + [
       project(":infra-build:infra-annotation-config-processor"),
@@ -40,7 +40,7 @@ ext {
       project(":infra-context"),
       project(":infra-jcache"),
       project(":infra-web"),
-      project(":infra-web-client"),
+      project(":infra-restclient"),
       project(":infra-webmvc"),
       project(":infra-test"),
       project(":infra-tx")
@@ -48,7 +48,7 @@ ext {
 }
 
 configure(allprojects) {
-  group = "cn.taketoday"
+  group = "cn.infra-tech"
 
   if (it.hasProperty("skipDocs")) {
     it.afterEvaluate {
@@ -141,7 +141,7 @@ configure(moduleProjects) {
 configure(rootProject) {
   description = "TODAY Infrastructure"
   apply plugin: 'infra.building.api-diff'
-  apply plugin: "cn.taketoday.maven-central-publishing"
+  apply plugin: "cn.infra-tech.maven-central-publishing"
 
   mavenCentral {
     bundle {

@@ -24,14 +24,14 @@ import infra.beans.factory.BeanCreationException;
 import infra.beans.factory.support.RootBeanDefinition;
 import infra.beans.testfixture.beans.TestBean;
 import infra.context.annotation.AnnotationConfigApplicationContext;
-import infra.web.HttpContext;
-import infra.web.mock.MockHttpContext;
+import infra.web.ServerHttpExchange;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.session.Session;
 import infra.session.config.EnableSession;
 import infra.web.DispatcherHandler;
-import infra.web.HttpContextHolder;
+import infra.web.HttpExchangeHolder;
 import infra.web.context.support.WebScopeRegistrar;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -50,14 +50,14 @@ public class RequestAndSessionScopedBeanTests {
 
     AnnotationConfigApplicationContext wac = new AnnotationConfigApplicationContext();
     RootBeanDefinition bd = new RootBeanDefinition(TestBean.class);
-    bd.setScope(HttpContext.SCOPE_REQUEST);
+    bd.setScope(ServerHttpExchange.SCOPE_REQUEST);
     bd.getPropertyValues().add("name", "abc");
     wac.registerBeanDefinition(targetBeanName, bd);
     WebScopeRegistrar.registerScopes(wac.getBeanFactory());
     wac.refresh();
 
     MockRequest request = new MockRequest();
-    HttpContextHolder.set(new MockHttpContext(null, request, null));
+    HttpExchangeHolder.set(new MockServerHttpExchange(null, request, null));
     TestBean target = (TestBean) wac.getBean(targetBeanName);
     assertThat(target.getName()).isEqualTo("abc");
     assertThat(request.getAttribute(targetBeanName)).isSameAs(target);
@@ -68,13 +68,13 @@ public class RequestAndSessionScopedBeanTests {
     assertThat(request.getAttribute(targetBeanName)).isSameAs(target2);
 
     request = new MockRequest();
-    HttpContextHolder.set(new MockHttpContext(null, request, null));
+    HttpExchangeHolder.set(new MockServerHttpExchange(null, request, null));
     TestBean target3 = (TestBean) wac.getBean(targetBeanName);
     assertThat(target3.getName()).isEqualTo("abc");
     assertThat(request.getAttribute(targetBeanName)).isSameAs(target3);
     assertThat(target).isNotSameAs(target3);
 
-    HttpContextHolder.set(null);
+    HttpExchangeHolder.set(null);
     assertThatExceptionOfType(BeanCreationException.class).isThrownBy(() ->
             wac.getBean(targetBeanName));
   }
@@ -86,11 +86,11 @@ public class RequestAndSessionScopedBeanTests {
 
     AnnotationConfigApplicationContext wac = new AnnotationConfigApplicationContext();
 
-    MockHttpContext context = new MockHttpContext(wac, request, new MockResponse(), new DispatcherHandler(wac));
-    HttpContextHolder.set(context);
+    MockServerHttpExchange context = new MockServerHttpExchange(wac, request, new MockResponse(), new DispatcherHandler(wac));
+    HttpExchangeHolder.set(context);
 
     RootBeanDefinition bd = new RootBeanDefinition(TestBean.class);
-    bd.setScope(HttpContext.SCOPE_SESSION);
+    bd.setScope(ServerHttpExchange.SCOPE_SESSION);
     bd.getPropertyValues().add("name", "abc");
 
     wac.register(Config.class);
@@ -105,7 +105,7 @@ public class RequestAndSessionScopedBeanTests {
     assertThat(target.getName()).isEqualTo("abc");
     assertThat(session.getAttribute(targetBeanName)).isSameAs(target);
 
-    HttpContextHolder.set(null);
+    HttpExchangeHolder.set(null);
     assertThatExceptionOfType(BeanCreationException.class).isThrownBy(() ->
             wac.getBean(targetBeanName));
   }

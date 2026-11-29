@@ -28,15 +28,15 @@ import java.util.Map;
 
 import infra.beans.BeanUtils;
 import infra.core.MethodParameter;
-import infra.util.Assert;
 import infra.logging.Logger;
 import infra.logging.LoggerFactory;
 import infra.ui.Model;
 import infra.ui.ModelMap;
+import infra.util.Assert;
 import infra.util.StringUtils;
 import infra.validation.BindingResult;
 import infra.web.BindingContext;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.bind.WebDataBinder;
 import infra.web.bind.annotation.ModelAttribute;
 
@@ -82,7 +82,7 @@ final class ModelHandler {
    * @param handlerMethod the method for which the model is initialized
    * @throws Exception may arise from {@code @ModelAttribute} methods
    */
-  public void initModel(HttpContext request, BindingContext container, InvocableHandlerMethod handlerMethod) throws Exception {
+  public void initModel(ServerHttpExchange request, BindingContext container, InvocableHandlerMethod handlerMethod) throws Exception {
     ArrayList<ModelMethod> modelMethods = getModelMethods(handlerMethod);
     if (modelMethods != null) {
       invokeModelAttributeMethods(request, container, modelMethods);
@@ -105,7 +105,7 @@ final class ModelHandler {
    * Invoke model attribute methods to populate the model.
    * Attributes are added only if not already present in the model.
    */
-  private void invokeModelAttributeMethods(HttpContext request,
+  private void invokeModelAttributeMethods(ServerHttpExchange request,
           BindingContext container, ArrayList<ModelMethod> modelMethods) throws Exception {
 
     while (!modelMethods.isEmpty()) {
@@ -160,7 +160,7 @@ final class ModelHandler {
    * @param container contains the model to update
    * @throws Exception if creating BindingResult attributes fails
    */
-  public void updateModel(HttpContext request, BindingContext container) throws Exception {
+  public void updateModel(ServerHttpExchange request, BindingContext container) throws Exception {
     if (container.hasModel()) {
       ModelMap model = container.getModel();
       updateBindingResult(request, container, model);
@@ -170,7 +170,7 @@ final class ModelHandler {
   /**
    * Add {@link BindingResult} attributes to the model for attributes that require it.
    */
-  private void updateBindingResult(HttpContext request, BindingContext bindingContext, ModelMap model) throws Exception {
+  private void updateBindingResult(ServerHttpExchange request, BindingContext bindingContext, ModelMap model) throws Exception {
     for (String name : new ArrayList<>(model.keySet())) {
       Object value = model.get(name);
       if (value != null && isBindingCandidate(name, value)) {

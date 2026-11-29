@@ -30,9 +30,9 @@ import infra.core.DefaultParameterNameDiscoverer;
 import infra.core.MethodParameter;
 import infra.core.ParameterNameDiscoverer;
 import infra.web.BindingContext;
-import infra.web.HttpContextHolder;
+import infra.web.HttpExchangeHolder;
 import infra.web.handler.method.support.ExpressionValueMethodArgumentResolver;
-import infra.web.mock.MockHttpContext;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 
@@ -54,7 +54,7 @@ public class ExpressionValueMethodArgumentResolverTests {
   private HandlerParameter paramNotSupported;
   MockRequest request = new MockRequest();
 
-  private MockHttpContext webRequest;
+  private MockServerHttpExchange webRequest;
 
   @BeforeEach
   @SuppressWarnings("resource")
@@ -74,15 +74,15 @@ public class ExpressionValueMethodArgumentResolverTests {
     paramContextPath.getMethodParameter().initParameterNameDiscovery(discoverer);
     paramNotSupported.getMethodParameter().initParameterNameDiscovery(discoverer);
 
-    webRequest = new MockHttpContext(null, request, new MockResponse());
+    webRequest = new MockServerHttpExchange(null, request, new MockResponse());
 
     // Expose request to the current thread (for SpEL expressions)
-    HttpContextHolder.set(webRequest);
+    HttpExchangeHolder.set(webRequest);
   }
 
   @AfterEach
   public void teardown() {
-    HttpContextHolder.cleanup();
+    HttpExchangeHolder.cleanup();
   }
 
   @Test

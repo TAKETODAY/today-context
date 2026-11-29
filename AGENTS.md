@@ -1,6 +1,6 @@
 # TODAY Infrastructure
 
-Java 基础设施库，移植/演进自 Spring Framework（group `cn.taketoday`）。Gradle 多模块，JDK 17+（编译 toolchain 用 JDK 25，`--release 17`）。
+Java 基础设施库，移植/演进自 Spring Framework（Maven group `cn.infra-tech`，Java 包 `infra.*`）。Gradle 多模块，JDK 17+（编译 toolchain 用 JDK 25，`--release 17`）。
 
 ## 构建
 
@@ -22,7 +22,7 @@ Java 基础设施库，移植/演进自 Spring Framework（group `cn.taketoday`�
 
 - 容器核心：`infra-core` `infra-beans` `infra-context` `infra-context-support` `infra-context-indexer` `infra-expression` `infra-core-test` `infra-instrument` `infra-app`
 - 事务/持久化：`infra-jdbc` `infra-persistence` `infra-tx` `infra-jcache` `infra-oxm`
-- Web MVC：`infra-web` `infra-webmvc` `infra-web-core` `infra-web-client` `infra-web-server` `infra-webmvc-mock` `infra-websocket`
+- Web MVC：`infra-web` `infra-webmvc` `infra-web-core` `infra-restclient` `infra-web-server` `infra-webmvc-mock` `infra-websocket`
 - Reactive/Netty：`infra-web-reactive` `infra-web-reactor-server` `infra-web-netty-server` `infra-http` `infra-http-client` `infra-http-codec` `infra-http-service` `infra-http-reactive` `infra-http-converter`
 - AOP/消息：`infra-aop` `infra-aspects` `infra-messaging`
 - 测试支持：`infra-test` `infra-test-support` `infra-testcontainers` `integration-tests`
@@ -42,7 +42,7 @@ Java 基础设施库，移植/演进自 Spring Framework（group `cn.taketoday`�
 
 ## 架构要点
 
-- `HttpContext` 是请求/响应总接口；`AbstractHttpContext` 是带字段缓存的骨架实现；`AbstractDelegatingHttpContext` 无字段，纯委托给 `delegate()`
+- `ServerHttpExchange` 是请求/响应总接口；`AbstractServerHttpExchange` 是带字段缓存的骨架实现；`AbstractDelegatingServerHttpExchange` 无字段，纯委托给 `delegate()`
 - `BindingContext` 管理数据绑定与校验，`getErrors()` 在其上
 - CodeGraph 已索引（`.codegraph/`），**优先用 `codegraph_explore`**，其次才是 grep/Read
 
@@ -51,11 +51,11 @@ Java 基础设施库，移植/演进自 Spring Framework（group `cn.taketoday`�
 - 学习/个人生产用项目（非商业产品），移植自 Spring，改动务必保留原始版权
 - Lombok 已配置（`lombok.config`，`@Data`/`@Slf4j` 可用，main 代码基本不用，多用于 test/sample）
 - `.run/` 目录有预配置的 IntelliJ 运行配置
-- 版本号在 `gradle.properties`（当前 `5.0-Draft.7-SNAPSHOT`）
+- 当前版本见 `gradle.properties`；坐标和 1.0 版本规则见 `src/docs/adr/0003-project-identity-and-1.0-release.md`。
 
 ## 发布标签
 
-- 发版 Git 标签统一使用 `v<版本号>`，例如 `v5.0-Draft.8`；`gradle.properties` 中的版本号保持 `5.0-Draft.8`，不带 `v`。
+- 发版 Git 标签统一使用 `v<版本号>`，例如 `v1.0-Alpha.1`；`gradle.properties` 中的版本号不带 `v`。
 - 创建、推送发布标签前，确认标签指向对应版本变更提交，并检查本地及远端是否已存在同名标签。
 
 ## 语言规则
@@ -98,7 +98,7 @@ Java 基础设施库，移植/演进自 Spring Framework（group `cn.taketoday`�
 
 ### Issue tracker
 
-任务与规格使用 `TAKETODAY/today-infrastructure` 的 GitHub Issues；读写任务前参阅 `src/docs/agents/issue-tracker.md`。
+任务与规格使用 `today-tech/today-infrastructure` 的 GitHub Issues；读写任务前参阅 `src/docs/agents/issue-tracker.md`。
 
 ### Triage labels
 

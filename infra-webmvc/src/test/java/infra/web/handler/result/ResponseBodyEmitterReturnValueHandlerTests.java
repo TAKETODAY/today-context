@@ -30,12 +30,13 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
+import infra.web.ServerHttpExchange;
 import infra.core.ResolvableType;
 import infra.http.MediaType;
 import infra.http.ResponseEntity;
 import infra.http.converter.HttpMessageConverter;
 import infra.http.converter.json.JacksonJsonHttpMessageConverter;
-import infra.web.mock.MockHttpContext;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockResponse;
@@ -67,7 +68,7 @@ class ResponseBodyEmitterReturnValueHandlerTests {
 
   private MockResponse response;
 
-  private MockHttpContext webRequest;
+  private MockServerHttpExchange webRequest;
 
   @BeforeEach
   public void setup() throws Exception {
@@ -78,7 +79,7 @@ class ResponseBodyEmitterReturnValueHandlerTests {
     this.handler = new ResponseBodyEmitterReturnValueHandler(converters);
     this.request = new MockRequest();
     this.response = new MockResponse();
-    this.webRequest = new MockHttpContext(null, this.request, this.response);
+    this.webRequest = new MockServerHttpExchange(null, this.request, this.response);
 
     WebAsyncRequest asyncRequest = new StandardMockWebAsyncRequest(this.request, this.response);
     webRequest.setAsyncRequest(asyncRequest);
@@ -120,6 +121,36 @@ class ResponseBodyEmitterReturnValueHandlerTests {
   }
 
   @Test
+  void notifiesEmitterWhenAsyncStartupFails() throws Exception {
+    ServerHttpExchange context = mock(ServerHttpExchange.class);
+    IllegalStateException failure = new IllegalStateException("async unavailable");
+    Mockito.when(context.asyncManager()).thenThrow(failure);
+    ResponseBodyEmitter emitter = forChunkedTransferEncoding();
+    AtomicReference<Throwable> notification = new AtomicReference<>();
+    emitter.onError(notification::set);
+    emitter.send("buffered");
+
+    org.assertj.core.api.Assertions.assertThatThrownBy(() -> handler.handleReturnValue(context, null, emitter))
+            .isSameAs(failure);
+
+    assertThat(notification.get()).isSameAs(failure);
+    org.assertj.core.api.Assertions.assertThatIllegalStateException()
+            .isThrownBy(() -> emitter.send(List.of(new ResponseBodyEmitter.DataWithMediaType("late", MediaType.TEXT_PLAIN))))
+            .withMessageContaining("async unavailable");
+  }
+
+  @Test
+  void handlesNullAndRecognizesAnEmitterWithoutAHandlerMethod() throws Exception {
+    ServerHttpExchange context = mock(ServerHttpExchange.class);
+    assertThat(handler.supportsHandler(new Object(), forChunkedTransferEncoding())).isTrue();
+    assertThat(handler.supportsHandler(new Object(), "not an emitter")).isFalse();
+
+    handler.handleReturnValue(context, null, null);
+
+    Mockito.verifyNoInteractions(context);
+  }
+
+  @Test
   public void responseBodyEmitter() throws Exception {
     HandlerMethod handlerMethod = on(TestController.class).resolveHandlerMethod(ResponseBodyEmitter.class);
     ResponseBodyEmitter emitter = forChunkedTransferEncoding();
@@ -147,11 +178,11 @@ class ResponseBodyEmitterReturnValueHandlerTests {
             "{\"id\":2,\"name\":\"John\"}\n" +
             "{\"id\":3,\"name\":\"Jason\"}"));
 
-    MockAsyncContext asyncContext = (MockAsyncContext) this.request.getAsyncContext();
-    assertThat(asyncContext.getDispatchedPath()).isNull();
+    MockAsyncContext asyncContext = this.request.getAsyncContext();
+    assertThat(asyncContext.getConcurrentResult().isDone()).isFalse();
 
     emitter.complete();
-    assertThat(asyncContext.getDispatchedPath()).isNotNull();
+    assertThat(asyncContext.getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test

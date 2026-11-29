@@ -22,11 +22,11 @@ import java.io.Serial;
 import java.io.Serializable;
 
 import infra.context.ApplicationContext;
+import infra.util.Assert;
 import infra.web.DispatcherHandler;
-import infra.web.HttpContext;
-import infra.web.HttpContextHolder;
+import infra.web.HttpExchangeHolder;
+import infra.web.ServerHttpExchange;
 import infra.web.async.WebAsyncManager;
-import infra.web.mock.api.DispatcherType;
 import infra.web.mock.api.MockException;
 import infra.web.mock.api.MockHandler;
 
@@ -48,28 +48,13 @@ public class MockDispatcherHandler extends DispatcherHandler implements MockHand
 
   @Override
   public void service(MockRequest request, MockResponse response) throws MockException {
-    if (request.getDispatcherType() == DispatcherType.ASYNC) {
-      // send async results
-      Object concurrentResult = request.getAttribute(WebAsyncManager.WEB_ASYNC_RESULT_ATTRIBUTE);
-      HttpContext context = (HttpContext) request.getAttribute(WebAsyncManager.WEB_ASYNC_REQUEST_ATTRIBUTE);
-      Object httpRequestHandler = WebAsyncManager.findHttpRequestHandler(context);
-
-      try {
-        handleConcurrentResult(context, httpRequestHandler, concurrentResult);
-      }
-      catch (final Throwable e) {
-        throw new MockException("Async processing failed: " + e, e);
-      }
-      return;
-    }
-
-    HttpContext context = HttpContextHolder.current();
+    ServerHttpExchange context = HttpExchangeHolder.current();
 
     boolean reset = false;
     if (context == null) {
-      context = new MockHttpContext(getApplicationContext(),
+      context = new MockServerHttpExchange(getApplicationContext(),
               request, response, this);
-      HttpContextHolder.set(context);
+      HttpExchangeHolder.set(context);
       reset = true;
     }
 
@@ -81,7 +66,49 @@ public class MockDispatcherHandler extends DispatcherHandler implements MockHand
     }
     finally {
       if (reset) {
-        HttpContextHolder.cleanup();
+        HttpExchangeHolder.cleanup();
+      }
+    }
+  }
+
+  /**
+   * Handle a ready concurrent result on the original exchange without running
+   * the request filters or resolving a new handler.
+   *
+   * @param exchange the exchange used to start asynchronous processing
+   * @throws IllegalStateException if no result is ready or processing has already resumed
+   * @throws MockException if processing the result fails
+   */
+  public void dispatchConcurrentResult(ServerHttpExchange exchange) throws MockException {
+    MockAsyncContext context = MockUtils.getMockRequest(exchange).getAsyncContext();
+    Assert.state(context != null, "The request did not start async processing");
+    context.beginResume();
+
+    ServerHttpExchange previous = HttpExchangeHolder.current();
+    HttpExchangeHolder.set(exchange);
+    Throwable failure = null;
+    try {
+      Object handler = WebAsyncManager.findHttpRequestHandler(exchange);
+      handleConcurrentResult(exchange, handler, context.getConcurrentResult().getNow());
+    }
+    catch (Throwable ex) {
+      failure = ex;
+      throw new MockException("Async processing failed: " + ex, ex);
+    }
+    finally {
+      try {
+        context.finishResume();
+      }
+      catch (RuntimeException | Error completionFailure) {
+        if (failure == null) {
+          throw completionFailure;
+        }
+        if (failure != completionFailure) {
+          failure.addSuppressed(completionFailure);
+        }
+      }
+      finally {
+        HttpExchangeHolder.set(previous);
       }
     }
   }

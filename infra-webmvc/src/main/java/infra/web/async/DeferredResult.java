@@ -20,18 +20,18 @@ package infra.web.async;
 
 import org.jspecify.annotations.Nullable;
 
-import java.util.PriorityQueue;
 import java.time.Duration;
+import java.util.PriorityQueue;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import infra.util.Assert;
 import infra.logging.Logger;
 import infra.logging.LoggerFactory;
+import infra.util.Assert;
 import infra.util.concurrent.Future;
 import infra.util.concurrent.FutureListener;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.util.TimeoutUtils;
 
 /**
@@ -300,7 +300,7 @@ public class DeferredResult<T> implements FutureListener<Future<T>> {
   final DeferredResultProcessingInterceptor createInterceptor() {
     return new DeferredResultProcessingInterceptor() {
       @Override
-      public <S> boolean handleTimeout(HttpContext request, DeferredResult<S> deferredResult) {
+      public <S> boolean handleTimeout(ServerHttpExchange request, DeferredResult<S> deferredResult) {
         boolean continueProcessing = true;
         try {
           if (timeoutCallback != null) {
@@ -323,7 +323,7 @@ public class DeferredResult<T> implements FutureListener<Future<T>> {
       }
 
       @Override
-      public <S> boolean handleError(HttpContext request, DeferredResult<S> deferredResult, Throwable t) {
+      public <S> boolean handleError(ServerHttpExchange request, DeferredResult<S> deferredResult, Throwable t) {
         try {
           if (errorCallback != null) {
             errorCallback.accept(t);
@@ -341,7 +341,7 @@ public class DeferredResult<T> implements FutureListener<Future<T>> {
       }
 
       @Override
-      public <S> void afterCompletion(HttpContext request, DeferredResult<S> deferredResult) {
+      public <S> void afterCompletion(ServerHttpExchange request, DeferredResult<S> deferredResult) {
         expired = true;
         if (completionCallback != null) {
           completionCallback.run();

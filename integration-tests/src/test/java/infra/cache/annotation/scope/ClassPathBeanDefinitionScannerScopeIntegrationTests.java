@@ -28,15 +28,15 @@ import infra.context.annotation.AnnotatedBeanDefinitionReader;
 import infra.context.annotation.ClassPathBeanDefinitionScanner;
 import infra.context.annotation.ScopedProxyMode;
 import infra.context.support.GenericApplicationContext;
-import infra.web.mock.MockHttpContext;
+import infra.web.ServerHttpExchange;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.mock.MockSession;
 import infra.session.config.EnableSession;
 import infra.stereotype.Component;
 import infra.web.DispatcherHandler;
-import infra.web.HttpContext;
-import infra.web.HttpContextHolder;
+import infra.web.HttpExchangeHolder;
 import infra.web.context.annotation.RequestScope;
 import infra.web.context.annotation.SessionScope;
 import infra.web.context.support.WebScopeRegistrar;
@@ -60,35 +60,35 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
 
   private final GenericApplicationContext context = new GenericApplicationContext();
 
-  private HttpContext oldRequestAttributes = new MockHttpContext(null, new MockRequest(), new MockResponse());
-  private HttpContext newRequestAttributes = new MockHttpContext(null, new MockRequest(), new MockResponse());
+  private ServerHttpExchange oldRequestAttributes = new MockServerHttpExchange(null, new MockRequest(), new MockResponse());
+  private ServerHttpExchange newRequestAttributes = new MockServerHttpExchange(null, new MockRequest(), new MockResponse());
 
-  private HttpContext oldRequestAttributesWithSession;
-  private HttpContext newRequestAttributesWithSession;
+  private ServerHttpExchange oldRequestAttributesWithSession;
+  private ServerHttpExchange newRequestAttributesWithSession;
 
   @BeforeEach
   void setup() {
     WebScopeRegistrar.registerScopes(context.getBeanFactory());
     MockRequest oldRequestWithSession = new MockRequest();
     oldRequestWithSession.setSession(new MockSession());
-    this.oldRequestAttributesWithSession = new MockHttpContext(
+    this.oldRequestAttributesWithSession = new MockServerHttpExchange(
             context, oldRequestWithSession, new MockResponse(), new DispatcherHandler(context));
 
     MockRequest newRequestWithSession = new MockRequest();
     newRequestWithSession.setSession(new MockSession());
-    this.newRequestAttributesWithSession = new MockHttpContext(
+    this.newRequestAttributesWithSession = new MockServerHttpExchange(
             context, newRequestWithSession, new MockResponse(), new DispatcherHandler(context));
 
   }
 
   @AfterEach
   void reset() {
-    HttpContextHolder.cleanup();
+    HttpExchangeHolder.cleanup();
   }
 
   @Test
   void singletonScopeWithNoProxy() {
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     ApplicationContext context = createContext(NO);
     ScopedTestBean bean = (ScopedTestBean) context.getBean("singleton");
 
@@ -98,7 +98,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributes);
+    HttpExchangeHolder.set(newRequestAttributes);
     // not a proxy so this should not have changed
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
 
@@ -109,7 +109,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
 
   @Test
   void singletonScopeIgnoresProxyInterfaces() {
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     ApplicationContext context = createContext(INTERFACES);
     ScopedTestBean bean = (ScopedTestBean) context.getBean("singleton");
 
@@ -119,7 +119,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributes);
+    HttpExchangeHolder.set(newRequestAttributes);
     // not a proxy so this should not have changed
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
 
@@ -130,7 +130,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
 
   @Test
   void singletonScopeIgnoresProxyTargetClass() {
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     ApplicationContext context = createContext(TARGET_CLASS);
     ScopedTestBean bean = (ScopedTestBean) context.getBean("singleton");
 
@@ -140,7 +140,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributes);
+    HttpExchangeHolder.set(newRequestAttributes);
     // not a proxy so this should not have changed
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
 
@@ -151,7 +151,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
 
   @Test
   void requestScopeWithNoProxy() {
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     ApplicationContext context = createContext(NO);
     ScopedTestBean bean = (ScopedTestBean) context.getBean("request");
 
@@ -161,7 +161,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributes);
+    HttpExchangeHolder.set(newRequestAttributes);
     // not a proxy so this should not have changed
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
 
@@ -172,7 +172,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
 
   @Test
   void requestScopeWithProxiedInterfaces() {
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     ApplicationContext context = createContext(INTERFACES);
     IScopedTestBean bean = (IScopedTestBean) context.getBean("request");
 
@@ -184,17 +184,17 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributes);
+    HttpExchangeHolder.set(newRequestAttributes);
     // this is a proxy so it should be reset to default
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
 
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
   }
 
   @Test
   void requestScopeWithProxiedTargetClass() {
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     ApplicationContext context = createContext(TARGET_CLASS);
     IScopedTestBean bean = (IScopedTestBean) context.getBean("request");
 
@@ -206,17 +206,17 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributes);
+    HttpExchangeHolder.set(newRequestAttributes);
     // this is a proxy so it should be reset to default
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
 
-    HttpContextHolder.set(oldRequestAttributes);
+    HttpExchangeHolder.set(oldRequestAttributes);
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
   }
 
   @Test
   void sessionScopeWithNoProxy() {
-    HttpContextHolder.set(oldRequestAttributesWithSession);
+    HttpExchangeHolder.set(oldRequestAttributesWithSession);
     ApplicationContext context = createContext(NO);
     ScopedTestBean bean = (ScopedTestBean) context.getBean("session");
 
@@ -226,7 +226,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributesWithSession);
+    HttpExchangeHolder.set(newRequestAttributesWithSession);
     // not a proxy so this should not have changed
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
 
@@ -237,7 +237,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
 
   @Test
   void sessionScopeWithProxiedInterfaces() {
-    HttpContextHolder.set(oldRequestAttributesWithSession);
+    HttpExchangeHolder.set(oldRequestAttributesWithSession);
     ApplicationContext context = createContext(INTERFACES);
     IScopedTestBean bean = (IScopedTestBean) context.getBean("session");
 
@@ -249,7 +249,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributesWithSession);
+    HttpExchangeHolder.set(newRequestAttributesWithSession);
     // this is a proxy so it should be reset to default
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
@@ -259,13 +259,13 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     bean2.setName(DEFAULT_NAME);
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
 
-    HttpContextHolder.set(oldRequestAttributesWithSession);
+    HttpExchangeHolder.set(oldRequestAttributesWithSession);
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
   }
 
   @Test
   void sessionScopeWithProxiedTargetClass() {
-    HttpContextHolder.set(oldRequestAttributesWithSession);
+    HttpExchangeHolder.set(oldRequestAttributesWithSession);
     ApplicationContext context = createContext(TARGET_CLASS);
     IScopedTestBean bean = (IScopedTestBean) context.getBean("session");
 
@@ -279,7 +279,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
 
-    HttpContextHolder.set(newRequestAttributesWithSession);
+    HttpExchangeHolder.set(newRequestAttributesWithSession);
     // this is a proxy so it should be reset to default
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
     bean.setName(MODIFIED_NAME);
@@ -289,7 +289,7 @@ class ClassPathBeanDefinitionScannerScopeIntegrationTests {
     bean2.setName(DEFAULT_NAME);
     assertThat(bean.getName()).isEqualTo(DEFAULT_NAME);
 
-    HttpContextHolder.set(oldRequestAttributesWithSession);
+    HttpExchangeHolder.set(oldRequestAttributesWithSession);
     assertThat(bean.getName()).isEqualTo(MODIFIED_NAME);
   }
 
