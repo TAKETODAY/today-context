@@ -27,6 +27,7 @@ import infra.aot.hint.RuntimeHintsRegistrar;
 import infra.aot.hint.predicate.RuntimeHintsPredicates;
 import infra.beans.factory.aot.AotServices;
 import infra.core.io.ClassPathResource;
+import infra.test.classpath.resources.WithResource;
 import infra.test.context.FilteredClassLoader;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -47,8 +48,9 @@ class TemplateRuntimeHintsTests {
   }
 
   @Test
+  @WithResource(name = "templates/something/hello.html")
   void contributeWhenTemplateLocationExists() {
-    RuntimeHints runtimeHints = contribute(getClass().getClassLoader());
+    RuntimeHints runtimeHints = contribute(Thread.currentThread().getContextClassLoader());
     assertThat(TEST_PREDICATE.test(runtimeHints)).isTrue();
   }
 
