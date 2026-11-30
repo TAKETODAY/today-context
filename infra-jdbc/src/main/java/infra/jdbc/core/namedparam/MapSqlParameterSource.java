@@ -123,7 +123,6 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
    * @param value the value of the parameter
    * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
    * @return a reference to this parameter source, so calls can be chained
-   * @since 1.0
    */
   public MapSqlParameterSource addValue(String paramName, @Nullable Object value, SQLType sqlType) {
     Assert.notNull(paramName, "Parameter name is required");

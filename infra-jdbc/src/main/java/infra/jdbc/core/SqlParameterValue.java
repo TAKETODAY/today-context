@@ -61,7 +61,6 @@ public class SqlParameterValue extends SqlParameter {
    *
    * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
    * @param value the value object
-   * @since 1.0
    */
   public SqlParameterValue(SQLType sqlType, @Nullable Object value) {
     super(sqlType);

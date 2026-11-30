@@ -69,7 +69,6 @@ public class SqlParameter {
    * Create a new anonymous SqlParameter, supplying the SQL type.
    *
    * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
-   * @since 1.0
    */
   public SqlParameter(SQLType sqlType) {
     this(sqlType.getVendorTypeNumber());
@@ -114,7 +113,6 @@ public class SqlParameter {
    *
    * @param name the name of the parameter, as used in input and output maps
    * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
-   * @since 1.0
    */
   public SqlParameter(String name, SQLType sqlType) {
     this(name, sqlType.getVendorTypeNumber());
