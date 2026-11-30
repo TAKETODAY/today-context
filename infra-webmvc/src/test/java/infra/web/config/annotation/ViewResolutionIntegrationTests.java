@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import infra.context.annotation.AnnotationConfigApplicationContext;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
+import infra.test.classpath.resources.WithResource;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.stereotype.Controller;
@@ -47,6 +48,13 @@ import static org.assertj.core.api.Assertions.assertThatRuntimeException;
 class ViewResolutionIntegrationTests {
 
   @Nested
+  @WithResource(name = "templates/index.ftl", content = """
+      <html>
+      <body>
+      <h1>${hello}, Java Café</h1>
+      </body>
+      </html>
+      """)
   class FreeMarkerTests {
 
     private static final String DEFAULT_ENCODING = "UTF-8";
@@ -150,6 +158,7 @@ class ViewResolutionIntegrationTests {
   }
 
   @Nested
+  @WithResource(name = "templates/index.tpl", content = "html { body(hello + \", Java Café\") }")
   class GroovyMarkupTests {
 
     @Test

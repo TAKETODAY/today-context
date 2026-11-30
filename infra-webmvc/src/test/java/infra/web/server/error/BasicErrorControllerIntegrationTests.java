@@ -44,6 +44,7 @@ import infra.http.MediaType;
 import infra.http.RequestEntity;
 import infra.http.ResponseEntity;
 import infra.http.converter.config.HttpMessageConvertersAutoConfiguration;
+import infra.test.classpath.resources.WithResource;
 import infra.validation.BindException;
 import infra.web.ServerHttpExchange;
 import infra.web.annotation.PostMapping;
@@ -313,6 +314,7 @@ class BasicErrorControllerIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "templates/error/507.ftl", content = "We are out of storage\n")
   void testConventionTemplateMapping() {
     load();
     RequestEntity<?> request = RequestEntity.get(URI.create(createUrl("/noStorage")))

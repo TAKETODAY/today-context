@@ -28,6 +28,7 @@ import java.util.Properties;
 import javax.xml.transform.OutputKeys;
 
 import infra.context.support.StaticApplicationContext;
+import infra.test.classpath.resources.WithResource;
 import infra.util.ClassUtils;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.view.View;
@@ -59,6 +60,14 @@ public class XsltViewResolverTests {
   }
 
   @Test
+  @WithResource(name = "infra/web/view/xslt/report.xsl", content = """
+      <?xml version="1.0" encoding="UTF-8"?>
+      <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+        <xsl:template match="/">
+          <title><xsl:value-of select="/report/title"/></title>
+        </xsl:template>
+      </xsl:stylesheet>
+      """)
   void rendersNamedSourceWithConfiguredOutputProperties() throws Exception {
     Properties properties = new Properties();
     properties.setProperty(OutputKeys.METHOD, "text");
