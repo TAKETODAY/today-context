@@ -127,20 +127,25 @@ jobs:
     if: github.repository == 'today-tech/today-infrastructure'
     runs-on: ubuntu-latest
     steps:
+      - name: Create website workflow token
+        id: docs-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DOCS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DOCS_APP_PRIVATE_KEY }}
+          owner: today-tech
+          repositories: today-infra.cn
+          permission-actions: write
       - name: Trigger the website documentation archive workflow
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.DOCS_DEPLOY_TOKEN }}
+          GH_TOKEN: ${{ steps.docs-token.outputs.token }}
           RELEASE_TAG: ${{ github.ref_name }}
           RELEASE_VERSION: ${{ needs.build-and-stage-release.outputs.version }}
           RELEASE_COMMIT: ${{ needs.build-and-stage-release.outputs.commit }}
         run: |
           if [[ "$RELEASE_TAG" != "v$RELEASE_VERSION" || ! "$RELEASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
             echo 'The release tag or commit does not match the release build.' >&2
-            exit 1
-          fi
-          if [[ -z "$GH_TOKEN" ]]; then
-            echo 'DOCS_DEPLOY_TOKEN is required to build release documentation.' >&2
             exit 1
           fi
           gh workflow run docs-archive.yml --repo today-tech/today-infra.cn --ref main \
