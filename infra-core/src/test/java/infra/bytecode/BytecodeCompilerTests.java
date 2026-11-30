@@ -84,6 +84,28 @@ class BytecodeCompilerTests {
   }
 
   @Test
+  void reportsWhenTheNeighborsModuleDoesNotOpenItsPackage() {
+    String name = "java.sql.CompilerGenerated";
+    Class<?> neighbor = java.sql.Driver.class;
+
+    assertThatExceptionOfType(CodeGenerationException.class)
+            .isThrownBy(() -> BytecodeCompiler.compile(name, neighbor, neighbor.getClassLoader(), null, emptyClass(name)))
+            .withMessageContaining(name)
+            .withCauseInstanceOf(IllegalAccessException.class);
+  }
+
+  @Test
+  void reportsWhenTheDefinedClassDoesNotMatchTheRequestedName() {
+    String name = getClass().getPackageName() + ".RequestedClass";
+    byte[] bytes = emptyClass(getClass().getPackageName() + ".DifferentClassInBytecode");
+
+    assertThatExceptionOfType(CodeGenerationException.class)
+            .isThrownBy(() -> BytecodeCompiler.compile(name, getClass(), getClass().getClassLoader(), null, bytes))
+            .withMessageContaining(name)
+            .withCauseInstanceOf(ClassNotFoundException.class);
+  }
+
+  @Test
   void fallsBackToTheTargetLoaderForBytecodeOutsideTheNeighborsPackage() {
     String name = "example.CompilerGeneratedOutsideNeighborPackage";
     ClassLoader loader = getClass().getClassLoader();

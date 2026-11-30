@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.net.URLConnection;
+import java.net.URLStreamHandler;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -36,8 +38,27 @@ import infra.util.AntPathMatcher;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIOException;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 class PathMatchingPatternResourceLoaderBehaviorTests {
+
+  @Test
+  void passesAnExplicitCacheSettingToUrlResourcesFromTheRootLoader() {
+    var resource = mock(UrlResource.class);
+    var rootLoader = new DefaultResourceLoader();
+    rootLoader.addProtocolResolver((location, resourceLoader) -> location.equals("fixture:/sample.txt") ? resource : null);
+    var loader = new PathMatchingPatternResourceLoader(rootLoader);
+
+    assertThat(loader.getResource("fixture:/sample.txt")).isSameAs(resource);
+    verifyNoInteractions(resource);
+
+    loader.setUseCaches(false);
+    assertThat(loader.getResource("fixture:/sample.txt")).isSameAs(resource);
+    verify(resource).setUseCaches(false);
+  }
 
   @Test
   void usesTheConfiguredMatcherForFileNames(@TempDir Path directory) throws Exception {
@@ -123,6 +144,44 @@ class PathMatchingPatternResourceLoaderBehaviorTests {
   }
 
   @Test
+  void findsSiblingResourcesWhenTheCommonRootSpansMoreClasspathLocations(@TempDir Path directory) throws Exception {
+    Path firstRoot = Files.createDirectories(directory.resolve("first"));
+    Path secondRoot = Files.createDirectories(directory.resolve("second"));
+    Path one = Files.createDirectories(firstRoot.resolve("assets/one"));
+    Path twoInFirst = Files.createDirectories(firstRoot.resolve("assets/two"));
+    Path twoInSecond = Files.createDirectories(secondRoot.resolve("assets/two"));
+    Files.writeString(one.resolve("one.txt"), "first");
+    Files.writeString(twoInFirst.resolve("two.txt"), "first");
+    Files.writeString(twoInSecond.resolve("three.txt"), "second");
+
+    try (var classLoader = new URLClassLoader(new URL[] { firstRoot.toUri().toURL(), secondRoot.toUri().toURL() }, null)) {
+      var loader = new PathMatchingPatternResourceLoader(classLoader);
+
+      assertThat(loader.getResources("classpath*:assets/one/*.txt"))
+              .extracting(Resource::getName).containsExactly("one.txt");
+      assertThat(loader.getResources("classpath*:assets/two/*.txt"))
+              .extracting(Resource::getName).containsExactlyInAnyOrder("two.txt", "three.txt");
+      assertThat(loader.getResources("classpath*:assets/**/*.txt"))
+              .extracting(Resource::getName).containsExactlyInAnyOrder("one.txt", "two.txt", "three.txt");
+    }
+  }
+
+  @Test
+  void skipsRootsThatCannotProvideAUri(@TempDir Path directory) throws Exception {
+    var unresolvableUri = new FileSystemResource(directory) {
+      @Override
+      public URI getURI() throws IOException {
+        throw new IOException("URI unavailable");
+      }
+    };
+    var rootLoader = new DefaultResourceLoader();
+    rootLoader.addProtocolResolver((location, resourceLoader) -> location.equals("fixture:/") ? unresolvableUri : null);
+    var loader = new PathMatchingPatternResourceLoader(rootLoader);
+
+    assertThat(loader.getResources("fixture:/*.txt")).isEmpty();
+  }
+
+  @Test
   void findsRootEntriesInAnIsolatedJarWithoutDirectoryEntries(@TempDir Path directory) throws Exception {
     Path jar = directory.resolve("resources.jar");
     try (var contents = new JarOutputStream(Files.newOutputStream(jar))) {
@@ -159,6 +218,32 @@ class PathMatchingPatternResourceLoaderBehaviorTests {
     assertThat(loader.getResources(root + "missing/*.txt")).isEmpty();
     loader.clearCache();
     assertThat(loader.getResources(root + "*.txt")).extracting(Resource::getName).containsExactly("one.txt");
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")  // URL constructor for custom protocol handlers
+  void findsArchiveEntriesWithoutAJarUrlConnection(@TempDir Path directory) throws Exception {
+    Path archive = directory.resolve("fixture archive.zip");
+    try (var contents = new JarOutputStream(Files.newOutputStream(archive))) {
+      for (String name : List.of("assets/one.txt", "assets/two.csv", "other/three.txt")) {
+        contents.putNextEntry(new JarEntry(name));
+        contents.closeEntry();
+      }
+    }
+    URL root = new URL(null, "zip:" + archive.toUri() + "!/assets", new URLStreamHandler() {
+      @Override
+      protected URLConnection openConnection(URL url) {
+        return mock(URLConnection.class);
+      }
+    });
+    var resource = mock(Resource.class);
+    var entry = new ByteArrayResource(new byte[] { 1 });
+    given(resource.getURL()).willReturn(root);
+    given(resource.createRelative("one.txt")).willReturn(entry);
+    var rootLoader = new DefaultResourceLoader();
+    rootLoader.addProtocolResolver((location, resourceLoader) -> location.equals("fixture:/") ? resource : null);
+
+    assertThat(new PathMatchingPatternResourceLoader(rootLoader).getResources("fixture:/*.txt")).containsExactly(entry);
   }
 
   @Test
