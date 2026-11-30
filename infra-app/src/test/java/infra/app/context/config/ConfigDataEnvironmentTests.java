@@ -21,7 +21,6 @@ package infra.app.context.config;
 import org.assertj.core.api.InstanceOfAssertFactories;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInfo;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -220,10 +219,11 @@ class ConfigDataEnvironmentTests {
   }
 
   @Test
-  void processAndApplyMovesDefaultPropertySourceToLast(TestInfo info) {
+  @WithResource(name = "config.properties", content = "spring=boot")
+  void processAndApplyMovesDefaultPropertySourceToLast() {
     MockPropertySource defaultPropertySource = new MockPropertySource("defaultProperties");
     this.environment.getPropertySources().addFirst(defaultPropertySource);
-    this.environment.setProperty("app.config.location", getConfigLocation(info));
+    this.environment.setProperty("app.config.location", "classpath:config.properties");
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
             this.environment, this.resourceLoader, this.additionalProfiles, null);
     configDataEnvironment.processAndApply();
@@ -233,7 +233,7 @@ class ConfigDataEnvironmentTests {
 
   @Test
   @WithResource(name = "application.properties", content = "infra.profiles.default=one,two,three")
-  void processAndApplySetsDefaultProfiles(TestInfo info) {
+  void processAndApplySetsDefaultProfiles() {
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
             this.environment, this.resourceLoader, this.additionalProfiles, null);
     configDataEnvironment.processAndApply();
@@ -263,7 +263,7 @@ class ConfigDataEnvironmentTests {
 
   @Test
   @WithResource(name = "application.properties", content = "infra.profiles.active=test")
-  void processAndApplyDoesNotSetProfilesFromIgnoreProfilesContributors(TestInfo info) {
+  void processAndApplyDoesNotSetProfilesFromIgnoreProfilesContributors() {
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
             this.environment, this.resourceLoader, this.additionalProfiles, null) {
 
@@ -288,8 +288,8 @@ class ConfigDataEnvironmentTests {
 
   @ParameterizedTest
   @ValueSource(strings = { "include", "include[0]" })
-  void processAndApplyWhenHasProfileIncludeInProfileSpecificDocumentThrowsException(String property, TestInfo info) {
-    this.environment.setProperty("app.config.location", getConfigLocation(info));
+  void processAndApplyWhenHasProfileIncludeInProfileSpecificDocumentThrowsException(String property) {
+    this.environment.setProperty("app.config.location", "optional:classpath:missing.properties");
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
             this.environment, this.resourceLoader, this.additionalProfiles, null) {
 
@@ -313,8 +313,8 @@ class ConfigDataEnvironmentTests {
 
   @ParameterizedTest
   @ValueSource(strings = { "infra.profiles.include", "infra.profiles.include[0]" })
-  void processAndApplyIncludesProfilesFromInfraProfilesInclude(String property, TestInfo info) {
-    this.environment.setProperty("app.config.location", getConfigLocation(info));
+  void processAndApplyIncludesProfilesFromInfraProfilesInclude(String property) {
+    this.environment.setProperty("app.config.location", "optional:classpath:missing.properties");
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
             this.environment, this.resourceLoader, this.additionalProfiles, null) {
 
@@ -337,7 +337,7 @@ class ConfigDataEnvironmentTests {
 
   @Test
   @WithResource(name = "application.properties", content = "infra=app")
-  void processAndApplyDoesNotSetProfilesFromIgnoreProfilesContributorsWhenNoProfilesActive(TestInfo info) {
+  void processAndApplyDoesNotSetProfilesFromIgnoreProfilesContributorsWhenNoProfilesActive() {
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
             this.environment, this.resourceLoader, this.additionalProfiles, null) {
 
@@ -372,7 +372,7 @@ class ConfigDataEnvironmentTests {
 
   @Test
   @WithResource(name = "custom/config.properties", content = "infra=app")
-  void processAndApplyWhenHasListenerCallsOnPropertySourceAdded(TestInfo info) {
+  void processAndApplyWhenHasListenerCallsOnPropertySourceAdded() {
     this.environment.setProperty("app.config.location", "classpath:custom/config.properties");
     TestConfigDataEnvironmentUpdateListener listener = new TestConfigDataEnvironmentUpdateListener();
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
@@ -389,7 +389,7 @@ class ConfigDataEnvironmentTests {
 
   @Test
   @WithResource(name = "application.properties", content = "infra.profiles.active=one,two,three")
-  void processAndApplyWhenHasListenerCallsOnSetProfiles(TestInfo info) {
+  void processAndApplyWhenHasListenerCallsOnSetProfiles() {
     TestConfigDataEnvironmentUpdateListener listener = new TestConfigDataEnvironmentUpdateListener();
     ConfigDataEnvironment configDataEnvironment = new ConfigDataEnvironment(this.bootstrapContext,
             this.environment, this.resourceLoader, this.additionalProfiles, listener);
@@ -438,11 +438,6 @@ class ConfigDataEnvironmentTests {
             this.environment, this.resourceLoader, List.of("local"), null);
     configDataEnvironment.processAndApply();
     assertThat(this.environment.getProperty("test.property")).isEqualTo("file-default");
-  }
-
-  private String getConfigLocation(TestInfo info) {
-    return "optional:classpath:" + info.getTestClass().get().getName().replace('.', '/') + "-"
-            + info.getTestMethod().get().getName() + ".properties";
   }
 
   static class TestConfigDataEnvironment extends ConfigDataEnvironment {

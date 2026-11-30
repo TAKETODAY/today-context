@@ -21,7 +21,6 @@ package infra.app.context.config;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -35,6 +34,7 @@ import infra.core.io.ClassPathResource;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
 import infra.mock.env.MockEnvironment;
+import infra.test.classpath.resources.ResourcePath;
 import infra.test.classpath.resources.ResourcesRoot;
 import infra.test.classpath.resources.WithResource;
 
@@ -87,14 +87,13 @@ class StandardConfigDataLocationResolverTests {
   }
 
   @Test
-  void resolveWhenLocationIsFileResolvesFile() {
-    ConfigDataLocation location = ConfigDataLocation
-            .valueOf("file:src/test/resources/configdata/properties/application.properties");
+  @WithResource(name = "application.properties", content = "foo=bar")
+  void resolveWhenLocationIsFileResolvesFile(@ResourcePath("application.properties") Path resource) {
+    ConfigDataLocation location = ConfigDataLocation.valueOf("file:" + resource);
     List<StandardConfigDataResource> locations = this.resolver.resolve(this.context, location);
     assertThat(locations).hasSize(1);
     assertThat(locations).extracting(Object::toString)
-            .containsExactly(
-                    filePath("src", "test", "resources", "configdata", "properties", "application.properties"));
+            .containsExactly(filePath(resource));
   }
 
   @Test
@@ -182,8 +181,9 @@ class StandardConfigDataLocationResolverTests {
   }
 
   @Test
-  void resolveWhenLocationIsWildcardAndMatchingFilePresentShouldNotFail() {
-    ConfigDataLocation location = ConfigDataLocation.valueOf("optional:file:src/test/resources/a-file/*/");
+  @WithResource(name = "a-file")
+  void resolveWhenLocationIsWildcardAndMatchingFilePresentShouldNotFail(@ResourcePath("a-file") Path resource) {
+    ConfigDataLocation location = ConfigDataLocation.valueOf("optional:file:" + resource + "/*/");
     assertThatNoException().isThrownBy(() -> this.resolver.resolve(this.context, location));
   }
 
@@ -204,6 +204,8 @@ class StandardConfigDataLocationResolverTests {
   }
 
   @Test
+  @WithResource(name = "configdata/properties/application.properties", content = "foo=bar")
+  @WithResource(name = "configdata/properties/other.properties")
   void resolveWhenLocationIsRelativeAndFileResolves() {
     this.environment.setProperty("app.config.name", "other");
     ConfigDataLocation location = ConfigDataLocation.valueOf("other.properties");
@@ -395,10 +397,6 @@ class StandardConfigDataLocationResolverTests {
     this.environment.setProperty("infra.profiles.validate", "false");
     Profiles profiles = new Profiles(this.environment, this.environmentBinder, List.of("_dev"));
     assertThatNoException().isThrownBy(() -> this.resolver.resolveProfileSpecific(this.context, location, profiles));
-  }
-
-  private String filePath(String... components) {
-    return "file [" + String.join(File.separator, components) + "]";
   }
 
   private String filePath(Path path) {

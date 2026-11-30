@@ -1,6 +1,0 @@
----
-infra:
-  profiles:
-    active:
-      - dev
-      - healthcheck

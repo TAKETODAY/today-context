@@ -114,6 +114,7 @@ import infra.format.support.ApplicationConversionService;
 import infra.mock.env.MockEnvironment;
 import infra.stereotype.Component;
 import infra.test.classpath.ForkedClassPath;
+import infra.test.classpath.resources.WithResource;
 import infra.test.stdio.CapturedOutput;
 import infra.test.stdio.OutputCaptureExtension;
 import infra.util.LinkedMultiValueMap;
@@ -206,6 +207,7 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "test-banner.txt", content = "Running a Test!")
   void customBanner(CapturedOutput output) {
     Application application = spy(new Application(ExampleConfig.class));
     application.setApplicationType(ApplicationType.NORMAL);
@@ -215,6 +217,11 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "test-banner-with-placeholder.txt", content = """
+      Running a Test!
+
+      ${test.property}
+      """)
   void customBannerWithProperties(CapturedOutput output) {
     Application application = spy(new Application(ExampleConfig.class));
     application.setApplicationType(ApplicationType.NORMAL);
@@ -294,6 +301,7 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "bindtoapplication.properties", content = "app.main.banner-mode=off")
   void triggersConfigFileApplicationListenerBeforeBinding() {
     Application application = new Application(ExampleConfig.class);
     application.setApplicationType(ApplicationType.NORMAL);
@@ -513,6 +521,7 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = "foo=bucket")
   void propertiesFileEnhancesEnvironment() {
     Application application = new Application(ExampleConfig.class);
     application.setApplicationType(ApplicationType.NORMAL);
@@ -545,6 +554,8 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = "my.property=fromapplicationproperties")
+  @WithResource(name = "application-other.properties", content = "my.property=fromotherpropertiesfile")
   void addProfilesOrderWithProperties() {
     Application application = new Application(ExampleConfig.class);
     application.setApplicationType(ApplicationType.NORMAL);
@@ -557,6 +568,7 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = "foo=bucket")
   void emptyCommandLinePropertySourceNotAdded() {
     Application application = new Application(ExampleConfig.class);
     application.setApplicationType(ApplicationType.NORMAL);
@@ -867,6 +879,7 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = "sample.app.test.prop=*")
   void wildcardSources() {
     TestApplication application = new TestApplication();
     application.getSources().add("classpath*:infra/app/sample-${sample.app.test.prop}.xml");
@@ -1213,6 +1226,7 @@ class ApplicationTests {
   }
 
   @Test
+  @WithResource(name = "custom-config/application.yml", content = "hello: world")
   void relaxedBindingShouldWorkBeforeEnvironmentIsPrepared() {
     Application application = new Application(ExampleConfig.class);
     application.setApplicationType(ApplicationType.NORMAL);

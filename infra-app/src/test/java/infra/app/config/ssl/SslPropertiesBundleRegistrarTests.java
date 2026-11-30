@@ -28,6 +28,7 @@ import java.util.Set;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.ssl.DefaultSslBundleRegistry;
 import infra.core.ssl.SslBundleRegistry;
+import infra.test.classpath.resources.WithPackageResources;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
@@ -66,6 +67,7 @@ class SslPropertiesBundleRegistrarTests {
   }
 
   @Test
+  @WithPackageResources("test.jks")
   void shouldWatchJksBundles() {
     infra.app.config.ssl.JksSslBundleProperties jks = new infra.app.config.ssl.JksSslBundleProperties();
     jks.setReloadOnUpdate(true);

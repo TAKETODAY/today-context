@@ -78,6 +78,7 @@ import infra.core.env.PropertySources;
 import infra.core.env.StandardEnvironment;
 import infra.core.env.SystemEnvironmentPropertySource;
 import infra.core.io.ClassPathResource;
+import infra.test.classpath.resources.WithResource;
 import infra.core.io.ProtocolResolver;
 import infra.core.io.Resource;
 import infra.core.io.ResourceLoader;
@@ -635,6 +636,7 @@ class ConfigurationPropertiesTests {
   }
 
   @Test
+  @WithResource(name = "application.properties")
   void customProtocolResolver() {
     this.context = new AnnotationConfigApplicationContext();
     TestPropertySourceUtils.addInlinedPropertiesToEnvironment(this.context,
