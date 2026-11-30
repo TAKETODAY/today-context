@@ -24,6 +24,7 @@ import java.io.UncheckedIOException;
 
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
+import infra.test.classpath.resources.WithPackageResources;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.BDDMockito.then;
@@ -35,6 +36,7 @@ import static org.mockito.Mockito.spy;
  *
  * @author Phillip Webb
  */
+@WithPackageResources({ "test-cert.pem", "test-key.pem" })
 class LoadedPemSslStoreTests {
 
   @Test

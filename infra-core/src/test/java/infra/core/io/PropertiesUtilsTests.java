@@ -25,6 +25,7 @@ import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
+import infra.test.classpath.resources.WithResource;
 import infra.util.DefaultPropertiesPersister;
 import infra.util.ResourceUtils;
 
@@ -90,6 +91,7 @@ class PropertiesUtilsTests {
   }
 
   @Test
+  @WithResource(name = "empty.properties")
   void loadEmptyPropertiesFile() throws IOException {
     Resource resource = ResourceUtils.getResource("classpath:empty.properties");
     Properties props = PropertiesUtils.loadProperties(resource);
@@ -170,8 +172,13 @@ class PropertiesUtilsTests {
   }
 
   @Test
+  @WithResource(name = "ordered.properties", content = """
+      a=value1
+      b=value2
+      c=value3
+      """)
   void loadPropertiesWithOrderedEntries() throws IOException {
-    Properties props = PropertiesUtils.loadProperties("infra/core/io/ordered.properties");
+    Properties props = PropertiesUtils.loadProperties("ordered.properties");
     assertThat(props)
             .containsEntry("a", "value1")
             .containsEntry("b", "value2")

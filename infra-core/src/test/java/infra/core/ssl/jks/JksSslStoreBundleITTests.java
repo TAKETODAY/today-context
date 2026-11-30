@@ -27,6 +27,7 @@ import java.util.function.Consumer;
 import infra.core.io.ApplicationResourceLoader;
 import infra.core.io.Resource;
 import infra.core.io.ResourceLoader;
+import infra.test.classpath.resources.WithPackageResources;
 import infra.util.function.ThrowingConsumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -41,6 +42,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 class JksSslStoreBundleITTests {
 
   @Test
+  @WithPackageResources({ "test.jks", "test.p12" })
   void whenLocationsAreBase64Encoded() throws IOException {
     JksSslStoreDetails keyStoreDetails = JksSslStoreDetails.forLocation(encodeFileContent("classpath:test.p12"))
             .withPassword("secret");

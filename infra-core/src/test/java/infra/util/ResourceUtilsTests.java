@@ -32,11 +32,14 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.net.URLStreamHandler;
 import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 
 import infra.core.io.ClassPathResource;
 import infra.core.io.FileSystemResource;
 import infra.core.io.Resource;
 import infra.core.io.UrlResource;
+import infra.test.classpath.resources.ResourcePath;
+import infra.test.classpath.resources.WithResource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -49,6 +52,7 @@ import static org.assertj.core.api.Assertions.fail;
 class ResourceUtilsTests {
 
   @Test
+  @WithResource(name = "info.properties", content = "name=test")
   public void testGetResource() throws IOException {
 
     Resource resource = ResourceUtils.getResource("classpath:META-INF/maven/org.slf4j/slf4j-api/pom.properties");
@@ -63,10 +67,10 @@ class ResourceUtilsTests {
 
     // location is empty
     final Resource classpath = ResourceUtils.getResource("");
-    assert classpath.createRelative("info.properties").exists();
+    assertThat(classpath.createRelative("info.properties").exists()).isTrue();
     // start with '/'
-    assert ResourceUtils.getResource("info.properties").exists();
-    assert ResourceUtils.getResource("classpath:info.properties").exists();
+    assertThat(ResourceUtils.getResource("info.properties").exists()).isTrue();
+    assertThat(ResourceUtils.getResource("classpath:info.properties").exists()).isTrue();
     try {
       ResourceUtils.getResource("today://info");
     }
@@ -297,6 +301,7 @@ class ResourceUtilsTests {
   }
 
   @Test
+  @WithResource(name = "info.properties", content = "name=test")
   void getResourceAsStreamReturnsValidStream() throws IOException {
     InputStream stream = ResourceUtils.getResourceAsStream("classpath:info.properties");
     assertThat(stream).isNotNull();
@@ -311,6 +316,7 @@ class ResourceUtilsTests {
   }
 
   @Test
+  @WithResource(name = "info.properties", content = "name=test")
   void getURLReturnsValidURLForClasspathResource() throws IOException {
     URL url = ResourceUtils.getURL("classpath:info.properties");
     assertThat(url).isNotNull();
@@ -324,25 +330,24 @@ class ResourceUtilsTests {
   }
 
   @Test
-  void getURLReturnsValidURLForFileResource() throws IOException {
-    String userDir = System.getProperty("user.dir");
-    URL url = ResourceUtils.getURL("file://" + userDir + "/src/main/resources/info.properties");
-    assertThat(url).isNotNull();
+  @WithResource(name = "info.properties", content = "name=test")
+  void getURLReturnsValidURLForFileResource(@ResourcePath("info.properties") Path resource) throws IOException {
+    URL url = ResourceUtils.getURL(resource.toUri().toString());
+    assertThat(url).isEqualTo(resource.toUri().toURL());
   }
 
   @Test
-  void getFileReturnsValidFileForFileResource() throws IOException {
-    String userDir = System.getProperty("user.dir");
-    File file = ResourceUtils.getFile("file://" + userDir + "/src/main/resources/info.properties");
-    assertThat(file).isNotNull();
+  @WithResource(name = "info.properties", content = "name=test")
+  void getFileReturnsValidFileForFileResource(@ResourcePath("info.properties") Path resource) throws IOException {
+    File file = ResourceUtils.getFile(resource.toUri().toString());
+    assertThat(file).isEqualTo(resource.toFile());
   }
 
   @Test
-  void getFileFromURLReturnsValidFile() throws IOException {
-    String userDir = System.getProperty("user.dir");
-    URL url = new URL("file://" + userDir + "/src/main/resources/info.properties");
-    File file = ResourceUtils.getFile(url);
-    assertThat(file).isNotNull();
+  @WithResource(name = "info.properties", content = "name=test")
+  void getFileFromURLReturnsValidFile(@ResourcePath("info.properties") Path resource) throws IOException {
+    File file = ResourceUtils.getFile(resource.toUri().toURL());
+    assertThat(file).isEqualTo(resource.toFile());
   }
 
   @Test
@@ -375,6 +380,7 @@ class ResourceUtilsTests {
   }
 
   @Test
+  @WithResource(name = "info.properties", content = "name=test")
   void getResourcesReturnsValidResources() throws IOException {
     Resource[] resources = ResourceUtils.getResources("classpath*:info.properties");
     assertThat(resources).isNotEmpty();

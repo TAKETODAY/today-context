@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+import infra.test.classpath.resources.WithResource;
 import infra.util.PropertiesPersister;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -35,7 +36,18 @@ import static org.mockito.Mockito.verify;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @since 1.0
  */
+@WithResource(name = "example.properties", content = "key=file-value")
 class PropertiesLoaderSupportTests {
+
+  private static final String FIRST_PROPERTIES = """
+      common.key=first-value
+      first.key=first-only
+      """;
+
+  private static final String SECOND_PROPERTIES = """
+      common.key=second-value
+      second.key=second-only
+      """;
 
   @Test
   void localPropertiesOverrideFilePropertiesWhenLocalOverrideEnabled() throws IOException {
@@ -43,7 +55,7 @@ class PropertiesLoaderSupportTests {
     Properties local = new Properties();
     local.setProperty("key", "local-value");
     loader.setProperties(local);
-    loader.setLocation(new PathResource("src/test/resources/infra/core/io/example.properties"));
+    loader.setLocation(new ClassPathResource("example.properties"));
     loader.setLocalOverride(true);
 
     Properties result = loader.mergeProperties();
@@ -57,7 +69,7 @@ class PropertiesLoaderSupportTests {
     Properties local = new Properties();
     local.setProperty("key", "local-value");
     loader.setProperties(local);
-    loader.setLocation(new PathResource("src/test/resources/infra/core/io/example.properties"));
+    loader.setLocation(new ClassPathResource("example.properties"));
 
     Properties result = loader.mergeProperties();
 
@@ -81,11 +93,13 @@ class PropertiesLoaderSupportTests {
   }
 
   @Test
+  @WithResource(name = "first.properties", content = FIRST_PROPERTIES)
+  @WithResource(name = "second.properties", content = SECOND_PROPERTIES)
   void multipleLocationsAreMergedWithLatestWinning() throws IOException {
     TestPropertiesLoader loader = new TestPropertiesLoader();
     loader.setLocations(
-            new PathResource("src/test/resources/infra/core/io/first.properties"),
-            new PathResource("src/test/resources/infra/core/io/second.properties")
+            new ClassPathResource("first.properties"),
+            new ClassPathResource("second.properties")
     );
 
     Properties result = loader.mergeProperties();
@@ -114,9 +128,10 @@ class PropertiesLoaderSupportTests {
   }
 
   @Test
+  @WithResource(name = "utf8.properties", content = "utf8.key=测试")
   void propertiesAreLoadedWithSpecifiedEncoding() throws IOException {
     TestPropertiesLoader loader = new TestPropertiesLoader();
-    loader.setLocation(new PathResource("src/test/resources/infra/core/io/utf8.properties"));
+    loader.setLocation(new ClassPathResource("utf8.properties"));
     loader.setFileEncoding("UTF-8");
 
     Properties result = loader.mergeProperties();
@@ -129,7 +144,7 @@ class PropertiesLoaderSupportTests {
     TestPropertiesLoader loader = new TestPropertiesLoader();
     PropertiesPersister persister = mock(PropertiesPersister.class);
     loader.setPropertiesPersister(persister);
-    loader.setLocation(new PathResource("src/test/resources/infra/core/io/example.properties"));
+    loader.setLocation(new ClassPathResource("example.properties"));
 
     loader.mergeProperties();
 
@@ -137,12 +152,15 @@ class PropertiesLoaderSupportTests {
   }
 
   @Test
-  void loadPropertiesFromAllTestFiles() throws IOException {
+  @WithResource(name = "first.properties", content = FIRST_PROPERTIES)
+  @WithResource(name = "second.properties", content = SECOND_PROPERTIES)
+  @WithResource(name = "utf8.properties", content = "utf8.key=测试")
+  void loadsPropertiesFromMultipleResourcesWithSpecifiedEncoding() throws IOException {
     TestPropertiesLoader loader = new TestPropertiesLoader();
     loader.setLocations(
-            new PathResource("src/test/resources/infra/core/io/first.properties"),
-            new PathResource("src/test/resources/infra/core/io/second.properties"),
-            new PathResource("src/test/resources/infra/core/io/utf8.properties")
+            new ClassPathResource("first.properties"),
+            new ClassPathResource("second.properties"),
+            new ClassPathResource("utf8.properties")
     );
 
     loader.setFileEncoding("UTF-8");
