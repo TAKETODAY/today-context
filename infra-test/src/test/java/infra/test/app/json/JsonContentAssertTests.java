@@ -60,7 +60,12 @@ class JsonContentAssertTests {
 
   private static final String SIMPSONS = loadJson("simpsons.json");
 
-  private static final String NULLS = loadJson("nulls.json");
+  private static final String NULLS = """
+          {
+            "valuename": "spring",
+            "nullname": null
+          }
+          """;
 
   private static final JSONComparator COMPARATOR = new DefaultComparator(JSONCompareMode.LENIENT);
 
