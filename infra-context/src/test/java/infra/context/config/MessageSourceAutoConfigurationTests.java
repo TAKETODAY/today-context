@@ -161,6 +161,16 @@ class MessageSourceAutoConfigurationTests {
   }
 
   @Test
+  void testMultipleMessageSourceCreatedWithIndexedBasename() {
+    this.contextRunner.withPropertyValues("messages.basename[0]=test/messages",
+                    "messages.basename[1]=test/messages2")
+            .run((context) -> {
+              assertThat(context.getMessage("foo", null, "Foo message", Locale.UK)).isEqualTo("bar");
+              assertThat(context.getMessage("foo-foo", null, "Foo-Foo message", Locale.UK)).isEqualTo("bar-bar");
+            });
+  }
+
+  @Test
   @WithResource(name = "test/my messages.properties", content = "foo=bar")
   void testMultipleMessageSourceCreatedWithSpacesInBasename() {
     this.contextRunner.withPropertyValues("messages.basename=test/my messages, test/messages2")

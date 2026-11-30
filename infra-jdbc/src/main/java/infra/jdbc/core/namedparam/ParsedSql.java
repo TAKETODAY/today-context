@@ -19,7 +19,8 @@
 package infra.jdbc.core.namedparam;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Holds information about a parsed SQL statement.
@@ -30,13 +31,14 @@ import java.util.List;
  */
 public class ParsedSql {
 
-  private final String originalSql;
+  final String originalSql;
+
+  final ArrayList<String> parameterNames = new ArrayList<>();
 
   private int namedParameterCount;
   private int totalParameterCount;
   private int unnamedParameterCount;
 
-  private final ArrayList<String> parameterNames = new ArrayList<>();
   private final ArrayList<int[]> parameterIndexes = new ArrayList<>();
 
   /**
@@ -46,13 +48,6 @@ public class ParsedSql {
    */
   ParsedSql(String originalSql) {
     this.originalSql = originalSql;
-  }
-
-  /**
-   * Return the SQL statement that is being parsed.
-   */
-  String getOriginalSql() {
-    return this.originalSql;
   }
 
   /**
@@ -69,10 +64,12 @@ public class ParsedSql {
 
   /**
    * Return all of the parameters (bind variables) in the parsed SQL statement.
-   * Repeated occurrences of the same parameter name are included here.
+   * Repeated occurrences of the same parameter name are included only once.
+   *
+   * @since 1.0
    */
-  List<String> getParameterNames() {
-    return this.parameterNames;
+  public Set<String> getParameterNames() {
+    return new LinkedHashSet<>(this.parameterNames);
   }
 
   /**
@@ -98,8 +95,10 @@ public class ParsedSql {
   /**
    * Return the count of named parameters in the SQL statement.
    * Each parameter name counts once; repeated occurrences do not count here.
+   *
+   * @since 1.0
    */
-  int getNamedParameterCount() {
+  public int getNamedParameterCount() {
     return this.namedParameterCount;
   }
 
@@ -112,8 +111,10 @@ public class ParsedSql {
 
   /**
    * Return the count of all of the unnamed parameters in the SQL statement.
+   *
+   * @since 1.0
    */
-  int getUnnamedParameterCount() {
+  public int getUnnamedParameterCount() {
     return this.unnamedParameterCount;
   }
 

@@ -65,7 +65,7 @@ public class WebServerInitializedEvent extends ApplicationEvent {
   }
 
   /**
-   * Access the source of the event (an {@link WebServer}).
+   * Access the source of the event (a {@link WebServer}).
    *
    * @return the embedded web server
    */

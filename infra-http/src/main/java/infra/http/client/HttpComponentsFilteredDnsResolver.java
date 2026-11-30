@@ -29,7 +29,7 @@ import java.util.List;
 import infra.util.ObjectUtils;
 
 /**
- * HTTP Components {@link DnsResolver} that filters using a {@link InetAddressFilter}.
+ * HTTP Components {@link DnsResolver} that filters using an {@link InetAddressFilter}.
  *
  * @author Phillip Webb
  */

@@ -31,7 +31,7 @@ import infra.core.conversion.ConverterFactory;
 import infra.util.MultiValueMap;
 
 /**
- * Abstract base class for converting from a type to a {@link Enum}.
+ * Abstract base class for converting from a type to an {@link Enum}.
  *
  * @param <T> the source type
  * @author Phillip Webb

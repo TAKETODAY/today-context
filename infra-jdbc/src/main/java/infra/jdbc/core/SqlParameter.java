@@ -18,6 +18,8 @@
 
 package infra.jdbc.core;
 
+import java.sql.SQLType;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -66,6 +68,16 @@ public class SqlParameter {
   /**
    * Create a new anonymous SqlParameter, supplying the SQL type.
    *
+   * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
+   * @since 1.0
+   */
+  public SqlParameter(SQLType sqlType) {
+    this(sqlType.getVendorTypeNumber());
+  }
+
+  /**
+   * Create a new anonymous SqlParameter, supplying the SQL type.
+   *
    * @param sqlType the SQL type of the parameter according to {@code java.sql.Types}
    * @param typeName the type name of the parameter (optional)
    */
@@ -95,6 +107,17 @@ public class SqlParameter {
   public SqlParameter(String name, int sqlType) {
     this.name = name;
     this.sqlType = sqlType;
+  }
+
+  /**
+   * Create a new SqlParameter, supplying name and SQL type.
+   *
+   * @param name the name of the parameter, as used in input and output maps
+   * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
+   * @since 1.0
+   */
+  public SqlParameter(String name, SQLType sqlType) {
+    this(name, sqlType.getVendorTypeNumber());
   }
 
   /**

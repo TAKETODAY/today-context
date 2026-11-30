@@ -143,6 +143,8 @@ public class MBeanRegistrationSupport {
           if (log.isDebugEnabled()) {
             log.debug("Ignoring existing MBean at [{}]", objectName);
           }
+          // Leave MBeans that we did not register alone during cleanup.
+          return;
         }
         else if (this.registrationPolicy == RegistrationPolicy.REPLACE_EXISTING) {
           try {

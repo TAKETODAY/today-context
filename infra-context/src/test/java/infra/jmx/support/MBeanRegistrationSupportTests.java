@@ -62,7 +62,7 @@ class MBeanRegistrationSupportTests {
 
     support.setRegistrationPolicy(RegistrationPolicy.IGNORE_EXISTING);
     support.doRegister(resource, name);
-    assertThat(support.getRegisteredObjectNames()).containsExactly(name);
+    assertThat(support.getRegisteredObjectNames()).isEmpty();
     verify(log).debug("Ignoring existing MBean at [{}]", name);
   }
 

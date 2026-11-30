@@ -68,8 +68,9 @@ public class ResourceBasedMessageSourceConfigurer {
    */
   public void configure(AbstractResourceBasedMessageSource messageSource) {
     Assert.notNull(messageSource, "'messageSource' is required");
-    if (StringUtils.hasText(this.properties.getBasename())) {
-      messageSource.setBasenames(StringUtils.tokenizeToStringArray(this.properties.getBasename(), ","));
+    List<String> basenames = this.properties.getBasename();
+    if (!basenames.isEmpty()) {
+      messageSource.setBasenames(StringUtils.toStringArray(basenames));
     }
     if (this.properties.getEncoding() != null) {
       messageSource.setDefaultCharset(this.properties.getEncoding());

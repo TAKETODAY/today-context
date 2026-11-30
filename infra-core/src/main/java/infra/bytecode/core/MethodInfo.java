@@ -23,7 +23,9 @@ import org.jspecify.annotations.Nullable;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import infra.bytecode.Type;
@@ -40,6 +42,10 @@ import static java.lang.reflect.Modifier.STATIC;
  */
 public abstract class MethodInfo {
 
+  // Number and index generated methods in a deterministic order.
+  private static final Comparator<Method> METHOD_COMPARATOR =
+          Comparator.comparing(Method::getName).thenComparing(method -> Type.getMethodDescriptor(method));
+
   private static final Method[] OBJECT_METHODS;
 
   static {
@@ -52,6 +58,7 @@ public abstract class MethodInfo {
       objectMethods.add(method);
     }
     OBJECT_METHODS = ReflectionUtils.toMethodArray(objectMethods);
+    Arrays.sort(OBJECT_METHODS, METHOD_COMPARATOR);
   }
 
   protected MethodInfo() {
@@ -130,7 +137,9 @@ public abstract class MethodInfo {
       CollectionUtils.addAll(list, OBJECT_METHODS);
     }
     else {
-      Collections.addAll(list, type.getDeclaredMethods());
+      Method[] methods = type.getDeclaredMethods();
+      Arrays.sort(methods, METHOD_COMPARATOR);
+      Collections.addAll(list, methods);
     }
 
     final Class<?> superclass = type.getSuperclass();

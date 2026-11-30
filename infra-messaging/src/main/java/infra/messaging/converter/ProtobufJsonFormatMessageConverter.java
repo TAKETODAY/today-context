@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+// Modifications Copyright 2017 - 2026 the TODAY authors.
+
 package infra.messaging.converter;
 
 import com.google.protobuf.ExtensionRegistry;
@@ -43,7 +45,7 @@ public class ProtobufJsonFormatMessageConverter extends ProtobufMessageConverter
    * JsonFormat.Printer}, and {@link ExtensionRegistry}.
    */
   public ProtobufJsonFormatMessageConverter(@Nullable ExtensionRegistry extensionRegistry) {
-    this(null, null);
+    this(null, null, extensionRegistry);
   }
 
   /**

@@ -18,6 +18,8 @@
 
 package infra.jdbc.core.namedparam;
 
+import java.sql.SQLType;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
@@ -49,7 +51,7 @@ import infra.util.StringUtils;
  */
 public class MapSqlParameterSource extends AbstractSqlParameterSource {
 
-  private final LinkedHashMap<String, Object> values = new LinkedHashMap<>();
+  private final LinkedHashMap<String, @Nullable Object> values = new LinkedHashMap<>();
 
   /**
    * Create an empty MapSqlParameterSource,
@@ -93,6 +95,7 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
     this.values.put(paramName, value);
     if (value instanceof SqlParameterValue sqlParameterValue) {
       registerSqlType(paramName, sqlParameterValue.getSqlType());
+      registerTypeName(paramName, sqlParameterValue.getTypeName());
     }
     return this;
   }
@@ -107,6 +110,22 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
    * so it's possible to chain several calls together
    */
   public MapSqlParameterSource addValue(String paramName, @Nullable Object value, int sqlType) {
+    Assert.notNull(paramName, "Parameter name is required");
+    this.values.put(paramName, value);
+    registerSqlType(paramName, sqlType);
+    return this;
+  }
+
+  /**
+   * Add a parameter to this parameter source.
+   *
+   * @param paramName the name of the parameter
+   * @param value the value of the parameter
+   * @param sqlType the SQL type from an enum such as {@link java.sql.JDBCType}
+   * @return a reference to this parameter source, so calls can be chained
+   * @since 1.0
+   */
+  public MapSqlParameterSource addValue(String paramName, @Nullable Object value, SQLType sqlType) {
     Assert.notNull(paramName, "Parameter name is required");
     this.values.put(paramName, value);
     registerSqlType(paramName, sqlType);
@@ -146,6 +165,7 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
         this.values.put(key, value);
         if (value instanceof SqlParameterValue sqlParameterValue) {
           registerSqlType(key, sqlParameterValue.getSqlType());
+          registerTypeName(key, sqlParameterValue.getTypeName());
         }
       }
     }
@@ -162,7 +182,7 @@ public class MapSqlParameterSource extends AbstractSqlParameterSource {
   /**
    * Expose the current parameter values as read-only Map.
    */
-  public Map<String, Object> getValues() {
+  public Map<String, @Nullable Object> getValues() {
     return Collections.unmodifiableMap(this.values);
   }
 

@@ -221,15 +221,17 @@ public abstract class StatementCreatorUtils {
 
     // override type info?
     if (inValue instanceof SqlParameterValue parameterValue) {
+      int paramSqlType = parameterValue.getSqlType();
+      String paramTypeName = parameterValue.getTypeName();
       if (log.isDebugEnabled()) {
         log.debug("Overriding type info with runtime info from SqlParameterValue: column index {}, SQL type {}, type name {}",
-                paramIndex, parameterValue.getSqlType(), parameterValue.getTypeName());
+                paramIndex, paramSqlType, paramTypeName);
       }
-      if (parameterValue.getSqlType() != SqlTypeValue.TYPE_UNKNOWN) {
-        sqlTypeToUse = parameterValue.getSqlType();
+      if (paramSqlType != SqlTypeValue.TYPE_UNKNOWN) {
+        sqlTypeToUse = paramSqlType;
       }
-      if (parameterValue.getTypeName() != null) {
-        typeNameToUse = parameterValue.getTypeName();
+      if (paramTypeName != null) {
+        typeNameToUse = paramTypeName;
       }
       inValueToUse = parameterValue.getValue();
     }

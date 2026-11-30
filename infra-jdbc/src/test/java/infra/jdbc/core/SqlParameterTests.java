@@ -112,7 +112,7 @@ class SqlParameterTests {
 
   @Test
   void shouldThrowExceptionWhenCopyingNullSqlParameter() {
-    assertThatThrownBy(() -> new SqlParameter(null))
+    assertThatThrownBy(() -> new SqlParameter((SqlParameter) null))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("SqlParameter object is required");
   }

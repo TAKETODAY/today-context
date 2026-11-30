@@ -107,6 +107,17 @@ public class FreeMarkerView extends AbstractTemplateView {
   private @Nullable Locale locale;
 
   /**
+   * Set the {@link Charset} used to decode byte sequences to character sequences
+   * when reading the FreeMarker template file for this view.
+   * <p>See {@link #setEncoding(String)} for details.
+   *
+   * @see java.nio.charset.StandardCharsets
+   */
+  public void setCharset(@Nullable Charset charset) {
+    this.encoding = (charset != null ? charset.name() : null);
+  }
+
+  /**
    * Set the encoding used to decode byte sequences to character sequences when
    * reading the FreeMarker template file for this view.
    * <p>Defaults to {@code null} to signal that the FreeMarker
@@ -129,17 +140,6 @@ public class FreeMarkerView extends AbstractTemplateView {
    */
   public void setEncoding(@Nullable String encoding) {
     this.encoding = encoding;
-  }
-
-  /**
-   * Set the {@link Charset} used to decode byte sequences to character sequences
-   * when reading the FreeMarker template file for this view.
-   * <p>See {@link #setEncoding(String)} for details.
-   *
-   * @see java.nio.charset.StandardCharsets
-   */
-  public void setCharset(@Nullable Charset charset) {
-    this.encoding = (charset != null ? charset.name() : null);
   }
 
   /**
@@ -184,7 +184,6 @@ public class FreeMarkerView extends AbstractTemplateView {
 
   /**
    * Set the {@link Locale}
-   *
    */
   public void setLocale(@Nullable Locale locale) {
     this.locale = locale;
@@ -459,8 +458,6 @@ public class FreeMarkerView extends AbstractTemplateView {
   /**
    * Message accessor adapting template sequences for older FreeMarker object wrappers.
    * Message lookup and formatting remain delegated to MessageSourceAccessor.
-   *
-   * @since 1.0
    */
   public static class FreeMarkerMessages extends MessageSourceAccessor {
 

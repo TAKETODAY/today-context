@@ -562,7 +562,7 @@ public abstract class StringUtils {
     String pathToUse = normalizedPath;
 
     // Shortcut if there is no work to do
-    if (pathToUse.indexOf('.') == -1) {
+    if (!containsDotSegment(pathToUse)) {
       return pathToUse;
     }
 
@@ -628,6 +628,25 @@ public abstract class StringUtils {
     final String joined = collectionToDelimitedString(pathElements, FOLDER_SEPARATOR);
     // avoid string concatenation with empty prefix
     return prefix.isEmpty() ? joined : prefix + joined;
+  }
+
+  private static boolean containsDotSegment(String path) {
+    int length = path.length();
+    int index = path.indexOf('.');
+    while (index != -1) {
+      if (index == 0 || path.charAt(index - 1) == FOLDER_SEPARATOR_CHAR || path.charAt(index - 1) == ':') {
+        int next = index + 1;
+        if (next == length || path.charAt(next) == FOLDER_SEPARATOR_CHAR) {
+          return true;
+        }
+        if (path.charAt(next) == '.' &&
+                (next + 1 == length || path.charAt(next + 1) == FOLDER_SEPARATOR_CHAR)) {
+          return true;
+        }
+      }
+      index = path.indexOf('.', index + 1);
+    }
+    return false;
   }
 
   /**

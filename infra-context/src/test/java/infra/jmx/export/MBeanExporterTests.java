@@ -289,6 +289,28 @@ public class MBeanExporterTests extends AbstractMBeanServerTests {
   }
 
   @Test
+  void destroyLeavesIgnoredExistingMBeanRegistered() throws Exception {
+    ObjectName objectName = ObjectNameManager.getInstance(OBJECT_NAME);
+
+    Person preRegistered = new Person();
+    preRegistered.setName("Rob Harrop");
+    server.registerMBean(preRegistered, objectName);
+
+    Person exporterBean = new Person();
+    exporterBean.setName("Sally Greenwood");
+
+    MBeanExporter exporter = new MBeanExporter();
+    exporter.setServer(server);
+    exporter.setBeans(Map.of(objectName.toString(), exporterBean));
+    exporter.setRegistrationPolicy(RegistrationPolicy.IGNORE_EXISTING);
+    start(exporter);
+    exporter.destroy();
+
+    assertThat(server.isRegistered(objectName)).isTrue();
+    assertThat(server.getAttribute(objectName, "Name")).isEqualTo("Rob Harrop");
+  }
+
+  @Test
   void registerReplaceExisting() throws Exception {
     ObjectName objectName = ObjectNameManager.getInstance(OBJECT_NAME);
 

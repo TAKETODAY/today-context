@@ -7,6 +7,66 @@
     {
       "name": "groovy.template.suffix",
       "defaultValue": ".tpl"
+    },
+    {
+      "name": "groovy.template.configuration.auto-escape",
+      "type": "java.lang.Boolean",
+      "deprecation": { "replacement": "groovy.template.auto-escape", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.auto-indent",
+      "type": "java.lang.Boolean",
+      "deprecation": { "replacement": "groovy.template.auto-indent", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.auto-indent-string",
+      "type": "java.lang.String",
+      "deprecation": { "replacement": "groovy.template.auto-indent-string", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.auto-new-line",
+      "type": "java.lang.Boolean",
+      "deprecation": { "replacement": "groovy.template.auto-new-line", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.base-template-class",
+      "type": "java.lang.Class<? extends groovy.text.markup.BaseTemplate>",
+      "deprecation": { "replacement": "groovy.template.base-template-class", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.cache-templates",
+      "type": "java.lang.Boolean",
+      "deprecation": { "replacement": "groovy.template.cache", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.declaration-encoding",
+      "type": "java.lang.String",
+      "deprecation": { "replacement": "groovy.template.declaration-encoding", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.expand-empty-elements",
+      "type": "java.lang.Boolean",
+      "deprecation": { "replacement": "groovy.template.expand-empty-elements", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.locale",
+      "type": "java.util.Locale",
+      "deprecation": { "replacement": "groovy.template.locale", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.new-line-string",
+      "type": "java.lang.String",
+      "deprecation": { "replacement": "groovy.template.new-line-string", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.resource-loader-path",
+      "type": "java.lang.String",
+      "deprecation": { "replacement": "groovy.template.resource-loader-path", "level": "warning" }
+    },
+    {
+      "name": "groovy.template.configuration.use-double-quotes",
+      "type": "java.lang.Boolean",
+      "deprecation": { "replacement": "groovy.template.use-double-quotes", "level": "warning" }
     }
   ]
 }

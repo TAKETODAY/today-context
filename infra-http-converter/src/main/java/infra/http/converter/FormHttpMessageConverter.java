@@ -435,7 +435,7 @@ public class FormHttpMessageConverter implements SmartHttpMessageConverter<Objec
     }
 
     String serialized = formData instanceof MultiValueMap<?, ?>
-            ? serializeForm((MultiValueMap<String, Object>) formData, charset)
+            ? serializeForm((MultiValueMap<String, ?>) formData, charset)
             : serializeForm(formData, charset);
     byte[] bytes = serialized.getBytes(charset);
     outputMessage.setContentLength(bytes.length);
@@ -468,6 +468,7 @@ public class FormHttpMessageConverter implements SmartHttpMessageConverter<Objec
 
   /**
    * Serialize a single-value form as a URL-encoded string.
+   * <p>Non-null values are converted with {@link String#valueOf(Object)}.
    *
    * @param formData the form names and values
    * @param charset the character set to use for encoding
@@ -487,12 +488,20 @@ public class FormHttpMessageConverter implements SmartHttpMessageConverter<Objec
     return builder.toString();
   }
 
-  protected String serializeForm(MultiValueMap<String, Object> formData, Charset charset) {
+  /**
+   * Serialize a multi-value form as a URL-encoded string.
+   * <p>Non-null values are converted with {@link String#valueOf(Object)}.
+   *
+   * @param formData the form names and values
+   * @param charset the character set to use for encoding
+   * @return the URL-encoded form
+   */
+  protected String serializeForm(MultiValueMap<String, ?> formData, Charset charset) {
     StringBuilder builder = new StringBuilder();
 
     for (var entry : formData.entrySet()) {
       String name = entry.getKey();
-      List<Object> values = entry.getValue();
+      List<?> values = entry.getValue();
       if (name == null) {
         if (CollectionUtils.isNotEmpty(values)) {
           throw new IllegalArgumentException("Null name in form data: " + formData);

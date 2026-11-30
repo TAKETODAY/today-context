@@ -78,7 +78,7 @@ class CaffeineCacheTests extends AbstractValueAdaptingCacheTests<CaffeineCache> 
             .build(key -> value));
     ValueWrapper valueWrapper = loadingCache.get(new Object());
     assertThat(valueWrapper).isNotNull();
-    assertThat(valueWrapper.get()).isEqualTo(value);
+    assertThat(valueWrapper.get()).isSameAs(value);
   }
 
   @Test
@@ -88,7 +88,7 @@ class CaffeineCacheTests extends AbstractValueAdaptingCacheTests<CaffeineCache> 
             .build(key -> value));
     String valueWrapper = loadingCache.get(new Object(), String.class);
     assertThat(valueWrapper).isNotNull();
-    assertThat(valueWrapper).isEqualTo(value);
+    assertThat(valueWrapper).isSameAs(value);
   }
 
   @Test
@@ -97,6 +97,16 @@ class CaffeineCacheTests extends AbstractValueAdaptingCacheTests<CaffeineCache> 
     CaffeineCache loadingCache = new CaffeineCache(CACHE_NAME, Caffeine.newBuilder()
             .build(key -> value));
     assertThatIllegalStateException().isThrownBy(() -> loadingCache.get(new Object(), Long.class));
+  }
+
+  @Test
+  void loadingCacheGetAsync() {
+    Object value = new Object();
+    CaffeineCache loadingCache = new CaffeineCache(CACHE_NAME, Caffeine.newBuilder()
+            .buildAsync(key -> value), true);
+    CompletableFuture<?> cacheValue = loadingCache.retrieve(new Object());
+    assertThat(cacheValue).isNotNull();
+    assertThat(cacheValue.join()).isSameAs(value);
   }
 
   @Test

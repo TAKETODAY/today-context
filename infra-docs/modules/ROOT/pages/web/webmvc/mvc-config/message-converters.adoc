@@ -12,6 +12,7 @@ TIP: 在 Infra App 应用程序中，`WebMvcAutoConfiguration` 除了默认转�
 `FormHttpMessageConverter` 支持读取和写入 `application/x-www-form-urlencoded` 表单，
 既可以使用 `MultiValueMap<String, String>` 保留同一名称的多个值，也可以使用
 `Map<String, String>`；读取为普通 `Map` 时，同一名称仅保留第一个值。
+写入时，非空的非字符串值会通过 `String.valueOf(Object)` 转换为字符串。
 multipart 写入继续使用 `MultiValueMap`，由现有的 part 转换器处理。
 
 以下示例添加 Jackson 3 的 XML 和 JSON 转换器，并定制输出缩进。

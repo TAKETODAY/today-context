@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 import infra.util.CollectionUtils;
 
 /**
- * A {@link IterableConfigurationPropertySource} supporting name aliases.
+ * An {@link IterableConfigurationPropertySource} supporting name aliases.
  *
  * @author Phillip Webb
  * @author Madhura Bhave

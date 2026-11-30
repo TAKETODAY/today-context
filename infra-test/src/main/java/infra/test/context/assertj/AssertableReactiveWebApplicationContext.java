@@ -47,7 +47,7 @@ public interface AssertableReactiveWebApplicationContext
    * @param contextSupplier a supplier that will either return a fully configured
    * {@link ConfigurableReactiveWebApplicationContext} or throw an exception if the
    * context fails to start.
-   * @return a {@link AssertableReactiveWebApplicationContext} instance
+   * @return an {@link AssertableReactiveWebApplicationContext} instance
    */
   static AssertableReactiveWebApplicationContext get(
           Supplier<? extends ConfigurableReactiveWebApplicationContext> contextSupplier) {
