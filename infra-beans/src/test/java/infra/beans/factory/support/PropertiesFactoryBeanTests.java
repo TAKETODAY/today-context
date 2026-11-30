@@ -23,9 +23,9 @@ import org.junit.jupiter.api.Test;
 import java.util.Properties;
 
 import infra.beans.factory.config.PropertiesFactoryBean;
+import infra.core.io.ClassPathResource;
 import infra.core.io.Resource;
 
-import static infra.core.testfixture.io.ResourceTestUtils.qualifiedResource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -34,9 +34,10 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class PropertiesFactoryBeanTests {
 
-  private static final Class<?> CLASS = PropertiesFactoryBeanTests.class;
-  private static final Resource TEST_PROPS = qualifiedResource(CLASS, "test.properties");
-  private static final Resource TEST_PROPS_XML = qualifiedResource(CLASS, "test.properties.xml");
+  private static final Resource TEST_PROPS = new ClassPathResource(
+          "infra/beans/factory/config/PropertyResourceConfigurerTests-test.properties");
+  private static final Resource TEST_PROPS_XML = new ClassPathResource(
+          "infra/beans/factory/config/PropertyResourceConfigurerTests-test.properties.xml");
 
   @Test
   public void testWithPropertiesFile() throws Exception {
