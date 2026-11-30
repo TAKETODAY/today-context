@@ -60,6 +60,7 @@ import infra.http.codec.multipart.MultipartHttpMessageWriter;
 import infra.http.reactive.client.ClientHttpRequest;
 import infra.http.reactive.server.ServerHttpRequest;
 import infra.http.reactive.server.ServerHttpResponse;
+import infra.test.classpath.resources.WithResource;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
 import infra.web.testfixture.http.client.reactive.MockClientHttpRequest;
@@ -79,6 +80,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Sebastien Deleuze
  */
 class BodyInsertersTests {
+
+  private static final String RESPONSE_TEXT = "Hello World\nThis is a sample response text file.\n";
 
   private BodyInserter.Context context;
 
@@ -225,8 +228,9 @@ class BodyInsertersTests {
   }
 
   @Test
+  @WithResource(name = "response.txt", content = RESPONSE_TEXT)
   void ofResource() throws IOException {
-    Resource resource = new ClassPathResource("response.txt", getClass());
+    Resource resource = new ClassPathResource("response.txt");
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = infra.web.reactive.BodyInserters.fromResource(resource).insert(response, this.context);
@@ -246,8 +250,9 @@ class BodyInsertersTests {
   }
 
   @Test
+  @WithResource(name = "response.txt", content = RESPONSE_TEXT)
   public void ofResourceWithExplicitMediaType() throws IOException {
-    Resource resource = new ClassPathResource("response.txt", getClass());
+    Resource resource = new ClassPathResource("response.txt");
 
     MockClientHttpRequest request = new MockClientHttpRequest(HttpMethod.POST, "/");
     request.getHeaders().setContentType(MediaType.TEXT_MARKDOWN);
@@ -269,9 +274,10 @@ class BodyInsertersTests {
   }
 
   @Test
+  @WithResource(name = "response.txt", content = RESPONSE_TEXT)
   void ofResourceRange() throws IOException {
     final int rangeStart = 10;
-    Resource body = new ClassPathResource("response.txt", getClass());
+    Resource body = new ClassPathResource("response.txt");
     BodyInserter<Resource, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromResource(body);
 
     MockServerHttpRequest request = MockServerHttpRequest.get("/foo")
