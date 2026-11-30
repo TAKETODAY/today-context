@@ -69,6 +69,17 @@ class TargetSourceContractTests {
   }
 
   @Test
+  void typedDynamicEmptyTargetSourceRetainsItsContractAfterSerialization() throws Exception {
+    var source = EmptyTargetSource.forClass(String.class, false);
+
+    assertThat(SerializationTestUtils.serializeAndDeserialize(source)).isEqualTo(source);
+    assertThat(source).isNotEqualTo(EmptyTargetSource.forClass(String.class));
+    assertThat(source).isNotEqualTo(EmptyTargetSource.forClass(Integer.class, false));
+    assertThat(source.toString()).contains("target class [java.lang.String]", "dynamic");
+    assertThat(EmptyTargetSource.INSTANCE.toString()).contains("no target class", "static");
+  }
+
+  @Test
   void beanFactoryTargetSourceResolvesTypeAndCopiesConfiguration() {
     var factory = new StandardBeanFactory();
     factory.registerBeanDefinition("service", new RootBeanDefinition(Service.class));
