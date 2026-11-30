@@ -16,28 +16,49 @@
 
 package infra.beans.support;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 
 import infra.beans.BeanInstantiationException;
-import sun.misc.Unsafe;
 
-@SuppressWarnings("restriction")
 abstract class UnsafeUtils {
 
-  private static final Unsafe unsafe;
+  private static final MethodHandle ALLOCATE_INSTANCE = createAllocateInstance();
 
-  static {
+  private static MethodHandle createAllocateInstance() {
     try {
-      Field f = Unsafe.class.getDeclaredField("theUnsafe");
+      Class<?> unsafeClass = Class.forName("sun.misc.Unsafe");
+      Field f = unsafeClass.getDeclaredField("theUnsafe");
       f.setAccessible(true);
-      unsafe = (Unsafe) f.get(null);
+      Object unsafe = f.get(null);
+      return MethodHandles.lookup()
+              .findVirtual(unsafeClass, "allocateInstance", MethodType.methodType(Object.class, Class.class))
+              .bindTo(unsafe);
     }
-    catch (NoSuchFieldException | IllegalAccessException e) {
-      throw new BeanInstantiationException(null, e);
+    catch (ReflectiveOperationException ex) {
+      throw new BeanInstantiationException(null, ex);
     }
   }
 
-  public static Unsafe getUnsafe() {
-    return unsafe;
+  /**
+   * Allocate an instance of the given type without invoking its constructor.
+   *
+   * @param type the type to allocate
+   * @return the allocated instance
+   * @throws InstantiationException if the type cannot be instantiated
+   */
+  public static Object allocateInstance(Class<?> type) throws InstantiationException {
+    try {
+      return ALLOCATE_INSTANCE.invokeExact(type);
+    }
+    catch (InstantiationException ex) {
+      throw ex;
+    }
+    catch (Throwable ex) {
+      throw new BeanInstantiationException(type, "unsafe cannot allocate instance", ex);
+    }
   }
+
 }

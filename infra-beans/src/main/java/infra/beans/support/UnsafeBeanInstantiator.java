@@ -33,7 +33,7 @@ final class UnsafeBeanInstantiator extends BeanInstantiator {
   @Override
   protected Object doInstantiate(@Nullable Object @Nullable [] args) throws Exception {
     try {
-      return UnsafeUtils.getUnsafe().allocateInstance(this.type);
+      return UnsafeUtils.allocateInstance(this.type);
     }
     catch (InstantiationException e) {
       throw new BeanInstantiationException(type, "unsafe cannot allocate instance", e);

@@ -1,5 +1,5 @@
 
-if (isNonSnapshotVersion) {
+if (rootProject.ext.isNonSnapshotVersion) {
   apply plugin: "signing"
 
   signing {

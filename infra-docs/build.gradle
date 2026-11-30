@@ -8,6 +8,8 @@ plugins {
 
 description = "Infrastructure Docs"
 
+def moduleProjects = rootProject.ext.moduleProjects
+
 //apply from: "${rootDir}/gradle/publications.gradle"
 
 antora {

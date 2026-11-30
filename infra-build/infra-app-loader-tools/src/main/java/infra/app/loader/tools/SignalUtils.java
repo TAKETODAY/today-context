@@ -18,8 +18,13 @@
 
 package infra.app.loader.tools;
 
+import java.lang.reflect.Proxy;
+
 /**
  * Utilities for working with signal handling.
+ *
+ * <p>Uses reflection to access {@code sun.misc.Signal} so that no reference to a
+ * JDK internal API is required at compile time.
  *
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
@@ -27,7 +32,9 @@ package infra.app.loader.tools;
  */
 public abstract class SignalUtils {
 
-  private static final sun.misc.Signal SIG_INT = new sun.misc.Signal("INT");
+  private static final String SIGNAL_CLASS_NAME = "sun.misc.Signal";
+
+  private static final String SIGNAL_HANDLER_CLASS_NAME = "sun.misc.SignalHandler";
 
   /**
    * Handle {@literal INT} signals by calling the specified {@link Runnable}.
@@ -35,7 +42,27 @@ public abstract class SignalUtils {
    * @param runnable the runnable to call on SIGINT.
    */
   public static void attachSignalHandler(Runnable runnable) {
-    sun.misc.Signal.handle(SIG_INT, (signal) -> runnable.run());
+    try {
+      Class<?> signalClass = Class.forName(SIGNAL_CLASS_NAME);
+      Class<?> signalHandlerClass = Class.forName(SIGNAL_HANDLER_CLASS_NAME);
+      Object sigInt = signalClass.getConstructor(String.class).newInstance("INT");
+      Object signalHandler = Proxy.newProxyInstance(SignalUtils.class.getClassLoader(),
+              new Class<?>[] { signalHandlerClass },
+              (proxy, method, args) -> switch (method.getName()) {
+                case "handle" -> {
+                  runnable.run();
+                  yield null;
+                }
+                case "equals" -> proxy == args[0];
+                case "hashCode" -> System.identityHashCode(proxy);
+                case "toString" -> "SignalUtils signal handler";
+                default -> null;
+              });
+      signalClass.getMethod("handle", signalClass, signalHandlerClass).invoke(null, sigInt, signalHandler);
+    }
+    catch (ReflectiveOperationException ex) {
+      throw new IllegalStateException("Unable to attach SIGINT handler", ex);
+    }
   }
 
 }

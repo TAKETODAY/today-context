@@ -66,6 +66,10 @@ public abstract class MavenExec extends JavaExec {
   public void exec() {
     workingDir(this.projectDir);
     systemProperty("maven.multiModuleProjectDirectory", this.projectDir.getAbsolutePath());
+    // Maven's Guava 25 still uses sun.misc.Unsafe; silence the JDK 24+ warnings (JEP 471)
+    if (getJavaLauncher().get().getMetadata().getLanguageVersion().asInt() >= 24) {
+      jvmArgs("--sun-misc-unsafe-memory-access=allow");
+    }
     try {
       Path logFile = Files.createTempFile(getName(), ".log");
       try {

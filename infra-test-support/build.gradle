@@ -55,5 +55,6 @@ dependencies {
   testImplementation 'org.hibernate.validator:hibernate-validator'
   compileOnly 'com.datastax.oss:java-driver-core'
   compileOnly 'org.elasticsearch:elasticsearch:7.15.2'
+  compileOnly 'javax.inject:javax.inject'
 }
 

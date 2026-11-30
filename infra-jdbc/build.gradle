@@ -47,6 +47,7 @@ dependencies {
   compileOnly 'com.h2database:h2'
   compileOnly 'org.apache.commons:commons-dbcp2'
 
+  compileOnly("com.fasterxml.jackson.core:jackson-annotations")
   testCompileOnly("com.fasterxml.jackson.core:jackson-annotations")
 
   testImplementation(testFixtures(project(":infra-beans")))

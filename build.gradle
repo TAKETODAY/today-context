@@ -91,7 +91,7 @@ configure([rootProject] + javaProjects) {
     }
   }
 
-  if (testFixturesProjects.contains(it)) {
+  if (rootProject.ext.testFixturesProjects.contains(it)) {
     apply plugin: "java-test-fixtures"
   }
 
