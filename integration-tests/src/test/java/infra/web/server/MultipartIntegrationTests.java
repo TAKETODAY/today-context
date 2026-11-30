@@ -45,6 +45,7 @@ import infra.http.MediaType;
 import infra.http.ResponseEntity;
 import infra.http.converter.HttpMessageConverters.ServerBuilder;
 import infra.http.converter.config.HttpMessageConvertersAutoConfiguration;
+import infra.test.classpath.resources.WithResource;
 import infra.util.Assert;
 import infra.stereotype.Component;
 import infra.util.MultiValueMap;
@@ -76,6 +77,7 @@ class MultipartIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "foo.txt", content = "Lorem Ipsum.")
   void upload(@TempDir Path path) {
     load();
     HttpHeaders fooHeaders = HttpHeaders.forWritable();
@@ -86,7 +88,7 @@ class MultipartIntegrationTests {
 
     var parts = MultiValueMap.forLinkedHashMap();
     parts.add("form", new HttpEntity<>(new Form("desc", path.resolve("temp.tmp").toAbsolutePath().toString()), headers));
-    parts.add("file", new HttpEntity<>(new ClassPathResource("infra/web/function/foo.txt"), fooHeaders));
+    parts.add("file", new HttpEntity<>(new ClassPathResource("foo.txt"), fooHeaders));
 
     ResponseEntity<String> response = RestClient.builder()
             .build()

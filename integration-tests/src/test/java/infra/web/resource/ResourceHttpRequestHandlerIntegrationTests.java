@@ -26,6 +26,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -36,6 +37,7 @@ import infra.core.io.FileSystemResource;
 import infra.core.io.UrlResource;
 import infra.http.converter.HttpMessageConverter;
 import infra.http.converter.json.JacksonJsonHttpMessageConverter;
+import infra.test.classpath.resources.WithResource;
 import infra.web.annotation.ControllerAdvice;
 import infra.web.config.annotation.EnableWebMvc;
 import infra.web.config.annotation.ResourceHandlerRegistry;
@@ -53,6 +55,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Rossen Stoyanchev
  */
+@WithResource(name = "static/test/foo.css", content = "h1 { color:red; }")
+@WithResource(name = "static/test/foo with spaces.css", content = "h1 { color:red; }")
 public class ResourceHttpRequestHandlerIntegrationTests {
 
   public static Stream<Arguments> argumentSource() {
@@ -137,20 +141,19 @@ public class ResourceHttpRequestHandlerIntegrationTests {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-      ClassPathResource classPathLocation = new ClassPathResource("", getClass());
-      String path = getPath(classPathLocation);
-
+      ClassPathResource classPathLocation = new ClassPathResource("static/");
+      Path path = getPath(classPathLocation);
       registerClasspathLocation("/cp/**", classPathLocation, registry);
       registerFileSystemLocation("/fs/**", path, registry);
-      registerUrlLocation("/url/**", "file:" + path, registry);
+      registerUrlLocation("/url/**", path.toUri().toString(), registry);
     }
 
     protected void registerClasspathLocation(String pattern, ClassPathResource resource, ResourceHandlerRegistry registry) {
       registry.addResourceHandler(pattern).addResourceLocations(resource);
     }
 
-    protected void registerFileSystemLocation(String pattern, String path, ResourceHandlerRegistry registry) {
-      FileSystemResource fileSystemLocation = new FileSystemResource(path);
+    protected void registerFileSystemLocation(String pattern, Path path, ResourceHandlerRegistry registry) {
+      FileSystemResource fileSystemLocation = new FileSystemResource(path + "/");
       registry.addResourceHandler(pattern).addResourceLocations(fileSystemLocation);
     }
 
@@ -169,9 +172,9 @@ public class ResourceHttpRequestHandlerIntegrationTests {
       converters.add(new JacksonJsonHttpMessageConverter());
     }
 
-    private String getPath(ClassPathResource resource) {
+    private Path getPath(ClassPathResource resource) {
       try {
-        return resource.getFile().getCanonicalPath().replace('\\', '/').replace("classes/java", "resources") + "/";
+        return resource.getFile().toPath();
       }
       catch (IOException ex) {
         throw new IllegalStateException(ex);

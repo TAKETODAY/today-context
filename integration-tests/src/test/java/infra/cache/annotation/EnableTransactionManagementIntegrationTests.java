@@ -43,6 +43,7 @@ import infra.jdbc.datasource.DataSourceTransactionManager;
 import infra.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;
 import infra.jdbc.datasource.embedded.EmbeddedDatabaseType;
 import infra.stereotype.Repository;
+import infra.test.classpath.resources.WithResource;
 import infra.transaction.PlatformTransactionManager;
 import infra.transaction.annotation.EnableTransactionManagement;
 import infra.transaction.annotation.TransactionManagementConfigurer;
@@ -144,6 +145,16 @@ class EnableTransactionManagementIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "enable-caching.xml", content = """
+      <?xml version="1.0" encoding="UTF-8"?>
+      <beans xmlns="http://www.springframework.org/schema/beans"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:cache="http://www.springframework.org/schema/cache"
+          xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+              http://www.springframework.org/schema/cache https://www.springframework.org/schema/cache/spring-cache.xsd">
+        <cache:annotation-driven />
+      </beans>
+      """)
   void apcEscalation() {
     new AnnotationConfigApplicationContext(EnableTxAndCachingConfig.class);
   }
@@ -165,7 +176,7 @@ class EnableTransactionManagementIntegrationTests {
 
   @Configuration
   @EnableTransactionManagement
-  @ImportResource("infra/transaction/annotation/enable-caching.xml")
+  @ImportResource("classpath:enable-caching.xml")
   static class EnableTxAndCachingConfig {
 
     @Bean
