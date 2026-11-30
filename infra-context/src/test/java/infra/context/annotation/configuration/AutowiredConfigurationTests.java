@@ -48,6 +48,7 @@ import infra.context.support.GenericApplicationContext;
 import infra.core.annotation.AliasFor;
 import infra.core.io.ClassPathResource;
 import infra.core.io.Resource;
+import infra.test.classpath.resources.WithResource;
 import infra.util.Assert;
 import jakarta.inject.Provider;
 
@@ -63,6 +64,11 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * @author Sam Brannen
  */
 class AutowiredConfigurationTests {
+
+  private static final String CUSTOM_PROPERTIES_PATH =
+          "infra/context/annotation/configuration/AutowiredConfigurationTests-custom.properties";
+
+  private static final String CUSTOM_PROPERTIES = "hostname=localhost\nfoo=a\nbar=b";
 
   @Test
   void testAutowiredConfigurationDependencies() {
@@ -234,6 +240,7 @@ class AutowiredConfigurationTests {
   }
 
   @Test
+  @WithResource(name = CUSTOM_PROPERTIES_PATH, content = CUSTOM_PROPERTIES)
   void testCustomPropertiesWithClassPathContext() throws IOException {
     ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext(
             "AutowiredConfigurationTests-custom.xml", AutowiredConfigurationTests.class);
@@ -245,6 +252,7 @@ class AutowiredConfigurationTests {
   }
 
   @Test
+  @WithResource(name = CUSTOM_PROPERTIES_PATH, content = CUSTOM_PROPERTIES)
   void testCustomPropertiesWithGenericContext() throws IOException {
     GenericApplicationContext context = new GenericApplicationContext();
     new XmlBeanDefinitionReader(context).loadBeanDefinitions(
