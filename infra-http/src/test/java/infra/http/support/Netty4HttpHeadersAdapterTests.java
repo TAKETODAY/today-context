@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.http.reactive.server;
+package infra.http.support;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,7 +32,6 @@ import java.util.Iterator;
 import java.util.Locale;
 import java.util.stream.Stream;
 
-import infra.http.support.Netty4HttpHeaders;
 import infra.util.LinkedCaseInsensitiveMap;
 import infra.util.MultiValueMap;
 import io.netty.handler.codec.http.DefaultHttpHeaders;
@@ -48,7 +47,7 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
  * @author Brian Clozel
  * @author Sam Brannen
  */
-class HeadersAdaptersTests {
+class Netty4HttpHeadersAdapterTests {
 
   @ParameterizedHeadersTest
   void getWithUnknownHeaderShouldReturnNull(MultiValueMap<String, String> headers) {

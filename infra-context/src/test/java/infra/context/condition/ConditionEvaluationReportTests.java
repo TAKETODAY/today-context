@@ -42,7 +42,6 @@ import infra.context.condition.ConditionEvaluationReport.ConditionAndOutcomes;
 import infra.core.type.AnnotatedTypeMetadata;
 import infra.test.util.TestPropertyValues;
 import infra.util.ClassUtils;
-import infra.web.config.WebMvcAutoConfiguration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -198,8 +197,7 @@ class ConditionEvaluationReportTests {
   @Test
   void reportWhenSameShortNamePresentMoreThanOnceShouldUseFullyQualifiedName() {
     AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext();
-    context.register(WebMvcAutoConfiguration.class,
-            infra.context.condition.config.first.SampleAutoConfiguration.class,
+    context.register(infra.context.condition.config.first.SampleAutoConfiguration.class,
             infra.context.condition.config.second.SampleAutoConfiguration.class);
     context.refresh();
     ConditionEvaluationReport report = ConditionEvaluationReport.get(context.getBeanFactory());
@@ -214,22 +212,19 @@ class ConditionEvaluationReportTests {
   @Test
   void reportMessageWhenSameShortNamePresentMoreThanOnceShouldUseFullyQualifiedName() {
     AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext();
-    context.register(WebMvcAutoConfiguration.class,
-            infra.context.condition.config.first.SampleAutoConfiguration.class,
+    context.register(infra.context.condition.config.first.SampleAutoConfiguration.class,
             infra.context.condition.config.second.SampleAutoConfiguration.class);
     context.refresh();
     ConditionEvaluationReport report = ConditionEvaluationReport.get(context.getBeanFactory());
     String reportMessage = new ConditionEvaluationReportMessage(report).toString();
-    assertThat(reportMessage).contains("WebMvcAutoConfiguration",
+    assertThat(reportMessage).contains(
             "infra.context.condition.config.first.SampleAutoConfiguration",
             "infra.context.condition.config.second.SampleAutoConfiguration");
-    assertThat(reportMessage)
-            .doesNotContain("infra.context.web.mock.WebMvcAutoConfiguration");
     context.close();
   }
 
   @Configuration(proxyBeanMethods = false)
-  @Import(WebMvcAutoConfiguration.class)
+  @Import(infra.context.condition.config.first.SampleAutoConfiguration.class)
   static class Config {
 
   }

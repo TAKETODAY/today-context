@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.context.async;
+package infra.web.async;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,34 +24,26 @@ import org.junit.jupiter.api.Test;
 import java.util.concurrent.Callable;
 
 import infra.core.task.AsyncTaskExecutor;
+import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
-import infra.util.concurrent.Future;
 import infra.web.ServerHttpExchange;
-import infra.web.async.AsyncRequestTimeoutException;
-import infra.web.async.CallableProcessingInterceptor;
-import infra.web.async.DeferredResult;
-import infra.web.async.DeferredResultProcessingInterceptor;
-import infra.web.async.WebAsyncManager;
-import infra.web.async.WebAsyncTask;
-import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.StandardMockWebAsyncRequest;
 
 import static infra.web.async.CallableProcessingInterceptor.RESULT_NONE;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 /**
- * {@link WebAsyncManager} tests where container-triggered timeout/completion
+ * {@link WebAsyncManager} tests where container-triggered error/completion
  * events are simulated.
  *
- * @author Rossen Stoyanchev
+ * @author Violeta Georgieva
+ * @since 1.0
  */
-public class WebAsyncManagerTimeoutTests {
+public class WebAsyncManagerErrorTests {
 
   private WebAsyncManager asyncManager;
 
@@ -68,45 +60,49 @@ public class WebAsyncManagerTimeoutTests {
     this.mockRequest = new MockRequest("GET", "/test");
     this.mockRequest.setAsyncSupported(true);
     this.mockResponse = new MockResponse();
-    this.asyncRequest = new StandardMockWebAsyncRequest(mockRequest, mockResponse);
 
     AsyncTaskExecutor executor = mock(AsyncTaskExecutor.class);
     request = new MockServerHttpExchange(null, mockRequest, mockResponse);
+
+    this.asyncRequest = (StandardMockWebAsyncRequest) request.asyncRequest();
     this.asyncManager = request.asyncManager();
     this.asyncManager.setTaskExecutor(executor);
     this.request.setAsyncRequest(this.asyncRequest);
+
   }
 
   @Test
-  public void startCallableProcessingTimeoutAndComplete() throws Exception {
+  public void startCallableProcessingErrorAndComplete() throws Exception {
     StubCallable callable = new StubCallable();
 
     CallableProcessingInterceptor interceptor = mock(CallableProcessingInterceptor.class);
-    given(interceptor.handleTimeout(this.request, callable)).willReturn(RESULT_NONE);
+    Exception e = new Exception();
+    given(interceptor.handleError(this.request, callable, e)).willReturn(RESULT_NONE);
 
     this.asyncManager.registerCallableInterceptor("interceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    this.mockRequest.getAsyncContext().signalError(e);
     this.mockRequest.getAsyncContext().complete();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
-    assertThat(this.asyncManager.getConcurrentResult().getClass()).isEqualTo(AsyncRequestTimeoutException.class);
+    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
 
     verify(interceptor).beforeConcurrentHandling(this.request, callable);
     verify(interceptor).afterCompletion(this.request, callable);
   }
 
   @Test
-  public void startCallableProcessingTimeoutAndResumeThroughCallback() throws Exception {
+  public void startCallableProcessingErrorAndResumeThroughCallback() throws Exception {
 
     StubCallable callable = new StubCallable();
     WebAsyncTask<Object> webAsyncTask = new WebAsyncTask<>(callable);
-    webAsyncTask.onTimeout(() -> 7);
+    webAsyncTask.onError(() -> 7);
 
     this.asyncManager.startCallableProcessing(webAsyncTask);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    Exception e = new Exception();
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(7);
@@ -114,17 +110,18 @@ public class WebAsyncManagerTimeoutTests {
   }
 
   @Test
-  public void startCallableProcessingTimeoutAndResumeThroughInterceptor() throws Exception {
+  public void startCallableProcessingErrorAndResumeThroughInterceptor() throws Exception {
 
     StubCallable callable = new StubCallable();
 
     CallableProcessingInterceptor interceptor = mock(CallableProcessingInterceptor.class);
-    given(interceptor.handleTimeout(this.request, callable)).willReturn(22);
+    Exception e = new Exception();
+    given(interceptor.handleError(this.request, callable, e)).willReturn(22);
 
-    this.asyncManager.registerCallableInterceptor("timeoutInterceptor", interceptor);
+    this.asyncManager.registerCallableInterceptor("errorInterceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(22);
@@ -134,18 +131,19 @@ public class WebAsyncManagerTimeoutTests {
   }
 
   @Test
-  public void startCallableProcessingAfterTimeoutException() throws Exception {
+  public void startCallableProcessingAfterException() throws Exception {
 
     StubCallable callable = new StubCallable();
     Exception exception = new Exception();
 
     CallableProcessingInterceptor interceptor = mock(CallableProcessingInterceptor.class);
-    given(interceptor.handleTimeout(this.request, callable)).willThrow(exception);
+    Exception e = new Exception();
+    given(interceptor.handleError(this.request, callable, e)).willThrow(exception);
 
-    this.asyncManager.registerCallableInterceptor("timeoutInterceptor", interceptor);
+    this.asyncManager.registerCallableInterceptor("errorInterceptor", interceptor);
     this.asyncManager.startCallableProcessing(callable);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
     assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(exception);
@@ -155,42 +153,22 @@ public class WebAsyncManagerTimeoutTests {
   }
 
   @Test
-  @SuppressWarnings({ "unchecked", "rawtypes" })
-  public void startCallableProcessingTimeoutAndCheckThreadInterrupted() throws Exception {
-
-    StubCallable callable = new StubCallable();
-    Future future = mock(Future.class);
-
-    AsyncTaskExecutor executor = mock(AsyncTaskExecutor.class);
-    given(executor.submit(any(Runnable.class))).willReturn(future);
-
-    this.asyncManager.setTaskExecutor(executor);
-    this.asyncManager.startCallableProcessing(callable);
-
-    this.mockRequest.getAsyncContext().signalTimeout();
-
-    assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
-
-    verify(future).cancel(true);
-    verifyNoMoreInteractions(future);
-  }
-
-  @Test
-  public void startDeferredResultProcessingTimeoutAndComplete() throws Exception {
+  public void startDeferredResultProcessingErrorAndComplete() throws Exception {
 
     DeferredResult<Integer> deferredResult = new DeferredResult<>();
 
     DeferredResultProcessingInterceptor interceptor = mock(DeferredResultProcessingInterceptor.class);
-    given(interceptor.handleTimeout(this.request, deferredResult)).willReturn(true);
+    Exception e = new Exception();
+    given(interceptor.handleError(this.request, deferredResult, e)).willReturn(true);
 
     this.asyncManager.registerDeferredResultInterceptor("interceptor", interceptor);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    this.mockRequest.getAsyncContext().signalError(e);
     this.mockRequest.getAsyncContext().complete();
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
-    assertThat(this.asyncManager.getConcurrentResult().getClass()).isEqualTo(AsyncRequestTimeoutException.class);
+    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
 
     verify(interceptor).beforeConcurrentHandling(this.request, deferredResult);
     verify(interceptor).preProcess(this.request, deferredResult);
@@ -198,42 +176,45 @@ public class WebAsyncManagerTimeoutTests {
   }
 
   @Test
-  public void startDeferredResultProcessingTimeoutAndResumeWithDefaultResult() throws Exception {
+  public void startDeferredResultProcessingErrorAndResumeWithDefaultResult() throws Exception {
 
-    DeferredResult<Integer> deferredResult = new DeferredResult<>(null, 23);
+    Exception e = new Exception();
+    DeferredResult<Throwable> deferredResult = new DeferredResult<>(null, e);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
-    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
+    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
     assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
-  public void startDeferredResultProcessingTimeoutAndResumeThroughCallback() throws Exception {
+  public void startDeferredResultProcessingErrorAndResumeThroughCallback() throws Exception {
 
-    final DeferredResult<Integer> deferredResult = new DeferredResult<>();
-    deferredResult.onTimeout(() -> deferredResult.setResult(23));
+    final DeferredResult<Throwable> deferredResult = new DeferredResult<>();
+    deferredResult.onError(t -> deferredResult.setResult(t));
 
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    Exception e = new Exception();
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
-    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
+    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
     assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
-  public void startDeferredResultProcessingTimeoutAndResumeThroughInterceptor() throws Exception {
+  public void startDeferredResultProcessingErrorAndResumeThroughInterceptor() throws Exception {
 
     DeferredResult<Integer> deferredResult = new DeferredResult<>();
 
     DeferredResultProcessingInterceptor interceptor = new DeferredResultProcessingInterceptor() {
       @Override
-      public <T> boolean handleTimeout(ServerHttpExchange request, DeferredResult<T> result) throws Exception {
-        result.setErrorResult(23);
+      public <T> boolean handleError(ServerHttpExchange request, DeferredResult<T> result, Throwable t)
+              throws Exception {
+        result.setErrorResult(t);
         return true;
       }
     };
@@ -241,22 +222,24 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerDeferredResultInterceptor("interceptor", interceptor);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    Exception e = new Exception();
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
-    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(23);
+    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
     assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 
   @Test
-  public void startDeferredResultProcessingAfterTimeoutException() throws Exception {
+  public void startDeferredResultProcessingAfterException() throws Exception {
 
     DeferredResult<Integer> deferredResult = new DeferredResult<>();
     final Exception exception = new Exception();
 
     DeferredResultProcessingInterceptor interceptor = new DeferredResultProcessingInterceptor() {
       @Override
-      public <T> boolean handleTimeout(ServerHttpExchange request, DeferredResult<T> result) throws Exception {
+      public <T> boolean handleError(
+              ServerHttpExchange request, DeferredResult<T> deferredResult, Throwable t) throws Exception {
         throw exception;
       }
     };
@@ -264,10 +247,11 @@ public class WebAsyncManagerTimeoutTests {
     this.asyncManager.registerDeferredResultInterceptor("interceptor", interceptor);
     this.asyncManager.startDeferredResultProcessing(deferredResult);
 
-    this.mockRequest.getAsyncContext().signalTimeout();
+    Exception e = new Exception();
+    this.mockRequest.getAsyncContext().signalError(e);
 
     assertThat(this.asyncManager.hasConcurrentResult()).isTrue();
-    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(exception);
+    assertThat(this.asyncManager.getConcurrentResult()).isEqualTo(e);
     assertThat(this.mockRequest.getAsyncContext().getConcurrentResult().isSuccess()).isTrue();
   }
 

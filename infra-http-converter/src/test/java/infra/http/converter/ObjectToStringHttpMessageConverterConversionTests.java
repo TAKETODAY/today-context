@@ -46,7 +46,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * @author <a href="mailto:dmitry.katsubo@gmail.com">Dmitry Katsubo</a>
  * @author Rossen Stoyanchev
  */
-public class ObjectToStringHttpMessageConverterTests {
+public class ObjectToStringHttpMessageConverterConversionTests {
 
   private ObjectToStringHttpMessageConverter converter;
 

@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.context.async;
+package infra.web.async;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -29,13 +29,6 @@ import java.util.function.Consumer;
 import infra.core.task.AsyncTaskExecutor;
 import infra.core.task.SimpleAsyncTaskExecutor;
 import infra.util.concurrent.Future;
-import infra.web.async.WebAsyncRequest;
-import infra.web.async.CallableProcessingInterceptor;
-import infra.web.async.DeferredResult;
-import infra.web.async.DeferredResultProcessingInterceptor;
-import infra.web.async.TimeoutAsyncProcessingInterceptor;
-import infra.web.async.WebAsyncManager;
-import infra.web.async.WebAsyncTask;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 

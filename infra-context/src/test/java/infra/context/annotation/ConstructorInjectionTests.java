@@ -14,11 +14,9 @@
  * limitations under the License.
  */
 
-package infra.demo;
+package infra.context.annotation;
 
 import org.junit.jupiter.api.Test;
-
-import infra.context.annotation.AnnotationConfigApplicationContext;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>

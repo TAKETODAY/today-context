@@ -9,6 +9,7 @@ dependencies {
   optional 'jakarta.inject:jakarta.inject-api'
 
   testImplementation(project(":infra-core-test"))
+  testImplementation("ch.qos.logback:logback-classic")
   testImplementation(testFixtures(project(":infra-beans")))
   testImplementation(testFixtures(project(":infra-core")))
   testFixturesImplementation(testFixtures(project(":infra-beans")))

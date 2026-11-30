@@ -40,7 +40,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
  *
  * @author Rossen Stoyanchev
  */
-public class HandshakeInterceptorChainTests extends AbstractHttpRequestTests {
+public class HandshakeInterceptorChainOrderingTests extends AbstractHttpRequestTests {
 
   private HandshakeInterceptor i1;
 
