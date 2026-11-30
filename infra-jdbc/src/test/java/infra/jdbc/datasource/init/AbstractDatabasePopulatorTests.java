@@ -49,7 +49,7 @@ abstract class AbstractDatabasePopulatorTests extends AbstractDatabaseInitializa
   @Test
   void scriptWithSingleLineCommentsAndFailedDrop() throws Exception {
     databasePopulator.addScript(resource("db-schema-failed-drop-comments.sql"));
-    databasePopulator.addScript(resource("db-test-data.sql"));
+    databasePopulator.addScript(resource("/data.sql"));
     databasePopulator.setIgnoreFailedDrops(true);
     DatabasePopulator.execute(databasePopulator, db);
     assertTestDatabaseCreated();
@@ -83,7 +83,7 @@ abstract class AbstractDatabasePopulatorTests extends AbstractDatabaseInitializa
   @Test
   void scriptWithMultipleStatementsAndLongSeparator() throws Exception {
     databasePopulator.addScript(defaultSchema());
-    databasePopulator.addScript(resource("db-test-data-endings.sql"));
+    databasePopulator.addScript(resource("/infra/jdbc/config/db-test-data-endings.sql"));
     databasePopulator.setSeparator("@@");
     DatabasePopulator.execute(databasePopulator, db);
     assertThat(jdbcTemplate.queryForObject(COUNT_KEITH_SQL, Integer.class)).isEqualTo(1);

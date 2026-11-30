@@ -125,8 +125,8 @@ public class EmbeddedDatabaseBuilderTests {
   public void addScript() throws Exception {
     doTwice(() -> {
       EmbeddedDatabase db = builder//
-              .addScript("db-schema.sql")//
-              .addScript("db-test-data.sql")//
+              .addScript("/schema.sql")//
+              .addScript("/data.sql")//
               .build();
       assertDatabaseCreatedAndShutdown(db);
     });
@@ -136,7 +136,7 @@ public class EmbeddedDatabaseBuilderTests {
   public void addScripts() throws Exception {
     doTwice(() -> {
       EmbeddedDatabase db = builder//
-              .addScripts("db-schema.sql", "db-test-data.sql")//
+              .addScripts("/schema.sql", "/data.sql")//
               .build();
       assertDatabaseCreatedAndShutdown(db);
     });
@@ -146,7 +146,7 @@ public class EmbeddedDatabaseBuilderTests {
   public void addScriptsWithDefaultCommentPrefix() throws Exception {
     doTwice(() -> {
       EmbeddedDatabase db = builder//
-              .addScripts("db-schema-comments.sql", "db-test-data.sql")//
+              .addScripts("db-schema-comments.sql", "/data.sql")//
               .build();
       assertDatabaseCreatedAndShutdown(db);
     });
@@ -156,7 +156,7 @@ public class EmbeddedDatabaseBuilderTests {
   public void addScriptsWithCustomCommentPrefix() throws Exception {
     doTwice(() -> {
       EmbeddedDatabase db = builder//
-              .addScripts("db-schema-custom-comments.sql", "db-test-data.sql")//
+              .addScripts("db-schema-custom-comments.sql", "/data.sql")//
               .setCommentPrefix("~")//
               .build();
       assertDatabaseCreatedAndShutdown(db);
@@ -167,7 +167,7 @@ public class EmbeddedDatabaseBuilderTests {
   public void addScriptsWithCustomBlockComments() throws Exception {
     doTwice(() -> {
       EmbeddedDatabase db = builder//
-              .addScripts("db-schema-block-comments.sql", "db-test-data.sql")//
+              .addScripts("db-schema-block-comments.sql", "/data.sql")//
               .setBlockCommentStartDelimiter("{*")//
               .setBlockCommentEndDelimiter("*}")//
               .build();
@@ -180,7 +180,7 @@ public class EmbeddedDatabaseBuilderTests {
     doTwice(() -> {
       EmbeddedDatabase db = builder//
               .setType(EmbeddedDatabaseType.H2)//
-              .addScripts("db-schema.sql", "db-test-data.sql")//
+              .addScripts("/schema.sql", "/data.sql")//
               .build();
       assertDatabaseCreatedAndShutdown(db);
     });
@@ -197,7 +197,7 @@ public class EmbeddedDatabaseBuilderTests {
                           super.configureConnectionProperties(properties, databaseName);
                         }
                       }))
-              .addScripts("db-schema.sql", "db-test-data.sql")
+              .addScripts("/schema.sql", "/data.sql")
               .build();
       assertDatabaseCreatedAndShutdown(db);
     });
@@ -221,7 +221,7 @@ public class EmbeddedDatabaseBuilderTests {
   @Test
   public void createSameSchemaTwiceWithGeneratedUniqueDbNames() throws Exception {
     EmbeddedDatabase db1 = new EmbeddedDatabaseBuilder(new ClassRelativeResourceLoader(getClass()))//
-            .addScripts("db-schema-without-dropping.sql", "db-test-data.sql")//
+            .addScripts("db-schema-without-dropping.sql", "/data.sql")//
             .generateUniqueName(true)//
             .build();
 
@@ -231,7 +231,7 @@ public class EmbeddedDatabaseBuilderTests {
     assertNumRowsInTestTable(template1, 2);
 
     EmbeddedDatabase db2 = new EmbeddedDatabaseBuilder(new ClassRelativeResourceLoader(getClass()))//
-            .addScripts("db-schema-without-dropping.sql", "db-test-data.sql")//
+            .addScripts("db-schema-without-dropping.sql", "/data.sql")//
             .generateUniqueName(true)//
             .build();
     assertDatabaseCreated(db2);

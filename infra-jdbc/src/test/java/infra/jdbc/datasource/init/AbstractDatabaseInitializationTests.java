@@ -70,7 +70,7 @@ abstract class AbstractDatabaseInitializationTests {
   }
 
   Resource defaultSchema() {
-    return resource("db-schema.sql");
+    return resource("/schema.sql");
   }
 
   Resource usersSchema() {
