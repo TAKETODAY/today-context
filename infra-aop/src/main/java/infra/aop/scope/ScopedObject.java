@@ -30,7 +30,7 @@ import infra.aop.RawTargetAccess;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @see ScopedProxyFactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public interface ScopedObject extends RawTargetAccess {
 

@@ -29,7 +29,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 /**
  * @author Brian Clozel
  * @author TODAY 2021/4/15 13:11
- * @since 3.0
+ * @since 1.0
  */
 public class CacheControlTests {
 

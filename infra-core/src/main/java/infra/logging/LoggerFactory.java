@@ -20,7 +20,7 @@ package infra.logging;
  * Factory that creates {@link Logger} instances.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-11-04 19:06
+ * @since 1.0
  */
 public abstract class LoggerFactory {
 

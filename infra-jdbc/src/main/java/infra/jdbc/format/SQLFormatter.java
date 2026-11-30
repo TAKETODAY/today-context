@@ -12,7 +12,7 @@ package infra.jdbc.format;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Steve Ebersole
- * @since 4.0 2022/9/12 19:20
+ * @since 1.0
  */
 public interface SQLFormatter {
 

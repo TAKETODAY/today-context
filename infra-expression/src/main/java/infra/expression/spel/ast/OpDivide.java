@@ -38,7 +38,7 @@ import infra.util.NumberUtils;
  * @author Juergen Hoeller
  * @author Giovanni Dall'Oglio Risso
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class OpDivide extends Operator {
 

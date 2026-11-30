@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @see BindingResult
  * @see DataBinder#getBindingResult()
  * @see DataBinder#close()
- * @since 4.0
+ * @since 1.0
  */
 public class BindException extends Exception implements BindingResult {
 

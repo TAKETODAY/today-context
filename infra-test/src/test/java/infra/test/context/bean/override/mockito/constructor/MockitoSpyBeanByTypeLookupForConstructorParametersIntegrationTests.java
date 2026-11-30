@@ -43,7 +43,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
  *
  * @author Sam Brannen
  * @see infra.test.context.bean.override.mockito.MockitoSpyBeanByTypeLookupIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoSpyBeanByTypeLookupForConstructorParametersIntegrationTests {

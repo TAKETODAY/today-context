@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author Juergen Hoeller
- * @since 09.11.2003
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 public class XmlListableBeanFactoryTests extends AbstractBeanFactoryTests {

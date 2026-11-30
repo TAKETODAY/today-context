@@ -47,7 +47,7 @@ import infra.util.StringUtils;
  * @see #addValue(String, Object, int)
  * @see #registerSqlType
  * @see NamedParameterJdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public class MapSqlParameterSource extends AbstractSqlParameterSource {
 

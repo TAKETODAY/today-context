@@ -48,7 +48,7 @@ import infra.util.StringUtils;
  * @see Resource#getInputStream()
  * @see Resource#getFile()
  * @see ResourceLoader
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceScriptSource implements ScriptSource {
   private static final Logger log = LoggerFactory.getLogger(ResourceScriptSource.class);

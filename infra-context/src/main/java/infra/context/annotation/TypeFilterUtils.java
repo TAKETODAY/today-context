@@ -49,7 +49,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Filter
  * @see TypeFilter
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TypeFilterUtils {
 

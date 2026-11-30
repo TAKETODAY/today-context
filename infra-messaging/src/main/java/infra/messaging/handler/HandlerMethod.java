@@ -43,7 +43,7 @@ import infra.util.ClassUtils;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class HandlerMethod extends AnnotatedMethod {
 
@@ -124,7 +124,6 @@ public class HandlerMethod extends AnnotatedMethod {
    * Set an alternative logger to use than the one based on the class name.
    *
    * @param logger the logger to use
-   * @since 5.0
    */
   public void setLogger(Logger logger) {
     this.logger = logger;
@@ -133,7 +132,6 @@ public class HandlerMethod extends AnnotatedMethod {
   /**
    * Return the currently configured Logger.
    *
-   * @since 5.0
    */
   public Logger getLogger() {
     return logger;
@@ -164,7 +162,6 @@ public class HandlerMethod extends AnnotatedMethod {
    * Return the HandlerMethod from which this HandlerMethod instance was
    * resolved via {@link #createWithResolvedBean()}.
    *
-   * @since 5.0
    */
   public @Nullable HandlerMethod getResolvedFromHandlerMethod() {
     return this.resolvedFromHandlerMethod;

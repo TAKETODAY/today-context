@@ -33,7 +33,7 @@ import infra.messaging.Message;
  * @author Rossen Stoyanchev
  * @see DefaultUserDestinationResolver
  * @see UserDestinationMessageHandler
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface UserDestinationResolver {

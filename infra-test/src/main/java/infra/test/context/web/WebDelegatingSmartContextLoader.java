@@ -31,7 +31,7 @@ import infra.test.context.support.AbstractDelegatingSmartContextLoader;
  * @see AbstractDelegatingSmartContextLoader
  * @see GenericXmlWebContextLoader
  * @see AnnotationConfigWebContextLoader
- * @since 4.0
+ * @since 1.0
  */
 public class WebDelegatingSmartContextLoader extends AbstractDelegatingSmartContextLoader {
 

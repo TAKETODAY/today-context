@@ -33,7 +33,7 @@ import infra.core.type.classreading.MetadataReaderFactory;
  * @author Costin Leau
  * @author Juergen Hoeller
  * @see #match(ClassMetadata)
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractClassTestingTypeFilter implements TypeFilter {
 

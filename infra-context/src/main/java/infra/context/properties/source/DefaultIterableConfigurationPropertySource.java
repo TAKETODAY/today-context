@@ -55,7 +55,7 @@ import infra.util.ConcurrentReferenceHashMap;
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PropertyMapper
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 class DefaultIterableConfigurationPropertySource extends DefaultConfigurationPropertySource

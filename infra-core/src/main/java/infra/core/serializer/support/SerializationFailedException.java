@@ -31,7 +31,7 @@ import infra.core.serializer.Serializer;
  * @author Gary Russell
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class SerializationFailedException extends NestedRuntimeException {
 

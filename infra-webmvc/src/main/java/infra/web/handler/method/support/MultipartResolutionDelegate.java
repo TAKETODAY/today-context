@@ -36,7 +36,7 @@ import infra.web.multipart.Part;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/28 15:44
+ * @since 1.0
  */
 final class MultipartResolutionDelegate {
 

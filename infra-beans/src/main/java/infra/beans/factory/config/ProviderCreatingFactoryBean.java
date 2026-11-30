@@ -43,7 +43,7 @@ import jakarta.inject.Provider;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see jakarta.inject.Provider
  * @see SupplierFactoryCreatingFactoryBean
- * @since 4.0 2021/11/30 14:22
+ * @since 1.0
  */
 public class ProviderCreatingFactoryBean extends AbstractFactoryBean<Provider<Object>> {
 

@@ -47,7 +47,7 @@ import infra.util.CollectionUtils;
  * @author Juergen Hoeller
  * @see NamespaceHandler
  * @see DefaultBeanDefinitionDocumentReader
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultNamespaceHandlerResolver implements NamespaceHandlerResolver {
 

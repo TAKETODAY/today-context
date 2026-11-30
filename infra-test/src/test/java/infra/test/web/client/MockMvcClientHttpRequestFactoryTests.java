@@ -53,7 +53,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/2 21:29
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @WebAppConfiguration

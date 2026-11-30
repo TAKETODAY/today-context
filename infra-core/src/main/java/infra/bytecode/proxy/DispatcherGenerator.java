@@ -29,7 +29,7 @@ import infra.bytecode.core.MethodInfo;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2018-11-08 15:09
+ * @since 1.0
  */
 final class DispatcherGenerator implements CallbackGenerator {
 

@@ -30,7 +30,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/4/27 21:30
+ * @since 1.0
  */
 class ApplicationAvailabilityAutoConfigurationTests {
 

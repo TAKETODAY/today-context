@@ -73,6 +73,12 @@ class MessagingCoverageTests {
     MessageDeliveryException causeOnly = new MessageDeliveryException(message, cause);
 
     assertThat(handling).hasMessage("handling").hasCause(cause);
+    assertThat(handling.getFailedMessage()).isSameAs(message);
+    assertThat(new MessageHandlingException(message).getFailedMessage()).isSameAs(message);
+    assertThat(new MessageHandlingException(message, cause)).hasCause(cause);
+    MessageHandlingException withoutCause = new MessageHandlingException(message, "handling");
+    assertThat(withoutCause).hasMessage("handling").hasNoCause();
+    assertThat(withoutCause.getFailedMessage()).isSameAs(message);
     assertThat(delivery).hasMessage("delivery").hasCause(cause);
     assertThat(descriptionOnly.getFailedMessage()).isNull();
     assertThat(messageOnly.getFailedMessage()).isSameAs(message);

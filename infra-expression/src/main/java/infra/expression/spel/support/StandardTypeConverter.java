@@ -39,7 +39,7 @@ import infra.util.Assert;
  * @author Andy Clement
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConversionService
- * @since 4.0
+ * @since 1.0
  */
 public class StandardTypeConverter implements TypeConverter {
 

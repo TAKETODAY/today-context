@@ -39,7 +39,7 @@ import infra.context.annotation.DependsOn;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 11:56
+ * @since 1.0
  */
 @Documented
 @Target({ ElementType.TYPE })

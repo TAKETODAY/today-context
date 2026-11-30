@@ -48,7 +48,7 @@ import infra.util.ReflectionUtils;
  * @author Brian Clozel
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReflectionHintsPredicates {
 
@@ -84,7 +84,6 @@ public class ReflectionHintsPredicates {
    *
    * @param constructor the constructor
    * @return the {@link RuntimeHints} predicate
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onConstructorInvocation(Constructor<?> constructor) {
     Assert.notNull(constructor, "'constructor' is required");
@@ -96,7 +95,6 @@ public class ReflectionHintsPredicates {
    *
    * @param method the method
    * @return the {@link RuntimeHints} predicate
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onMethodInvocation(Method method) {
     Assert.notNull(method, "'method' is required");
@@ -128,7 +126,6 @@ public class ReflectionHintsPredicates {
    * @param methodName the method name
    * @return the {@link RuntimeHints} predicate
    * @throws IllegalArgumentException if the method cannot be found or if multiple methods are found with the same name.
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onMethodInvocation(Class<?> type, String methodName) {
     Assert.notNull(type, "'type' is required");
@@ -145,7 +142,6 @@ public class ReflectionHintsPredicates {
    * @return the {@link RuntimeHints} predicate
    * @throws ClassNotFoundException if the class cannot be resolved.
    * @throws IllegalArgumentException if the method cannot be found or if multiple methods are found with the same name.
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onMethodInvocation(String className, String methodName) throws ClassNotFoundException {
     Assert.hasText(className, "'className' must not be empty");
@@ -175,7 +171,6 @@ public class ReflectionHintsPredicates {
    * @param fieldName the field name
    * @return the {@link RuntimeHints} predicate
    * @throws IllegalArgumentException if a field cannot be found with the given name.
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onFieldAccess(Class<?> type, String fieldName) {
     Assert.notNull(type, "'type' is required");
@@ -196,7 +191,6 @@ public class ReflectionHintsPredicates {
    * @return the {@link RuntimeHints} predicate
    * @throws ClassNotFoundException if the class cannot be resolved.
    * @throws IllegalArgumentException if a field cannot be found with the given name.
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onFieldAccess(String className, String fieldName) throws ClassNotFoundException {
     Assert.hasText(className, "'className' must not be empty");
@@ -210,7 +204,6 @@ public class ReflectionHintsPredicates {
    *
    * @param field the field
    * @return the {@link RuntimeHints} predicate
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onFieldAccess(Field field) {
     Assert.notNull(field, "'field' is required");
@@ -224,7 +217,6 @@ public class ReflectionHintsPredicates {
    * @param type the type to check
    * @param javaSerialization whether the type is expected to be registered for Java serialization
    * @return the {@link RuntimeHints} predicate
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onJavaSerialization(Class<?> type, boolean javaSerialization) {
     Assert.notNull(type, "'type' is required");
@@ -238,7 +230,6 @@ public class ReflectionHintsPredicates {
    * @param typeReference the type reference to check
    * @param javaSerialization whether the type is expected to be registered for Java serialization
    * @return the {@link RuntimeHints} predicate
-   * @since 5.0
    */
   public Predicate<RuntimeHints> onJavaSerialization(TypeReference typeReference, boolean javaSerialization) {
     Assert.notNull(typeReference, "'typeReference' is required");
@@ -453,7 +444,7 @@ public class ReflectionHintsPredicates {
   /**
    * Predicate for checking whether a type is registered for Java serialization.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public static class JavaSerializationHintPredicate implements Predicate<RuntimeHints> {
 

@@ -33,7 +33,7 @@ import infra.core.type.MethodMetadata;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotatedGenericBeanDefinition
  * @see AnnotationMetadata
- * @since 4.0 2022/3/8 21:00
+ * @since 1.0
  */
 public interface AnnotatedBeanDefinition extends BeanDefinition {
 

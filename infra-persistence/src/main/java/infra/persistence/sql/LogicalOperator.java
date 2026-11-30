@@ -35,7 +35,7 @@ import infra.persistence.platform.Platform;
  * @see Restrictions#and(Restriction, Restriction)
  * @see Restrictions#or(Restriction, Restriction)
  * @see Restrictions#xor(Restriction, Restriction)
- * @since 5.0
+ * @since 1.0
  */
 public enum LogicalOperator {
 

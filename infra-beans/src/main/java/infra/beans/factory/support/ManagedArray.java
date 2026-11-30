@@ -27,7 +27,7 @@ import infra.util.Assert;
  * include runtime bean references (to be resolved into bean objects).
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ManagedArray extends ManagedList<Object> {

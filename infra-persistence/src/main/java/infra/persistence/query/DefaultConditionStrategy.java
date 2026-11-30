@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * intentionally empty multi-value predicate keeps the property out of the query.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/28 22:43
+ * @since 1.0
  */
 final class DefaultConditionStrategy implements PropertyConditionStrategy {
 

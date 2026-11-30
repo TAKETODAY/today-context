@@ -31,7 +31,7 @@ import infra.cache.support.AbstractCacheManager;
  * @see #setTransactionAware
  * @see TransactionAwareCacheDecorator
  * @see TransactionAwareCacheManagerProxy
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTransactionSupportingCacheManager extends AbstractCacheManager {
 

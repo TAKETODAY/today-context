@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Comparable
- * @since 4.0
+ * @since 1.0
  */
 public class NullSafeComparator<T> implements Comparator<T> {
 

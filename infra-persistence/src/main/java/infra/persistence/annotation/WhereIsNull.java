@@ -46,7 +46,7 @@ import infra.aot.hint.annotation.Reflective;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @Reflective
 @Target({ ElementType.TYPE, ElementType.METHOD, ElementType.FIELD })

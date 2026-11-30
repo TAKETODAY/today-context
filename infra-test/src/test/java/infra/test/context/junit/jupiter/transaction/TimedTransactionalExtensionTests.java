@@ -50,7 +50,7 @@ import static org.junit.platform.testkit.engine.TestExecutionResultConditions.me
  * Jupiter's {@link Timeout @Timeout}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class TimedTransactionalExtensionTests {
 

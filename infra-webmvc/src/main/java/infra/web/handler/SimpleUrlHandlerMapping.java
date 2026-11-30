@@ -58,7 +58,7 @@ import static infra.util.StringUtils.prependLeadingSlash;
  * @see #setMappings
  * @see #setUrlMap
  * @see BeanNameUrlHandlerMapping
- * @since 3.0
+ * @since 1.0
  */
 public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
 
@@ -67,7 +67,6 @@ public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
   /**
    * Create a {@code SimpleUrlHandlerMapping} with default settings.
    *
-   * @since 4.0
    */
   public SimpleUrlHandlerMapping() {
   }
@@ -78,7 +77,6 @@ public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
    * @param urlMap map with URL paths as keys and handler beans (or handler
    * bean names) as values
    * @see #setUrlMap(Map)
-   * @since 4.0
    */
   public SimpleUrlHandlerMapping(Map<String, ?> urlMap) {
     setUrlMap(urlMap);
@@ -92,7 +90,6 @@ public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
    * @param order the order value for this {@code SimpleUrlHandlerMapping}
    * @see #setUrlMap(Map)
    * @see #setOrder(int)
-   * @since 4.0
    */
   public SimpleUrlHandlerMapping(Map<String, ?> urlMap, int order) {
     setUrlMap(urlMap);
@@ -107,7 +104,6 @@ public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
    *
    * @param mappings properties with URLs as keys and bean names as values
    * @see #setUrlMap
-   * @since 4.0
    */
   public void setMappings(Properties mappings) {
     CollectionUtils.mergePropertiesIntoMap(mappings, this.urlMap);
@@ -121,7 +117,6 @@ public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
    *
    * @param urlMap map with URLs as keys and beans as values
    * @see #setMappings
-   * @since 4.0
    */
   public void setUrlMap(Map<String, ?> urlMap) {
     this.urlMap.putAll(urlMap);
@@ -134,7 +129,6 @@ public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
    * This is particularly useful for adding or overriding entries in child
    * bean definitions.
    *
-   * @since 4.0
    */
   public Map<String, ?> getUrlMap() {
     return this.urlMap;
@@ -144,7 +138,6 @@ public class SimpleUrlHandlerMapping extends AbstractUrlHandlerMapping {
    * Calls the {@link #registerHandlers} method in addition to the
    * superclass's initialization.
    *
-   * @since 4.0
    */
   @Override
   public void initApplicationContext() throws BeansException {

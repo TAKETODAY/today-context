@@ -27,7 +27,7 @@ import infra.context.ApplicationListener;
  *
  * @author Sam Brannen
  * @author Oliver Drotbohm
- * @since 4.0
+ * @since 1.0
  */
 class ApplicationEventsApplicationListener implements ApplicationListener<ApplicationEvent> {
 

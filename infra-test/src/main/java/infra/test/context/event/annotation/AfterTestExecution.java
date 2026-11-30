@@ -61,7 +61,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @author Frank Scheffler
  * @author Sam Brannen
  * @see AfterTestExecutionEvent
- * @since 4.0
+ * @since 1.0
  */
 @Retention(RUNTIME)
 @Target({ METHOD, ANNOTATION_TYPE })

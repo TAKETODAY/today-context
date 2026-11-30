@@ -57,7 +57,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  * in conjunction with JUnit Jupiter.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class ParallelApplicationEventsIntegrationTests {
 

@@ -55,7 +55,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Harry Yang
  * @see #findCandidateAdvisors
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractAdvisorAutoProxyCreator extends AbstractAutoProxyCreator {

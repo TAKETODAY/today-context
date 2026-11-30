@@ -71,7 +71,7 @@ import infra.messaging.rsocket.RSocketStrategies;
  * </table>
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

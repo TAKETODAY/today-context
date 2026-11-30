@@ -42,7 +42,7 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
  * configured via {@link ContextConfiguration @ContextConfiguration}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class GenericXmlContextLoaderResourceLocationsTests {
 

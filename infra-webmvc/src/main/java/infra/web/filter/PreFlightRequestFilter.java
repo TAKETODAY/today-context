@@ -14,7 +14,7 @@ import infra.web.cors.PreFlightRequestHandler;
  * {@code PreFlightRequestHandler}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/5/26 08:45
+ * @since 1.0
  */
 public class PreFlightRequestFilter implements Filter {
 

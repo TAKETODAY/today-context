@@ -37,7 +37,7 @@ import infra.util.ExceptionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getMessage
  * @see NestedCheckedException
- * @since 3.0 2021/2/2 11:12
+ * @since 1.0
  */
 public abstract class NestedRuntimeException extends RuntimeException implements NestedException {
 
@@ -79,7 +79,6 @@ public abstract class NestedRuntimeException extends RuntimeException implements
    * and indicates that the cause is nonexistent or unknown.)
    * @param enableSuppression whether suppression is enabled or disabled
    * @param writableStackTrace whether the stack trace should be writable
-   * @since 5.0
    */
   protected NestedRuntimeException(@Nullable String message, @Nullable Throwable cause,
           boolean enableSuppression, boolean writableStackTrace) {
@@ -90,7 +89,6 @@ public abstract class NestedRuntimeException extends RuntimeException implements
    * Return the detail message, including the message from the nested exception
    * if there is one.
    *
-   * @since 4.0
    */
   @Nullable
   @Override

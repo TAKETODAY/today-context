@@ -69,7 +69,7 @@ import infra.util.StringUtils;
  * @see #acceptClassLoader(ClassLoader)
  * @see #clearClassLoader(ClassLoader)
  * @see #forClass(Class)
- * @since 4.0 2022/2/23 11:10
+ * @since 1.0
  */
 public final class CachedIntrospectionResults {
 

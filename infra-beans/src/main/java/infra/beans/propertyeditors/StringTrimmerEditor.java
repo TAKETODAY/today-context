@@ -32,7 +32,7 @@ import infra.util.StringUtils;
  *
  * @author Juergen Hoeller
  * @see infra.validation.DataBinder#registerCustomEditor
- * @since 4.0
+ * @since 1.0
  */
 public class StringTrimmerEditor extends PropertyEditorSupport {
 

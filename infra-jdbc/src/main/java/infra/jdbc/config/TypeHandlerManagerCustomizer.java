@@ -6,7 +6,7 @@ import infra.jdbc.type.TypeHandlerManager;
  * Customizer for {@link TypeHandlerManager}.
  *
  * @author <a href="https://github.com/TAKETODAY">TAKETODAY</a>
- * @since 5.0 2026/1/28 22:09
+ * @since 1.0
  */
 public interface TypeHandlerManagerCustomizer {
 

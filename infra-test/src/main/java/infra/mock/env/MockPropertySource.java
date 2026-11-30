@@ -38,7 +38,7 @@ import infra.core.env.PropertySource;
  *
  * @author Chris Beams
  * @see MockEnvironment
- * @since 4.0
+ * @since 1.0
  */
 public class MockPropertySource extends PropertiesPropertySource {
 

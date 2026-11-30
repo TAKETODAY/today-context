@@ -28,7 +28,7 @@ import infra.util.ObjectUtils;
  * @author Lukas Krecan
  * @author Arjen Poutsma
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AssertionErrors {
 

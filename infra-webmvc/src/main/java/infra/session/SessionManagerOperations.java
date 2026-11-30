@@ -30,7 +30,7 @@ import infra.web.ServerHttpExchange;
  * session operations.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2021/4/30 23:01
+ * @since 1.0
  */
 public class SessionManagerOperations {
 
@@ -133,7 +133,6 @@ public class SessionManagerOperations {
    *
    * @param name the unique attribute key
    * @param attribute the attribute value to be attached
-   * @since 4.0
    */
   public void setAttribute(ServerHttpExchange context, String name, @Nullable Object attribute) {
     Session session = getSession(context, false);
@@ -148,7 +147,6 @@ public class SessionManagerOperations {
    *
    * @param name the unique attribute key
    * @return the last value of the attribute, if any
-   * @since 4.0
    */
   public @Nullable Object removeAttribute(ServerHttpExchange context, String name) {
     Session session = getSession(context, false);

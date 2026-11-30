@@ -61,7 +61,7 @@ import infra.util.CollectionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EventListenerFactory
  * @see DefaultEventListenerFactory
- * @since 2021/3/17 12:35
+ * @since 1.0
  */
 public class EventListenerMethodProcessor implements SmartInitializingSingleton, ApplicationContextAware {
 

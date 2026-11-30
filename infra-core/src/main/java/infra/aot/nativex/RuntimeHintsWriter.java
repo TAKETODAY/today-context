@@ -33,7 +33,7 @@ import infra.lang.Version;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://www.graalvm.org/jdk25/reference-manual/native-image/metadata">GraalVM Reachability Metadata</a>
- * @since 5.0
+ * @since 1.0
  */
 class RuntimeHintsWriter {
 

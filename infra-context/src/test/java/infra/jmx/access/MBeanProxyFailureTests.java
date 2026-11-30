@@ -56,6 +56,26 @@ class MBeanProxyFailureTests {
   MBeanProxyFailureTests() throws Exception { }
 
   @Test
+  void metadataFailureCanReportAMissingDescriptorWithoutAnUnderlyingCause() {
+    assertThat(new MBeanInfoRetrievalException("No MBean descriptor"))
+            .hasMessage("No MBean descriptor").hasNoCause();
+  }
+
+  @Test
+  void metadataLookupFailureRetainsTheServerException() throws Exception {
+    MBeanServerConnection server = mock(MBeanServerConnection.class);
+    var cause = new InstanceNotFoundException(name.toString());
+    given(server.getMBeanInfo(name)).willThrow(cause);
+    var interceptor = new MBeanClientInterceptor();
+    interceptor.setServer(server);
+    interceptor.setObjectName(name);
+    interceptor.setUseStrictCasing(false);
+
+    assertThatExceptionOfType(MBeanInfoRetrievalException.class).isThrownBy(interceptor::prepare)
+            .withMessageContaining(name.toString()).withCause(cause);
+  }
+
+  @Test
   void requiresAProxyOrManagementInterface() {
     MBeanProxyFactoryBean factory = new MBeanProxyFactoryBean();
     factory.setConnectOnStartup(false);

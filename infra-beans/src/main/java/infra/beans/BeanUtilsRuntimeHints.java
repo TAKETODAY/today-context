@@ -32,7 +32,7 @@ import infra.core.io.ResourceEditor;
  *
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/23 20:10
+ * @since 1.0
  */
 class BeanUtilsRuntimeHints implements RuntimeHintsRegistrar {
 

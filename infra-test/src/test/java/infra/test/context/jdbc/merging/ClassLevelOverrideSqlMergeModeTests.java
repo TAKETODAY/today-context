@@ -34,7 +34,7 @@ import static infra.test.context.jdbc.SqlMergeMode.MergeMode.OVERRIDE;
  *
  * @author Sam Brannen
  * @author Dmitry Semukhin
- * @since 4.0
+ * @since 1.0
  */
 @Sql({ "../recreate-schema.sql", "../data-add-catbert.sql" })
 @SqlMergeMode(OVERRIDE)

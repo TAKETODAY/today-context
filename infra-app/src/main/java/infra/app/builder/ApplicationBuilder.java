@@ -77,7 +77,7 @@ import infra.util.StringUtils;
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Application
- * @since 4.0 2022/3/29 17:46
+ * @since 1.0
  */
 public class ApplicationBuilder {
 
@@ -211,9 +211,7 @@ public class ApplicationBuilder {
             .additionalProfiles(additionalProfiles);
     child.parent = this;
 
-    // It's not possible if embedded web server are enabled to support web contexts as
-    // parents because the servlets cannot be initialized at the right point in
-    // lifecycle.
+    // Keep the parent context from starting an embedded web server.
     type(ApplicationType.NORMAL);
 
     // Probably not interested in multiple banners
@@ -626,7 +624,6 @@ public class ApplicationBuilder {
   /**
    * Whether to keep the application alive even if there are no more non-daemon threads.
    *
-   * @since 5.0
    */
   public ApplicationBuilder keepAlive() {
     return keepAlive(true);
@@ -637,7 +634,6 @@ public class ApplicationBuilder {
    *
    * @param keepAlive whether to keep the application alive even if there are no more
    * non-daemon threads
-   * @since 5.0
    */
   public ApplicationBuilder keepAlive(boolean keepAlive) {
     application.setKeepAlive(keepAlive);

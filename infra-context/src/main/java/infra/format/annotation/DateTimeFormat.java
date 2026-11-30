@@ -80,7 +80,7 @@ import java.lang.annotation.Target;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see java.time.format.DateTimeFormatter
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

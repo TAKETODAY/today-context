@@ -35,7 +35,7 @@ import io.netty.channel.ChannelOption;
  * @author Chentao Qu
  * @author Artsiom Yudovin
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReactorNettyWebServerFactoryCustomizer implements WebServerFactoryCustomizer<ReactorNettyReactiveWebServerFactory>, Ordered {
 

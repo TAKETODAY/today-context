@@ -33,7 +33,7 @@ import infra.aot.hint.TypeReference;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionBeanRegistrationAotProcessor
- * @since 4.0
+ * @since 1.0
  */
 class TransactionRuntimeHints implements RuntimeHintsRegistrar {
 

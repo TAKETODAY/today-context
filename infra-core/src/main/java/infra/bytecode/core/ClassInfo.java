@@ -24,7 +24,7 @@ import infra.bytecode.Type;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-09-03 19:33
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 public abstract class ClassInfo {

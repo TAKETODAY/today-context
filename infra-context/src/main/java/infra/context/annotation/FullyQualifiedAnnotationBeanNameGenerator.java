@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @see DefaultBeanNameGenerator
  * @see AnnotationBeanNameGenerator
  * @see ConfigurationClassPostProcessor#IMPORT_BEAN_NAME_GENERATOR
- * @since 4.0
+ * @since 1.0
  */
 public class FullyQualifiedAnnotationBeanNameGenerator extends AnnotationBeanNameGenerator {
 

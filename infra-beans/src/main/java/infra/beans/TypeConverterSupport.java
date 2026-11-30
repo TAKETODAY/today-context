@@ -34,7 +34,7 @@ import infra.core.conversion.ConverterNotFoundException;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleTypeConverter
- * @since 4.0 2022/2/17 17:46
+ * @since 1.0
  */
 public abstract class TypeConverterSupport extends PropertyEditorRegistrySupport implements TypeConverter {
 

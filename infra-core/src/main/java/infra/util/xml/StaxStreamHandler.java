@@ -35,7 +35,7 @@ import javax.xml.stream.XMLStreamWriter;
  * that writes to an {@link XMLStreamWriter}.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 class StaxStreamHandler extends AbstractStaxHandler {
 

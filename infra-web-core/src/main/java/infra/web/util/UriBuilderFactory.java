@@ -26,7 +26,7 @@ package infra.web.util;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultUriBuilderFactory
- * @since 4.0
+ * @since 1.0
  */
 public interface UriBuilderFactory extends UriTemplateHandler {
 

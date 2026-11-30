@@ -35,7 +35,7 @@ import infra.test.context.event.annotation.BeforeTestClass;
 
 /**
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @Component
 class EventTracker {

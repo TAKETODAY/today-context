@@ -34,7 +34,7 @@ import infra.web.reactive.context.ReactiveWebApplicationContext;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ReactiveWebApplicationContext
  * @see ReactiveWebApplicationContext
- * @since 4.0
+ * @since 1.0
  */
 public interface AssertableReactiveWebApplicationContext
         extends ApplicationContextAssertProvider<ConfigurableReactiveWebApplicationContext>,

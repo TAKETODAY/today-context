@@ -47,7 +47,7 @@ import infra.util.ObjectUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinition
- * @since 4.0 2022/3/7 10:52
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ChildBeanDefinition extends AbstractBeanDefinition {

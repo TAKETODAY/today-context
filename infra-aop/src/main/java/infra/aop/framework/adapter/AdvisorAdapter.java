@@ -36,7 +36,7 @@ import infra.aop.Advisor;
  *
  * @author Rod Johnson
  * @author TODAY 2021/2/1 19:36
- * @since 3.0
+ * @since 1.0
  */
 public interface AdvisorAdapter {
 

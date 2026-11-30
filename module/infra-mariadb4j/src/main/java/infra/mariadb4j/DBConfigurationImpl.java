@@ -13,7 +13,7 @@ import infra.core.io.PatternResourceLoader;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/3/27 17:29
+ * @since 1.0
  */
 class DBConfigurationImpl implements DBConfiguration {
 

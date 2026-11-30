@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @author Stephane Nicoll
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultGenerationContext implements infra.aot.generate.GenerationContext {
 

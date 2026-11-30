@@ -37,7 +37,7 @@ import infra.core.io.ResourceLoader;
  * @author Juergen Hoeller
  * @author Costin Leau
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class CachingMetadataReaderFactory extends AbstractMetadataReaderFactory {
 

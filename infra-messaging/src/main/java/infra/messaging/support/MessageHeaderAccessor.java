@@ -98,7 +98,7 @@ import infra.util.UuidGenerator;
  *
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class MessageHeaderAccessor {
 
@@ -170,7 +170,6 @@ public class MessageHeaderAccessor {
    * of a Message within a single thread.
    * <p>By default, this is set to {@code false}.
    *
-   * @since 5.0
    */
   public void setLeaveMutable(boolean leaveMutable) {
     Assert.state(this.headers.isMutable(), "Already immutable");
@@ -184,7 +183,6 @@ public class MessageHeaderAccessor {
    * is used, this method is necessary to indicate explicitly when the
    * {@code MessageHeaders} instance should no longer be modified.
    *
-   * @since 5.0
    */
   public void setImmutable() {
     this.headers.setImmutable();
@@ -193,7 +191,6 @@ public class MessageHeaderAccessor {
   /**
    * Whether the underlying headers can still be modified.
    *
-   * @since 5.0
    */
   public boolean isMutable() {
     return this.headers.isMutable();
@@ -203,7 +200,6 @@ public class MessageHeaderAccessor {
    * Mark the underlying message headers as modified.
    *
    * @param modified typically {@code true}, or {@code false} to reset the flag
-   * @since 5.0
    */
   protected void setModified(boolean modified) {
     this.modified = modified;
@@ -251,7 +247,6 @@ public class MessageHeaderAccessor {
    * invoked multiples times. To obtain a copy of the underlying headers, use
    * {@link #toMessageHeaders()} or {@link #toMap()} instead.
    *
-   * @since 5.0
    */
   public MessageHeaders getMessageHeaders() {
     if (!this.leaveMutable) {
@@ -265,7 +260,6 @@ public class MessageHeaderAccessor {
    * <p>This method can be invoked many times, with modifications in between
    * where each new call returns a fresh copy of the current header values.
    *
-   * @since 5.0
    */
   public MessageHeaders toMessageHeaders() {
     return new MessageHeaders(this.headers);
@@ -562,7 +556,6 @@ public class MessageHeaderAccessor {
    * Create an instance from a plain {@link Map}.
    *
    * @param map the raw headers
-   * @since 5.0
    */
   public static MessageHeaderAccessor fromMap(@Nullable Map<String, Object> map) {
     return fromMessageHeaders(new MessageHeaders(map));
@@ -572,7 +565,6 @@ public class MessageHeaderAccessor {
    * Create an instance from an existing {@link MessageHeaders} instance.
    *
    * @param headers the headers
-   * @since 5.0
    */
   public static MessageHeaderAccessor fromMessageHeaders(@Nullable MessageHeaders headers) {
     return new MessageHeaderAccessor(headers);
@@ -586,7 +578,6 @@ public class MessageHeaderAccessor {
    *
    * @param message the message to get an accessor for
    * @return an accessor instance of the specified type, or {@code null} if none
-   * @since 5.0
    */
   public static @Nullable MessageHeaderAccessor getAccessor(Message<?> message) {
     return getAccessor(message.getHeaders(), null);
@@ -602,7 +593,6 @@ public class MessageHeaderAccessor {
    * @param message the message to get an accessor for
    * @param requiredType the required accessor type (or {@code null} for any)
    * @return an accessor instance of the specified type, or {@code null} if none
-   * @since 5.0
    */
   public static <T extends MessageHeaderAccessor> @Nullable T getAccessor(Message<?> message, @Nullable Class<T> requiredType) {
     return getAccessor(message.getHeaders(), requiredType);
@@ -616,7 +606,6 @@ public class MessageHeaderAccessor {
    * @param messageHeaders the message headers to get an accessor for
    * @param requiredType the required accessor type (or {@code null} for any)
    * @return an accessor instance of the specified type, or {@code null} if none
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public static <T extends MessageHeaderAccessor> @Nullable T getAccessor(
@@ -639,7 +628,6 @@ public class MessageHeaderAccessor {
    * while preserving the accessor type for downstream processing.
    *
    * @return an accessor of the required type (never {@code null})
-   * @since 5.0
    */
   public static MessageHeaderAccessor getMutableAccessor(Message<?> message) {
     if (message.getHeaders() instanceof MutableMessageHeaders mutableHeaders) {

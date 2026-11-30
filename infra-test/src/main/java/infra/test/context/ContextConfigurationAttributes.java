@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @see ContextConfiguration
  * @see SmartContextLoader#processContextConfiguration(ContextConfigurationAttributes)
  * @see MergedContextConfiguration
- * @since 4.0
+ * @since 1.0
  */
 public class ContextConfigurationAttributes {
 

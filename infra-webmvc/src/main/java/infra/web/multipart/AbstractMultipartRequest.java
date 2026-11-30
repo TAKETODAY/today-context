@@ -29,7 +29,7 @@ import infra.web.util.WebUtils;
  * <p>Provides management of pre-generated {@link Part} instances.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/28 17:16
+ * @since 1.0
  */
 public abstract class AbstractMultipartRequest implements MultipartRequest {
 

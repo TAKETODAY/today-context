@@ -32,7 +32,7 @@ import infra.aop.Pointcut;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 18:34
- * @since 3.0
+ * @since 1.0
  */
 public abstract class StaticMethodMatcherPointcut extends StaticMethodMatcher implements Pointcut {
 

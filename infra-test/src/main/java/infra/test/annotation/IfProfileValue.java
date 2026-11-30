@@ -93,7 +93,7 @@ import infra.test.context.ActiveProfiles;
  * @see ProfileValueUtils
  * @see Profile
  * @see ActiveProfiles
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

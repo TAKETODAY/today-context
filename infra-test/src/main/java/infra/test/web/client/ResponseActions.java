@@ -23,7 +23,7 @@ package infra.test.web.client;
  * Implementations can be obtained through {@link MockRestServiceServer#expect(RequestMatcher)}.
  *
  * @author Craig Walls
- * @since 4.0
+ * @since 1.0
  */
 public interface ResponseActions {
 

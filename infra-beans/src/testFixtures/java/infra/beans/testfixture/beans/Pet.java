@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * @author Rob Harrop
- * @since 2.0
+ * @since 1.0
  */
 public class Pet {
 

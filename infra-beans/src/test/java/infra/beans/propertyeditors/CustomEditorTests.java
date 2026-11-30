@@ -63,7 +63,7 @@ import static org.assertj.core.api.Assertions.within;
  * @author Rob Harrop
  * @author Arjen Poutsma
  * @author Chris Beams
- * @since 10.06.2003
+ * @since 1.0
  */
 class CustomEditorTests {
 

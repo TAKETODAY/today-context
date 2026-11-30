@@ -29,7 +29,7 @@ import java.io.Serializable;
  *
  * @author Gary Russell
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultSerializer implements Serializer<Object> {
 

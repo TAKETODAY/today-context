@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @see InfraExtension
  * @see JUnitConfig
  * @see InfraExtensionTests
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(TestConfig.class)
 @DisplayName("@JUnitConfig Tests")

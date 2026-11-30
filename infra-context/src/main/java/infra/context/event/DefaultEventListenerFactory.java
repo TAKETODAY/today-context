@@ -32,7 +32,7 @@ import infra.core.Ordered;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationListenerMethodAdapter
- * @since 4.0 2021/12/8 21:50
+ * @since 1.0
  */
 public class DefaultEventListenerFactory implements EventListenerFactory, Ordered {
 

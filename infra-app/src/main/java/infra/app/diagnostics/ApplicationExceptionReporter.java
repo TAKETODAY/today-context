@@ -30,7 +30,7 @@ import infra.util.InfraStrategies;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationContextAware
- * @since 4.0 2022/2/19 22:36
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ApplicationExceptionReporter {

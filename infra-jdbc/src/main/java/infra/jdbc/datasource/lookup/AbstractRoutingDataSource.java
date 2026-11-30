@@ -44,7 +44,7 @@ import infra.util.CollectionUtils;
  * @see #setTargetDataSources
  * @see #setDefaultTargetDataSource
  * @see #determineCurrentLookupKey()
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractRoutingDataSource extends AbstractDataSource implements InitializingBean {
 

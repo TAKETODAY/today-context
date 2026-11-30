@@ -36,7 +36,7 @@ import infra.util.PropertyMapper;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/16 15:38
+ * @since 1.0
  */
 @ConfigurationProperties("web")
 public class WebProperties {

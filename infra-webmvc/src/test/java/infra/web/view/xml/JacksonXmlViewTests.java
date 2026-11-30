@@ -55,7 +55,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/6 21:34
+ * @since 1.0
  */
 class JacksonXmlViewTests {
 

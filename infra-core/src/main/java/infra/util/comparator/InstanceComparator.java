@@ -37,7 +37,7 @@ import infra.util.Assert;
  * @param <T> the type of objects that may be compared by this comparator
  * @author Phillip Webb
  * @see Comparator#thenComparing(Comparator)
- * @since 4.0
+ * @since 1.0
  */
 public class InstanceComparator<T extends @Nullable Object> implements Comparator<T> {
 

@@ -47,7 +47,7 @@ import static infra.util.ResourceUtils.CLASSPATH_URL_PREFIX;
  *
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class MergedContextConfigurationRuntimeHints {
 

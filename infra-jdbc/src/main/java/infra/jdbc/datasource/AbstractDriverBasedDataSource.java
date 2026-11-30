@@ -32,7 +32,7 @@ import java.util.Properties;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleDriverDataSource
  * @see DriverManagerDataSource
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractDriverBasedDataSource extends AbstractDataSource {
 

@@ -20,7 +20,7 @@ package infra.messaging.tcp;
  * A simple strategy for making reconnect attempts at a fixed interval.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class FixedIntervalReconnectStrategy implements ReconnectStrategy {
 

@@ -61,7 +61,7 @@ import infra.web.context.support.WebScopeRegistrar;
  * @author Chris Beams
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/20 21:03
+ * @since 1.0
  */
 public class GenericMockWebApplicationContext extends GenericApplicationContext
         implements ConfigurableApplicationContext {
@@ -103,8 +103,8 @@ public class GenericMockWebApplicationContext extends GenericApplicationContext
   }
 
   /**
-   * Register web-specific scopes ("request", "session")
-   * with the given BeanFactory, as used by the WebServletApplicationContext.
+   * Register request and session scopes and expose the current mock request and
+   * response as resolvable dependencies.
    *
    * @param beanFactory the BeanFactory to configure
    */

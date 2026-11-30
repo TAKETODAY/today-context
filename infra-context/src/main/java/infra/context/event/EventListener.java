@@ -78,7 +78,7 @@ import infra.core.annotation.Order;
  * alongside this event listener annotation.
  *
  * @author TODAY 2021/3/16 10:53
- * @since 3.0
+ * @since 1.0
  */
 @Target({ ElementType.METHOD, ElementType.ANNOTATION_TYPE })
 @Retention(RetentionPolicy.RUNTIME)
@@ -98,7 +98,6 @@ public @interface EventListener {
    * of the given event class, or of a common base class or interface
    * for all given event classes.
    *
-   * @since 4.0
    */
   @AliasFor("value")
   Class<?>[] event() default {};
@@ -124,7 +123,6 @@ public @interface EventListener {
    * if parameter names are available in the compiled byte code.</li>
    * </ul>
    *
-   * @since 4.0
    */
   String condition() default "";
 
@@ -134,7 +132,6 @@ public @interface EventListener {
    *
    * @see SmartApplicationListener#getListenerId()
    * @see ApplicationEventMulticaster#removeApplicationListeners(Predicate)
-   * @since 4.0
    */
   String id() default "";
 
@@ -143,7 +140,6 @@ public @interface EventListener {
    * pre-conditions such as an active transaction. Declared here for overriding
    * in composed annotations such as {@code TransactionalEventListener}.
    *
-   * @since 4.0
    */
   boolean defaultExecution() default true;
 

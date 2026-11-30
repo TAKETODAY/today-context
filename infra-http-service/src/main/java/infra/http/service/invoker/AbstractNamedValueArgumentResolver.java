@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractNamedValueArgumentResolver implements HttpServiceArgumentResolver {
 
@@ -123,7 +123,6 @@ public abstract class AbstractNamedValueArgumentResolver implements HttpServiceA
    * Variant of {@link #createNamedValueInfo(MethodParameter)} that also provides
    * access to the static values set from {@code @HttpExchange} attributes.
    *
-   * @since 5.0
    */
   @Nullable
   protected NamedValueInfo createNamedValueInfo(MethodParameter parameter, HttpRequestValues.Metadata metadata) {

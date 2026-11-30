@@ -53,7 +53,7 @@ import infra.persistence.sql.LogicalOperator;
  * @see Connector
  * @see Group
  * @see OR
- * @since 5.0
+ * @since 1.0
  */
 @Reflective
 @Connector(group = true, value = LogicalOperator.OR)

@@ -35,7 +35,7 @@ import infra.util.CollectionUtils;
  * Exception for errors that fit response status 405 (method not allowed).
  *
  * @author TODAY
- * @since 2018-7-1 19:38:39
+ * @since 1.0
  */
 public class MethodNotAllowedException extends ResponseStatusException {
 

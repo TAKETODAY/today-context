@@ -32,7 +32,7 @@ import infra.persistence.sql.SimpleSelect;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/4/10 16:54
+ * @since 1.0
  */
 final class MapEntityQueryFactory implements EntityQueryFactory {
 

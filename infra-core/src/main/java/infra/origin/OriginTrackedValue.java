@@ -31,7 +31,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #of(Object)
  * @see #of(Object, Origin)
- * @since 4.0
+ * @since 1.0
  */
 public class OriginTrackedValue implements OriginProvider {
 

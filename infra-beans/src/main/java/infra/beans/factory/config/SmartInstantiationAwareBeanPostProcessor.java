@@ -37,7 +37,7 @@ import infra.beans.factory.InitializationBeanPostProcessor;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/20 17:02
+ * @since 1.0
  */
 public interface SmartInstantiationAwareBeanPostProcessor extends InstantiationAwareBeanPostProcessor {
 

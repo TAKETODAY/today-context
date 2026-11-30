@@ -27,7 +27,7 @@ package infra.beans.factory;
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanNameAware
- * @since 4.0 2022/3/9 22:22
+ * @since 1.0
  */
 public interface NamedBean {
 

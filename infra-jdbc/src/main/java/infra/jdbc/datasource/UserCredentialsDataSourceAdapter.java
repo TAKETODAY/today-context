@@ -61,7 +61,7 @@ import infra.util.StringUtils;
  *
  * @author Juergen Hoeller
  * @see #getConnection
- * @since 4.0
+ * @since 1.0
  */
 public class UserCredentialsDataSourceAdapter extends DelegatingDataSource {
 

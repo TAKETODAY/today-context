@@ -44,7 +44,7 @@ import infra.lang.Modifiable;
  * @param <T> the type to instantiate
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/18 10:53
+ * @since 1.0
  */
 public class Instantiator<T> {
 
@@ -110,7 +110,6 @@ public class Instantiator<T> {
    *
    * @param name the class name to instantiate
    * @return an instantiated instance
-   * @since 5.0
    */
   public @Nullable T instantiate(String name) {
     return instantiate(null, name);
@@ -123,7 +122,6 @@ public class Instantiator<T> {
    * @param classLoader the source classloader
    * @param name the class name to instantiate
    * @return an instantiated instance
-   * @since 5.0
    */
   public @Nullable T instantiate(@Nullable ClassLoader classLoader, String name) {
     return instantiate(TypeSupplier.forName(classLoader, name));
@@ -174,7 +172,6 @@ public class Instantiator<T> {
    * @param <A> the argument type
    * @param type the argument type
    * @return the argument to inject or {@code null}
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public <A> @Nullable A getArg(Class<A> type) {

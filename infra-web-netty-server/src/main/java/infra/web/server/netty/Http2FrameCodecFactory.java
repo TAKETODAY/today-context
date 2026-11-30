@@ -22,7 +22,7 @@ import io.netty.handler.codec.http2.Http2FrameCodec;
  * Factory interface for creating {@link Http2FrameCodec} instances.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/26 22:40
+ * @since 1.0
  */
 public interface Http2FrameCodecFactory {
 

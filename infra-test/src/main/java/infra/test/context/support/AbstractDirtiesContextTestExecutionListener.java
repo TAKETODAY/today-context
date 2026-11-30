@@ -46,7 +46,7 @@ import infra.test.context.TestContextAnnotationUtils;
  * @author Sam Brannen
  * @author Juergen Hoeller
  * @see DirtiesContext
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractDirtiesContextTestExecutionListener extends AbstractTestExecutionListener {
 
@@ -66,7 +66,6 @@ public abstract class AbstractDirtiesContextTestExecutionListener extends Abstra
    * be marked as dirty
    * @param hierarchyMode the context cache clearing mode to be applied if the
    * context is part of a hierarchy; may be {@code null}
-   * @since 4.0
    */
   protected void dirtyContext(TestContext testContext, @Nullable HierarchyMode hierarchyMode) {
     testContext.markApplicationContextDirty(hierarchyMode);
@@ -85,7 +84,6 @@ public abstract class AbstractDirtiesContextTestExecutionListener extends Abstra
    * be marked dirty in the current phase; never {@code null}
    * @throws Exception allows any exception to propagate
    * @see #dirtyContext
-   * @since 4.0
    */
   protected void beforeOrAfterTestMethod(TestContext testContext, MethodMode requiredMethodMode, ClassMode requiredClassMode) throws Exception {
 
@@ -136,7 +134,6 @@ public abstract class AbstractDirtiesContextTestExecutionListener extends Abstra
    * be marked dirty in the current phase; never {@code null}
    * @throws Exception allows any exception to propagate
    * @see #dirtyContext
-   * @since 4.0
    */
   protected void beforeOrAfterTestClass(TestContext testContext, ClassMode requiredClassMode) throws Exception {
     Assert.notNull(testContext, "TestContext is required");

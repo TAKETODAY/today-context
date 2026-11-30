@@ -44,7 +44,7 @@ import tools.jackson.databind.json.JsonMapper;
  * A Jackson 3.x based {@link MessageConverter} implementation.
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class JacksonJsonMessageConverter extends AbstractMessageConverter {
 

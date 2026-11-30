@@ -64,7 +64,7 @@ import infra.app.loader.log.DebugLogger;
  *
  * @author Phillip Webb
  * @author Andy Wilkinson
- * @since 3.2
+ * @since 1.0
  */
 public final class ZipContent implements Closeable {
 

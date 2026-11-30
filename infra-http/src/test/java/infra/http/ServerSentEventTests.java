@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  *
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/3/15 13:27
+ * @since 1.0
  */
 class ServerSentEventTests {
 

@@ -43,7 +43,7 @@ import static org.mockito.Mockito.mock;
  *
  * @author Sam Brannen
  * @see DisabledIfTests
- * @since 4.0
+ * @since 1.0
  */
 class DisabledIfConditionTests {
 

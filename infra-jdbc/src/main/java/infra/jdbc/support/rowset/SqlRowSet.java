@@ -50,7 +50,7 @@ import infra.jdbc.core.JdbcTemplate;
  * @see java.sql.ResultSet
  * @see InvalidResultSetAccessException
  * @see JdbcTemplate#queryForRowSet
- * @since 4.0
+ * @since 1.0
  */
 public interface SqlRowSet extends Serializable {
 
@@ -251,7 +251,6 @@ public interface SqlRowSet extends Serializable {
    * @param columnIndex the column index
    * @return a String representing the column value
    * @see java.sql.ResultSet#getNString(int)
-   * @since 4.0
    */
   @Nullable
   String getNString(int columnIndex) throws InvalidResultSetAccessException;
@@ -263,7 +262,6 @@ public interface SqlRowSet extends Serializable {
    * @param columnLabel the column label
    * @return a String representing the column value
    * @see java.sql.ResultSet#getNString(String)
-   * @since 4.0
    */
   @Nullable
   String getNString(String columnLabel) throws InvalidResultSetAccessException;
@@ -317,7 +315,6 @@ public interface SqlRowSet extends Serializable {
    * @param type the Java type to convert the designated column to
    * @return a Object representing the column value
    * @see java.sql.ResultSet#getObject(int, Class)
-   * @since 4.0
    */
   @Nullable
   <T> T getObject(int columnIndex, Class<T> type) throws InvalidResultSetAccessException;
@@ -329,7 +326,6 @@ public interface SqlRowSet extends Serializable {
    * @param type the Java type to convert the designated column to
    * @return a Object representing the column value
    * @see java.sql.ResultSet#getObject(String, Class)
-   * @since 4.0
    */
   @Nullable
   <T> T getObject(String columnLabel, Class<T> type) throws InvalidResultSetAccessException;

@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see StringUtils#delimitedListToStringArray
  * @see StringUtils#arrayToCommaDelimitedString(Object[])
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class StringArrayPropertyEditor extends PropertyEditorSupport {

@@ -30,7 +30,7 @@ import infra.core.type.filter.TypeFilter;
  *
  * @author Chris Beams
  * @see ComponentScanAnnotationIntegrationTests
- * @since 4.0
+ * @since 1.0
  */
 public class ComponentScanAnnotationTests {
 

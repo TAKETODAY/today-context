@@ -27,7 +27,7 @@ import infra.beans.factory.Aware;
  * state or configuration before the main application context is refreshed.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/1 23:38
+ * @since 1.0
  */
 public interface BootstrapContextAware extends Aware {
 

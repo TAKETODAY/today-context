@@ -29,7 +29,7 @@ import infra.core.type.AnnotatedTypeMetadata;
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnThreading
- * @since 4.0
+ * @since 1.0
  */
 class OnThreadingCondition extends InfraCondition {
 

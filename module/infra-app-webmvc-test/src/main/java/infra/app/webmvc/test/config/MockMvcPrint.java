@@ -22,7 +22,7 @@ package infra.app.webmvc.test.config;
  * MVC print options specified from {@link AutoConfigureMockMvc @AutoConfigureMockMvc}.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public enum MockMvcPrint {
 

@@ -26,7 +26,7 @@ import infra.core.conversion.Converter;
  * This converter will not match enums with interfaces that can be converted.
  *
  * @author Yanming Zhou
- * @since 4.0
+ * @since 1.0
  */
 final class EnumToIntegerConverter extends AbstractConditionalEnumConverter implements Converter<Enum<?>, Integer> {
 

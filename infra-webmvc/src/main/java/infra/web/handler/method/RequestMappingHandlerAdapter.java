@@ -50,7 +50,7 @@ import static infra.validation.ValidationUtils.BEAN_VALIDATION_PRESENT;
  * @see ParameterResolvingStrategy
  * @see HandlerMethodReturnValueHandler
  * @see RequestMappingHandlerMapping
- * @since 4.0 2022/4/8 22:46
+ * @since 1.0
  */
 public class RequestMappingHandlerAdapter extends AbstractHandlerMethodAdapter implements InitializingBean {
 

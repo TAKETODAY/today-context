@@ -33,12 +33,12 @@ import infra.web.util.WebUtils;
 
 /**
  * @author TODAY 2020/12/8 23:07
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public abstract class MockUtils {
 
-  /** Name suffixes in case of image buttons.  @since 4.0 */
+  /** Name suffixes in case of image buttons. */
   public static final String[] SUBMIT_IMAGE_SUFFIXES = { ".x", ".y" };
 
   /**
@@ -46,13 +46,13 @@ public abstract class MockUtils {
    *
    * @param context the context to introspect
    * @return the matching request object
-   * @see WebUtils#getNativeContext(ServerHttpExchange, Class)
+   * @see WebUtils#findExchange(ServerHttpExchange, Class)
    */
   public static MockRequest getMockRequest(ServerHttpExchange context) {
     if (context instanceof MockIndicator mockIndicator) {
       return mockIndicator.getRequest();
     }
-    MockIndicator nativeContext = WebUtils.getNativeContext(context, MockIndicator.class);
+    MockIndicator nativeContext = WebUtils.findExchange(context, MockIndicator.class);
     Assert.state(nativeContext != null, "Not run in mock");
     return nativeContext.getRequest();
   }
@@ -62,13 +62,13 @@ public abstract class MockUtils {
    *
    * @param context the context to introspect
    * @return the matching response object
-   * @see WebUtils#getNativeContext(ServerHttpExchange, Class)
+   * @see WebUtils#findExchange(ServerHttpExchange, Class)
    */
   public static MockResponse getMockResponse(ServerHttpExchange context) {
     if (context instanceof MockIndicator mockIndicator) {
       return mockIndicator.getResponse();
     }
-    MockIndicator nativeContext = WebUtils.getNativeContext(context, MockIndicator.class);
+    MockIndicator nativeContext = WebUtils.findExchange(context, MockIndicator.class);
     Assert.state(nativeContext != null, "Not run in mock");
     return nativeContext.getResponse();
   }
@@ -90,9 +90,6 @@ public abstract class MockUtils {
     return request.getApplicationContext();
   }
 
-  /**
-   * @since 4.0
-   */
   public static boolean isPostForm(MockRequest request) {
     String contentType = request.getContentType();
     return contentType != null

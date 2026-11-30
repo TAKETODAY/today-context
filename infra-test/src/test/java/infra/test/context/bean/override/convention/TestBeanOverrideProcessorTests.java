@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  *
  * @author Simon Baslé
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class TestBeanOverrideProcessorTests {
 

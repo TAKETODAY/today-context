@@ -38,7 +38,7 @@ import infra.persistence.annotation.Id;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see UpdateStrategySource
- * @since 4.0 2022/12/18 22:20
+ * @since 1.0
  */
 public interface PropertyUpdateStrategy {
 

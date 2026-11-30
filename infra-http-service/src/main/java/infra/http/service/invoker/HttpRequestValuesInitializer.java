@@ -50,7 +50,7 @@ import infra.web.annotation.RequestMapping;
  * and method-level {@link HttpExchange @HttpRequest} annotations.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/1/19 20:55
+ * @since 1.0
  */
 final class HttpRequestValuesInitializer {
 

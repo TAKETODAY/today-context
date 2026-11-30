@@ -26,7 +26,7 @@ import infra.javapoet.ClassName;
  * register beans.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanRegistrationsCode {
 

@@ -38,7 +38,7 @@ import infra.persistence.sql.LogicalOperator;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Platform
  * @see GenericPlatform
- * @since 5.0
+ * @since 1.0
  */
 public class MySQLPlatform extends Platform {
 

@@ -5,7 +5,7 @@ package infra.http.service.invoker;
  *
  * @param <T> the type of {@link HttpRequestValues} to be created by this factory
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/17 23:26
+ * @since 1.0
  */
 public interface HttpRequestValuesCreator<T extends HttpRequestValues> {
 

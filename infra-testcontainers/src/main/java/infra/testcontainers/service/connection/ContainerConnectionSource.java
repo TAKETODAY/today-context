@@ -45,7 +45,7 @@ import infra.util.StringUtils;
  * @author Andy Wilkinson
  * @author Phillip Webb
  * @see ContainerConnectionDetailsFactory
- * @since 5.0
+ * @since 1.0
  */
 public final class ContainerConnectionSource<C extends Container<?>> implements OriginProvider {
 

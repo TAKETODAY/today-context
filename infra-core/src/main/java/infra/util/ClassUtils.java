@@ -74,7 +74,7 @@ import static infra.util.StringUtils.prependLeadingSlash;
  * @author TODAY
  * @see TypeUtils
  * @see ReflectionUtils
- * @since 2018-06-0? ?
+ * @since 1.0
  */
 public abstract class ClassUtils {
 
@@ -94,11 +94,9 @@ public abstract class ClassUtils {
   /**
    * The ".package-info" suffix for package class names.
    *
-   * @since 5.0
    */
   public static final String PACKAGE_INFO_SUFFIX = ".package-info";
 
-  /** @since 3.0 */
   private static final HashSet<Class<?>> primitiveTypes;
 
   /**
@@ -223,7 +221,6 @@ public abstract class ClassUtils {
    * ClassLoader isn't accessible)
    * @see Thread#getContextClassLoader()
    * @see ClassLoader#getSystemClassLoader()
-   * @since 4.0
    */
   public static @Nullable ClassLoader getDefaultClassLoader() {
     ClassLoader cl = null;
@@ -256,7 +253,6 @@ public abstract class ClassUtils {
    *
    * @param classLoaderToUse the actual ClassLoader to use for the thread context
    * @return the original thread context ClassLoader, or {@code null} if not overridden
-   * @since 4.0
    */
   public static @Nullable ClassLoader overrideThreadContextClassLoader(@Nullable ClassLoader classLoaderToUse) {
     Thread currentThread = Thread.currentThread();
@@ -372,7 +368,6 @@ public abstract class ClassUtils {
    * @throws ClassNotFoundException if the class was not found
    * @throws LinkageError if the class file could not be loaded
    * @see Class#forName(String, boolean, ClassLoader)
-   * @since 2.1.7
    */
   @SuppressWarnings("unchecked")
   public static <T> Class<T> forName(String name, @Nullable ClassLoader classLoader) throws ClassNotFoundException, LinkageError {
@@ -431,7 +426,6 @@ public abstract class ClassUtils {
    * @param name the name of the Class
    * @return a class instance for the supplied name
    * @throws ClassNotFoundException when class could not be found
-   * @since 2.1.6
    */
   public static <T> Class<T> forName(String name) throws ClassNotFoundException {
     return forName(name, getDefaultClassLoader());
@@ -455,7 +449,6 @@ public abstract class ClassUtils {
    * (typically a missing dependency declaration in a Jigsaw module definition
    * for a superclass or interface implemented by the class to be loaded here)
    * @see #forName(String, ClassLoader)
-   * @since 4.0
    */
   public static <T> Class<T> resolveClassName(String className, @Nullable ClassLoader classLoader) throws IllegalArgumentException {
     try {
@@ -524,7 +517,6 @@ public abstract class ClassUtils {
    * operations, no bean property methods, no default methods.
    *
    * @param ifc the interface to check
-   * @since 4.0
    */
   public static boolean isJavaLanguageInterface(Class<?> ifc) {
     return javaLanguageInterfaces.contains(ifc);
@@ -536,7 +528,6 @@ public abstract class ClassUtils {
    *
    * @return {@code true} if the supplied class is an inner class
    * @see Class#isMemberClass()
-   * @since 4.0
    */
   public static boolean isInnerClass(Class<?> clazz) {
     return (clazz.isMemberClass() && !Modifier.isStatic(clazz.getModifiers()));
@@ -548,7 +539,6 @@ public abstract class ClassUtils {
    * @return {@code true} if the supplied class is a static class
    * @see Modifier#isStatic(int)
    * @see #isInnerClass(Class)
-   * @since 4.0
    */
   public static boolean isStaticClass(Class<?> clazz) {
     return Modifier.isStatic(clazz.getModifiers());
@@ -562,7 +552,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to check
    * @return {@code true} if the class is a lambda implementation class
-   * @since 4.0
    */
   public static boolean isLambdaClass(Class<?> clazz) {
     return clazz.isSynthetic() && (clazz.getSuperclass() == Object.class)
@@ -575,7 +564,6 @@ public abstract class ClassUtils {
    *
    * @param synthetic Input object
    * @return The user class
-   * @since 2.1.7
    */
   @SuppressWarnings("unchecked")
   public static <T> Class<T> getUserClass(T synthetic) {
@@ -589,7 +577,6 @@ public abstract class ClassUtils {
    *
    * @param syntheticClass input test class
    * @return The user class
-   * @since 2.1.7
    */
   @SuppressWarnings("unchecked")
   public static <T> Class<T> getUserClass(Class<T> syntheticClass) {
@@ -609,7 +596,6 @@ public abstract class ClassUtils {
    *
    * @param name Class name
    * @return The user class
-   * @since 2.1.7
    */
   public static <T> @Nullable Class<T> getUserClass(String name) {
     Assert.notNull(name, "synthetic-name is required");
@@ -689,7 +675,6 @@ public abstract class ClassUtils {
    *
    * @param instance the instance to analyze for interfaces
    * @return all interfaces that the given instance implements as an array
-   * @since 3.0
    */
   public static Class<?>[] getAllInterfaces(Object instance) {
     Assert.notNull(instance, "Instance is required");
@@ -703,7 +688,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to analyze for interfaces
    * @return all interfaces that the given object implements as an array
-   * @since 3.0
    */
   public static Class<?>[] getAllInterfacesForClass(Class<?> clazz) {
     return getAllInterfacesForClass(clazz, null);
@@ -718,7 +702,6 @@ public abstract class ClassUtils {
    * @param classLoader the ClassLoader that the interfaces need to be visible in
    * (may be {@code null} when accepting all declared interfaces)
    * @return all interfaces that the given object implements as an array
-   * @since 3.0
    */
   public static Class<?>[] getAllInterfacesForClass(Class<?> clazz, @Nullable ClassLoader classLoader) {
     return toClassArray(getAllInterfacesForClassAsSet(clazz, classLoader));
@@ -731,7 +714,6 @@ public abstract class ClassUtils {
    * @param collection the {@code Collection} to copy
    * @return the {@code Class} array
    * @see StringUtils#toStringArray(Collection)
-   * @since 3.0
    */
   public static Class<?>[] toClassArray(Collection<Class<?>> collection) {
     return CollectionUtils.isEmpty(collection)
@@ -745,7 +727,6 @@ public abstract class ClassUtils {
    *
    * @param instance the instance to analyze for interfaces
    * @return all interfaces that the given instance implements as a Set
-   * @since 3.0
    */
   public static Set<Class<?>> getAllInterfacesAsSet(Object instance) {
     Assert.notNull(instance, "Instance is required");
@@ -759,7 +740,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to analyze for interfaces
    * @return all interfaces that the given object implements as a Set
-   * @since 3.0
    */
   public static Set<Class<?>> getAllInterfacesForClassAsSet(Class<?> clazz) {
     return getAllInterfacesForClassAsSet(clazz, null);
@@ -774,7 +754,6 @@ public abstract class ClassUtils {
    * @param classLoader the ClassLoader that the interfaces need to be visible in
    * (may be {@code null} when accepting all declared interfaces)
    * @return all interfaces that the given object implements as a Set
-   * @since 3.0
    */
   public static Set<Class<?>> getAllInterfacesForClassAsSet(Class<?> clazz, @Nullable ClassLoader classLoader) {
     Assert.notNull(clazz, "Class is required");
@@ -806,7 +785,6 @@ public abstract class ClassUtils {
    * @throws IllegalArgumentException if the specified interfaces expose
    * conflicting method signatures (or a similar constraint is violated)
    * @see java.lang.reflect.Proxy#getProxyClass
-   * @since 4.0
    */
   @SuppressWarnings("deprecation")
   public static Class<?> createCompositeInterface(Class<?>[] interfaces, @Nullable ClassLoader classLoader) {
@@ -822,7 +800,6 @@ public abstract class ClassUtils {
    * @return the common ancestor (i.e. common superclass, one interface
    * extending the other), or {@code null} if none found. If any of the
    * given classes is {@code null}, the other class will be returned.
-   * @since 4.0
    */
   public static @Nullable Class<?> determineCommonAncestor(@Nullable Class<?> clazz1, @Nullable Class<?> clazz2) {
     if (clazz1 == null) {
@@ -855,7 +832,6 @@ public abstract class ClassUtils {
    * @param clazz the class to analyze
    * @param classLoader the ClassLoader to potentially cache metadata in
    * (may be {@code null} which indicates the system class loader)
-   * @since 4.0
    */
   public static boolean isCacheSafe(Class<?> clazz, @Nullable ClassLoader classLoader) {
     Assert.notNull(clazz, "Class is required");
@@ -899,7 +875,6 @@ public abstract class ClassUtils {
    * @param clazz the class to check (typically an interface)
    * @param classLoader the ClassLoader to check against
    * (may be {@code null} in which case this method will always return {@code true})
-   * @since 3.0
    */
   public static boolean isVisible(Class<?> clazz, @Nullable ClassLoader classLoader) {
     if (classLoader == null) {
@@ -923,7 +898,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to check (typically an interface)
    * @param classLoader the ClassLoader to check against
-   * @since 3.0
    */
   private static boolean isLoadable(Class<?> clazz, ClassLoader classLoader) {
     try {
@@ -945,7 +919,6 @@ public abstract class ClassUtils {
    * @param classes an array of Class objects
    * @return a String of form "[com.foo.Bar, com.foo.Baz]"
    * @see java.util.AbstractCollection#toString()
-   * @since 3.0
    */
   public static String classNamesToString(Class<?>... classes) {
     return classNamesToString(Arrays.asList(classes));
@@ -960,7 +933,6 @@ public abstract class ClassUtils {
    * @param classes a Collection of Class objects (may be {@code null})
    * @return a String of form "[com.foo.Bar, com.foo.Baz]"
    * @see java.util.AbstractCollection#toString()
-   * @since 3.0
    */
   public static String classNamesToString(Collection<Class<?>> classes) {
     if (CollectionUtils.isEmpty(classes)) {
@@ -982,7 +954,6 @@ public abstract class ClassUtils {
    * @param clazz the class
    * @return the package name, or the empty String if the class
    * is defined in the default package
-   * @since 3.0
    */
   public static String getPackageName(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -996,7 +967,6 @@ public abstract class ClassUtils {
    * @param fqClassName the fully-qualified class name
    * @return the package name, or the empty String if the class
    * is defined in the default package
-   * @since 3.0
    */
   public static String getPackageName(String fqClassName) {
     Assert.notNull(fqClassName, "Class name is required");
@@ -1046,7 +1016,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class
    * @return the canonical name of the class, or the type name as a fallback
-   * @since 5.0
    */
   public static String getCanonicalName(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1060,7 +1029,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class
    * @return the qualified name of the class
-   * @since 3.0
    */
   public static String getQualifiedName(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1073,7 +1041,6 @@ public abstract class ClassUtils {
    * @param className the className to get the short name for
    * @return the class name of the class without the package name
    * @throws IllegalArgumentException if the className is empty
-   * @since 3.0
    */
   public static String getShortName(String className) {
     Assert.hasLength(className, "Class name must not be empty");
@@ -1101,7 +1068,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to check
    * @param typeName the type name to match
-   * @since 4.0
    */
   public static boolean matchesTypeName(Class<?> clazz, @Nullable String typeName) {
     return (typeName != null
@@ -1113,7 +1079,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to get the short name for
    * @return the class name of the class without the package name
-   * @since 3.0
    */
   public static String getShortName(Class<?> clazz) {
     return getShortName(getQualifiedName(clazz));
@@ -1126,7 +1091,6 @@ public abstract class ClassUtils {
    * @param clazz the class
    * @return the short name rendered in a standard JavaBeans property format
    * @see StringUtils#uncapitalizeAsProperty(String)
-   * @since 4.0
    */
   public static String getShortNameAsProperty(Class<?> clazz) {
     String shortName = getShortName(clazz);
@@ -1143,7 +1107,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class
    * @return the file name of the ".class" file
-   * @since 4.0
    */
   public static String getClassFileName(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1158,7 +1121,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class
    * @return the file name of the ".class" file
-   * @since 4.0
    */
   public static String getFullyClassFileName(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1180,7 +1142,6 @@ public abstract class ClassUtils {
    * @return a path which represents the package name
    * @see ClassLoader#getResource
    * @see Class#getResource
-   * @since 3.0
    */
   public static String classPackageAsResourcePath(@Nullable Class<?> clazz) {
     if (clazz == null) {
@@ -1200,7 +1161,6 @@ public abstract class ClassUtils {
    *
    * @param resourcePath the resource path pointing to a class
    * @return the corresponding fully qualified class name
-   * @since 4.0
    */
   public static String convertResourcePathToClassName(String resourcePath) {
     Assert.notNull(resourcePath, "Resource path is required");
@@ -1212,7 +1172,6 @@ public abstract class ClassUtils {
    *
    * @param className the fully qualified class name
    * @return the corresponding resource path, pointing to the class
-   * @since 4.0
    */
   public static String convertClassNameToResourcePath(String className) {
     Assert.notNull(className, "Class name is required");
@@ -1235,7 +1194,6 @@ public abstract class ClassUtils {
    * @return the built-up resource path
    * @see ClassLoader#getResource
    * @see Class#getResource
-   * @since 4.0
    */
   public static String addResourcePathToPackagePath(Class<?> clazz, String resourceName) {
     Assert.notNull(resourceName, "Resource name is required");
@@ -1244,7 +1202,6 @@ public abstract class ClassUtils {
 
   /**
    * @throws IllegalArgumentException target is not a enum
-   * @since 3.0
    */
   public static Class<?> getEnumType(Class<?> targetType) {
     Class<?> enumType = targetType;
@@ -1265,7 +1222,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to check
    * @return whether the given class is a primitive wrapper class
-   * @since 4.0
    */
   public static boolean isPrimitiveWrapper(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1281,7 +1237,6 @@ public abstract class ClassUtils {
    * @param clazz the class to check
    * @return {@code true} if the given class represents a primitive, void, or
    * a wrapper class
-   * @since 4.0
    */
   public static boolean isPrimitiveOrWrapper(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1294,7 +1249,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to check
    * @return whether the given class is a primitive array class
-   * @since 4.0
    */
   public static boolean isPrimitiveArray(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1307,7 +1261,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to check
    * @return whether the given class is a primitive wrapper array class
-   * @since 4.0
    */
   public static boolean isPrimitiveWrapperArray(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1320,7 +1273,6 @@ public abstract class ClassUtils {
    *
    * @param clazz the class to check
    * @return the original class, or a primitive wrapper for the original primitive type
-   * @since 4.0
    */
   public static Class<?> resolvePrimitiveIfNecessary(Class<?> clazz) {
     Assert.notNull(clazz, "Class is required");
@@ -1336,7 +1288,6 @@ public abstract class ClassUtils {
    * @return {@code true} if the type represents {@code Void} or {@code void}
    * @see Void
    * @see Void#TYPE
-   * @since 4.0
    */
   public static boolean isVoidType(Class<?> type) {
     return (type == void.class || type == Void.class);
@@ -1355,7 +1306,6 @@ public abstract class ClassUtils {
    * @param type the type to check
    * @return whether the given type represents a "simple" value type,
    * suggesting value-based data binding and {@code toString} output
-   * @since 4.0
    */
   public static boolean isSimpleValueType(Class<?> type) {
     return !isVoidType(type)
@@ -1391,7 +1341,6 @@ public abstract class ClassUtils {
    * @param rhsType the value type (right-hand side (RHS) type) that should
    * @return if the target type is assignable from the value type
    * @see TypeUtils#isAssignable(java.lang.reflect.Type, java.lang.reflect.Type)
-   * @since 4.0
    */
   public static boolean isAssignable(Class<?> lhsType, Class<?> rhsType) {
     Assert.notNull(lhsType, "Left-hand side type is required");
@@ -1418,7 +1367,6 @@ public abstract class ClassUtils {
    * @param type the target type
    * @param value the value that should be assigned to the type
    * @return if the type is assignable from the value
-   * @since 4.0
    */
   public static boolean isAssignableValue(Class<?> type, @Nullable Object value) {
     Assert.notNull(type, "Type is required");
@@ -1436,7 +1384,6 @@ public abstract class ClassUtils {
    *
    * @param method the method to check
    * @return {@code true} if the method can be considered as user-declared; {@code false} otherwise
-   * @since 4.0
    */
   public static boolean isUserLevelMethod(Method method) {
     Assert.notNull(method, "Method is required");

@@ -36,7 +36,7 @@ import java.lang.annotation.Target;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.aop.framework.autoproxy.AutoProxyUtils#PRESERVE_TARGET_CLASS_ATTRIBUTE
  * @see infra.aop.framework.autoproxy.AutoProxyUtils#EXPOSED_INTERFACES_ATTRIBUTE
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link Nested @Nested} test classes.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class TestBeanForMultipleNestingLevelsIntegrationTests {

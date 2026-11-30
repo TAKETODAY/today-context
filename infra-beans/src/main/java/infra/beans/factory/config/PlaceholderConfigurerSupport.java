@@ -97,7 +97,7 @@ import infra.util.PropertyPlaceholderHandler;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.context.support.PropertySourcesPlaceholderConfigurer
- * @since 4.0 2021/12/12 14:38
+ * @since 1.0
  */
 public abstract class PlaceholderConfigurerSupport extends PropertyResourceConfigurer implements BeanNameAware, BeanFactoryAware {
 

@@ -24,7 +24,7 @@ import infra.util.StringUtils;
  * {@link ParseState} entry representing an autowire candidate qualifier.
  *
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 public class QualifierEntry implements ParseState.Entry {
 

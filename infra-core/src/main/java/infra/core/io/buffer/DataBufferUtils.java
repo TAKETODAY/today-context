@@ -64,7 +64,7 @@ import reactor.util.context.Context;
  * @author Arjen Poutsma
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DataBufferUtils {
 
@@ -463,7 +463,6 @@ public abstract class DataBufferUtils {
    * @param demand the number of buffers to request initially, and buffer
    * internally on an ongoing basis.
    * @return an {@link InputStream} backed by the {@link Publisher}
-   * @since 5.0
    */
   public static <T extends DataBuffer> InputStream subscriberInputStream(Publisher<T> publisher, int demand) {
     Assert.notNull(publisher, "Publisher is required");

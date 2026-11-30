@@ -35,7 +35,7 @@ import jakarta.transaction.Synchronization;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see TransactionSynchronization#afterCommit
  * @see TransactionSynchronization#afterCompletion
- * @since 4.0
+ * @since 1.0
  */
 public class JtaAfterCompletionSynchronization implements Synchronization {
 

@@ -85,7 +85,7 @@ import infra.util.ResourceUtils;
  * @see TransactionalTestExecutionListener
  * @see ResourceDatabasePopulator
  * @see ScriptUtils
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

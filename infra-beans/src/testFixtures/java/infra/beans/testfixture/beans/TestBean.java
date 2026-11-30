@@ -42,7 +42,7 @@ import infra.util.ObjectUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author Stephane Nicoll
- * @since 15 April 2001
+ * @since 1.0
  */
 public class TestBean implements BeanNameAware, BeanFactoryAware, ITestBean, IOther, Comparable<Object> {
 

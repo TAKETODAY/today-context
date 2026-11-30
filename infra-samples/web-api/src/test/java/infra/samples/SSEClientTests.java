@@ -14,7 +14,7 @@ import infra.restclient.RestClient;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 1.0 2026/5/8 23:08
+ * @since 1.0
  */
 class SSEClientTests {
 

@@ -50,7 +50,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @see InfraExtensionTests
  * @see InfraExtension
  * @see RegisterExtension
- * @since 4.0
+ * @since 1.0
  */
 @ContextConfiguration(classes = TestConfig.class)
 @TestPropertySource(properties = "enigma = 42")

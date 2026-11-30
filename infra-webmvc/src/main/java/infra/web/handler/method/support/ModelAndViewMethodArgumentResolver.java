@@ -36,7 +36,7 @@ import infra.web.view.ModelAndView;
  * </pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/3/5 14:22
+ * @since 1.0
  */
 public class ModelAndViewMethodArgumentResolver implements ParameterResolvingStrategy {
 

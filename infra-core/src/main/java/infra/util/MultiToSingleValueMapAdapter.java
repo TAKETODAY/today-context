@@ -39,7 +39,7 @@ import java.util.function.BiConsumer;
  * @param <V> the value element type
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 final class MultiToSingleValueMapAdapter<K, V> implements Map<K, V>, Serializable {

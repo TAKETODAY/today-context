@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  * via {@link RSocketRequester}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public final class RSocketRequestValues {
 

@@ -42,7 +42,7 @@ import infra.web.socket.WebSocketSession;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractWebSocketClient implements WebSocketClient {
 

@@ -38,7 +38,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ResourceBundleMessageSource
  * @see ReloadableResourceBundleMessageSource
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractResourceBasedMessageSource extends AbstractMessageSource {
 
@@ -130,7 +130,6 @@ public abstract class AbstractResourceBasedMessageSource extends AbstractMessage
    * <p>Only applies to classic properties files, not to XML files.
    *
    * @param defaultCharset the default charset
-   * @since 5.0
    */
   public void setDefaultCharset(@Nullable Charset defaultCharset) {
     this.defaultCharset = defaultCharset;
@@ -140,7 +139,6 @@ public abstract class AbstractResourceBasedMessageSource extends AbstractMessage
    * Return the default charset to use for parsing properties files, if any.
    *
    * @see #setDefaultCharset(Charset)
-   * @since 5.0
    */
   protected @Nullable Charset getDefaultCharset() {
     return this.defaultCharset;

@@ -33,7 +33,7 @@ import java.util.EventListener;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Session
- * @since 4.0 2022/4/9 09:56
+ * @since 1.0
  */
 public interface SessionListener extends EventListener {
 

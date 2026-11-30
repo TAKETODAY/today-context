@@ -35,7 +35,7 @@ import org.jspecify.annotations.Nullable;
  * @author TODAY
  * @see SimpleTraceInterceptor
  * @see CustomizableTraceInterceptor
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DebugInterceptor extends SimpleTraceInterceptor {

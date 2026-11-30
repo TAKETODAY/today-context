@@ -30,7 +30,7 @@ import java.util.List;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see DataBuffer
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DataBufferFactory {
 
@@ -59,7 +59,6 @@ public abstract class DataBufferFactory {
    * The new buffer's {@code readerIndex} and {@code writerIndex} are
    * {@code 0} and the length of the encoded string respectively.
    *
-   * @since 5.0
    */
   public DataBuffer copiedBuffer(CharSequence string) {
     return copiedBuffer(string, StandardCharsets.UTF_8);
@@ -71,7 +70,6 @@ public abstract class DataBufferFactory {
    * The new buffer's {@code readerIndex} and {@code writerIndex} are
    * {@code 0} and the length of the encoded string respectively.
    *
-   * @since 5.0
    */
   public DataBuffer copiedBuffer(CharSequence string, Charset charset) {
     return wrap(string.toString().getBytes(charset));
@@ -108,7 +106,6 @@ public abstract class DataBufferFactory {
    * must be non-negative and no larger than {@code array.length - offset}.
    * The new buffer's limit will be set to {@code offset + length}.
    * @return the wrapped buffer
-   * @since 5.0
    */
   public abstract DataBuffer wrap(byte[] bytes, int offset, int length);
 
@@ -135,7 +132,6 @@ public abstract class DataBufferFactory {
    *
    * @param dataBuffers the data buffers to be composed
    * @return a buffer that is composed of the {@code dataBuffers} argument
-   * @since 5.0
    */
   public abstract DataBuffer join(DataBuffer... dataBuffers);
 

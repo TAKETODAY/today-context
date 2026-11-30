@@ -34,7 +34,7 @@ import infra.beans.factory.support.ManagedSet;
  * @see ManagedList
  * @see ManagedMap
  * @see ManagedProperties
- * @since 4.0
+ * @since 1.0
  */
 public interface Mergeable {
 

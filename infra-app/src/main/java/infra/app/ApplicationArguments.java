@@ -31,7 +31,7 @@ import infra.util.Assert;
  * Provides access to the arguments that were used to run a {@link Application}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 19:57
+ * @since 1.0
  */
 public class ApplicationArguments {
   public static final String BEAN_NAME = "applicationArguments";

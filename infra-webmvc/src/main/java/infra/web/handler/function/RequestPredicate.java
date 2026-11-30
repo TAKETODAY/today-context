@@ -30,7 +30,7 @@ import java.util.Optional;
  * @see RequestPredicates
  * @see RouterFunctions#route(RequestPredicate, HandlerFunction)
  * @see RouterFunctions#nest(RequestPredicate, RouterFunction)
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RequestPredicate {

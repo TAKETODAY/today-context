@@ -29,7 +29,7 @@ import java.io.Serializable;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NestedCheckedException
  * @see NestedRuntimeException
- * @since 4.0 2024/3/14 10:37
+ * @since 1.0
  */
 public interface NestedException extends Serializable {
 

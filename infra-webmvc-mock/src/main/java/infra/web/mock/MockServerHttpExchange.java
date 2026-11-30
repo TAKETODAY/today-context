@@ -66,7 +66,7 @@ import infra.web.util.UriBuilder;
  * MOCK environment implementation
  *
  * @author TODAY 2019-07-07 22:27
- * @since 2.3.7
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class MockServerHttpExchange extends AbstractServerHttpExchange implements MockIndicator, AuthHttpExchange {
@@ -380,9 +380,6 @@ public class MockServerHttpExchange extends AbstractServerHttpExchange implement
     response.addCookie(mockCookie);
   }
 
-  /**
-   * @since 3.0
-   */
   @Override
   protected HttpHeaders createRequestHeaders() {
     DefaultHttpHeaders httpHeaders = new DefaultHttpHeaders();
@@ -529,7 +526,6 @@ public class MockServerHttpExchange extends AbstractServerHttpExchange implement
    *
    * @return the evaluated trailer fields, or {@code null} if none were
    * registered or the request failed
-   * @since 5.0
    */
   public @Nullable HttpHeaders getResponseTrailers() {
     return this.responseTrailers;

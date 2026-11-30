@@ -32,7 +32,7 @@ package infra.test.stdio;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @see OutputCaptureExtension
- * @since 4.0
+ * @since 1.0
  */
 public interface CapturedOutput extends CharSequence {
 

@@ -25,7 +25,7 @@ import infra.core.conversion.Converter;
  * a FormattingConversionService through the {@link FormatterRegistry} SPI.
  *
  * @author Keith Donald
- * @since 4.0
+ * @since 1.0
  */
 public interface FormatterRegistrar {
 

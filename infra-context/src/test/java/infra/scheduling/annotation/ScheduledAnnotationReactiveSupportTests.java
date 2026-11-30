@@ -49,7 +49,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/8 21:50
+ * @since 1.0
  */
 class ScheduledAnnotationReactiveSupportTests {
 

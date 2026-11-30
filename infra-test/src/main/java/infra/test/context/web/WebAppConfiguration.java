@@ -50,7 +50,7 @@ import infra.web.mock.support.GenericMockWebApplicationContext;
  * @see GenericMockWebApplicationContext
  * @see ContextConfiguration
  * @see WebMockTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

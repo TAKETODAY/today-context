@@ -28,7 +28,7 @@ import org.aopalliance.intercept.MethodInvocation;
  * @author TODAY 2021/2/20 22:16
  * @see AfterReturningAdvice
  * @see ThrowsAdvice
- * @since 3.0
+ * @since 1.0
  */
 public interface MethodBeforeAdvice extends BeforeAdvice {
 

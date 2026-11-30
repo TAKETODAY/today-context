@@ -101,7 +101,7 @@ import infra.util.concurrent.Future;
  * @see #setConcurrencyLimit
  * @see SimpleAsyncTaskExecutor
  * @see ThreadPoolTaskScheduler
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SimpleAsyncTaskScheduler extends SimpleAsyncTaskExecutor implements TaskScheduler,

@@ -35,7 +35,7 @@ import infra.util.ClassUtils;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 12:15
+ * @since 1.0
  */
 public class AutoConfigurations extends Configurations implements Ordered {
 

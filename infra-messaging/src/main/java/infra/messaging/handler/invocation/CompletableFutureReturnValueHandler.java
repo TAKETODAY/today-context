@@ -27,7 +27,7 @@ import infra.core.MethodParameter;
  *
  * @author Sebastien Deleuze
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class CompletableFutureReturnValueHandler extends AbstractAsyncReturnValueHandler {
 

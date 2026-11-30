@@ -31,7 +31,7 @@ import infra.util.ClassUtils;
  *
  * @author Keith Donald
  * @author Oliver Gierke
- * @since 4.0
+ * @since 1.0
  */
 final class HsqlEmbeddedDatabaseConfigurer extends AbstractEmbeddedDatabaseConfigurer {
 

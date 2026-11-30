@@ -82,7 +82,7 @@ import static infra.web.socket.handler.ExceptionWebSocketHandler.tryCloseWithErr
  * Netty websocket client
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/5/2 20:39
+ * @since 1.0
  */
 public class NettyWebSocketClient extends AbstractWebSocketClient {
 
@@ -133,38 +133,19 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
    * {@link io.netty.util.concurrent.MultithreadEventExecutorGroup}
    *
    * @see io.netty.util.concurrent.MultithreadEventExecutorGroup
-   * @since 5.0
    */
   private int ioThreadCount = 1;
 
-  /**
-   * @since 5.0
-   */
   private @Nullable String ioThreadPoolName;
 
-  /**
-   * @since 5.0
-   */
   private Duration connectTimeout = Duration.ofSeconds(10);
 
-  /**
-   * @since 5.0
-   */
   private ResponseErrorHandler errorHandler = new DefaultResponseErrorHandler();
 
-  /**
-   * @since 5.0
-   */
   private @Nullable SslBundle sslBundle;
 
-  /**
-   * @since 5.0
-   */
   private @Nullable SslContext sslContext;
 
-  /**
-   * @since 5.0
-   */
   private ClientHandshakerFactory handshakerFactory = new DefaultClientHandshakerFactory();
 
   /**
@@ -231,9 +212,6 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
     this.eventLoopGroup = eventLoopGroup;
   }
 
-  /**
-   * @since 5.0
-   */
   public void setConnectTimeout(Duration connectTimeout) {
     Assert.notNull(connectTimeout, "connectTimeout is required");
     this.connectTimeout = connectTimeout;
@@ -244,7 +222,6 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
    * {@link io.netty.util.concurrent.MultithreadEventExecutorGroup}
    *
    * @see io.netty.util.concurrent.MultithreadEventExecutorGroup
-   * @since 5.0
    */
   public void setIOThreadCount(int ioThreadCount) {
     this.ioThreadCount = ioThreadCount;
@@ -253,7 +230,6 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
   /**
    * Set the io thread pool name
    *
-   * @since 5.0
    */
   public void setIOThreadPoolName(@Nullable String workerPoolName) {
     this.ioThreadPoolName = workerPoolName;
@@ -263,7 +239,6 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
    * Set the error handler.
    * <p>By default, NettyWebSocketClient uses a {@link DefaultResponseErrorHandler}.
    *
-   * @since 5.0
    */
   public void setErrorHandler(ResponseErrorHandler errorHandler) {
     Assert.notNull(errorHandler, "ResponseErrorHandler is required");
@@ -273,7 +248,6 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
   /**
    * Set the SslBundle for WSS
    *
-   * @since 5.0
    */
   public void setSslBundle(@Nullable SslBundle sslBundle) {
     this.sslBundle = sslBundle;
@@ -282,15 +256,11 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
   /**
    * Set the SslContext for WSS
    *
-   * @since 5.0
    */
   public void setSslContext(@Nullable SslContext sslContext) {
     this.sslContext = sslContext;
   }
 
-  /**
-   * @since 5.0
-   */
   public void setHandshakerFactory(ClientHandshakerFactory handshakerFactory) {
     Assert.notNull(handshakerFactory, "ClientHandshakerFactory is required");
     this.handshakerFactory = handshakerFactory;
@@ -324,9 +294,6 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
     return ok();
   }
 
-  /**
-   * @since 5.0
-   */
   protected Bootstrap createBootstrap(ChannelHandler handler, boolean secure) {
     EventLoopGroup eventLoopGroup = eventLoopGroup();
     ChannelFactory<?> channelFactory = channelFactory();
@@ -390,7 +357,6 @@ public class NettyWebSocketClient extends AbstractWebSocketClient {
   /**
    * process bootstrap
    *
-   * @since 5.0
    */
   protected void processBootstrap(Bootstrap bootstrap) {
   }

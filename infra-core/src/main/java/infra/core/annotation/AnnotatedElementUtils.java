@@ -90,7 +90,7 @@ import infra.util.MultiValueMap;
  * @see AnnotationAttributes
  * @see AnnotationUtils
  * @see BridgeMethodResolver
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AnnotatedElementUtils {
 

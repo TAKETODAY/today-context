@@ -45,7 +45,7 @@ import static infra.core.annotation.AttributeMethods.getName;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Annotation
  * @see AnnotationUtils#synthesizeAnnotation(Annotation, AnnotatedElement)
- * @since 4.0
+ * @since 1.0
  */
 final class SynthesizedMergedAnnotationInvocationHandler<A extends Annotation> implements InvocationHandler {
 

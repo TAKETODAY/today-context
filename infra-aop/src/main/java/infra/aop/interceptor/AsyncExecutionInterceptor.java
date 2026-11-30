@@ -65,7 +65,7 @@ import infra.core.task.TaskExecutor;
  * @see infra.scheduling.annotation.Async
  * @see infra.scheduling.annotation.AsyncAnnotationAdvisor
  * @see infra.scheduling.annotation.AnnotationAsyncExecutionInterceptor
- * @since 4.0
+ * @since 1.0
  */
 public class AsyncExecutionInterceptor extends AsyncExecutionAspectSupport implements MethodInterceptor, Ordered {
 

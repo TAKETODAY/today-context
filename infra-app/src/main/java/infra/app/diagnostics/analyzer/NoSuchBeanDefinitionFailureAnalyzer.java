@@ -57,7 +57,7 @@ import infra.util.ClassUtils;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/21 10:40
+ * @since 1.0
  */
 class NoSuchBeanDefinitionFailureAnalyzer extends AbstractInjectionFailureAnalyzer<NoSuchBeanDefinitionException> {
 

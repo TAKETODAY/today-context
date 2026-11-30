@@ -35,7 +35,7 @@ import infra.origin.OriginTrackedValue;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see OriginTrackedValue
- * @since 4.0
+ * @since 1.0
  */
 public final class OriginTrackedMapPropertySource extends MapPropertySource implements OriginLookup<String> {
 

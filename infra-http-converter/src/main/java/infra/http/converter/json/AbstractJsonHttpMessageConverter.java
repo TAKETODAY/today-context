@@ -50,7 +50,7 @@ import infra.lang.Constant;
  * @see JsonbHttpMessageConverter
  * @see #readInternal(Type, Reader)
  * @see #writeInternal(Object, Type, Writer)
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractJsonHttpMessageConverter extends AbstractGenericHttpMessageConverter<Object> {
 

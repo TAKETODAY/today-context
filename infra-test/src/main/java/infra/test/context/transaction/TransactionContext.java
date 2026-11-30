@@ -38,7 +38,7 @@ import infra.transaction.TransactionStatus;
  * @author Juergen Hoeller
  * @see infra.transaction.annotation.Transactional
  * @see TransactionalTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 class TransactionContext {
 

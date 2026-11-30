@@ -21,7 +21,7 @@ package infra.persistence.event;
  * transaction outcome, database state, or whether retrying is safe.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public enum EntityOperationPhase {
 

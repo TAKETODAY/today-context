@@ -30,7 +30,7 @@ import infra.beans.factory.config.BeanDefinition;
  * @author TODAY 2021/10/1 15:53
  * @see StandardBeanFactory#setAllowBeanDefinitionOverriding
  * @see StandardBeanFactory#registerBeanDefinition
- * @since 4.0
+ * @since 1.0
  */
 public class BeanDefinitionOverrideException extends BeanDefinitionStoreException {
 
@@ -60,7 +60,6 @@ public class BeanDefinitionOverrideException extends BeanDefinitionStoreExceptio
    * @param beanDefinition the newly registered bean definition
    * @param existingDefinition the existing bean definition for the same name
    * @param msg the detail message to include
-   * @since 5.0
    */
   public BeanDefinitionOverrideException(String beanName,
           BeanDefinition beanDefinition, BeanDefinition existingDefinition, String msg) {

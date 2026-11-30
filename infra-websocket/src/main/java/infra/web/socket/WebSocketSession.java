@@ -60,7 +60,7 @@ import infra.util.concurrent.Future;
  * frame, or {@link #abort()} to terminate the underlying connection abruptly.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/4/5 14:16
+ * @since 1.0
  */
 public abstract class WebSocketSession extends DefaultAttributeAccessor implements AttributeAccessor {
 
@@ -82,7 +82,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * this session's underlying transport.
    *
    * @return the buffer factory for the session
-   * @since 5.0
    */
   public abstract DataBufferFactory bufferFactory();
 
@@ -92,7 +91,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * @param message the message to send
    * @return a future that completes when the write completes, or fails if
    * the write fails
-   * @since 5.0
    */
   public abstract Future<Void> send(WebSocketMessage message);
 
@@ -105,7 +103,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * @param message a future supplying the message to send
    * @return a future that completes when the message write completes, or fails
    * if obtaining or sending the message fails
-   * @since 5.0
    */
   public Future<Void> send(Future<WebSocketMessage> message) {
     return message.flatMap(this::send);
@@ -128,7 +125,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * @param payload the binary payload to send
    * @return a future that completes when the write completes, or fails if
    * the write fails
-   * @since 5.0
    */
   public Future<Void> sendBinary(DataBuffer payload) {
     return send(WebSocketMessage.binary(payload));
@@ -143,7 +139,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * @param payloadFactory a function that creates the binary payload
    * @return a future that completes when the write completes, or fails if
    * the write fails
-   * @since 5.0
    */
   public Future<Void> sendBinary(Function<DataBufferFactory, DataBuffer> payloadFactory) {
     return sendBinary(payloadFactory.apply(bufferFactory()));
@@ -159,7 +154,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * @param payloadFactory a function that creates the message to send
    * @return a future that completes when the write completes, or fails if
    * the write fails
-   * @since 5.0
    */
   public Future<Void> send(Function<DataBufferFactory, WebSocketMessage> payloadFactory) {
     return send(payloadFactory.apply(bufferFactory()));
@@ -170,7 +164,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    *
    * @return a future that completes when the write completes, or fails if
    * the write fails; completion does not indicate receipt of a pong response
-   * @since 5.0
    */
   public Future<Void> sendPing() {
     return send(WebSocketMessage.ping());
@@ -181,7 +174,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    *
    * @return a future that completes when the write completes, or fails if
    * the write fails
-   * @since 5.0
    */
   public Future<Void> sendPong() {
     return send(WebSocketMessage.pong());
@@ -193,7 +185,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    *
    * @param payload the text content
    * @return the text message, without sending it
-   * @since 5.0
    */
   public WebSocketMessage textMessage(CharSequence payload) {
     DataBuffer buffer = bufferFactory().copiedBuffer(payload, StandardCharsets.UTF_8);
@@ -206,7 +197,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * @param payloadFactory a function that creates the binary payload, invoked
    * synchronously by this method
    * @return the binary message, without sending it
-   * @since 5.0
    */
   public WebSocketMessage binaryMessage(Function<DataBufferFactory, DataBuffer> payloadFactory) {
     DataBuffer payload = payloadFactory.apply(bufferFactory());
@@ -237,7 +227,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * may distinguish an open connection from an active connection.
    *
    * @return {@code true} if the connection is active
-   * @since 5.0
    */
   public boolean isActive() {
     return isOpen();
@@ -303,7 +292,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * affects other observers as well. The future is also available after closure.
    *
    * @return a future representing connection closure
-   * @since 5.0
    */
   public abstract Future<Void> closeFuture();
 
@@ -311,7 +299,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * Return the local address of the underlying connection, if available.
    *
    * @return the local address, or {@code null} if unavailable
-   * @since 4.0
    */
   public abstract @Nullable InetSocketAddress getLocalAddress();
 
@@ -319,7 +306,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    * Return the address of the remote peer, if available.
    *
    * @return the remote address, or {@code null} if unavailable
-   * @since 4.0
    */
   public abstract @Nullable InetSocketAddress getRemoteAddress();
 
@@ -328,7 +314,6 @@ public abstract class WebSocketSession extends DefaultAttributeAccessor implemen
    *
    * @return the protocol identifier, or {@code null} if no protocol
    * was negotiated
-   * @since 4.0
    */
   public abstract @Nullable String getAcceptedProtocol();
 

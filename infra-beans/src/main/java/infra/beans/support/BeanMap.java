@@ -51,7 +51,7 @@ import infra.reflect.SetterMethod;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanMetadata
  * @see BeanProperty
- * @since 3.0.2 2021/5/28 21:15
+ * @since 1.0
  */
 public final class BeanMap<T> extends AbstractMap<String, Object> {
 
@@ -241,7 +241,6 @@ public final class BeanMap<T> extends AbstractMap<String, Object> {
    * @param ignoreReadOnly {@code true} to ignore read-only properties
    * @return a new {@code BeanMap} with the requested setting, or this instance
    * if the setting is unchanged
-   * @since 5.0
    */
   public BeanMap<T> withIgnoreReadOnly(boolean ignoreReadOnly) {
     return this.ignoreReadOnly == ignoreReadOnly

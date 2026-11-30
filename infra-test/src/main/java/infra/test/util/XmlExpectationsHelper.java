@@ -40,7 +40,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  * A helper class for assertions on XML content.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class XmlExpectationsHelper {
 

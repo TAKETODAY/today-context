@@ -30,7 +30,7 @@ import infra.web.handler.HandlerMethodMappingNamingStrategy;
  * for a class named TestController with method getFoo.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class RequestMappingInfoHandlerMethodMappingNamingStrategy
         implements HandlerMethodMappingNamingStrategy<RequestMappingInfo> {

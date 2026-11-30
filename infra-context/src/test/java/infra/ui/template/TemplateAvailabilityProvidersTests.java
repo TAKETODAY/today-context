@@ -40,7 +40,7 @@ import static org.mockito.Mockito.times;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/4/27 16:29
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 class TemplateAvailabilityProvidersTests {

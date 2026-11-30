@@ -35,7 +35,7 @@ import infra.util.function.ThrowingFunction;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CacheErrorHandler
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractCacheInvoker {
 
@@ -90,7 +90,6 @@ public abstract class AbstractCacheInvoker {
    * exception, which simulates a cache read-through in case of error.
    *
    * @see Cache#get(Object, ThrowingFunction)
-   * @since 5.0
    */
   protected @Nullable Object doGet(Cache cache, Object key, ThrowingFunction<Object, Object> valueLoader) {
     try {
@@ -117,7 +116,6 @@ public abstract class AbstractCacheInvoker {
    * simulates a cache miss in case of error.
    *
    * @see Cache#retrieve(Object)
-   * @since 5.0
    */
   protected @Nullable CompletableFuture<?> doRetrieve(Cache cache, Object key) {
     try {
@@ -136,7 +134,6 @@ public abstract class AbstractCacheInvoker {
    * exception, which simulates a cache read-through in case of error.
    *
    * @see Cache#retrieve(Object, Supplier)
-   * @since 5.0
    */
   protected <T> CompletableFuture<T> doRetrieve(Cache cache, Object key, Supplier<CompletableFuture<T>> valueLoader) {
     try {

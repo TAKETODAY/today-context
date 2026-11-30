@@ -30,7 +30,7 @@ import infra.util.Assert;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see MethodValidator
- * @since 4.0
+ * @since 1.0
  */
 public class MethodValidationException extends RuntimeException implements MethodValidationResult {
 

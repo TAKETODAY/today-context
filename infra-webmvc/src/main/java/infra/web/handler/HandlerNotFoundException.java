@@ -35,7 +35,7 @@ import infra.web.WebConfigurationException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DispatcherHandler#setThrowExceptionIfNoHandlerFound(boolean)
  * @see DispatcherHandler#handlerNotFound(ServerHttpExchange)
- * @since 4.0 2022/1/28 23:19
+ * @since 1.0
  */
 public class HandlerNotFoundException extends WebConfigurationException implements ErrorResponse {
 

@@ -50,7 +50,7 @@ import infra.messaging.support.MessageHeaderAccessor;
  * </ul>
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class MessageMappingReflectiveProcessor implements ReflectiveProcessor {
 

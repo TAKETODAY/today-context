@@ -38,7 +38,7 @@ import infra.util.ObjectUtils;
  * Abstract base class for {@link MessageChannel} implementations.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMessageChannel implements MessageChannel, InterceptableChannel, BeanNameAware {
 
@@ -56,7 +56,6 @@ public abstract class AbstractMessageChannel implements MessageChannel, Intercep
    * Set an alternative logger to use than the one based on the class name.
    *
    * @param logger the logger to use
-   * @since 5.0
    */
   public void setLogger(Logger logger) {
     this.logger = logger;
@@ -65,7 +64,6 @@ public abstract class AbstractMessageChannel implements MessageChannel, Intercep
   /**
    * Return the currently configured Logger.
    *
-   * @since 5.0
    */
   public Logger getLogger() {
     return logger;

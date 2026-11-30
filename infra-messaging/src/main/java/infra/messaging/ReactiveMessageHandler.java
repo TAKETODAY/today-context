@@ -23,7 +23,7 @@ import reactor.core.publisher.Mono;
  *
  * @author Rossen Stoyanchev
  * @see MessageHandler
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ReactiveMessageHandler {

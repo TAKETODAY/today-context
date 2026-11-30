@@ -25,19 +25,27 @@ import org.reactivestreams.Publisher;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Flow;
 
+import infra.util.Feature;
+import infra.util.FeatureDetector;
 import infra.util.concurrent.Future;
 import infra.util.concurrent.Promise;
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
 import reactor.adapter.JdkFlowAdapter;
+import reactor.blockhound.BlockHound;
 import reactor.core.CoreSubscriber;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 
 /**
  * Unit tests for {@link ReactiveAdapterRegistry}.
@@ -50,6 +58,95 @@ class ReactiveAdapterRegistryTests {
   private static final Duration ONE_SECOND = Duration.ofSeconds(1);
 
   private final ReactiveAdapterRegistry registry = ReactiveAdapterRegistry.getSharedInstance();
+
+  @Test
+  void usesPlainFlowAdaptersWhenReactorIsUnavailable() {
+    try (var features = mockStatic(FeatureDetector.class, CALLS_REAL_METHODS)) {
+      features.when(() -> FeatureDetector.isPresent(Feature.REACTOR)).thenReturn(false);
+      features.when(() -> FeatureDetector.isMissing(Feature.REACTOR)).thenReturn(true);
+      var registry = new ReactiveAdapterRegistry();
+      var adapter = registry.getAdapter(Flow.Publisher.class);
+
+      assertThat(registry.getAdapter(Mono.class)).isNull();
+      assertThat(adapter).isExactlyInstanceOf(ReactiveAdapter.class);
+      var source = Flux.just("value");
+      var flow = (Flow.Publisher<String>) adapter.fromPublisher(source);
+      assertThat(Flux.from(adapter.toPublisher(flow)).collectList().block(ONE_SECOND)).containsExactly("value");
+      assertThat(Flux.from(adapter.toPublisher(null)).collectList().block(ONE_SECOND)).isEmpty();
+
+      registry.registerReactiveTypeOverride(adapter.getDescriptor(), ignored -> source, ignored -> flow);
+      var override = registry.getAdapter(Flow.Publisher.class);
+      assertThat(override).isExactlyInstanceOf(ReactiveAdapter.class).isNotSameAs(adapter);
+      assertThat(override.fromPublisher(source)).isSameAs(flow);
+    }
+  }
+
+  @Test
+  void skipsRegistrationWhenReactiveStreamsIsUnavailable() {
+    try (var features = mockStatic(FeatureDetector.class, CALLS_REAL_METHODS)) {
+      features.when(() -> FeatureDetector.isMissing(Feature.REACTIVE_STREAMS)).thenReturn(true);
+      var registry = new ReactiveAdapterRegistry();
+
+      assertThat(registry.hasAdapters()).isFalse();
+      assertThat(registry.getAdapter(Flow.Publisher.class)).isNull();
+    }
+  }
+
+  @Test
+  void declaresBlockHoundAllowancesWithoutInstallingTheAgent() {
+    BlockHound.Builder builder = mock();
+
+    new ReactiveAdapterRegistry.CoreBlockHoundIntegration().applyTo(builder);
+
+    then(builder).should().allowBlockingCallsInside("infra.core.LocalVariableTableParameterNameDiscoverer", "inspectClass");
+    then(builder).should().allowBlockingCallsInside("infra.util.ConcurrentReferenceHashMap$Segment", "doTask");
+    then(builder).should().allowBlockingCallsInside("infra.util.ConcurrentReferenceHashMap$Segment", "clear");
+    then(builder).should().allowBlockingCallsInside("infra.util.ConcurrentReferenceHashMap$Segment", "restructure");
+    then(builder).should().allowBlockingCallsInside("infra.util.ConcurrentReferenceHashMap$ReferenceManager", "pollForPurge");
+  }
+
+  @Test
+  void convertsReactorAndMutinyPublishersWithTheirDefaultAdapters() {
+    var registry = new ReactiveAdapterRegistry();
+    var mono = Mono.just("value");
+    var flux = Flux.just("value");
+    Publisher<String> publisher = flux::subscribe;
+    var flow = JdkFlowAdapter.publisherToFlowPublisher(flux);
+
+    assertThat(Mono.from(registry.getAdapter(Mono.class).toPublisher(mono)).block(ONE_SECOND)).isEqualTo("value");
+    assertThat(Flux.from(registry.getAdapter(Flux.class).toPublisher(flux)).collectList().block(ONE_SECOND))
+            .containsExactly("value");
+    var streamsAdapter = registry.getAdapter(Publisher.class);
+    assertThat(streamsAdapter.fromPublisher(publisher)).isSameAs(publisher);
+    assertThat(Flux.from(streamsAdapter.toPublisher(publisher)).collectList().block(ONE_SECOND)).containsExactly("value");
+    assertThat(Flux.from(registry.getAdapter(Flow.Publisher.class).toPublisher(flow)).collectList().block(ONE_SECOND))
+            .containsExactly("value");
+    assertThat(Flux.from(registry.getAdapter(Multi.class).toPublisher(null)).collectList().block(ONE_SECOND)).isEmpty();
+  }
+
+  @Test
+  void resolvesAdaptersFromOptionalValuesAndFallsBackToTheDeclaredType() {
+    var isolated = new ReactiveAdapterRegistry();
+
+    assertThat(isolated.hasAdapters()).isTrue();
+    assertThat(isolated.getAdapter(Flux.class, Optional.of(Mono.just("value"))))
+            .isSameAs(isolated.getAdapter(Mono.class));
+    assertThat(isolated.getAdapter(Flux.class, Optional.empty())).isSameAs(isolated.getAdapter(Flux.class));
+    assertThat(isolated.getAdapter(null, Optional.empty())).isNull();
+    assertThat(isolated.getAdapter(String.class)).isNull();
+  }
+
+  @Test
+  void adaptsEmptyCompletionStagesAndMaybeValues() {
+    var isolated = new ReactiveAdapterRegistry();
+    var stages = isolated.getAdapter(CompletableFuture.class);
+    var maybe = isolated.getAdapter(io.reactivex.rxjava3.core.Maybe.class);
+
+    assertThat(Mono.from(stages.toPublisher(null)).blockOptional(ONE_SECOND)).isEmpty();
+    assertThat(Mono.from(maybe.toPublisher(null)).blockOptional(ONE_SECOND)).isEmpty();
+    assertThat(Mono.from(maybe.toPublisher(io.reactivex.rxjava3.core.Maybe.just("value")))
+            .block(ONE_SECOND)).isEqualTo("value");
+  }
 
   @Test
   void getAdapterForReactiveSubType() {
@@ -125,7 +222,6 @@ class ReactiveAdapterRegistryTests {
       // Completable
       assertThat(getAdapter(CompletableFuture.class)).isNotNull();
 
-      // @since 5.0
       assertThat(getAdapter(Future.class)).isNotNull();
 
       assertThat(getAdapter(Future.class).supportsEmpty()).isTrue();

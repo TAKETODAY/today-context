@@ -30,7 +30,7 @@ import infra.web.ServerHttpExchange;
  * the session through the response.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-10-03 10:56
+ * @since 1.0
  */
 public interface SessionIdResolver {
 

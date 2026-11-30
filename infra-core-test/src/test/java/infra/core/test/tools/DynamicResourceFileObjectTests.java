@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThatIOException;
  *
  * @author Phillip Webb
  * @author Scott Frederick
- * @since 4.0
+ * @since 1.0
  */
 class DynamicResourceFileObjectTests {
 

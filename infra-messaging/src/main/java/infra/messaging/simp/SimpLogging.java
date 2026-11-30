@@ -35,7 +35,7 @@ import infra.logging.LoggerFactory;
  *
  * @author Rossen Stoyanchev
  * @see LogDelegateFactory
- * @since 5.0
+ * @since 1.0
  */
 public abstract class SimpLogging {
 

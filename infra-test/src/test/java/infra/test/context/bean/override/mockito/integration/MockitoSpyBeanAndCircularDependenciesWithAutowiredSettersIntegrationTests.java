@@ -35,7 +35,7 @@ import static org.mockito.BDDMockito.then;
  * @author Andy Wilkinson
  * @author Sam Brannen
  * @see MockitoSpyBeanAndCircularDependenciesWithLazyResolutionProxyIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @DisabledInAotMode("Circular dependencies cannot be resolved in AOT mode unless a @Lazy resolution proxy is used")

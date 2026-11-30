@@ -45,7 +45,7 @@ import infra.util.ReflectionUtils;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionRuntimeHints
- * @since 4.0 2023/6/29 11:24
+ * @since 1.0
  */
 class TransactionBeanRegistrationAotProcessor implements BeanRegistrationAotProcessor {
 

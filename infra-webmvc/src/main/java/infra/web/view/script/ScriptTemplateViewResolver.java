@@ -34,7 +34,7 @@ import infra.web.view.UrlBasedViewResolver;
  *
  * @author Sebastien Deleuze
  * @see ScriptTemplateConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public class ScriptTemplateViewResolver extends UrlBasedViewResolver {
 

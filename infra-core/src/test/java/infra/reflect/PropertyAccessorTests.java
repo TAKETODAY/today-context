@@ -31,7 +31,7 @@ import static infra.reflect.ReadOnlyPropertyAccessor.classToString;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/4/16 14:07
+ * @since 1.0
  */
 class PropertyAccessorTests implements WithAssertions {
 

@@ -26,7 +26,7 @@ package infra.transaction.support;
  * @author Juergen Hoeller
  * @see ResourceHolderSupport
  * @see ResourceHolderSynchronization
- * @since 4.0
+ * @since 1.0
  */
 public interface ResourceHolder {
 

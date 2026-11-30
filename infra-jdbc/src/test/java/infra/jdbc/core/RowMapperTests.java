@@ -43,7 +43,7 @@ import static org.mockito.Mockito.verify;
 /**
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 02.08.2004
+ * @since 1.0
  */
 public class RowMapperTests {
 

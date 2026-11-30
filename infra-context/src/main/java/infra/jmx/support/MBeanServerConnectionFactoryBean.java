@@ -56,7 +56,7 @@ import infra.util.CollectionUtils;
  * @see ConnectorServerFactoryBean
  * @see MBeanClientInterceptor#setServer
  * @see NotificationListenerRegistrar#setServer
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanServerConnectionFactoryBean
         implements FactoryBean<MBeanServerConnection>, BeanClassLoaderAware, InitializingBean, DisposableBean {

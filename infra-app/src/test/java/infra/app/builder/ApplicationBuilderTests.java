@@ -41,6 +41,7 @@ import infra.context.event.ContextClosedEvent;
 import infra.context.support.StaticApplicationContext;
 import infra.core.env.ConfigurableEnvironment;
 import infra.core.env.Profiles;
+import infra.test.classpath.resources.WithResource;
 import infra.core.env.StandardEnvironment;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
@@ -57,7 +58,7 @@ import static org.mockito.Mockito.spy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/5/19 23:24
+ * @since 1.0
  */
 class ApplicationBuilderTests {
 
@@ -79,6 +80,7 @@ class ApplicationBuilderTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = "foo=bucket")
   void profileAndProperties() {
     ApplicationBuilder application = new ApplicationBuilder().sources(ExampleConfig.class)
             .contextFactory(ApplicationContextFactory.forClass(StaticApplicationContext.class))
@@ -201,6 +203,7 @@ class ApplicationBuilderTests {
   }
 
   @Test
+  @WithResource(name = "application-node.properties", content = "bar=spam")
   void parentFirstCreationWithProfileAndDefaultArgs() {
     ApplicationBuilder application = new ApplicationBuilder(ExampleConfig.class).profiles("node")
             .properties("transport=redis")

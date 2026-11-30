@@ -63,7 +63,7 @@ import io.netty.handler.ssl.util.InsecureTrustManagerFactory;
  * level frame API directly so tests do not depend on the HTTP/1.x object model.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class Http2TestClient implements AutoCloseable {
 

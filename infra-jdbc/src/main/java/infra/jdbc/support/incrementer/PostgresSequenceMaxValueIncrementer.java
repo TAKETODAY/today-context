@@ -27,7 +27,7 @@ import javax.sql.DataSource;
  * <p>Thanks to Tomislav Urban for the suggestion!
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class PostgresSequenceMaxValueIncrementer extends AbstractSequenceMaxValueIncrementer {
 

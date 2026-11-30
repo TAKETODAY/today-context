@@ -30,7 +30,7 @@ import infra.util.ClassUtils;
  *
  * @author Arjen Poutsma
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractXMLEventReader implements XMLEventReader {
 

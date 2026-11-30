@@ -33,7 +33,7 @@ import infra.util.xml.DomUtils;
  * Parser for the {@code <oxm:jaxb2-marshaller/>} element.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 class Jaxb2MarshallerBeanDefinitionParser extends AbstractSingleBeanDefinitionParser {
 

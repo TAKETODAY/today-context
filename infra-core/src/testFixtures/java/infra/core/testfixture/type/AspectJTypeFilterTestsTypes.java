@@ -29,7 +29,7 @@ import infra.core.testfixture.stereotype.Component;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.core.type.AspectJTypeFilterTests
- * @since 4.0 2021/12/15 23:06
+ * @since 1.0
  */
 public class AspectJTypeFilterTestsTypes {
 

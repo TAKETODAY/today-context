@@ -30,7 +30,7 @@ import static java.util.Collections.singletonList;
 /**
  * @author Sam Brannen
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 @BootstrapWith(BootstrapWithTestInterface.CustomTestContextBootstrapper.class)
 interface BootstrapWithTestInterface {

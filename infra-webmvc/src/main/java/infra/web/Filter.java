@@ -44,7 +44,7 @@ package infra.web;
  * @see FilterChain
  * @see HandlerInterceptor
  * @see DispatcherHandler
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Filter {

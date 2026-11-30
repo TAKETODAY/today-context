@@ -39,7 +39,7 @@ import static org.mockito.BDDMockito.given;
 /**
  * @author Gary Russell
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 class SerializationConverterTests {
 
@@ -82,6 +82,13 @@ class SerializationConverterTests {
     DeserializingConverter fromBytes = new DeserializingConverter();
     assertThatExceptionOfType(SerializationFailedException.class)
             .isThrownBy(() -> fromBytes.convert("Junk".getBytes()));
+  }
+
+  @Test
+  void serializationFailureWithoutUnderlyingCauseRetainsItsDiagnostic() {
+    assertThat(new SerializationFailedException("Unsupported serialized format"))
+            .hasMessage("Unsupported serialized format")
+            .hasNoCause();
   }
 
   @Test

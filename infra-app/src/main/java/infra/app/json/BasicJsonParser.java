@@ -40,7 +40,7 @@ import infra.util.StringUtils;
  * @author Jean de Klerk
  * @author Stephane Nicoll
  * @see JsonParser#lookup()
- * @since 4.0
+ * @since 1.0
  */
 public class BasicJsonParser extends AbstractJsonParser {
 

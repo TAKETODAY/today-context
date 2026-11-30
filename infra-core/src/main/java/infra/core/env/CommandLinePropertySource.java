@@ -210,7 +210,7 @@ import infra.util.StringUtils;
  * @see PropertySource
  * @see SimpleCommandLinePropertySource
  * @see JOptCommandLinePropertySource
- * @since 4.0
+ * @since 1.0
  */
 public abstract class CommandLinePropertySource<T> extends EnumerablePropertySource<T> {
 

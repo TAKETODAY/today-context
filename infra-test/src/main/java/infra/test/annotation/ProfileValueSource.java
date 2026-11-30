@@ -41,7 +41,7 @@ import org.jspecify.annotations.Nullable;
  * @see ProfileValueSourceConfiguration
  * @see IfProfileValue
  * @see ProfileValueUtils
- * @since 4.0
+ * @since 1.0
  */
 public interface ProfileValueSource {
 

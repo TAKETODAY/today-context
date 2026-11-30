@@ -17,7 +17,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/7/25 09:39
+ * @since 1.0
  */
 class RelativeRedirectFilterTests {
 

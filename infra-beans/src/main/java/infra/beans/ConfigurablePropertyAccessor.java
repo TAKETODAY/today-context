@@ -33,7 +33,7 @@ import infra.core.conversion.ConversionService;
  * @author Stephane Nicoll
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 17:37
+ * @since 1.0
  */
 public interface ConfigurablePropertyAccessor extends PropertyAccessor, PropertyEditorRegistry, TypeConverter {
 
@@ -44,7 +44,6 @@ public interface ConfigurablePropertyAccessor extends PropertyAccessor, Property
    * {@link StackOverflowError} for every JVM stack size, JIT state, and platform.
    *
    * @see #setMaxNestedPathDepth(int)
-   * @since 5.0
    */
   int DEFAULT_MAX_NESTED_PATH_DEPTH = 100;
 
@@ -91,14 +90,12 @@ public interface ConfigurablePropertyAccessor extends PropertyAccessor, Property
    * Specify a limit for array and collection auto-growing.
    * <p>Default is unlimited on a plain accessor.
    *
-   * @since 5.0
    */
   void setAutoGrowCollectionLimit(int autoGrowCollectionLimit);
 
   /**
    * Return the limit for array and collection auto-growing.
    *
-   * @since 5.0
    */
   int getAutoGrowCollectionLimit();
 
@@ -109,14 +106,12 @@ public interface ConfigurablePropertyAccessor extends PropertyAccessor, Property
    * Default is {@link #DEFAULT_MAX_NESTED_PATH_DEPTH}.
    *
    * @param maxNestedPathDepth the non-negative limit
-   * @since 5.0
    */
   void setMaxNestedPathDepth(int maxNestedPathDepth);
 
   /**
    * Return the maximum allowed depth of a nested property path.
    *
-   * @since 5.0
    */
   int getMaxNestedPathDepth();
 

@@ -67,7 +67,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #of(String)
  * @see #of(Collection)
- * @since 4.0
+ * @since 1.0
  */
 public final class CorrelationIdFormatter {
 

@@ -33,7 +33,7 @@ import infra.web.ServerHttpExchange;
  * <a href="https://poi.apache.org">Apache's POI site</a>.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractXlsxView extends AbstractXlsView {
 

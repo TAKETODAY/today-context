@@ -6,7 +6,7 @@ import infra.persistence.support.DefaultEntityManager;
  * Customizer for {@link DefaultEntityManager}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/29 14:36
+ * @since 1.0
  */
 public interface EntityManagerCustomizer {
 

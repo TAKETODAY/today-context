@@ -35,7 +35,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @author TODAY 2021/2/1 22:58
- * @since 3.0
+ * @since 1.0
  */
 public class ProxyFactory extends ProxyCreatorSupport {
 

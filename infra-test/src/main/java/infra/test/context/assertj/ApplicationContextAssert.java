@@ -52,7 +52,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Andy Wilkinson
  * @see ApplicationContextRunner
  * @see AssertableApplicationContext
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class ApplicationContextAssert<C extends ApplicationContext>

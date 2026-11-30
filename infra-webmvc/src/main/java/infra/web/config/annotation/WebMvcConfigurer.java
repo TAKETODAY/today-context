@@ -52,7 +52,7 @@ import infra.web.view.View;
  * default configuration.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-05-17 17:46
+ * @since 1.0
  */
 public interface WebMvcConfigurer {
 
@@ -75,7 +75,6 @@ public interface WebMvcConfigurer {
    * @param customizedStrategies {@link ParameterResolvingStrategy} registry
    * @see ParameterResolvingRegistry#getCustomizedStrategies()
    * @see ParameterResolvingRegistry#getDefaultStrategies()
-   * @since 4.0
    */
   default void configureParameterResolving(ParameterResolvingRegistry registry, ParameterResolvingStrategies customizedStrategies) {
     configureParameterResolving(customizedStrategies);
@@ -90,7 +89,6 @@ public interface WebMvcConfigurer {
    *
    * @param manager the {@link ReturnValueHandlerManager} instance to customize
    * @see ReturnValueHandlerManager
-   * @since 4.0
    */
   default void modifyReturnValueHandlerManager(ReturnValueHandlerManager manager) {
   }
@@ -104,7 +102,6 @@ public interface WebMvcConfigurer {
    *
    * @param registry the {@link ResourceHandlerRegistry} used to register
    * resource handlers
-   * @since 4.0
    */
   default void addResourceHandlers(ResourceHandlerRegistry registry) {
   }
@@ -118,7 +115,6 @@ public interface WebMvcConfigurer {
    * be registered by default.
    *
    * @param handlers a list to add exception handlers to (initially an empty list)
-   * @since 3.0
    */
   default void configureExceptionHandlers(List<HandlerExceptionHandler> handlers) {
   }
@@ -130,7 +126,6 @@ public interface WebMvcConfigurer {
    * and then insert a custom one through this method.
    *
    * @param handlers the list of configured resolvers to extend.
-   * @since 4.0
    */
   default void extendExceptionHandlers(List<HandlerExceptionHandler> handlers) {
   }
@@ -144,7 +139,6 @@ public interface WebMvcConfigurer {
    * negotiation, or enabling media type mapping.
    *
    * @param configurer the {@link ContentNegotiationConfigurer} to customize
-   * @since 4.0
    */
   default void configureContentNegotiation(ContentNegotiationConfigurer configurer) {
   }
@@ -153,7 +147,6 @@ public interface WebMvcConfigurer {
    * Configure view resolvers to translate String-based view names returned from
    * controllers into concrete {@link View} implementations to perform rendering with.
    *
-   * @since 4.0
    */
   default void configureViewResolvers(ViewResolverRegistry registry) {
   }
@@ -164,7 +157,6 @@ public interface WebMvcConfigurer {
    * with {@code PathMatcher}, whether to match trailing slashes, and more.
    *
    * @see PathMatchConfigurer
-   * @since 4.0
    */
   default void configurePathMatch(PathMatchConfigurer configurer) {
   }
@@ -173,7 +165,6 @@ public interface WebMvcConfigurer {
    * Configure the {@link HttpMessageConverters} instance being built.
    *
    * @param builder the builder to configure
-   * @since 5.0
    */
   default void configureMessageConverters(ServerBuilder builder) {
   }
@@ -193,7 +184,6 @@ public interface WebMvcConfigurer {
    * list of message converters.
    *
    * @param converters initially an empty list of converters
-   * @since 4.0
    */
   default void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
   }
@@ -207,7 +197,6 @@ public interface WebMvcConfigurer {
    * the converters configured earlier will be preferred.
    *
    * @param converters the list of configured converters to be extended
-   * @since 4.0
    */
   default void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
   }
@@ -216,7 +205,6 @@ public interface WebMvcConfigurer {
    * Add {@link Converter Converters} and {@link Formatter Formatters} in addition to the ones
    * registered by default.
    *
-   * @since 4.0
    */
   default void addFormatters(FormatterRegistry registry) {
   }
@@ -227,7 +215,6 @@ public interface WebMvcConfigurer {
    * Interceptors can be registered to apply to all requests or be limited
    * to a subset of URL patterns.
    *
-   * @since 4.0
    */
   default void addInterceptors(InterceptorRegistry registry) {
   }
@@ -243,7 +230,6 @@ public interface WebMvcConfigurer {
    *
    * @see CorsRegistry
    * @see CorsConfiguration#combine(CorsConfiguration)
-   * @since 4.0
    */
   default void addCorsMappings(CorsRegistry registry) {
   }
@@ -256,7 +242,6 @@ public interface WebMvcConfigurer {
    * HTML content, a 204 with no content, and more.
    *
    * @see ViewControllerRegistry
-   * @since 4.0
    */
   default void addViewControllers(ViewControllerRegistry registry) {
   }
@@ -267,7 +252,6 @@ public interface WebMvcConfigurer {
    * error response.
    *
    * @param interceptors the interceptors to use
-   * @since 5.0
    */
   default void addErrorResponseInterceptors(List<ErrorResponse.Interceptor> interceptors) {
   }
@@ -281,7 +265,6 @@ public interface WebMvcConfigurer {
    * {@link #configureExceptionHandlers(List)} is used to replace the default handlers.
    *
    * @see #addErrorResponseInterceptors(List)
-   * @since 5.0
    */
   default void configureProblemDetails(ProblemDetailsConfigurer configurer) {
   }
@@ -289,7 +272,6 @@ public interface WebMvcConfigurer {
   /**
    * Configure asynchronous request handling options.
    *
-   * @since 4.0
    */
   default void configureAsyncSupport(AsyncSupportConfigurer configurer) {
   }
@@ -299,7 +281,6 @@ public interface WebMvcConfigurer {
    * be enabled, you must configure at least one way to resolve the API
    * version from a request (e.g. via request header).
    *
-   * @since 5.0
    */
   default void configureApiVersioning(ApiVersionConfigurer configurer) {
   }
@@ -310,7 +291,6 @@ public interface WebMvcConfigurer {
    * {@link OptionalValidatorFactoryBean}.
    * Leave the return value as {@code null} to keep the default.
    *
-   * @since 4.0
    */
   default @Nullable Validator getValidator() {
     return null;

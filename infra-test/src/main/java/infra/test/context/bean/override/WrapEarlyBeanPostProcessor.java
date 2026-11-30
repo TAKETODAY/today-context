@@ -36,7 +36,7 @@ import infra.util.StringUtils;
  *
  * @author Simon Baslé
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 class WrapEarlyBeanPostProcessor implements SmartInstantiationAwareBeanPostProcessor, InitializationBeanPostProcessor, PriorityOrdered {
 

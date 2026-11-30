@@ -74,7 +74,7 @@ import infra.util.function.SingletonSupplier;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SQLErrorCodesFactory
  * @see SQLStateSQLExceptionTranslator
- * @since 4.0
+ * @since 1.0
  */
 public class SQLErrorCodeSQLExceptionTranslator extends AbstractFallbackSQLExceptionTranslator {
 

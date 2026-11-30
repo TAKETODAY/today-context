@@ -37,7 +37,7 @@ import org.aopalliance.aop.Advice;
  * @author TODAY 2021/2/1 18:48
  * @see IntroductionInfo
  * @see IntroductionAdvisor
- * @since 4.0
+ * @since 1.0
  */
 public interface DynamicIntroductionAdvice extends Advice {
 

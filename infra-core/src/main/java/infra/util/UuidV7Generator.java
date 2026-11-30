@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * clock rollback, and may therefore lead the wall clock.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class UuidV7Generator implements UuidGenerator {
 

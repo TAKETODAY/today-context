@@ -43,7 +43,7 @@ import infra.jdbc.support.JdbcUtils;
  * @see NamedParameterJdbcTemplate
  * @see MapSqlParameterSource
  * @see BeanPropertySqlParameterSource
- * @since 4.0
+ * @since 1.0
  */
 public interface SqlParameterSource {
 

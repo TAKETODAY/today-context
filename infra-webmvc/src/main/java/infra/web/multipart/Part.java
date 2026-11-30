@@ -53,7 +53,7 @@ import infra.http.MediaType;
  * @see <a href="https://tools.ietf.org/html/rfc7578">RFC 7578 (multipart/form-data)</a>
  * @see <a href="https://tools.ietf.org/html/rfc2183">RFC 2183 (Content-Disposition)</a>
  * @see <a href="https://www.w3.org/TR/html5/forms.html#multipart-form-data">HTML5 (multipart forms)</a>
- * @since 4.0 2022/4/28 22:04
+ * @since 1.0
  */
 public interface Part extends InputStreamSource, HttpInputMessage {
 
@@ -78,7 +78,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    *
    * @return the input stream body (never {@code null})
    * @throws IOException in case of I/O errors
-   * @since 5.0
    */
   @Override
   default InputStream getBody() throws IOException {
@@ -98,7 +97,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
   /**
    * Determine the content length for this Part.
    *
-   * @since 5.0
    */
   @Override
   long getContentLength();
@@ -124,7 +122,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * @throws OutOfMemoryError See {@link Files#readAllBytes(Path)}:
    * If a string of the required size cannot be allocated, for example the
    * file is larger than {@code 2GB}. If so, you should use {@link #getReader()}.
-   * @since 5.0
    */
   @Override
   String getContentAsString() throws IOException;
@@ -139,7 +136,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * If a string of the required size cannot be allocated, for example the
    * file is larger than {@code 2GB}. If so, you should use {@link #getReader()}.
    * @throws IOException if an I/O error occurs
-   * @since 5.0
    */
   @Override
   String getContentAsString(@Nullable Charset charset) throws IOException;
@@ -148,7 +144,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * Tests a hint as to whether or not the part contents will be read from memory.
    *
    * @return {@code true} if the part contents will be read from memory; {@code false} otherwise.
-   * @since 5.0
    */
   boolean isInMemory();
 
@@ -156,7 +151,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * Return whether the part content is empty, that is, either no file has
    * been chosen in the multipart form or the chosen file has no content.
    *
-   * @since 5.0
    */
   boolean isEmpty();
 
@@ -172,7 +166,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
   /**
    * Determine whether this part represents a file part.
    *
-   * @since 5.0
    */
   boolean isFile();
 
@@ -183,7 +176,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    *
    * @return this Part adapted to the Resource contract
    * @see #isFile
-   * @since 5.0
    */
   default Resource getResource() {
     return new PartResource(this);
@@ -203,7 +195,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * @see <a href="https://tools.ietf.org/html/rfc7578#section-4.2">RFC 7578, Section 4.2</a>
    * @see <a href="https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload">Unrestricted File Upload</a>
    * @see #isFile
-   * @since 5.0
    */
   @Nullable
   String getOriginalFilename();
@@ -252,7 +243,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * in the filesystem and is not available anymore for another transfer
    * @see #getInputStream()
    * @see #transferTo(File)
-   * @since 4.0
    */
   long transferTo(Path dest) throws IOException, IllegalStateException;
 
@@ -274,7 +264,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * setting the current thread's interrupt status
    * @throws IOException If some other I/O error occurs
    * @see #transferTo(FileChannel, long, long)
-   * @since 5.0
    */
   long transferTo(FileChannel dest, long position) throws IOException;
 
@@ -296,7 +285,6 @@ public interface Part extends InputStreamSource, HttpInputMessage {
    * transfer is in progress, thereby closing both channels and
    * setting the current thread's interrupt status
    * @throws IOException If some other I/ O error occurs
-   * @since 5.0
    */
   long transferTo(FileChannel dest, long position, long count) throws IOException;
 

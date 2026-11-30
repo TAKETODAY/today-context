@@ -54,20 +54,16 @@ import infra.web.annotation.RequestParam;
  * @see MethodParameter
  * @see NamedValueInfo
  * @see RequestParam
- * @since 2.3.7
+ * @since 1.0
  */
 public class HandlerParameter extends DefaultAttributeAccessor {
 
-  // @since 4.0
   private final MethodParameter parameter;
 
   private @Nullable NamedValueInfo namedValueInfo;
 
   private @Nullable ResolvableType resolvableType;
 
-  /**
-   * @since 3.0.1
-   */
   protected @Nullable TypeDescriptor typeDescriptor;
 
   /**
@@ -77,14 +73,13 @@ public class HandlerParameter extends DefaultAttributeAccessor {
    * and attributes are shared with the supplied instance.
    *
    * @param other the resolvable method parameter to copy
-   * @since 4.0
    */
   public HandlerParameter(HandlerParameter other) {
     this.attributes = other.attributes;
     this.parameter = other.parameter;
     this.resolvableType = other.resolvableType;
     this.namedValueInfo = other.namedValueInfo;
-    this.typeDescriptor = other.typeDescriptor; // @since 3.0.1
+    this.typeDescriptor = other.typeDescriptor;
   }
 
   /**
@@ -148,7 +143,7 @@ public class HandlerParameter extends DefaultAttributeAccessor {
     return getParameterType().isInstance(val);
   }
 
-  // AnnotatedElement @since 3.0
+  // AnnotatedElement
 
   /**
    * Return the annotations associated with the target method itself.
@@ -427,7 +422,6 @@ public class HandlerParameter extends DefaultAttributeAccessor {
    * and cached for subsequent access.
    *
    * @return the parameter type descriptor
-   * @since 3.0.1
    */
   public TypeDescriptor getTypeDescriptor() {
     TypeDescriptor typeDescriptor = this.typeDescriptor;
@@ -444,7 +438,6 @@ public class HandlerParameter extends DefaultAttributeAccessor {
    * <p>Subclasses may override this method to provide a specialized descriptor.
    *
    * @return a new type descriptor
-   * @since 4.0
    */
   protected TypeDescriptor createTypeDescriptor() {
     return new TypeDescriptor(parameter);

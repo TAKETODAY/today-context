@@ -27,7 +27,7 @@ import infra.core.conversion.Converter;
  *
  * @author Keith Donald
  * @author Phillip Webb
- * @since 3.0
+ * @since 1.0
  */
 final class EnumToStringConverter extends AbstractConditionalEnumConverter implements Converter<Enum<?>, String> {
 

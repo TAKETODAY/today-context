@@ -71,7 +71,7 @@ import infra.web.handler.result.HandlerMethodReturnValueHandler;
  * @author Sebastien Deleuze
  * @author Vladislav Kisel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/26 16:25
+ * @since 1.0
  */
 public class ModelAttributeMethodProcessor implements ParameterResolvingStrategy, HandlerMethodReturnValueHandler {
 

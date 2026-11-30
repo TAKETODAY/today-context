@@ -45,7 +45,7 @@ import infra.util.CollectionUtils;
  * @author Filip Hrisafov
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleAsyncTaskExecutorBuilder {
 

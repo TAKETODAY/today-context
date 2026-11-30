@@ -41,7 +41,7 @@ import infra.beans.factory.DisposableBean;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see SmartLifecycle
  * @see ConfigurableApplicationContext
- * @since 4.0 2021/11/12 16:26
+ * @since 1.0
  */
 public interface Lifecycle {
 

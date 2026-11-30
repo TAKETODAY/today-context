@@ -101,7 +101,7 @@ import infra.transaction.PlatformTransactionManager;
  * @see #setTransactionAttributes
  * @see TransactionInterceptor
  * @see ProxyFactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionProxyFactoryBean
         extends AbstractSingletonProxyFactoryBean implements BeanFactoryAware {

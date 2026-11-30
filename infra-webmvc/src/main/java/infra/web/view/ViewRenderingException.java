@@ -24,7 +24,7 @@ import infra.web.server.InternalServerException;
  * Exception thrown when view rendering fails.
  *
  * @author TODAY 2021/9/1 23:29
- * @since 4.0
+ * @since 1.0
  */
 public class ViewRenderingException extends InternalServerException {
 

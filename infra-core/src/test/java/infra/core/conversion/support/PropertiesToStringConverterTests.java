@@ -19,15 +19,32 @@ package infra.core.conversion.support;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.Properties;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/19 22:53
+ * @since 1.0
  */
 class PropertiesToStringConverterTests {
+
+  @Test
+  void wrapsAnIoFailureFromCustomProperties() {
+    var failure = new IOException("cannot store properties");
+    var properties = new Properties() {
+      @Override
+      public void store(OutputStream out, String comments) throws IOException {
+        throw failure;
+      }
+    };
+
+    assertThatIllegalArgumentException()
+            .isThrownBy(() -> new PropertiesToStringConverter().convert(properties)).withCause(failure);
+  }
 
   @Test
   void convertSimplePropertiesToString() {

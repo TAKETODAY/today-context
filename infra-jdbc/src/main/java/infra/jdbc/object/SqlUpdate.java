@@ -50,7 +50,7 @@ import infra.jdbc.support.KeyHolder;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SqlQuery
- * @since 4.0
+ * @since 1.0
  */
 public class SqlUpdate extends SqlOperation {
 

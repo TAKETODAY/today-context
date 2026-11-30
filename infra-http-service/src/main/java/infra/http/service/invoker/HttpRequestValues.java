@@ -53,7 +53,7 @@ import infra.web.util.UriUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class HttpRequestValues {
 
@@ -190,7 +190,6 @@ public class HttpRequestValues {
   /**
    * Return the type for the {@linkplain #getBodyValue() body value}.
    *
-   * @since 5.0
    */
   @Nullable
   public ParameterizedTypeReference<?> getBodyValueType() {
@@ -212,7 +211,7 @@ public class HttpRequestValues {
   /**
    * Expose static metadata from {@code @HttpExchange} annotation attributes.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public interface Metadata {
 
@@ -247,7 +246,7 @@ public class HttpRequestValues {
    * <p>Use {@link HttpServiceProxyFactory.Builder#httpRequestValuesProcessor(Processor)}
    * to add such a processor.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public interface Processor {
 
@@ -444,7 +443,6 @@ public class HttpRequestValues {
      * Provide access to every attribute configured so far with the option
      * to add, replace, or remove values.
      *
-     * @since 5.0
      */
     public Builder attributes(Map<String, Object> map) {
       initAttributes().putAll(map);
@@ -455,7 +453,6 @@ public class HttpRequestValues {
      * Provide access to every attribute configured so far with the option
      * to add, replace, or remove values.
      *
-     * @since 5.0
      */
     public Builder attributes(Consumer<Map<String, Object>> consumer) {
       consumer.accept(initAttributes());
@@ -475,7 +472,6 @@ public class HttpRequestValues {
      * @param version the API version of the request; this can be a String or
      * some Object that can be formatted the inserter, e.g. through an
      * {@link infra.web.client.ApiVersionFormatter}.
-     * @since 5.0
      */
     public Builder setApiVersion(@Nullable Object version) {
       this.version = version;
@@ -493,7 +489,6 @@ public class HttpRequestValues {
     /**
      * Variant of {@link #setBodyValue(Object)} with the body type.
      *
-     * @since 5.0
      */
     public Builder setBodyValue(@Nullable Object bodyValue, @Nullable ParameterizedTypeReference<?> valueType) {
       setBodyValue(bodyValue);

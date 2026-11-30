@@ -48,7 +48,7 @@ import infra.util.Assert;
  * @see Condition
  * @see LogicalOperator
  * @see ConditionTree.Occurrence
- * @since 5.0
+ * @since 1.0
  */
 public final class ConditionGroup implements Condition {
 

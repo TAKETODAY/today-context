@@ -28,7 +28,7 @@ import io.netty.util.concurrent.GenericFutureListener;
  *
  * @param <V> value type
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class PromiseAdapter<V> implements GenericFutureListener<io.netty.util.concurrent.Future<V>> {
 

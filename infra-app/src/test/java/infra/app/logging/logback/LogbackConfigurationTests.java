@@ -34,6 +34,8 @@ import ch.qos.logback.core.joran.spi.JoranException;
 import ch.qos.logback.core.rolling.RollingFileAppender;
 import ch.qos.logback.core.rolling.RollingPolicy;
 import ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy;
+import infra.test.classpath.resources.ResourcePath;
+import infra.test.classpath.resources.WithResource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -45,56 +47,77 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class LogbackConfigurationTests {
 
-	@Test
-	void consolePatternCanBeOverridden() throws JoranException {
-		JoranConfigurator configurator = new JoranConfigurator();
-		LoggerContext context = new LoggerContext();
-		configurator.setContext(context);
-		configurator.doConfigure(new File("src/test/resources/custom-console-log-pattern.xml"));
-		Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("CONSOLE");
-		assertThat(appender).isInstanceOf(ConsoleAppender.class);
-		Encoder<?> encoder = ((ConsoleAppender<?>) appender).getEncoder();
-		assertThat(encoder).isInstanceOf(PatternLayoutEncoder.class);
-		assertThat(((PatternLayoutEncoder) encoder).getPattern()).isEqualTo("foo");
-	}
+  private static final String CUSTOM_FILE_LOG_PATTERN = """
+      <configuration>
+        <property name="FILE_LOG_PATTERN" value="bar" />
+        <include resource="infra/app/logging/logback/base.xml" />
+      </configuration>
+      """;
 
-	@Test
-	void filePatternCanBeOverridden() throws JoranException {
-		JoranConfigurator configurator = new JoranConfigurator();
-		LoggerContext context = new LoggerContext();
-		configurator.setContext(context);
-		configurator.doConfigure(new File("src/test/resources/custom-file-log-pattern.xml"));
-		Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("FILE");
-		assertThat(appender).isInstanceOf(FileAppender.class);
-		Encoder<?> encoder = ((FileAppender<?>) appender).getEncoder();
-		assertThat(encoder).isInstanceOf(PatternLayoutEncoder.class);
-		assertThat(((PatternLayoutEncoder) encoder).getPattern()).isEqualTo("bar");
-	}
+  @Test
+  @WithResource(name = "logback.xml", content = """
+      <configuration>
+        <property name="CONSOLE_LOG_PATTERN" value="foo" />
+        <include resource="infra/app/logging/logback/base.xml" />
+      </configuration>
+      """)
+  void consolePatternCanBeOverridden(@ResourcePath("logback.xml") File configuration) throws JoranException {
+    JoranConfigurator configurator = new JoranConfigurator();
+    LoggerContext context = new LoggerContext();
+    configurator.setContext(context);
+    configurator.doConfigure(configuration);
+    Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("CONSOLE");
+    assertThat(appender).isInstanceOf(ConsoleAppender.class);
+    Encoder<?> encoder = ((ConsoleAppender<?>) appender).getEncoder();
+    assertThat(encoder).isInstanceOf(PatternLayoutEncoder.class);
+    assertThat(((PatternLayoutEncoder) encoder).getPattern()).isEqualTo("foo");
+  }
 
-	@Test
-	void defaultRollingFileNamePattern() throws JoranException {
-		JoranConfigurator configurator = new JoranConfigurator();
-		LoggerContext context = new LoggerContext();
-		configurator.setContext(context);
-		configurator.doConfigure(new File("src/test/resources/custom-file-log-pattern.xml"));
-		Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("FILE");
-		assertThat(appender).isInstanceOf(RollingFileAppender.class);
-		RollingPolicy rollingPolicy = ((RollingFileAppender<?>) appender).getRollingPolicy();
-		String fileNamePattern = ((SizeAndTimeBasedRollingPolicy<?>) rollingPolicy).getFileNamePattern();
-		assertThat(fileNamePattern).endsWith("infra-app.log.%d{yyyy-MM-dd}.%i.gz");
-	}
+  @Test
+  @WithResource(name = "logback.xml", content = CUSTOM_FILE_LOG_PATTERN)
+  void filePatternCanBeOverridden(@ResourcePath("logback.xml") File configuration) throws JoranException {
+    JoranConfigurator configurator = new JoranConfigurator();
+    LoggerContext context = new LoggerContext();
+    configurator.setContext(context);
+    configurator.doConfigure(configuration);
+    Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("FILE");
+    assertThat(appender).isInstanceOf(FileAppender.class);
+    Encoder<?> encoder = ((FileAppender<?>) appender).getEncoder();
+    assertThat(encoder).isInstanceOf(PatternLayoutEncoder.class);
+    assertThat(((PatternLayoutEncoder) encoder).getPattern()).isEqualTo("bar");
+  }
 
-	@Test
-	void customRollingFileNamePattern() throws JoranException {
-		JoranConfigurator configurator = new JoranConfigurator();
-		LoggerContext context = new LoggerContext();
-		configurator.setContext(context);
-		configurator.doConfigure(new File("src/test/resources/custom-file-log-pattern-with-fileNamePattern.xml"));
-		Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("FILE");
-		assertThat(appender).isInstanceOf(RollingFileAppender.class);
-		RollingPolicy rollingPolicy = ((RollingFileAppender<?>) appender).getRollingPolicy();
-		String fileNamePattern = ((SizeAndTimeBasedRollingPolicy<?>) rollingPolicy).getFileNamePattern();
-		assertThat(fileNamePattern).endsWith("my.log.%d{yyyyMMdd}.%i.gz");
-	}
+  @Test
+  @WithResource(name = "logback.xml", content = CUSTOM_FILE_LOG_PATTERN)
+  void defaultRollingFileNamePattern(@ResourcePath("logback.xml") File configuration) throws JoranException {
+    JoranConfigurator configurator = new JoranConfigurator();
+    LoggerContext context = new LoggerContext();
+    configurator.setContext(context);
+    configurator.doConfigure(configuration);
+    Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("FILE");
+    assertThat(appender).isInstanceOf(RollingFileAppender.class);
+    RollingPolicy rollingPolicy = ((RollingFileAppender<?>) appender).getRollingPolicy();
+    String fileNamePattern = ((SizeAndTimeBasedRollingPolicy<?>) rollingPolicy).getFileNamePattern();
+    assertThat(fileNamePattern).endsWith("infra-app.log.%d{yyyy-MM-dd}.%i.gz");
+  }
+
+  @Test
+  @WithResource(name = "logback.xml", content = """
+      <configuration>
+        <property name="LOGBACK_ROLLINGPOLICY_FILE_NAME_PATTERN" value="my.log.%d{yyyyMMdd}.%i.gz" />
+        <include resource="infra/app/logging/logback/base.xml" />
+      </configuration>
+      """)
+  void customRollingFileNamePattern(@ResourcePath("logback.xml") File configuration) throws JoranException {
+    JoranConfigurator configurator = new JoranConfigurator();
+    LoggerContext context = new LoggerContext();
+    configurator.setContext(context);
+    configurator.doConfigure(configuration);
+    Appender<ILoggingEvent> appender = context.getLogger("ROOT").getAppender("FILE");
+    assertThat(appender).isInstanceOf(RollingFileAppender.class);
+    RollingPolicy rollingPolicy = ((RollingFileAppender<?>) appender).getRollingPolicy();
+    String fileNamePattern = ((SizeAndTimeBasedRollingPolicy<?>) rollingPolicy).getFileNamePattern();
+    assertThat(fileNamePattern).endsWith("my.log.%d{yyyyMMdd}.%i.gz");
+  }
 
 }

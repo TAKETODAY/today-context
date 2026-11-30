@@ -28,7 +28,7 @@ import infra.util.Assert;
  *
  * @author TODAY 2021/10/26 15:58
  * @see ScopeMetadataResolver
- * @since 4.0
+ * @since 1.0
  */
 public class ScopeMetadata {
 

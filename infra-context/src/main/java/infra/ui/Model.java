@@ -34,7 +34,7 @@ import infra.lang.Unmodifiable;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-10-14 20:30
+ * @since 1.0
  */
 public interface Model {
 
@@ -81,7 +81,6 @@ public interface Model {
    *
    * @param attributeName the name of the model attribute (never {@code null})
    * @param attributeValue the model attribute value (can be {@code null})
-   * @since 4.0
    */
   Model addAttribute(String attributeName, @Nullable Object attributeValue);
 
@@ -112,14 +111,12 @@ public interface Model {
    * Returns {@code true} if this map contains no key-value mappings.
    *
    * @return {@code true} if this map contains no key-value mappings
-   * @since 4.0
    */
   boolean isEmpty();
 
   /**
    * Return the names of all attributes.
    *
-   * @since 4.0
    */
   String[] getAttributeNames();
 
@@ -127,7 +124,6 @@ public interface Model {
    * Return the names of all attributes.
    *
    * @return an {@code Iterable} of attribute names
-   * @since 4.0
    */
   @Unmodifiable
   Iterable<String> attributeNames();
@@ -141,7 +137,6 @@ public interface Model {
    * than for empty collections as is already done by JSTL tags.</i>
    *
    * @param attributeValue the model attribute value
-   * @since 4.0
    */
   Model addAttribute(Object attributeValue);
 
@@ -150,7 +145,6 @@ public interface Model {
    * {@code Map}, using attribute name generation for each element.
    *
    * @see #addAttribute(Object)
-   * @since 4.0
    */
   Model addAllAttributes(@Nullable Collection<?> attributeValues);
 
@@ -158,7 +152,6 @@ public interface Model {
    * Copy all attributes in the supplied {@code Map} into this {@code Map}.
    *
    * @see #setAttribute(String, Object)
-   * @since 4.0
    */
   Model addAllAttributes(@Nullable Map<String, ?> attributes);
 
@@ -167,7 +160,6 @@ public interface Model {
    * with existing objects of the same name taking precedence (i.e. not getting
    * replaced).
    *
-   * @since 4.0
    */
   Model mergeAttributes(@Nullable Map<String, ?> attributes);
 

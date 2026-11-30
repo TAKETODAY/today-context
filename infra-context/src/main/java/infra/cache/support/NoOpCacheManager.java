@@ -36,7 +36,7 @@ import infra.cache.CacheManager;
  * <p>Will simply accept any items into the cache not actually storing them.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/26 14:18
+ * @since 1.0
  */
 public class NoOpCacheManager implements CacheManager {
 

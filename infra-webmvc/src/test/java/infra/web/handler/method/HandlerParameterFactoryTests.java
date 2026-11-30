@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2026/11/5 10:00
+ * @since 1.0
  */
 class HandlerParameterFactoryTests {
 

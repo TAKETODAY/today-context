@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @see FileSystemResource
  * @see UrlResource
  * @see ResourceLoader
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TestContextResourceUtils {
 

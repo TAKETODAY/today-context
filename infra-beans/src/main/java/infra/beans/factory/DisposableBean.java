@@ -38,7 +38,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @see BeanDefinition#getDestroyMethodName()
  * @see ConfigurableBeanFactory#destroySingletons()
  * @see infra.context.ConfigurableApplicationContext#close()
- * @since 2018-7-18 1:07:15
+ * @since 1.0
  */
 public interface DisposableBean {
 

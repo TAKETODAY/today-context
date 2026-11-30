@@ -47,7 +47,7 @@ import infra.test.context.support.AbstractTestExecutionListener;
  * @author Sam Brannen
  * @see ApplicationEvents
  * @see ApplicationEventsHolder
- * @since 4.0
+ * @since 1.0
  */
 public class ApplicationEventsTestExecutionListener extends AbstractTestExecutionListener {
 

@@ -64,7 +64,6 @@ public interface ApplicationListener<E extends ApplicationEvent> extends EventLi
    * depending on the multicaster configuration (the default), or {@code false} if it
    * needs to immediately run within the original thread which published the event
    * @see SimpleApplicationEventMulticaster#setTaskExecutor
-   * @since 4.0
    */
   default boolean supportsAsyncExecution() {
     return true;
@@ -77,7 +76,6 @@ public interface ApplicationListener<E extends ApplicationEvent> extends EventLi
    * @param <T> the type of the event payload
    * @return a corresponding {@code ApplicationListener} instance
    * @see PayloadApplicationEvent
-   * @since 4.0
    */
   static <T> ApplicationListener<PayloadApplicationEvent<T>> forPayload(Consumer<T> consumer) {
     return event -> consumer.accept(event.getPayload());

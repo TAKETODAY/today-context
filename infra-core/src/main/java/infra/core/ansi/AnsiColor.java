@@ -23,7 +23,7 @@ package infra.core.ansi;
  *
  * @author Phillip Webb
  * @author Geoffrey Chandler
- * @since 4.0
+ * @since 1.0
  */
 public enum AnsiColor implements AnsiElement {
 

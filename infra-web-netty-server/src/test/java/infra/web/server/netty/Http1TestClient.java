@@ -57,7 +57,7 @@ import io.netty.util.ReferenceCountUtil;
  * responses, including trailing fields, through the regular Netty codec.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class Http1TestClient implements AutoCloseable {
 

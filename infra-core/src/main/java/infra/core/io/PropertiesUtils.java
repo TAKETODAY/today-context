@@ -49,7 +49,7 @@ import infra.util.ResourceUtils;
  * @author Rob Harrop
  * @author Sebastien Deleuze
  * @author TODAY 2021/10/6 00:00
- * @since 4.0
+ * @since 1.0
  */
 public abstract class PropertiesUtils {
 
@@ -201,7 +201,6 @@ public abstract class PropertiesUtils {
    *
    * @param resourceName the name of the class path resource
    * @throws IOException if loading failed
-   * @since 5.0
    */
   public static void loadAllProperties(Properties props, String resourceName) throws IOException {
     loadAllProperties(props, resourceName, StandardCharsets.ISO_8859_1);
@@ -215,7 +214,6 @@ public abstract class PropertiesUtils {
    *
    * @param resourceName the name of the class path resource
    * @throws IOException if loading failed
-   * @since 5.0
    */
   public static void loadAllProperties(Properties props, String resourceName, Charset charset) throws IOException {
     loadAllProperties(props, resourceName, charset, null);
@@ -231,7 +229,6 @@ public abstract class PropertiesUtils {
    * @param classLoader the ClassLoader to use for loading
    * (or {@code null} to use the default class loader)
    * @throws IOException if loading failed
-   * @since 5.0
    */
   public static void loadAllProperties(Properties props, String resourceName, Charset charset, @Nullable ClassLoader classLoader) throws IOException {
     Assert.notNull(props, "Properties is required");

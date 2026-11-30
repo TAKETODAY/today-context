@@ -39,7 +39,7 @@ import infra.test.context.support.AbstractContextLoader;
  * @see ContextCustomizerFactory
  * @see ContextCustomizerFactories @ContextCustomizerFactories
  * @see AbstractContextLoader#customizeContext
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ContextCustomizer {

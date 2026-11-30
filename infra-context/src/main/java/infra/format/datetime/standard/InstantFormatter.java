@@ -38,7 +38,7 @@ import infra.format.Formatter;
  * @see Instant#parse
  * @see DateTimeFormatter#ISO_INSTANT
  * @see DateTimeFormatter#RFC_1123_DATE_TIME
- * @since 4.0
+ * @since 1.0
  */
 public class InstantFormatter implements Formatter<Instant> {
 

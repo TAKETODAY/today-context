@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
  * @see PropertyPlaceholderHandler#PLACEHOLDER_PREFIX
  * @see PropertyPlaceholderHandler#PLACEHOLDER_SUFFIX
  * @see System#getProperty(String)
- * @since 4.0 2021/9/28 22:39
+ * @since 1.0
  */
 public abstract class SystemPropertyUtils {
 

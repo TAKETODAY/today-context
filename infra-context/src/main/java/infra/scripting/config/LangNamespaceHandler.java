@@ -38,7 +38,7 @@ import infra.beans.factory.xml.NamespaceHandlerSupport;
  * @author Juergen Hoeller
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 21:47
+ * @since 1.0
  */
 public class LangNamespaceHandler extends NamespaceHandlerSupport {
 

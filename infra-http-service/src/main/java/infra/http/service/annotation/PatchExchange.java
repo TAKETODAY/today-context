@@ -30,7 +30,7 @@ import infra.core.annotation.AliasFor;
  * Shortcut for {@link HttpExchange @HttpExchange} for HTTP PATCH requests.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
@@ -71,7 +71,6 @@ public @interface PatchExchange {
   /**
    * Alias for {@link HttpExchange#version()}.
    *
-   * @since 5.0
    */
   @AliasFor(annotation = HttpExchange.class)
   String version() default "";

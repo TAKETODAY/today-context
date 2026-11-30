@@ -34,7 +34,7 @@ import org.junit.jupiter.api.extension.ExtensionContext;
  * @see EnabledIf
  * @see DisabledIf
  * @see InfraExtension
- * @since 4.0
+ * @since 1.0
  */
 public class EnabledIfCondition extends AbstractExpressionEvaluatingCondition {
 

@@ -80,7 +80,7 @@ import infra.scheduling.TaskScheduler;
  * @author Rossen Stoyanchev
  * @author Andy Wilkinson
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler {
 
@@ -140,7 +140,6 @@ public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler
    *
    * @see #setTcpClient(TcpOperations)
    * @see #isPausable()
-   * @since 5.0
    */
   private boolean internallyManagedTcpClient = true;
 
@@ -406,7 +405,6 @@ public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler
   /**
    * Return a structured object with internal state and counters.
    *
-   * @since 5.0
    */
   public Stats getStats() {
     return this.stats;
@@ -425,7 +423,6 @@ public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler
    * {@link StompBrokerRelayRegistration#setTaskScheduler(TaskScheduler)}.
    *
    * @param taskScheduler the scheduler to use
-   * @since 5.0
    */
   public void setTaskScheduler(@Nullable TaskScheduler taskScheduler) {
     this.taskScheduler = taskScheduler;
@@ -443,7 +440,6 @@ public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler
    *
    * @see #setTcpClient(TcpOperations)
    * @see infra.context.SmartLifecycle#isPausable()
-   * @since 5.0
    */
   @Override
   public boolean isPausable() {
@@ -810,7 +806,6 @@ public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler
      * destination. This is done if client-side heartbeats are expected and if there
      * haven't been any other messages in the current heartbeat period.
      *
-     * @since 5.0
      */
     protected boolean shouldSendHeartbeatForIgnoredMessage() {
       return (this.clientSendMessageCount != null && this.clientSendMessageCount.get() == 0);
@@ -819,7 +814,6 @@ public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler
     /**
      * Reset the clientSendMessageCount if the current heartbeat period has expired.
      *
-     * @since 5.0
      */
     void updateClientSendMessageCount(long now) {
       if (this.clientSendMessageCount != null && this.clientSendInterval > (now - this.clientSendMessageTimestamp)) {
@@ -1132,7 +1126,7 @@ public class StompBrokerRelayMessageHandler extends AbstractBrokerMessageHandler
   /**
    * Contract for access to session counters.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public interface Stats {
 

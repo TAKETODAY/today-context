@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author TODAY 2021/4/30 22:24
- * @since 3.0
+ * @since 1.0
  */
 class DefaultSessionManagerTests {
 

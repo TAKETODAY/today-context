@@ -53,7 +53,7 @@ import jakarta.json.bind.Jsonb;
  *
  * @param <T> the type under test
  * @author Eddú Meléndez
- * @since 4.0
+ * @since 1.0
  */
 public class JsonbTester<T> extends AbstractJsonMarshalTester<T> {
 

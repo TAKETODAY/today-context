@@ -36,7 +36,7 @@ import infra.transaction.event.TransactionalEventListenerFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.transaction.event.TransactionalEventListener
  * @see Transactional
- * @since 4.0
+ * @since 1.0
  */
 public class RestrictedTransactionalEventListenerFactory extends TransactionalEventListenerFactory {
 

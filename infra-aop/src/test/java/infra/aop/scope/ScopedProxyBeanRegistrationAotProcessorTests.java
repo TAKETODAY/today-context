@@ -54,7 +54,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/23 11:04
+ * @since 1.0
  */
 class ScopedProxyBeanRegistrationAotProcessorTests {
 

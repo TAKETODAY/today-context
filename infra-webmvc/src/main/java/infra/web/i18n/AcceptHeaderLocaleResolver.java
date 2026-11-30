@@ -44,7 +44,7 @@ import infra.web.ServerHttpExchange;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ServerHttpExchange#getPreferredLocale()
- * @since 4.0
+ * @since 1.0
  */
 public class AcceptHeaderLocaleResolver implements LocaleResolver {
 

@@ -30,7 +30,7 @@ import infra.core.env.StandardEnvironment;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/21 22:19
+ * @since 1.0
  */
 class ApplicationEnvironment extends StandardEnvironment {
   @Nullable

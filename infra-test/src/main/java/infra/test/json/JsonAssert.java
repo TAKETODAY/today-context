@@ -30,7 +30,7 @@ import org.skyscreamer.jsonassert.comparator.JSONComparator;
  * Useful methods that can be used with {@code org.skyscreamer.jsonassert}.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public abstract class JsonAssert {
 

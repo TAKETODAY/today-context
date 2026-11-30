@@ -31,7 +31,7 @@ import infra.http.HttpStatusCode;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 public interface ServerHttpResponse extends HttpOutputMessage, Flushable, Closeable {
 

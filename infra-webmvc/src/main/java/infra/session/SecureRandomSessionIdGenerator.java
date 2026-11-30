@@ -29,7 +29,7 @@ import infra.util.InfraStrategies;
  * depending on the algorithm in use.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/30 23:29
+ * @since 1.0
  */
 public class SecureRandomSessionIdGenerator implements SessionIdGenerator {
 

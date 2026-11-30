@@ -28,7 +28,7 @@ import java.util.function.Function;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class DelegatingLoggingSystemFactory implements LoggingSystemFactory {
 

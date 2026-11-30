@@ -66,7 +66,7 @@ import reactor.core.publisher.Mono;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ProtobufJsonEncoder
- * @since 5.0
+ * @since 1.0
  */
 public class ProtobufJsonDecoder implements Decoder<Message> {
 

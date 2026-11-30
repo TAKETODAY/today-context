@@ -25,7 +25,7 @@ import java.sql.SQLException;
 /**
  * @author Clinton Begin
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ObjectTypeHandler extends BasicTypeHandler<Object> {
   public static final ObjectTypeHandler sharedInstance = new ObjectTypeHandler();

@@ -46,7 +46,7 @@ import static org.mockito.Mockito.mock;
  * Protocol-level tests for HTTP/1.1 response trailers.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class TrailerTests {
 

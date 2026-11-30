@@ -34,7 +34,7 @@ import infra.http.MediaType;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Channel
- * @since 4.0
+ * @since 1.0
  */
 public class RssChannelHttpMessageConverter extends AbstractWireFeedHttpMessageConverter<Channel> {
 

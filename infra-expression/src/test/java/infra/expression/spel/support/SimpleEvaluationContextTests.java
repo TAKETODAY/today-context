@@ -43,12 +43,13 @@ import infra.util.InfraStrategies;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.assertj.core.api.Assertions.entry;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/8/11 22:20
+ * @since 1.0
  */
 class SimpleEvaluationContextTests {
 
@@ -204,6 +205,18 @@ class SimpleEvaluationContextTests {
       return this.labels.containsKey(label);
     }
 
+  }
+
+  @Test
+  void dataBindingResolverAllowsInstanceMethodsButRejectsStaticMethodsAndClassTargets() throws Exception {
+    var resolver = DataBindingMethodResolver.forInstanceMethodInvocation();
+    var context = SimpleEvaluationContext.forReadOnlyDataBinding().build();
+    assertThat(resolver.resolve(context, "text", "length", List.of())).isNotNull();
+    assertThat(resolver.resolve(context, "text", "valueOf", List.of(TypeDescriptor.valueOf(int.class)))).isNull();
+    assertThat(resolver.resolve(context, "text", "getClass", List.of())).isNull();
+    assertThatIllegalArgumentException()
+            .isThrownBy(() -> resolver.resolve(context, String.class, "getName", List.of()))
+            .withMessageContaining("does not support Class targets");
   }
 
   @Test

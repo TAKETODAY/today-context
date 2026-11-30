@@ -92,7 +92,7 @@ import infra.jdbc.type.TypeHandler;
  * Instances of this class are not thread-safe. Each thread should use its own instance.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/1/18 23:17
+ * @since 1.0
  */
 public final class Query extends AbstractQuery {
 

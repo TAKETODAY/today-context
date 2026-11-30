@@ -35,7 +35,7 @@ import org.aopalliance.aop.Advice;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 18:07
- * @since 3.0
+ * @since 1.0
  */
 public interface Advisor {
 
@@ -68,7 +68,6 @@ public interface Advisor {
    * proxy creation to ensure that Advisors have the correct lifecycle model.
    *
    * @return whether this advice is associated with a particular target instance
-   * @since 4.0
    */
   default boolean isPerInstance() {
     return true;

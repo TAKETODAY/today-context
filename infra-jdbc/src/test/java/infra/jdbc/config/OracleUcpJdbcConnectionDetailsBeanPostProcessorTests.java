@@ -39,7 +39,7 @@ import static org.mockito.Mockito.mock;
  * @author Andy Wilkinson
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/5/7 19:30
+ * @since 1.0
  */
 class OracleUcpJdbcConnectionDetailsBeanPostProcessorTests {
 

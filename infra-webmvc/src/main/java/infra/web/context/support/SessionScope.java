@@ -41,7 +41,7 @@ import infra.web.util.WebUtils;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SessionManager
- * @since 4.0 2022/2/21 11:40
+ * @since 1.0
  */
 public class SessionScope extends AbstractWebScope {
 

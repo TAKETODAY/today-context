@@ -49,7 +49,7 @@ import infra.restclient.RestTemplateBuilder;
  * @author Phillip Webb
  * @author Scott Frederick
  * @see MockServerRestTemplateCustomizer
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

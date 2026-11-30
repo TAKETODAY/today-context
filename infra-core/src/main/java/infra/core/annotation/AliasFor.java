@@ -177,7 +177,7 @@ import java.lang.annotation.Target;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MergedAnnotations
  * @see AnnotationUtils#isSynthesizedAnnotation(Annotation)
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.METHOD)

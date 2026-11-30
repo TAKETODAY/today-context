@@ -22,7 +22,11 @@ import org.junit.jupiter.api.Test;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * Unit tests for the {@link DelegatingEntityResolver} class.
@@ -31,6 +35,25 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * @author Chris Beams
  */
 public class DelegatingEntityResolverTests {
+
+  @Test
+  void delegatesKnownSuffixesAndLeavesOtherEntitiesToTheParser() throws Exception {
+    var dtd = mock(EntityResolver.class, "dtd");
+    var schema = mock(EntityResolver.class, "schema");
+    var dtdSource = new InputSource();
+    var schemaSource = new InputSource();
+    given(dtd.resolveEntity("public", "beans.dtd")).willReturn(dtdSource);
+    given(schema.resolveEntity("public", "beans.xsd")).willReturn(schemaSource);
+
+    var resolver = new DelegatingEntityResolver(dtd, schema);
+    assertThat(resolver.resolveEntity("public", "beans.dtd")).isSameAs(dtdSource);
+    assertThat(resolver.resolveEntity("public", "beans.xsd")).isSameAs(schemaSource);
+    assertThat(resolver.resolveEntity("public", "beans.xml")).isNull();
+    assertThat(resolver.resolveEntity("public", null)).isNull();
+    then(dtd).should().resolveEntity("public", "beans.dtd");
+    then(schema).should().resolveEntity("public", "beans.xsd");
+    assertThat(resolver.toString()).contains(".xsd to schema", ".dtd to dtd");
+  }
 
   @Test
   public void testCtorWhereDtdEntityResolverIsNull() throws Exception {

@@ -30,7 +30,7 @@ import infra.core.TypeDescriptor;
  * @author Juergen Hoeller
  * @author TODAY 2021/3/22 12:08
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 public class ConverterNotFoundException extends ConversionException {
 

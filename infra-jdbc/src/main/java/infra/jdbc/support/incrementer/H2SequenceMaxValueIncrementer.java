@@ -25,7 +25,7 @@ import javax.sql.DataSource;
  * of a given H2 sequence.
  *
  * @author Thomas Risberg
- * @since 4.0
+ * @since 1.0
  */
 public class H2SequenceMaxValueIncrementer extends AbstractSequenceMaxValueIncrementer {
 

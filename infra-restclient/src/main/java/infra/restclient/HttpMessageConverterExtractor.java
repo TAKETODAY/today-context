@@ -44,7 +44,7 @@ import infra.logging.LoggerFactory;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see RestTemplate
- * @since 4.0
+ * @since 1.0
  */
 public class HttpMessageConverterExtractor<T extends @Nullable Object> implements ResponseExtractor<T> {
 
@@ -57,7 +57,6 @@ public class HttpMessageConverterExtractor<T extends @Nullable Object> implement
 
   private final List<HttpMessageConverter<?>> messageConverters;
 
-  // @since 5.0
   private final boolean detectEmptyMessageBody;
 
   /**
@@ -80,7 +79,6 @@ public class HttpMessageConverterExtractor<T extends @Nullable Object> implement
    * Creates a new instance of the {@code HttpMessageConverterExtractor} with the given response
    * type and message converters. The given converters must support the response type.
    *
-   * @since 5.0
    */
   public HttpMessageConverterExtractor(Type responseType, List<HttpMessageConverter<?>> messageConverters, boolean detectEmptyMessageBody) {
     this(responseType, messageConverters, LoggerFactory.getLogger(HttpMessageConverterExtractor.class), detectEmptyMessageBody);
@@ -90,9 +88,6 @@ public class HttpMessageConverterExtractor<T extends @Nullable Object> implement
     this(responseType, messageConverters, logger, true);
   }
 
-  /**
-   * @since 5.0
-   */
   @SuppressWarnings("unchecked")
   public HttpMessageConverterExtractor(Type responseType, List<HttpMessageConverter<?>> messageConverters, Logger logger, boolean detectEmptyMessageBody) {
     Assert.notNull(responseType, "'responseType' is required");

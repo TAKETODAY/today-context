@@ -30,7 +30,7 @@ import infra.util.MultiValueMap;
  * actual storage and retrieval.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractSubscriptionRegistry implements SubscriptionRegistry {
 

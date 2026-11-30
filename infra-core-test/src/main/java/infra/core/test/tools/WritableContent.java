@@ -25,7 +25,7 @@ import java.io.IOException;
  * JavaPoet's {@code JavaFile.writeTo} method.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface WritableContent {

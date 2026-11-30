@@ -41,7 +41,7 @@ import infra.context.BootstrapContext;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BootstrapContext
- * @since 4.0 2018-06-23 11:18:22
+ * @since 1.0
  */
 public interface BeanDefinitionLoader {
 

@@ -35,7 +35,7 @@ import infra.util.ClassUtils;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class YamlPropertySourceLoader implements PropertySourceLoader {
 

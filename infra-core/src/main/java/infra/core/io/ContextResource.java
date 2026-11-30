@@ -26,7 +26,7 @@ package infra.core.io;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/20 16:38
+ * @since 1.0
  */
 public interface ContextResource extends Resource {
 

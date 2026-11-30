@@ -66,7 +66,7 @@ import infra.jdbc.ParameterBinder;
  * {@link #toString()} to ensure proper behavior in collections and debugging scenarios.</p>
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0 2021/8/22 10:15
+ * @since 1.0
  */
 public final class QueryParameter {
 

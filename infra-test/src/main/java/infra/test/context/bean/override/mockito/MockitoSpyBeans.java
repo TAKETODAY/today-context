@@ -31,7 +31,7 @@ import java.lang.annotation.Target;
  * or interfaces implemented by test classes.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

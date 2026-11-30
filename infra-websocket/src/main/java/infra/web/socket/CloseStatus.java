@@ -44,7 +44,7 @@ import infra.util.StringUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/4/5 17:53
+ * @since 1.0
  */
 public final class CloseStatus {
 
@@ -207,7 +207,6 @@ public final class CloseStatus {
    * Return a constant for the given code, or create a new instance if the
    * code does not match or there is a reason.
    *
-   * @since 5.0
    */
   public static CloseStatus create(int code, @Nullable String reason) {
     if (StringUtils.isBlank(reason)) {

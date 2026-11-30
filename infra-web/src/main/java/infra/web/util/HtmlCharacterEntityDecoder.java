@@ -25,7 +25,7 @@ package infra.web.util;
  * @author Juergen Hoeller
  * @author Martin Kersten
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class HtmlCharacterEntityDecoder {
 

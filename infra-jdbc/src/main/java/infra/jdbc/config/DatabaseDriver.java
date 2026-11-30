@@ -36,7 +36,7 @@ import infra.util.StringUtils;
  * @author Marten Deinum
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/23 17:15
+ * @since 1.0
  */
 public enum DatabaseDriver {
 
@@ -236,7 +236,6 @@ public enum DatabaseDriver {
   /**
    * ClickHouse.
    *
-   * @since 5.0
    */
   CLICKHOUSE("ClickHouse", "com.clickhouse.jdbc.ClickHouseDriver", null, "SELECT 1") {
     @Override

@@ -25,7 +25,7 @@ import infra.web.annotation.RestController;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/11/6 16:34
+ * @since 1.0
  */
 @RestController
 @RequestMapping("/headers")

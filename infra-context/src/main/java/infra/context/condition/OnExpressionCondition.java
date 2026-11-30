@@ -28,7 +28,7 @@ import infra.core.type.AnnotatedTypeMetadata;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/4 16:11
+ * @since 1.0
  */
 final class OnExpressionCondition extends InfraCondition implements Ordered {
 

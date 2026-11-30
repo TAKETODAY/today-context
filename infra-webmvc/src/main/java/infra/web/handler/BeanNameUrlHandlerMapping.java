@@ -51,7 +51,7 @@ import infra.web.HandlerMapping;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleUrlHandlerMapping
- * @since 4.0 2022/1/29 00:30
+ * @since 1.0
  */
 public class BeanNameUrlHandlerMapping extends AbstractDetectingUrlHandlerMapping {
 

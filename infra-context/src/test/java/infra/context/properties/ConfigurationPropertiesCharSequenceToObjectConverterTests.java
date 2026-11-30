@@ -21,6 +21,7 @@ package infra.context.properties;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.provider.Arguments;
 
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -41,9 +42,35 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/2/23 22:56
+ * @since 1.0
  */
 class ConfigurationPropertiesCharSequenceToObjectConverterTests {
+
+  @Test
+  void retainsAnnotationsWhenMatchingAnAnnotatedSource() throws NoSuchFieldException {
+    Field field = AnnotatedSource.class.getDeclaredField("sequence");
+    var conversionService = new DefaultFormattingConversionService();
+    var converter = new ConfigurationPropertiesCharSequenceToObjectConverter(conversionService);
+    var sourceType = new TypeDescriptor(field);
+    var targetType = TypeDescriptor.valueOf(Integer.class);
+
+    assertThat(converter.matches(sourceType, targetType)).isTrue();
+    assertThat(converter.convert(new StringBuilder("7"), sourceType, targetType)).isEqualTo(7);
+    assertThat(converter.convert(null, sourceType, targetType)).isNull();
+  }
+
+  @Test
+  void prefersExplicitCharSequenceConversionOverStringFallback() {
+    var conversionService = new DefaultFormattingConversionService();
+    conversionService.addConverter(new CharSequenceToLongConverter());
+    var converter = new ConfigurationPropertiesCharSequenceToObjectConverter(conversionService);
+    assertThat(converter.matches(TypeDescriptor.valueOf(StringBuilder.class), TypeDescriptor.valueOf(Long.class))).isFalse();
+  }
+
+  static class AnnotatedSource {
+    @Deprecated
+    StringBuilder sequence;
+  }
 
   @ConversionServiceTest
   void convertWhenCanConvertViaToString(ConversionService conversionService) {

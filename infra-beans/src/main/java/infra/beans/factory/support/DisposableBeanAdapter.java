@@ -65,7 +65,7 @@ import static infra.util.FeatureDetector.isMissing;
  * @see AbstractBeanFactory
  * @see DisposableBean
  * @see DestructionAwareBeanPostProcessor
- * @since 4.0 2021/10/24 22:56
+ * @since 1.0
  */
 final class DisposableBeanAdapter implements DisposableBean, Runnable, Serializable {
 

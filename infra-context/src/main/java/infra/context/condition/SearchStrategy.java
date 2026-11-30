@@ -23,7 +23,7 @@ package infra.context.condition;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Dave Syer
- * @since 4.0 2021/11/25 21:35
+ * @since 1.0
  */
 public enum SearchStrategy {
 

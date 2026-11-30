@@ -67,7 +67,7 @@ import infra.util.StringUtils;
  * @author Sebastien Deleuze
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class DefaultSubscriptionRegistry extends AbstractSubscriptionRegistry {
 
@@ -139,7 +139,6 @@ public class DefaultSubscriptionRegistry extends AbstractSubscriptionRegistry {
    *
    * @param selectorHeaderName the name to use for a selector header, or {@code null}
    * or blank to disable selector header support
-   * @since 5.0
    */
   public void setSelectorHeaderName(@Nullable String selectorHeaderName) {
     this.selectorHeaderName = (StringUtils.hasText(selectorHeaderName) ? selectorHeaderName : null);
@@ -149,7 +148,6 @@ public class DefaultSubscriptionRegistry extends AbstractSubscriptionRegistry {
    * Return the name of the selector header.
    *
    * @see #setSelectorHeaderName(String)
-   * @since 5.0
    */
   public @Nullable String getSelectorHeaderName() {
     return this.selectorHeaderName;

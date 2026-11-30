@@ -30,7 +30,7 @@ import infra.transaction.TransactionStatus;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionTemplate
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TransactionCallbackWithoutResult extends TransactionCallback<Object> {

@@ -36,7 +36,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultDeserializer
- * @since 4.0 2022/2/20 00:29
+ * @since 1.0
  */
 public class ConfigurableObjectInputStream extends ObjectInputStream {
 

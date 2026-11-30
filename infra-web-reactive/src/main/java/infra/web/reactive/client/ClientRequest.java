@@ -45,7 +45,7 @@ import reactor.core.publisher.Mono;
  * @author Brian Clozel
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ClientRequest {
 
@@ -196,7 +196,6 @@ public interface ClientRequest {
      * @param headers the headers
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     Builder headers(@Nullable HttpHeaders headers);
 
@@ -227,7 +226,6 @@ public interface ClientRequest {
      * @param cookies the cookies
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     Builder cookies(@Nullable MultiValueMap<String, String> cookies);
 
@@ -286,7 +284,6 @@ public interface ClientRequest {
      * @param attributes the attributes of to add
      * @return this builder
      * @see Map#putAll(Map)
-     * @since 5.0
      */
     Builder attributes(@Nullable Map<String, Object> attributes);
 

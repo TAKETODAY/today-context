@@ -37,7 +37,7 @@ import java.util.List;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ScrollPosition
  * @see ScrollIterator
- * @since 5.0
+ * @since 1.0
  */
 public interface Scroll<T> extends Iterable<T> {
 

@@ -31,7 +31,7 @@ import infra.web.multipart.Part;
  * For mock Multipart
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/28 17:22
+ * @since 1.0
  */
 public class MockMultipartRequest extends AbstractMultipartRequest {
 

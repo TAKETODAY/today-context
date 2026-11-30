@@ -76,7 +76,7 @@ import infra.lang.Constant;
  * <p>Set {@link #negative()} to {@code true} to generate {@code NOT IN} instead.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @Column
 @Reflective

@@ -49,7 +49,7 @@ import infra.util.StringUtils;
  * @see PropertyAccessException#getErrorCode
  * @see TypeMismatchException#ERROR_CODE
  * @see MethodInvocationException#ERROR_CODE
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultBindingErrorProcessor implements BindingErrorProcessor {
 

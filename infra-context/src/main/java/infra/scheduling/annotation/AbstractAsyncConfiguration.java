@@ -45,7 +45,7 @@ import infra.util.function.SingletonSupplier;
  * @author Juergen Hoeller
  * @author Stephane Nicoll
  * @see EnableAsync
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 @DisableDependencyInjection

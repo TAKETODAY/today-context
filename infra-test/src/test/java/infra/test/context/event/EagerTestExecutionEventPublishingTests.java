@@ -52,7 +52,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  *
  * @author Sam Brannen
  * @see https://github.com/spring-projects/spring-framework/issues/27757
- * @since 4.0
+ * @since 1.0
  */
 class EagerTestExecutionEventPublishingTests {
 

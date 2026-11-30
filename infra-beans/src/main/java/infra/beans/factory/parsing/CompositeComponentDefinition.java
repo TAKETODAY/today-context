@@ -32,7 +32,7 @@ import infra.util.Assert;
  *
  * @author Juergen Hoeller
  * @see #getNestedComponents()
- * @since 4.0
+ * @since 1.0
  */
 public class CompositeComponentDefinition extends AbstractComponentDefinition {
 

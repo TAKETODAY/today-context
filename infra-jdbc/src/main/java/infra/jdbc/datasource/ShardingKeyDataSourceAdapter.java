@@ -52,7 +52,7 @@ import javax.sql.DataSource;
  * @see #getConnection
  * @see #createConnectionBuilder()
  * @see UserCredentialsDataSourceAdapter
- * @since 4.0
+ * @since 1.0
  */
 public class ShardingKeyDataSourceAdapter extends DelegatingDataSource {
 

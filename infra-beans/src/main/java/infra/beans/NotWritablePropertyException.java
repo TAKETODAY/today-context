@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * @author Alef Arendsen
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 17:44
+ * @since 1.0
  */
 public class NotWritablePropertyException extends InvalidPropertyException {
 

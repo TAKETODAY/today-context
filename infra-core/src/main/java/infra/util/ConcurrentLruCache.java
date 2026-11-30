@@ -46,7 +46,7 @@ import java.util.function.Function;
  * @author Ben Manes
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #get(Object)
- * @since 4.0
+ * @since 1.0
  */
 public final class ConcurrentLruCache<K, V> {
 

@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.util.ServiceLoader
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractServiceLoaderBasedFactoryBean extends AbstractFactoryBean<Object> {
 

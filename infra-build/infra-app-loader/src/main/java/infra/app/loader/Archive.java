@@ -37,7 +37,7 @@ import org.jspecify.annotations.Nullable;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JarFileArchive
- * @since 4.0
+ * @since 1.0
  */
 public interface Archive extends AutoCloseable {
 

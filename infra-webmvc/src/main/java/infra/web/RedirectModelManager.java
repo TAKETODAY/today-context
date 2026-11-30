@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * that need to persist across redirects.
  *
  * @author TODAY 2021/4/2 21:52
- * @since 3.0
+ * @since 1.0
  */
 public interface RedirectModelManager {
 

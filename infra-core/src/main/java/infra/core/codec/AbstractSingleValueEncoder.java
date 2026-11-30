@@ -35,7 +35,7 @@ import reactor.core.publisher.Flux;
  *
  * @param <T> the element type
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractSingleValueEncoder<T> extends AbstractEncoder<T> {
 

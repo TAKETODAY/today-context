@@ -37,7 +37,7 @@ import infra.core.type.AnnotationMetadata;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EnableResilientMethods
  * @see ConcurrencyLimitBeanPostProcessor
- * @since 5.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

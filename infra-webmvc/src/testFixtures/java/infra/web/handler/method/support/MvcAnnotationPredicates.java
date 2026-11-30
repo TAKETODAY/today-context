@@ -44,7 +44,7 @@ import infra.web.bind.annotation.ModelAttribute;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ResolvableMethod#annot(Predicate[])
  * @see ResolvableMethod.Builder#annot(Predicate[])
- * @since 4.0 2022/5/12 10:45
+ * @since 1.0
  */
 public class MvcAnnotationPredicates {
 

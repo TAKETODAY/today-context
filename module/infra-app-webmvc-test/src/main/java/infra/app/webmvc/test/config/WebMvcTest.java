@@ -83,7 +83,7 @@ import infra.test.web.mock.MockMvc;
  * @author Artsiom Yudovin
  * @see AutoConfigureWebMvc
  * @see AutoConfigureMockMvc
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

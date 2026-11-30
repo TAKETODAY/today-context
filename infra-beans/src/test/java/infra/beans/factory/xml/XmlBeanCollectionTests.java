@@ -52,7 +52,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  *
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 19.12.2004
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 public class XmlBeanCollectionTests {

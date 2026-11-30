@@ -63,7 +63,7 @@ import infra.web.handler.method.RequestMappingHandlerAdapter;
  * @see HandlerAdapters
  * @see RequestMappingHandlerAdapter
  * @see HandlerFunctionAdapter
- * @since 2019-12-08 20:23
+ * @since 1.0
  */
 public interface HandlerAdapter {
 

@@ -37,7 +37,7 @@ import infra.beans.factory.BeanNameAware;
  *
  * @author Rod Johnson
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DefaultAdvisorAutoProxyCreator extends AbstractAdvisorAutoProxyCreator implements BeanNameAware {

@@ -41,7 +41,7 @@ import infra.core.type.AnnotationMetadata;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 02:32
+ * @since 1.0
  */
 @FunctionalInterface
 public interface DeterminableImports {

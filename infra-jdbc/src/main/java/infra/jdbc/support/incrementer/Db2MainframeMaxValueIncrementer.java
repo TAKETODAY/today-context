@@ -28,7 +28,7 @@ import javax.sql.DataSource;
  *
  * @author Juergen Hoeller
  * @see Db2LuwMaxValueIncrementer
- * @since 4.0
+ * @since 1.0
  */
 public class Db2MainframeMaxValueIncrementer extends AbstractSequenceMaxValueIncrementer {
 

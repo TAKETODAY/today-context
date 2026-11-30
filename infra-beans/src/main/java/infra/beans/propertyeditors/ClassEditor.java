@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  * @author Rick Evans
  * @see Class#forName
  * @see ClassUtils#forName(String, ClassLoader)
- * @since 4.0
+ * @since 1.0
  */
 public class ClassEditor extends PropertyEditorSupport {
 

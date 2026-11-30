@@ -50,7 +50,7 @@ import infra.util.ObjectUtils;
  * @author Andy Wilkinson
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 15:49
+ * @since 1.0
  */
 public final class ConditionEvaluationReport {
 
@@ -254,7 +254,6 @@ public final class ConditionEvaluationReport {
      * Return a {@link Stream} of the {@link ConditionAndOutcome} items.
      *
      * @return a stream of the {@link ConditionAndOutcome} items.
-     * @since 5.0
      */
     public Stream<ConditionAndOutcome> stream() {
       return StreamSupport.stream(spliterator(), false);

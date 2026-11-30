@@ -62,7 +62,7 @@ import infra.util.StringUtils;
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableAutoConfiguration
- * @since 4.0 2022/2/1 02:37
+ * @since 1.0
  */
 public class AutoConfigurationImportSelector implements DeferredImportSelector,
         BeanClassLoaderAware, BootstrapContextAware, Ordered, Predicate<String> {

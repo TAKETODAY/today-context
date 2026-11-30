@@ -39,7 +39,7 @@ import infra.util.ResourceUtils;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FilePatternResourceHintsRegistrar
- * @since 4.0 2023/7/3 22:21
+ * @since 1.0
  */
 class ConfigDataLocationRuntimeHints implements RuntimeHintsRegistrar {
 

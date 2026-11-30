@@ -43,7 +43,7 @@ import infra.context.annotation.Import;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see WebSessionConfiguration
- * @since 2019-10-03 00:30
+ * @since 1.0
  */
 @Target({ ElementType.TYPE })
 @Retention(RetentionPolicy.RUNTIME)

@@ -30,7 +30,7 @@ import infra.util.ClassUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/10/26 21:36
- * @since 4.0
+ * @since 1.0
  */
 public class BeanNotOfRequiredTypeException extends BeansException {
 
@@ -61,7 +61,6 @@ public class BeanNotOfRequiredTypeException extends BeansException {
    * @param beanName the requested bean name
    * @param requiredType the generic type required
    * @param actualType the actual bean type
-   * @since 5.0
    */
   public BeanNotOfRequiredTypeException(String beanName, Type requiredType, Class<?> actualType) {
     super("Bean named '%s' is expected to be of type '%s' but was actually of type '%s'"
@@ -88,7 +87,6 @@ public class BeanNotOfRequiredTypeException extends BeansException {
   /**
    * Return the generic type required for the bean.
    *
-   * @since 5.0
    */
   public Type getGenericRequiredType() {
     return this.genericRequiredType;

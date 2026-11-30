@@ -29,7 +29,7 @@ import infra.aop.framework.ProxyCreatorSupport;
  * @author Juergen Hoeller
  * @author TODAY 2021/4/11 18:04
  * @see ProxyCreatorSupport#addListener
- * @since 3.0
+ * @since 1.0
  */
 public interface AdvisedSupportListener {
 

@@ -47,7 +47,7 @@ import infra.util.NumberUtils;
  * @author Giovanni Dall'Oglio Risso
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class OpMinus extends Operator {
 

@@ -46,7 +46,7 @@ import io.rsocket.ConnectionSetupPayload;
  * via subscribing on a different thread).
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

@@ -55,6 +55,15 @@ class HikariDriverConfigurationFailureAnalyzerTests {
     assertThat(failureAnalysis).isNull();
   }
 
+  @Test
+  void skipsConnectionFailuresWithoutTheHikariConfigurationCause() {
+    var analyzer = new HikariDriverConfigurationFailureAnalyzer();
+
+    assertThat(analyzer.analyze(new CannotGetJdbcConnectionException("connection unavailable"))).isNull();
+    assertThat(analyzer.analyze(new CannotGetJdbcConnectionException("connection unavailable",
+            new IllegalStateException("pool is closed")))).isNull();
+  }
+
   private FailureAnalysis performAnalysis(Class<?> configuration) {
     CannotGetJdbcConnectionException failure = createFailure(configuration);
     assertThat(failure).isNotNull();

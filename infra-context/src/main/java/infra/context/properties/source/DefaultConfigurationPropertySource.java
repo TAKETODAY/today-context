@@ -55,7 +55,7 @@ import infra.origin.PropertySourceOrigin;
  * @see #from(PropertySource)
  * @see PropertyMapper
  * @see DefaultIterableConfigurationPropertySource
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 class DefaultConfigurationPropertySource implements ConfigurationPropertySource {

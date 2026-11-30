@@ -23,7 +23,7 @@ import infra.persistence.platform.Platform;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Restrictions#plain(CharSequence)
- * @since 5.0
+ * @since 1.0
  */
 final class PlainRestriction implements Restriction {
 

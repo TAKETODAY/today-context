@@ -25,7 +25,7 @@ import io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker;
  * Netty client websocket session
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/5/3 10:42
+ * @since 1.0
  */
 final class NettyClientWebSocketSession extends NettyWebSocketSession {
 

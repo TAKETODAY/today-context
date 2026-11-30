@@ -33,7 +33,7 @@ import infra.context.ApplicationContext;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SmartContextLoader#loadContext(MergedContextConfiguration)
- * @since 4.0 2023/6/15 21:12
+ * @since 1.0
  */
 public class ContextLoadException extends Exception {
 

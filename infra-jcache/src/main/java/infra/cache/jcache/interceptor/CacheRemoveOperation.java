@@ -30,7 +30,7 @@ import infra.util.ExceptionTypeFilter;
  *
  * @author Stephane Nicoll
  * @see CacheRemove
- * @since 4.0
+ * @since 1.0
  */
 class CacheRemoveOperation extends AbstractJCacheKeyOperation<CacheRemove> {
 

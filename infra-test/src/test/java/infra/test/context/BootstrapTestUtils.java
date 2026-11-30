@@ -25,7 +25,7 @@ import infra.test.context.support.DefaultBootstrapContext;
  * BootstrapContexts} and {@link TestContextBootstrapper TestContextBootstrappers}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public abstract class BootstrapTestUtils {
 

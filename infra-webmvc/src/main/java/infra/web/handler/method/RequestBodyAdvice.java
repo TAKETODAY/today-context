@@ -41,7 +41,7 @@ import infra.http.converter.SmartHttpMessageConverter;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/22 21:42
+ * @since 1.0
  */
 public interface RequestBodyAdvice {
 
@@ -77,7 +77,6 @@ public interface RequestBodyAdvice {
    * parameter type, for example, for {@code HttpEntity<String>}.
    * @param selected the selected converter type
    * @return the hints determined otherwise {@code null}
-   * @since 5.0
    */
   default @Nullable Map<String, Object> determineReadHints(MethodParameter parameter,
           Type targetType, SmartHttpMessageConverter<?> selected) {

@@ -57,7 +57,7 @@ import infra.util.StringUtils;
  * @see #setDTDHandler(org.xml.sax.DTDHandler)
  * @see #setEntityResolver(org.xml.sax.EntityResolver)
  * @see #setErrorHandler(org.xml.sax.ErrorHandler)
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 class StaxEventXMLReader extends AbstractStaxXMLReader {

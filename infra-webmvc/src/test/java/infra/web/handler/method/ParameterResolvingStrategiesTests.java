@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/13 21:56
+ * @since 1.0
  */
 class ParameterResolvingStrategiesTests {
   ParameterResolvingStrategies strategies = new ParameterResolvingStrategies();

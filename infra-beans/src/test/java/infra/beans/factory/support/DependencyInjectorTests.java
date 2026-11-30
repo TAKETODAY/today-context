@@ -41,7 +41,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/10/29 16:42
+ * @since 1.0
  */
 class DependencyInjectorTests {
 

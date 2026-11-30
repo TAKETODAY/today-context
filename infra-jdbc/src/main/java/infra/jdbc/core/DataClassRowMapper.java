@@ -52,7 +52,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimplePropertyRowMapper
- * @since 4.0
+ * @since 1.0
  */
 public class DataClassRowMapper<T extends @Nullable Object> extends BeanPropertyRowMapper<T> {
 

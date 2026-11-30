@@ -24,7 +24,7 @@ package infra.beans;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 17:56
+ * @since 1.0
  */
 public class NotReadablePropertyException extends InvalidPropertyException {
 

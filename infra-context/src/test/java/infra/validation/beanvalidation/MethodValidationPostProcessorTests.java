@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/5/8 11:13
+ * @since 1.0
  */
 class MethodValidationPostProcessorTests {
 

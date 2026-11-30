@@ -22,7 +22,7 @@ import infra.web.annotation.ControllerAdvice;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ControllerAdvice(name = "myControllerAdvice", value = "org.my.pkg")
 class ScannedControllerAdvice {

@@ -157,7 +157,7 @@ import infra.util.function.ThrowingSupplier;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #run(Class, String[])
  * @see #Application(Class...)
- * @since 4.0 2021/10/5 23:49
+ * @since 1.0
  */
 public class Application {
 
@@ -527,9 +527,6 @@ public class Application {
     return bannerPrinter.print(environment, mainApplicationClass, System.out);
   }
 
-  /**
-   * @since 5.0
-   */
   @VisibleForTesting
   Banner.Mode determineBannerMode(ConfigurableEnvironment environment) {
     if (this.bannerMode != null) {
@@ -1530,7 +1527,6 @@ public class Application {
    * @param sources the configuration classes or sources to initialize the builder with;
    * typically annotated with {@code @Configuration} or similar annotations
    * @return a new instance of {@link ApplicationBuilder} configured with the provided sources
-   * @since 5.0
    */
   public static ApplicationBuilder forNormalApplication(Class<?>... sources) {
     return ApplicationBuilder.forSources(sources)

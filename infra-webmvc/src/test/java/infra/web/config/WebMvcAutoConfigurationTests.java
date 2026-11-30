@@ -152,7 +152,7 @@ import static org.mockito.Mockito.times;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/23 15:07
+ * @since 1.0
  */
 class WebMvcAutoConfigurationTests {
 

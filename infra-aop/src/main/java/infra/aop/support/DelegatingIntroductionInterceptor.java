@@ -51,7 +51,7 @@ import infra.util.Assert;
  * @author TODAY 2021/3/8 22:20
  * @see #suppressInterface
  * @see DelegatePerTargetObjectIntroductionInterceptor
- * @since 3.0
+ * @since 1.0
  */
 public class DelegatingIntroductionInterceptor
         extends IntroductionInfoSupport implements IntroductionInterceptor {

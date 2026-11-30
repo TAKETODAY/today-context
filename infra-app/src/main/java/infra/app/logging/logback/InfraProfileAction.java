@@ -32,7 +32,7 @@ import ch.qos.logback.core.model.Model;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraProfileModel
  * @see InfraProfileModelHandler
- * @since 4.0
+ * @since 1.0
  */
 class InfraProfileAction extends BaseModelAction {
 

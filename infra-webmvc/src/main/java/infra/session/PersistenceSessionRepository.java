@@ -34,7 +34,7 @@ import infra.util.StringUtils;
  * SessionRepository implementation for session persistence
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/27 21:35
+ * @since 1.0
  */
 public class PersistenceSessionRepository implements SessionRepository, DisposableBean {
 
@@ -127,7 +127,6 @@ public class PersistenceSessionRepository implements SessionRepository, Disposab
   /**
    * Persist all session to underlying {@link SessionPersister}
    *
-   * @since 5.0
    */
   public void persistSessions() {
     for (String identifier : delegate.getIdentifiers()) {
@@ -158,7 +157,6 @@ public class PersistenceSessionRepository implements SessionRepository, Disposab
    * underlying {@link SessionPersister} when destroyed.
    *
    * @return a new {@link PersisterDestructionCallback} instance
-   * @since 5.0
    */
   public SessionListener createDestructionCallback() {
     return new PersisterDestructionCallback();

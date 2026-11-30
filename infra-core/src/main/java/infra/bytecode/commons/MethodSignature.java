@@ -90,7 +90,6 @@ public class MethodSignature {
    * @param name the method's name.
    * @param returnType the method's return type.
    * @param argumentTypes the method's argument types.
-   * @since 4.0
    */
   public MethodSignature(final Type returnType, final String name, final Type... argumentTypes) {
     this(name, Type.getMethodDescriptor(returnType, argumentTypes));
@@ -116,9 +115,6 @@ public class MethodSignature {
     return new MethodSignature(CONSTRUCTOR_NAME, Type.getConstructorDescriptor(constructor));
   }
 
-  /**
-   * @since 4.0
-   */
   @SuppressWarnings("rawtypes")
   public static MethodSignature from(Member member) {
     if (member instanceof Method) {
@@ -134,7 +130,6 @@ public class MethodSignature {
    * @param parameterTypes a Java parameterTypes name.
    * @return Constructor Signature
    * @see #CONSTRUCTOR_NAME
-   * @since 4.0
    */
   public static MethodSignature forConstructor(final String parameterTypes) {
     String descriptor = Type.getDescriptor(parameterTypes);
@@ -145,7 +140,6 @@ public class MethodSignature {
    * @param parameterTypes a Java parameterTypes.
    * @return Constructor Signature
    * @see #CONSTRUCTOR_NAME
-   * @since 4.0
    */
   public static MethodSignature forConstructor(Type @Nullable ... parameterTypes) {
     if (ObjectUtils.isEmpty(parameterTypes)) {

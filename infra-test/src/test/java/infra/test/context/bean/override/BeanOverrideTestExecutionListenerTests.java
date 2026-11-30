@@ -39,7 +39,7 @@ import static org.junit.platform.testkit.engine.TestExecutionResultConditions.me
  * Integration tests for {@link BeanOverrideTestExecutionListener}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class BeanOverrideTestExecutionListenerTests {
 

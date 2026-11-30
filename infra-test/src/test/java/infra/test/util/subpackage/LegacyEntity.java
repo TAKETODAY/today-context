@@ -25,7 +25,7 @@ import infra.core.style.ToStringBuilder;
  * intended for use in unit tests.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class LegacyEntity {
 

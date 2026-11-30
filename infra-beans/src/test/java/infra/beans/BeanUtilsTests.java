@@ -65,7 +65,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * @author Chris Beams
  * @author Sebastien Deleuze
  * @author Sam Brannen
- * @since 19.05.2003
+ * @since 1.0
  */
 class BeanUtilsTests {
 

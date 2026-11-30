@@ -43,7 +43,7 @@ import infra.util.concurrent.Future;
  * @see Executor
  * @see ExecutorService
  * @see java.util.concurrent.Executors
- * @since 4.0
+ * @since 1.0
  */
 public class TaskExecutorAdapter implements AsyncTaskExecutor {
 

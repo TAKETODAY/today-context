@@ -160,7 +160,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AllEncompassingFormHttpMessageConverter
  * @see MultiValueMap
- * @since 4.0
+ * @since 1.0
  */
 public class FormHttpMessageConverter implements SmartHttpMessageConverter<Object> {
 
@@ -353,7 +353,6 @@ public class FormHttpMessageConverter implements SmartHttpMessageConverter<Objec
    * @return the decoded form fields
    * @throws IOException if reading the body fails
    * @throws HttpMessageNotReadableException if the form payload cannot be decoded
-   * @since 5.0
    */
   public MultiValueMap<String, String> readForm(HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
     MediaType contentType = inputMessage.getContentType();
@@ -474,7 +473,6 @@ public class FormHttpMessageConverter implements SmartHttpMessageConverter<Objec
    * @param formData the form names and values
    * @param charset the character set to use for encoding
    * @return the URL-encoded form
-   * @since 5.0
    */
   protected String serializeForm(Map<String, ?> formData, Charset charset) {
     StringBuilder builder = new StringBuilder();

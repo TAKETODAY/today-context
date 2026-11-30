@@ -69,7 +69,7 @@ import jakarta.validation.metadata.ConstraintDescriptor;
  * @see SmartValidator
  * @see CustomValidatorBean
  * @see LocalValidatorFactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public class InfraValidatorAdapter implements SmartValidator, jakarta.validation.Validator {
 

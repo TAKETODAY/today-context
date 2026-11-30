@@ -43,7 +43,7 @@ import reactor.core.publisher.Mono;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PartEvent
- * @since 4.0 2022/4/22 9:11
+ * @since 1.0
  */
 public class PartEventHttpMessageWriter extends MultipartWriterSupport implements HttpMessageWriter<PartEvent> {
 

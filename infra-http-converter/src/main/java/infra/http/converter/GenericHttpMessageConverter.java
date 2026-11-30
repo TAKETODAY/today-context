@@ -39,7 +39,7 @@ import infra.http.MediaType;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ParameterizedTypeReference
- * @since 4.0
+ * @since 1.0
  */
 public interface GenericHttpMessageConverter<T> extends HttpMessageConverter<T> {
 

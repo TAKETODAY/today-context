@@ -30,7 +30,7 @@ import infra.javapoet.ClassName;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see BeanFactoryInitializationAotContribution
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanFactoryInitializationCode {
 
@@ -50,7 +50,6 @@ public interface BeanFactoryInitializationCode {
    * Return the name of the class used by the initializing code.
    *
    * @return the generated class name
-   * @since 5.0
    */
   ClassName getClassName();
 

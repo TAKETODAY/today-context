@@ -80,7 +80,7 @@ package infra.test.context;
  * @see DynamicPropertySource
  * @see DynamicPropertyRegistry
  * @see infra.beans.factory.config.ConfigurableBeanFactory#preInstantiateSingletons()
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface DynamicPropertyRegistrar {

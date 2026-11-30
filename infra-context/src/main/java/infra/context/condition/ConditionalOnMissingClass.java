@@ -31,7 +31,7 @@ import infra.context.annotation.Conditional;
  * the classpath.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-06-18 15:03
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

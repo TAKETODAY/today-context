@@ -34,6 +34,7 @@ import infra.context.annotation.MBeanExportConfiguration;
 import infra.context.annotation.Scope;
 import infra.context.annotation.ScopedProxyMode;
 import infra.context.support.MockEnvironment;
+import infra.core.type.AnnotationMetadata;
 import infra.jmx.export.MBeanExporterTests;
 import infra.jmx.export.TestDynamicMBean;
 import infra.jmx.export.metadata.InvalidMetadataException;
@@ -60,6 +61,27 @@ public class EnableMBeanExportConfigurationTests {
     if (this.ctx != null) {
       this.ctx.close();
     }
+  }
+
+  @Test
+  void resolvesTheDefaultDomainBeforeRegisteringManagedBeans() throws Exception {
+    var context = new AnnotationConfigApplicationContext();
+    this.ctx = context;
+    var environment = new MockEnvironment();
+    environment.setProperty("managedDomain", "example.management");
+    context.setEnvironment(environment);
+    context.register(DomainConfiguration.class);
+    context.refresh();
+
+    var server = context.getBean("server", MBeanServer.class);
+    assertThat(server.queryNames(new ObjectName("example.management:name=domainBean,*"), null)).hasSize(1);
+  }
+
+  @Test
+  void rejectsImportingMetadataWithoutEnableMBeanExport() {
+    assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> new MBeanExportConfiguration().setImportMetadata(AnnotationMetadata.introspect(getClass())))
+            .withMessageContaining("@EnableMBeanExport is not present");
   }
 
   @Test
@@ -149,6 +171,24 @@ public class EnableMBeanExportConfigurationTests {
     String name = (String) server.getAttribute(oname, "Name");
     assertThat(name).as("Invalid name returned").isEqualTo(expected);
   }
+
+  @Configuration
+  @EnableMBeanExport(server = "server", defaultDomain = "${managedDomain}")
+  static class DomainConfiguration {
+
+    @Bean
+    MBeanServerFactoryBean server() {
+      return new MBeanServerFactoryBean();
+    }
+
+    @Bean
+    DomainBean domainBean() {
+      return new DomainBean();
+    }
+  }
+
+  @ManagedResource
+  public static class DomainBean { }
 
   @Configuration
   @EnableMBeanExport(server = "server")

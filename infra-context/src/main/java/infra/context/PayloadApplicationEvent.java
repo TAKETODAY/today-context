@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationEventPublisher#publishEvent(Object)
  * @see ApplicationListener#forPayload(Consumer)
- * @since 4.0 2022/3/11 23:07
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class PayloadApplicationEvent<T> extends ApplicationEvent implements ResolvableTypeProvider {

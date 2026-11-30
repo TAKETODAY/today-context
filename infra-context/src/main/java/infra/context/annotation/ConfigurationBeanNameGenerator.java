@@ -34,7 +34,7 @@ import infra.stereotype.Component;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AnnotationConfigApplicationContext#setBeanNameGenerator
  * @see AnnotationConfigUtils#CONFIGURATION_BEAN_NAME_GENERATOR
- * @since 5.0
+ * @since 1.0
  */
 public interface ConfigurationBeanNameGenerator extends BeanNameGenerator {
 

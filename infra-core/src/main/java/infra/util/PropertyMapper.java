@@ -60,7 +60,7 @@ import static infra.util.function.SupplierUtils.always;
  * @author Chris Bono
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 17:01
+ * @since 1.0
  */
 public final class PropertyMapper {
 

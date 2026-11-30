@@ -24,7 +24,7 @@ import java.util.Locale;
  * ViewRef represents a reference to a view, encapsulating both the view name and an optional locale.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/13 21:49
+ * @since 1.0
  */
 public class ViewRef {
 

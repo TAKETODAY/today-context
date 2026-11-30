@@ -44,7 +44,7 @@ import infra.web.HandlerInterceptor;
  * }</pre>
  *
  * @author TODAY
- * @since 2018-11-17 21:23
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

@@ -24,7 +24,7 @@ import infra.web.handler.function.RouterFunction;
  * Spec for setting up server-less testing against a RouterFunction.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 class DefaultRouterFunctionSpec extends AbstractMockServerSpec<WebTestClient.RouterFunctionSpec>
         implements WebTestClient.RouterFunctionSpec {

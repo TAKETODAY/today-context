@@ -65,7 +65,7 @@ import org.junit.jupiter.api.extension.ParameterResolver;
  * @author Andy Wilkinson
  * @author Sam Brannen
  * @see CapturedOutput
- * @since 4.0
+ * @since 1.0
  */
 public class OutputCaptureExtension
         implements BeforeAllCallback, AfterAllCallback, BeforeEachCallback, AfterEachCallback, ParameterResolver {

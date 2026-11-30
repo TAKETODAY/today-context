@@ -38,7 +38,7 @@ import static org.mockito.Mockito.times;
  *
  * @author Andy Wilkinson
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 class MockitoBeanNestedTests {

@@ -64,7 +64,7 @@ import static org.mockito.Mockito.mock;
 /**
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 14.03.2004
+ * @since 1.0
  */
 public class FreeMarkerViewTests {
 

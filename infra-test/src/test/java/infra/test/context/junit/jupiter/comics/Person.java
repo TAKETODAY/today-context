@@ -22,7 +22,7 @@ package infra.test.context.junit.jupiter.comics;
  * Demo class for tests.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class Person extends Character {
 

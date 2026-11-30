@@ -25,7 +25,7 @@ package infra.test.context;
  * @author Sam Brannen
  * @see BootstrapWith
  * @see TestContextBootstrapper
- * @since 4.0
+ * @since 1.0
  */
 public interface BootstrapContext {
 

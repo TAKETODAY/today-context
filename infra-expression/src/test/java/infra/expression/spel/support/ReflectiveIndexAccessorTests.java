@@ -36,7 +36,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/5/3 12:58
+ * @since 1.0
  */
 class ReflectiveIndexAccessorTests {
 

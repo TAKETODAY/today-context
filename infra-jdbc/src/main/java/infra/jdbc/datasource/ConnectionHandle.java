@@ -27,7 +27,7 @@ import java.sql.Connection;
  * @author Juergen Hoeller
  * @see SimpleConnectionHandle
  * @see ConnectionHolder
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ConnectionHandle {

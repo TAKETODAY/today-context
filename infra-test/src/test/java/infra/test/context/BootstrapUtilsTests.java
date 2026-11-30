@@ -45,11 +45,20 @@ import static org.mockito.Mockito.mock;
  *
  * @author Sam Brannen
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class BootstrapUtilsTests {
 
   private final CacheAwareContextLoaderDelegate delegate = mock(CacheAwareContextLoaderDelegate.class);
+
+  @Test
+  void bootstrapContextRetainsTheSuppliedDelegateAndDescribesItsConfiguration() {
+    BootstrapContext context = BootstrapTestUtils.buildBootstrapContext(NonAnnotatedClass.class, this.delegate);
+
+    assertThat(context.getTestClass()).isEqualTo(NonAnnotatedClass.class);
+    assertThat(context.getCacheAwareContextLoaderDelegate()).isSameAs(this.delegate);
+    assertThat(context.toString()).contains(NonAnnotatedClass.class.getName(), this.delegate.getClass().getName());
+  }
 
   @Test
   void resolveTestContextBootstrapperWithEmptyBootstrapWithAnnotation() {
@@ -95,9 +104,6 @@ class BootstrapUtilsTests {
     assertBootstrapper(DuplicateMetaAnnotatedBootstrapWithAnnotationClass.class, FooBootstrapper.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @ParameterizedTest(name = "[{index}] {0}")
   @MethodSource
   void resolveTestContextBootstrapperInEnclosingClassHierarchy(Class<?> testClass, Class<?> expectedBootstrapper) {
@@ -127,9 +133,6 @@ class BootstrapUtilsTests {
     return arguments(named(testClass.getSimpleName(), testClass), expectedBootstrapper);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveTestContextBootstrapperWithLocalDeclarationThatOverridesMetaBootstrapWithAnnotations() {
     assertBootstrapper(LocalDeclarationAndMetaAnnotatedBootstrapWithAnnotationClass.class, EnigmaBootstrapper.class);

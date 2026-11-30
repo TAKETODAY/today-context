@@ -106,7 +106,7 @@ import infra.ui.Model;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ControllerAdvice
- * @since 2.3.7 2019-06-18 14:30
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.METHOD)
@@ -125,7 +125,6 @@ public @interface ExceptionHandler {
    * Exceptions handled by the annotated method. If empty, will default to any
    * exceptions listed in the method argument list.
    *
-   * @since 5.0
    */
   @AliasFor("value")
   Class<? extends Throwable>[] exception() default {};
@@ -133,7 +132,6 @@ public @interface ExceptionHandler {
   /**
    * Media Types that can be produced by the annotated method.
    *
-   * @since 5.0
    */
   String[] produces() default {};
 

@@ -83,7 +83,7 @@ import infra.util.xml.DomUtils;
  * @author Gary Russell
  * @see ParserContext
  * @see DefaultBeanDefinitionDocumentReader
- * @since 4.0
+ * @since 1.0
  */
 public class BeanDefinitionParserDelegate {
   public static final Logger log = LoggerFactory.getLogger(BeanDefinitionParserDelegate.class);
@@ -601,7 +601,6 @@ public class BeanDefinitionParserDelegate {
     }
 
     if (ele.hasAttribute(INIT_METHOD_ATTRIBUTE)) {
-      // @since 4.0
       String initMethodName = ele.getAttribute(INIT_METHOD_ATTRIBUTE);
       String[] initMethods = StringUtils.tokenizeToStringArray(initMethodName, MULTI_VALUE_ATTRIBUTE_DELIMITERS);
       bd.setInitMethodNames(initMethods);

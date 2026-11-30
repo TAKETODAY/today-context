@@ -69,7 +69,7 @@ import static org.gradle.api.plugins.JavaPlatformPlugin.API_CONFIGURATION_NAME;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class BomExtension {
 

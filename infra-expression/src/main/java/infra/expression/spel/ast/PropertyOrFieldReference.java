@@ -65,7 +65,7 @@ import infra.util.ReflectionUtils;
  * @author Clark Duplichien
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class PropertyOrFieldReference extends SpelNodeImpl {
 
@@ -84,7 +84,6 @@ public class PropertyOrFieldReference extends SpelNodeImpl {
    * {@link #readProperty(TypedValue, EvaluationContext, String)} using the
    * null-safe operator and therefore needs to be unwrapped in a compiled expression.
    *
-   * @since 5.0
    */
   private volatile boolean unwrapOptional;
 

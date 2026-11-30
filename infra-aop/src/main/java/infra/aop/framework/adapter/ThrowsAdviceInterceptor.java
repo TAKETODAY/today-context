@@ -56,7 +56,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MethodBeforeAdviceInterceptor
  * @see AfterReturningAdviceInterceptor
- * @since 4.0
+ * @since 1.0
  */
 public class ThrowsAdviceInterceptor implements MethodInterceptor, AfterAdvice {
 

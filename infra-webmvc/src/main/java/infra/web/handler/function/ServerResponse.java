@@ -59,7 +59,7 @@ import infra.web.view.ModelAndView;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ServerResponse {
 
@@ -391,7 +391,6 @@ public interface ServerResponse {
      * @param headers the headers
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     B headers(@Nullable HttpHeaders headers);
 
@@ -409,7 +408,6 @@ public interface ServerResponse {
      * @param name the cookie name
      * @param values the cookie value(s)
      * @return this builder
-     * @since 5.0
      */
     B cookie(String name, String... values);
 
@@ -431,7 +429,6 @@ public interface ServerResponse {
      * @param cookies the cookies
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     B cookies(@Nullable Collection<ResponseCookie> cookies);
 
@@ -441,7 +438,6 @@ public interface ServerResponse {
      * @param cookies the cookies
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     B cookies(@Nullable MultiValueMap<String, ResponseCookie> cookies);
 
@@ -670,7 +666,6 @@ public interface ServerResponse {
      *
      * @param streamConsumer consumer that will be provided with a stream builder
      * @return the server-side streaming response
-     * @since 5.0
      */
     ServerResponse stream(ThrowingConsumer<StreamBuilder> streamConsumer);
 
@@ -680,7 +675,7 @@ public interface ServerResponse {
    * Defines a builder for async response bodies.
    *
    * @param <B> the builder subclass
-   * @since 5.0
+   * @since 1.0
    */
   interface AsyncBuilder<B extends AsyncBuilder<B>> {
 
@@ -817,7 +812,7 @@ public interface ServerResponse {
   /**
    * Defines a builder for a streaming response body.
    *
-   * @since 5.0
+   * @since 1.0
    */
   interface StreamBuilder extends AsyncBuilder<StreamBuilder> {
 

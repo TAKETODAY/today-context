@@ -37,7 +37,7 @@ import infra.util.ExceptionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getMessage
  * @see NestedRuntimeException
- * @since 3.0 2021/2/2 11:13
+ * @since 1.0
  */
 public abstract class NestedCheckedException extends Exception implements NestedException {
 
@@ -86,7 +86,6 @@ public abstract class NestedCheckedException extends Exception implements Nested
    * Return the detail message, including the message from the nested exception
    * if there is one.
    *
-   * @since 4.0
    */
   @Nullable
   @Override

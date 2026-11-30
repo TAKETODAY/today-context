@@ -46,7 +46,7 @@ import infra.util.Assert;
  * @author TODAY
  * @see #setUseDynamicLogger
  * @see #invokeUnderTrace(MethodInvocation, Logger)
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractTraceInterceptor implements MethodInterceptor, Serializable {

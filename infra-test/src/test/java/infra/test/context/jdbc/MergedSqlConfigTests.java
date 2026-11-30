@@ -40,7 +40,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
  * Unit tests for {@link MergedSqlConfig}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class MergedSqlConfigTests {
 

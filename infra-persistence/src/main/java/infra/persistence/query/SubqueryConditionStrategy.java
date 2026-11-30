@@ -40,7 +40,7 @@ import infra.persistence.annotation.Subquery;
  * columns are declared in the {@code @Subquery} annotation.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class SubqueryConditionStrategy implements PropertyConditionStrategy {
 

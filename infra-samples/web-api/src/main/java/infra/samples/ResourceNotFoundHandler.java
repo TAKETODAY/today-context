@@ -27,7 +27,7 @@ import infra.web.handler.SimpleNotFoundHandler;
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NotFoundHandler
- * @since 2020-01-01 22:29
+ * @since 1.0
  */
 @Component
 class ResourceNotFoundHandler implements NotFoundHandler {

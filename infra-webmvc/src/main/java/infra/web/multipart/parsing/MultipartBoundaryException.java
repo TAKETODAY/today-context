@@ -27,7 +27,7 @@ import infra.web.MultipartException;
  * Signals an attempt to set an invalid boundary token.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/28 22:23
+ * @since 1.0
  */
 public class MultipartBoundaryException extends MultipartException {
 

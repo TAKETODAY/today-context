@@ -49,7 +49,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Colin Sampaleanu
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 02.10.2003
+ * @since 1.0
  */
 public class BeanFactoryPostProcessorTests {
 

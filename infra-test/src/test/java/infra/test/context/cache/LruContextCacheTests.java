@@ -43,7 +43,7 @@ import static org.mockito.Mockito.verify;
  *
  * @author Sam Brannen
  * @see ContextCacheTests
- * @since 4.0
+ * @since 1.0
  */
 class LruContextCacheTests {
 

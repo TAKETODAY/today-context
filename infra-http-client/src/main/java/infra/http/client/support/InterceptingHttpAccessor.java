@@ -44,7 +44,7 @@ import infra.util.CollectionUtils;
  * @see ClientHttpRequestInterceptor
  * @see InterceptingClientHttpRequestFactory
  * @see infra.restclient.RestTemplate
- * @since 4.0
+ * @since 1.0
  */
 public abstract class InterceptingHttpAccessor extends HttpAccessor {
 

@@ -42,7 +42,7 @@ import infra.gradle.tasks.buildinfo.BuildInfo;
  * @author Andy Wilkinson
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class InfraApplicationExtension {
 
@@ -78,7 +78,6 @@ public class InfraApplicationExtension {
    * GraalVM Native Image integration enables AOT automatically without requiring
    * this method to be called.
    *
-   * @since 5.0
    */
   public void enableAheadOfTimeProcessing() {
     this.project.getPluginManager().apply(InfraApplicationAotPlugin.class);
@@ -94,7 +93,6 @@ public class InfraApplicationExtension {
    * <p>Repeated calls have no additional effect.
    *
    * @see #enableAheadOfTimeProcessing()
-   * @since 5.0
    */
   public void enableNativeImage() {
     this.project.getPluginManager().apply(NativeImagePlugin.class);
@@ -112,7 +110,6 @@ public class InfraApplicationExtension {
    * repeated calls attempt to register the same task and fail.
    *
    * @see #buildInfo(Action)
-   * @since 5.0
    */
   public void enableBuildInfo() {
     buildInfo(null);

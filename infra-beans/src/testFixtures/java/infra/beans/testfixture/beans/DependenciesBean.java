@@ -25,7 +25,7 @@ import infra.beans.factory.BeanFactoryAware;
  * Simple bean used to test dependency checking.
  *
  * @author Rod Johnson
- * @since 04.09.2003
+ * @since 1.0
  */
 public class DependenciesBean implements BeanFactoryAware {
 

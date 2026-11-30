@@ -44,7 +44,7 @@ import infra.transaction.config.TransactionManagerCustomizers;
  * @author Andy Wilkinson
  * @author Kazuki Shimizu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/31 11:51
+ * @since 1.0
  */
 @ConditionalOnClass(TransactionManager.class)
 @ConditionalOnSingleCandidate(DataSource.class)

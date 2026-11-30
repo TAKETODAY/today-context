@@ -32,7 +32,7 @@ import infra.core.DefaultAttributeAccessor;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 12:30
+ * @since 1.0
  */
 public class BeanMetadataAttributeAccessor extends DefaultAttributeAccessor implements BeanMetadataElement, Serializable {
 

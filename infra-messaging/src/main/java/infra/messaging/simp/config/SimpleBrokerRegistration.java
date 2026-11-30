@@ -28,7 +28,7 @@ import infra.scheduling.TaskScheduler;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class SimpleBrokerRegistration extends AbstractBrokerRegistration {
 
@@ -57,7 +57,6 @@ public class SimpleBrokerRegistration extends AbstractBrokerRegistration {
    * {@link #setHeartbeatValue heartbeatValue} to "10000, 10000".
    * <p>By default this is not set.
    *
-   * @since 5.0
    */
   public SimpleBrokerRegistration setTaskScheduler(TaskScheduler taskScheduler) {
     this.taskScheduler = taskScheduler;
@@ -72,7 +71,6 @@ public class SimpleBrokerRegistration extends AbstractBrokerRegistration {
    * taskScheduler} in which case the default becomes "10000,10000"
    * (in milliseconds).
    *
-   * @since 5.0
    */
   public SimpleBrokerRegistration setHeartbeatValue(long[] heartbeat) {
     this.heartbeat = heartbeat;
@@ -95,7 +93,6 @@ public class SimpleBrokerRegistration extends AbstractBrokerRegistration {
    *
    * @param selectorHeaderName the name to use for a selector header, or {@code null}
    * or blank to disable selector header support
-   * @since 5.0
    */
   public void setSelectorHeaderName(@Nullable String selectorHeaderName) {
     this.selectorHeaderName = selectorHeaderName;

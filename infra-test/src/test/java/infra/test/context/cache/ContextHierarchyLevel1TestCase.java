@@ -27,7 +27,7 @@ import infra.test.context.junit.jupiter.JUnitConfig;
 
 /**
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @ContextCustomizerFactories(DisplayNameCustomizerFactory.class)

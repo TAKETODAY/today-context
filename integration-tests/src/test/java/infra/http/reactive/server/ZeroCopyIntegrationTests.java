@@ -21,8 +21,6 @@ package infra.http.reactive.server;
 import java.io.File;
 import java.net.URI;
 
-import infra.core.io.ClassPathResource;
-import infra.core.io.Resource;
 import infra.http.MediaType;
 import infra.http.RequestEntity;
 import infra.http.ResponseEntity;
@@ -31,6 +29,8 @@ import infra.http.reactive.server.HttpHandler;
 import infra.http.reactive.server.ServerHttpRequest;
 import infra.http.reactive.server.ServerHttpResponse;
 import infra.restclient.RestTemplate;
+import infra.test.classpath.resources.ResourcePath;
+import infra.test.classpath.resources.WithPackageResources;
 import infra.web.http.server.reactive.AbstractHttpHandlerIntegrationTests;
 import infra.web.http.server.reactive.HttpServer;
 import infra.web.http.server.reactive.ReactorHttpServer;
@@ -44,19 +44,19 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  */
 class ZeroCopyIntegrationTests extends AbstractHttpHandlerIntegrationTests {
 
-  private static final Resource springLogoResource = new ClassPathResource("/infra/web/spring.png");
-
-  private final ZeroCopyHandler handler = new ZeroCopyHandler();
+  private File logoFile;
 
   @Override
   protected HttpHandler createHttpHandler() {
-    return this.handler;
+    return new ZeroCopyHandler(this.logoFile);
   }
 
   @ParameterizedHttpServerTest
-  void zeroCopy(HttpServer httpServer) throws Exception {
+  @WithPackageResources("spring.png")
+  void zeroCopy(HttpServer httpServer, @ResourcePath("spring.png") File logoFile) throws Exception {
     assumeTrue(httpServer instanceof ReactorHttpServer, "Zero-copy does not support Mock");
 
+    this.logoFile = logoFile;
     startServer(httpServer);
 
     URI url = new URI("http://localhost:" + port);
@@ -64,18 +64,17 @@ class ZeroCopyIntegrationTests extends AbstractHttpHandlerIntegrationTests {
     ResponseEntity<byte[]> response = new RestTemplate().exchange(request, byte[].class);
 
     assertThat(response.hasBody()).isTrue();
-    assertThat(response.headers().getContentLength()).isEqualTo(springLogoResource.contentLength());
-    assertThat(response.getBody().length).isEqualTo(springLogoResource.contentLength());
+    assertThat(response.headers().getContentLength()).isEqualTo(logoFile.length());
+    assertThat(response.getBody().length).isEqualTo(logoFile.length());
     assertThat(response.headers().getContentType()).isEqualTo(MediaType.IMAGE_PNG);
   }
 
-  private static class ZeroCopyHandler implements HttpHandler {
+  private record ZeroCopyHandler(File logoFile) implements HttpHandler {
 
     @Override
     public Mono<Void> handle(ServerHttpRequest request, ServerHttpResponse response) {
       try {
         ZeroCopyHttpOutputMessage zeroCopyResponse = (ZeroCopyHttpOutputMessage) response;
-        File logoFile = springLogoResource.getFile();
         zeroCopyResponse.getHeaders().setContentType(MediaType.IMAGE_PNG);
         zeroCopyResponse.getHeaders().setContentLength(logoFile.length());
         return zeroCopyResponse.writeWith(logoFile);

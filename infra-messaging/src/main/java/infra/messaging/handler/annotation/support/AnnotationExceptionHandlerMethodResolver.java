@@ -36,7 +36,7 @@ import infra.messaging.handler.invocation.AbstractExceptionHandlerMethodResolver
  *
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class AnnotationExceptionHandlerMethodResolver extends AbstractExceptionHandlerMethodResolver {
 

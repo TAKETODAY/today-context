@@ -26,7 +26,7 @@ import infra.messaging.Message;
  * @author Rossen Stoyanchev
  * @see MessageSendingOperations
  * @see MessageRequestReplyOperations
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MessagePostProcessor {

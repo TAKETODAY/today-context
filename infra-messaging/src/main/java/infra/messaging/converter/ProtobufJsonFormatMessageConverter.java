@@ -35,7 +35,7 @@ import org.jspecify.annotations.Nullable;
  * with 3.3 or higher recommended.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class ProtobufJsonFormatMessageConverter extends ProtobufMessageConverter {
 

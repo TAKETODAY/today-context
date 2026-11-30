@@ -32,7 +32,7 @@ import infra.util.StringUtils;
  * @author Moritz Halbritter
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public record ElasticCommonSchemaService(String name, String version, String environment, String nodeName) {

@@ -60,7 +60,7 @@ import infra.util.ReflectionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setSingleton
  * @see #createBeanInstance()
- * @since 2.1.7 2020-02-21 10:38
+ * @since 1.0
  */
 public abstract class AbstractFactoryBean<T> implements FactoryBean<T>,
         BeanClassLoaderAware, BeanFactoryAware, InitializingBean, DisposableBean {

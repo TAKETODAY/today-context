@@ -99,7 +99,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMessageBrokerConfiguration implements ApplicationContextAware {
 
@@ -340,7 +340,6 @@ public abstract class AbstractMessageBrokerConfiguration implements ApplicationC
    * {@link SimpAnnotationMethodMessageHandler
    * SimpAnnotationMethodMessageHandler}.
    *
-   * @since 5.0
    */
   protected SimpAnnotationMethodMessageHandler createAnnotationMethodMessageHandler(
           AbstractSubscribableChannel clientInboundChannel, AbstractSubscribableChannel clientOutboundChannel,
@@ -542,7 +541,6 @@ public abstract class AbstractMessageBrokerConfiguration implements ApplicationC
    * Create the user registry that provides access to local users.
    *
    * @param order the order to use as a {@link SmartApplicationListener}.
-   * @since 5.0
    */
   protected abstract SimpUserRegistry createLocalUserRegistry(@Nullable Integer order);
 
@@ -592,7 +590,6 @@ public abstract class AbstractMessageBrokerConfiguration implements ApplicationC
   /**
    * Override this method to provide a custom {@link Validator}.
    *
-   * @since 5.0
    */
   public @Nullable Validator getValidator() {
     return null;

@@ -38,7 +38,7 @@ import infra.util.ObjectUtils;
  * @author Keith Donald
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 final class ArrayToArrayConverter implements ConditionalGenericConverter {
 

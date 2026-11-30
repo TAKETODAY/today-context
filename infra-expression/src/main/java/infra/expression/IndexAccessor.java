@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PropertyAccessor
- * @since 4.0
+ * @since 1.0
  */
 public interface IndexAccessor extends TargetedAccessor {
 

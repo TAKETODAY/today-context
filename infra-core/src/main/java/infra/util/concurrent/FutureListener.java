@@ -30,7 +30,7 @@ import infra.util.Assert;
  *
  * @param <F> the type of the future this listener is associated with
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface FutureListener<F extends Future<?>> extends EventListener {
@@ -130,7 +130,6 @@ public interface FutureListener<F extends Future<?>> extends EventListener {
    * @throws IllegalArgumentException if the failedCallback is null
    * @see Future#isFailed()
    * @see Future#isCancelled()
-   * @since 5.0
    */
   static <V, F extends Future<V>> FutureListener<F> forFailed(FailureCallback failedCallback) {
     Assert.notNull(failedCallback, "failedCallback is required");
@@ -154,7 +153,6 @@ public interface FutureListener<F extends Future<?>> extends EventListener {
    * @throws Throwable if the failure callback throws an exception
    * @see Future#isCancelled()
    * @see Future#isFailure()
-   * @since 5.0
    */
   private static <V> void onFailure(Future<V> future, FailureCallback failureCallback) throws Throwable {
     if (!future.isCancelled()) {

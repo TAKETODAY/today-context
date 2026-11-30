@@ -47,7 +47,7 @@ import infra.stereotype.Controller;
  * @author Rossen Stoyanchev
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-11-17 21:26
+ * @since 1.0
  */
 @Controller
 @Documented
@@ -99,7 +99,6 @@ public @interface RestController {
    * <p>Default is {@code true}; set this to {@code false} for internal delegates
    * that are not meant to get in the way of beans of the same type in other places.
    *
-   * @since 4.0
    */
   @AliasFor(annotation = Component.class, attribute = "autowireCandidate")
   boolean autowireCandidate() default true;

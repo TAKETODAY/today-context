@@ -46,7 +46,7 @@ import infra.jdbc.object.SqlUpdate;
  * @author Slawomir Dymitrow
  * @see JdbcTemplate
  * @see SqlUpdate
- * @since 4.0
+ * @since 1.0
  */
 public interface KeyHolder {
 
@@ -81,7 +81,6 @@ public interface KeyHolder {
    * @return the generated key as an instance of specified type
    * @throws InvalidDataAccessApiUsageException if multiple keys are encountered
    * @see #getKey()
-   * @since 4.0
    */
   @Nullable
   <T> T getKeyAs(Class<T> keyType) throws InvalidDataAccessApiUsageException;

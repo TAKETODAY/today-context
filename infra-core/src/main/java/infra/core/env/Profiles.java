@@ -32,7 +32,7 @@ import java.util.function.Predicate;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Environment#acceptsProfiles(Profiles)
  * @see Environment#matchesProfiles(String...)
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Profiles {

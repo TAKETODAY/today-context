@@ -43,7 +43,7 @@ import infra.util.ObjectUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinition#getConstructorArgumentValues
- * @since 4.0 2022/1/6 20:38
+ * @since 1.0
  */
 public class ConstructorArgumentValues {
 

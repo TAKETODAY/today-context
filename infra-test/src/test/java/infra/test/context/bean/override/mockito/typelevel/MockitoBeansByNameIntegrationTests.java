@@ -40,7 +40,7 @@ import static org.mockito.BDDMockito.given;
  *
  * @author Sam Brannen
  * @see MockitoBeansByTypeIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @MockitoBean(name = "s1", types = ExampleService.class)

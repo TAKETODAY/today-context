@@ -45,7 +45,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  *
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/15 21:21
+ * @since 1.0
  */
 @Disabled
 class ContextFailureThresholdTests {

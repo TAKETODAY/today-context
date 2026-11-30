@@ -46,7 +46,7 @@ import java.lang.annotation.Target;
  * @see infra.test.context.junit.jupiter.InfraExtension InfraExtension
  * @see infra.test.context.junit.jupiter.JUnitConfig @JUnitConfig
  * @see infra.test.context.junit.jupiter.web.JUnitWebConfig @JUnitWebConfig
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  * @author TODAY 2021/2/20 22:20
  * @see MethodBeforeAdvice
  * @see ThrowsAdvice
- * @since 3.0
+ * @since 1.0
  */
 public interface AfterReturningAdvice extends AfterAdvice {
 

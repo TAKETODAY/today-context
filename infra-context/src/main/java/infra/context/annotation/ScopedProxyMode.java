@@ -28,7 +28,7 @@ package infra.context.annotation;
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ScopeMetadata
- * @since 4.0 2022/3/7 21:31
+ * @since 1.0
  */
 public enum ScopedProxyMode {
 

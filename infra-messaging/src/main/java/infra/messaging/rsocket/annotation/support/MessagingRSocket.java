@@ -54,7 +54,7 @@ import reactor.core.publisher.Mono;
  * "rsocketResponse"} header.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 class MessagingRSocket implements RSocket {
 

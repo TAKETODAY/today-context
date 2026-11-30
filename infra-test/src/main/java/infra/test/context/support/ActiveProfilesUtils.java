@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @author Michail Nikolaev
  * @see ActiveProfiles
  * @see ActiveProfilesResolver
- * @since 4.0
+ * @since 1.0
  */
 abstract class ActiveProfilesUtils {
 

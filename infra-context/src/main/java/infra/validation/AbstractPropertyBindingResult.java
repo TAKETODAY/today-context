@@ -42,7 +42,7 @@ import infra.util.Assert;
  * @see #getPropertyAccessor()
  * @see PropertyAccessor
  * @see ConfigurablePropertyAccessor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractPropertyBindingResult extends AbstractBindingResult {

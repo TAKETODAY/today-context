@@ -86,7 +86,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 13.03.2003
+ * @since 1.0
  */
 public abstract class AbstractAopProxyTests {
 
@@ -1413,7 +1413,6 @@ public abstract class AbstractAopProxyTests {
 
   @Test
   public void testThrowsAdvisorIsInvoked() throws Throwable {
-    // Reacts to ServletException and RemoteException
     MyThrowsHandler th = new MyThrowsHandler();
     @SuppressWarnings("serial")
     Advisor matchesEchoInvocations = new StaticMethodMatcherPointcutAdvisor(th) {
@@ -1447,7 +1446,6 @@ public abstract class AbstractAopProxyTests {
 
   @Test
   public void testAddThrowsAdviceWithoutAdvisor() throws Throwable {
-    // Reacts to ServletException and RemoteException
     MyThrowsHandler th = new MyThrowsHandler();
 
     Echo target = new Echo();

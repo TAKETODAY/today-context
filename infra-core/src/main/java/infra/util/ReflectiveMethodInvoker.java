@@ -40,7 +40,7 @@ import infra.lang.Constant;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #prepare
  * @see #invoke
- * @since 4.0 2022/1/28 20:55
+ * @since 1.0
  */
 public class ReflectiveMethodInvoker {
   private static final Object[] EMPTY_ARGUMENTS = Constant.EMPTY_OBJECTS;

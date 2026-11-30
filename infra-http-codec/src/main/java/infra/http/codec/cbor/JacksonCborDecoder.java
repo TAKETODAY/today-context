@@ -39,7 +39,7 @@ import tools.jackson.dataformat.cbor.CBORMapper;
  *
  * @author Sebastien Deleuze
  * @see JacksonCborEncoder
- * @since 5.0
+ * @since 1.0
  */
 public class JacksonCborDecoder extends AbstractJacksonDecoder<CBORMapper> {
 

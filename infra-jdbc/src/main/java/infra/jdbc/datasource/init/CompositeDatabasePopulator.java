@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Kazuki Shimizu
- * @since 4.0
+ * @since 1.0
  */
 public class CompositeDatabasePopulator implements DatabasePopulator {
 
@@ -54,7 +54,6 @@ public class CompositeDatabasePopulator implements DatabasePopulator {
    * Create a {@code CompositeDatabasePopulator} with the given populators.
    *
    * @param populators one or more populators to delegate to
-   * @since 4.0
    */
   public CompositeDatabasePopulator(Collection<DatabasePopulator> populators) {
     Assert.notNull(populators, "DatabasePopulators is required");
@@ -65,7 +64,6 @@ public class CompositeDatabasePopulator implements DatabasePopulator {
    * Create a {@code CompositeDatabasePopulator} with the given populators.
    *
    * @param populators one or more populators to delegate to
-   * @since 4.0
    */
   public CompositeDatabasePopulator(DatabasePopulator... populators) {
     Assert.notNull(populators, "DatabasePopulators is required");

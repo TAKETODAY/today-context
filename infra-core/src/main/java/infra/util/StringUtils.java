@@ -63,7 +63,7 @@ import infra.lang.Contract;
  * @author Sam Brannen
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-06-26 21:19:09
+ * @since 1.0
  */
 public abstract class StringUtils {
 
@@ -154,7 +154,6 @@ public abstract class StringUtils {
    * sequences
    * @see java.net.URLDecoder#decode(String, String) java.net.URLDecoder#decode
    * for HTML form decoding
-   * @since 4.0
    */
   public static String uriDecode(String source, Charset charset) {
     int length = source.length();
@@ -216,7 +215,6 @@ public abstract class StringUtils {
    * @param delimiter to split each element using (typically the equals symbol)
    * @return a {@code Properties} instance representing the array contents,
    * or {@code null} if the array to process was {@code null} or empty
-   * @since 4.0
    */
   @Nullable
   public static Properties splitArrayElementsIntoProperties(String[] array, String delimiter) {
@@ -237,7 +235,6 @@ public abstract class StringUtils {
    * symbol), or {@code null} if no removal should occur
    * @return a {@code Properties} instance representing the array contents,
    * or {@code null} if the array to process was {@code null} or empty
-   * @since 4.0
    */
   @Nullable
   public static Properties splitArrayElementsIntoProperties(
@@ -328,7 +325,6 @@ public abstract class StringUtils {
    * @param collection the {@code Collection} to copy
    * (potentially {@code null} or empty)
    * @return the resulting {@code String} array
-   * @since 4.0
    */
   public static String[] toStringArray(@Nullable Collection<String> collection) {
     if (collection == null || collection.isEmpty()) {
@@ -344,7 +340,6 @@ public abstract class StringUtils {
    * @param enumeration the {@code Enumeration} to copy
    * (potentially {@code null} or empty)
    * @return the resulting {@code String} array
-   * @since 4.0
    */
   public static String[] toStringArray(@Nullable Enumeration<String> enumeration) {
     return enumeration == null ? Constant.EMPTY_STRING_ARRAY
@@ -359,7 +354,6 @@ public abstract class StringUtils {
    * @param array the array to append to (can be {@code null})
    * @param str the {@code String} to append
    * @return the new array (never {@code null})
-   * @since 4.0
    */
   @SuppressWarnings("NullAway")
   public static String[] addStringToArray(@Nullable String @Nullable [] array, String str) {
@@ -378,7 +372,6 @@ public abstract class StringUtils {
    *
    * @param array the original array (potentially empty)
    * @return the array in sorted form (never {@code null})
-   * @since 4.0
    */
   public static String[] sortArray(String[] array) {
     if (ObjectUtils.isEmpty(array)) {
@@ -395,7 +388,6 @@ public abstract class StringUtils {
    *
    * @param array the original {@code String} array (potentially empty)
    * @return the resulting array (of the same size) with trimmed elements
-   * @since 4.0
    */
   public static @Nullable String[] trimArrayElements(@Nullable String[] array) {
     if (ObjectUtils.isEmpty(array)) {
@@ -415,7 +407,6 @@ public abstract class StringUtils {
    *
    * @param array the {@code String} array (potentially empty)
    * @return an array without duplicates, in natural sort order
-   * @since 4.0
    */
   public static String[] removeDuplicateStrings(String[] array) {
     if (ObjectUtils.isEmpty(array)) {
@@ -471,7 +462,6 @@ public abstract class StringUtils {
    * @param prefix the {@code String} to start each element with
    * @param suffix the {@code String} to end each element with
    * @return the delimited {@code String}
-   * @since 2.1.7
    */
   public static String collectionToDelimitedString(
           @Nullable Collection<?> coll, String delim, String prefix, String suffix) {
@@ -503,7 +493,6 @@ public abstract class StringUtils {
    * @param coll the {@code Collection} to convert (potentially {@code null} or empty)
    * @param delim the delimiter to use (typically a ",")
    * @return the delimited {@code String}
-   * @since 4.0
    */
   public static String collectionToDelimitedString(@Nullable Collection<?> coll, String delim) {
     return collectionToDelimitedString(coll, delim, "", "");
@@ -515,7 +504,6 @@ public abstract class StringUtils {
    *
    * @param coll the {@code Collection} to convert (potentially {@code null} or empty)
    * @return the delimited {@code String}
-   * @since 2.1.7
    */
   public static String collectionToCommaDelimitedString(@Nullable Collection<?> coll) {
     return collectionToDelimitedString(coll, ",");
@@ -529,7 +517,6 @@ public abstract class StringUtils {
    * @param str the input {@code String} (potentially {@code null} or empty)
    * @return a set of {@code String} entries in the list
    * @see #removeDuplicateStrings(String[])
-   * @since 4.0
    */
   public static Set<String> commaDelimitedListToSet(@Nullable String str) {
     String[] tokens = commaDelimitedListToStringArray(str);
@@ -676,7 +663,6 @@ public abstract class StringUtils {
   /**
    * Tests if this string starts with the slash.
    *
-   * @since 5.0
    */
   public static boolean startsWithSlash(@Nullable String str) {
     return str != null && str.startsWith("/");
@@ -731,7 +717,6 @@ public abstract class StringUtils {
    * @param inString the original {@code String}
    * @param pattern the pattern to delete all occurrences of
    * @return the resulting {@code String}
-   * @since 4.0
    */
   public static String delete(String inString, String pattern) {
     return replace(inString, pattern, "");
@@ -783,7 +768,6 @@ public abstract class StringUtils {
    * @param str the input {@code String} (e.g. "myString")
    * @return the quoted {@code String} (e.g. "'myString'"),
    * or {@code null} if the input was {@code null}
-   * @since 4.0
    */
   @Nullable
   public static String quote(@Nullable String str) {
@@ -797,7 +781,6 @@ public abstract class StringUtils {
    * @param obj the input Object (e.g. "myString")
    * @return the quoted {@code String} (e.g. "'myString'"),
    * or the input object as-is if not a {@code String}
-   * @since 4.0
    */
   @Nullable
   public static Object quoteIfString(@Nullable Object obj) {
@@ -809,7 +792,6 @@ public abstract class StringUtils {
    * "this.name.is.qualified", returns "qualified".
    *
    * @param qualifiedName the qualified name
-   * @since 4.0
    */
   public static String unqualify(String qualifiedName) {
     return unqualify(qualifiedName, '.');
@@ -821,7 +803,6 @@ public abstract class StringUtils {
    *
    * @param qualifiedName the qualified name
    * @param separator the separator
-   * @since 4.0
    */
   public static String unqualify(String qualifiedName, char separator) {
     return qualifiedName.substring(qualifiedName.lastIndexOf(separator) + 1);
@@ -858,7 +839,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to uncapitalize
    * @return the uncapitalized {@code String}
    * @see java.beans.Introspector#decapitalize(String)
-   * @since 4.0
    */
   public static String uncapitalizeAsProperty(String str) {
     if (isEmpty(str) || (str.length() > 1 && Character.isUpperCase(str.charAt(0))
@@ -1088,7 +1068,6 @@ public abstract class StringUtils {
    * @see #hasText(CharSequence)
    * @see #isNotEmpty(CharSequence)
    * @see Character#isWhitespace
-   * @since 4.0
    */
   @Contract("null -> true")
   public static boolean isBlank(@Nullable String str) {
@@ -1114,7 +1093,6 @@ public abstract class StringUtils {
    * @return {@code true} if the {@code CharSequence} is not {@code null}, its
    * length is greater than 0, and it contains whitespace only
    * @see Character#isWhitespace
-   * @since 4.0
    */
   @Contract("null -> true")
   public static boolean isBlank(@Nullable CharSequence str) {
@@ -1216,7 +1194,6 @@ public abstract class StringUtils {
    * @return {@code true} if the {@code CharSequence} is not empty and
    * contains at least 1 whitespace character
    * @see Character#isWhitespace
-   * @since 3.0
    */
   @Contract("null -> false")
   public static boolean containsWhitespace(@Nullable CharSequence str) {
@@ -1240,7 +1217,6 @@ public abstract class StringUtils {
    * @return {@code true} if the {@code String} is not empty and
    * contains at least 1 whitespace character
    * @see #containsWhitespace(CharSequence)
-   * @since 3.0
    */
   @Contract("null -> false")
   public static boolean containsWhitespace(@Nullable String str) {
@@ -1253,7 +1229,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to check
    * @return the trimmed {@code String}
    * @see java.lang.Character#isWhitespace
-   * @since 3.0
    */
   @Nullable
   @Contract("null -> null")
@@ -1272,7 +1247,6 @@ public abstract class StringUtils {
    * @return the trimmed {@code String}
    * @see #trimAllWhitespace(CharSequence)
    * @see java.lang.Character#isWhitespace
-   * @since 3.0
    */
   public static String trimAllWhitespace(String str) {
     if (isEmpty(str)) {
@@ -1289,7 +1263,6 @@ public abstract class StringUtils {
    * @return the trimmed {@code CharSequence}
    * @see #trimAllWhitespace(String)
    * @see java.lang.Character#isWhitespace
-   * @since 4.0
    */
   public static CharSequence trimAllWhitespace(CharSequence text) {
     if (isEmpty(text)) {
@@ -1313,7 +1286,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to check
    * @return the trimmed {@code String}
    * @see java.lang.Character#isWhitespace
-   * @since 3.0
    */
   @Nullable
   @Contract("null -> null")
@@ -1330,7 +1302,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to check
    * @return the trimmed {@code String}
    * @see java.lang.Character#isWhitespace
-   * @since 3.0
    */
   @Nullable
   @Contract("null -> null")
@@ -1347,7 +1318,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to check
    * @param leadingCharacter the leading character to be trimmed
    * @return the trimmed {@code String}
-   * @since 3.0
    */
   @Nullable
   @Contract("null, _ -> null")
@@ -1370,7 +1340,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to check
    * @param trailingCharacter the trailing character to be trimmed
    * @return the trimmed {@code String}
-   * @since 3.0
    */
   @Nullable
   @Contract("null,_ -> null")
@@ -1393,7 +1362,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to check
    * @param prefix the prefix to look for
    * @see java.lang.String#startsWith
-   * @since 4.0
    */
   @Contract("null,_ -> false; _, null -> false")
   public static boolean startsWithIgnoreCase(@Nullable String str, @Nullable String prefix) {
@@ -1410,7 +1378,6 @@ public abstract class StringUtils {
    * @param str the {@code String} to check
    * @param suffix the suffix to look for
    * @see java.lang.String#endsWith
-   * @since 4.0
    */
   @Contract("null,_ -> false; _, null -> false")
   public static boolean endsWithIgnoreCase(@Nullable String str, @Nullable String suffix) {
@@ -1446,7 +1413,6 @@ public abstract class StringUtils {
    *
    * @param str the {@code String} to check
    * @param singleCharacter the character to compare to
-   * @since 3.0
    */
   @Contract("null, _ -> false")
   public static boolean matchesCharacter(@Nullable String str, char singleCharacter) {
@@ -1459,7 +1425,6 @@ public abstract class StringUtils {
    * @param str given string
    * @param idx str's index to match
    * @param charToMatch char To Match
-   * @since 4.0
    */
   @Contract("null, _, _ -> false")
   public static boolean matchesCharacter(@Nullable String str, int idx, char charToMatch) {
@@ -1477,7 +1442,6 @@ public abstract class StringUtils {
    *
    * @param str given string
    * @param charToMatch char To Match
-   * @since 4.0
    */
   @Contract("null, _ -> false")
   public static boolean matchesFirst(@Nullable String str, char charToMatch) {
@@ -1489,7 +1453,6 @@ public abstract class StringUtils {
    *
    * @param str given string
    * @param charToMatch char To Match
-   * @since 4.0
    */
   @Contract("null, _ -> false")
   public static boolean matchesLast(@Nullable String str, char charToMatch) {
@@ -1510,7 +1473,6 @@ public abstract class StringUtils {
    * @throws IllegalArgumentException in case of an invalid locale specification
    * @see #parseLocaleString
    * @see Locale#forLanguageTag
-   * @since 3.0
    */
   @Nullable
   public static Locale parseLocale(String localeValue) {
@@ -1538,7 +1500,6 @@ public abstract class StringUtils {
    * separators (as an alternative to underscores)
    * @return a corresponding {@code Locale} instance, or {@code null} if none
    * @throws IllegalArgumentException in case of an invalid locale specification
-   * @since 3.0
    */
   @Nullable
   public static Locale parseLocaleString(@Nullable String localeString) {
@@ -1611,7 +1572,6 @@ public abstract class StringUtils {
    *
    * @param name the original name
    * @return the converted name
-   * @since 4.0
    */
   public static String camelCaseToUnderscore(@Nullable String name) {
     if (StringUtils.isEmpty(name)) {
@@ -1639,7 +1599,6 @@ public abstract class StringUtils {
    * @param underscore a string formatted like: 'my_string_variable'
    * @return Takes a string formatted like: 'my_string_variable' and returns it as:
    * 'myStringVariable'
-   * @since 4.0
    */
   public static String underscoreToCamelCase(String underscore) {
     if (StringUtils.isEmpty(underscore)) {
@@ -1673,7 +1632,6 @@ public abstract class StringUtils {
    * @param charSequence the {@code CharSequence} to truncate
    * @return a truncated string, or a string representation of the original
    * {@code CharSequence} if its length does not exceed the threshold
-   * @since 4.0
    */
   public static String truncate(CharSequence charSequence) {
     return truncate(charSequence, DEFAULT_TRUNCATION_THRESHOLD);
@@ -1695,7 +1653,6 @@ public abstract class StringUtils {
    * positive number
    * @return a truncated string, or a string representation of the original
    * {@code CharSequence} if its length does not exceed the threshold
-   * @since 4.0
    */
   public static String truncate(CharSequence charSequence, int threshold) {
     if (threshold <= 0) {

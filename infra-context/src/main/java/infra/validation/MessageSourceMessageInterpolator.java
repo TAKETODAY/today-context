@@ -35,7 +35,7 @@ import jakarta.validation.MessageInterpolator;
  * @author Dmytro Nosan
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Scott Frederick
- * @since 4.0
+ * @since 1.0
  */
 class MessageSourceMessageInterpolator implements MessageInterpolator {
 

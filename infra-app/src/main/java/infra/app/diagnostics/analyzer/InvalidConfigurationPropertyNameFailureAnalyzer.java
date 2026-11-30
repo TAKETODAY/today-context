@@ -33,7 +33,7 @@ import infra.context.properties.source.InvalidConfigurationPropertyNameException
  *
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class InvalidConfigurationPropertyNameFailureAnalyzer
         extends AbstractFailureAnalyzer<InvalidConfigurationPropertyNameException> {

@@ -41,7 +41,7 @@ import static java.nio.file.FileVisitOption.FOLLOW_LINKS;
  * @see java.io.File
  * @see java.nio.file.Path
  * @see java.nio.file.Files
- * @since 4.0 2021/8/21 00:04
+ * @since 1.0
  */
 public abstract class FileSystemUtils {
 

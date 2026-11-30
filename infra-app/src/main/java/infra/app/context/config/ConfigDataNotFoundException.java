@@ -26,7 +26,7 @@ import infra.origin.OriginProvider;
  * {@link ConfigDataNotFoundException} thrown when a {@link ConfigData} cannot be found.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ConfigDataNotFoundException extends ConfigDataException implements OriginProvider {
 

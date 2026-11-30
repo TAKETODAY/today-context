@@ -22,7 +22,7 @@ import java.io.Serial;
 
 /**
  * @author TODAY 2021/7/27 20:50
- * @since 4.0
+ * @since 1.0
  */
 public class NoStackTraceRuntimeException extends NestedRuntimeException {
 

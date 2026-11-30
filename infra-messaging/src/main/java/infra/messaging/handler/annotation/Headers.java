@@ -28,7 +28,7 @@ import java.lang.annotation.Target;
  * String keys and Object values.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)

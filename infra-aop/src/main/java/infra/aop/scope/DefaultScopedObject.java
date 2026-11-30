@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @see BeanFactory#getBean
  * @see ConfigurableBeanFactory#destroyScopedBean
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DefaultScopedObject implements ScopedObject, Serializable {

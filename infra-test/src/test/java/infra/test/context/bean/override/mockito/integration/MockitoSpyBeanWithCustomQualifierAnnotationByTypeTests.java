@@ -45,7 +45,7 @@ import static org.mockito.Mockito.when;
  *
  * @author Sam Brannen
  * @see MockitoSpyBeanWithCustomQualifierAnnotationByNameTests
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 class MockitoSpyBeanWithCustomQualifierAnnotationByTypeTests {

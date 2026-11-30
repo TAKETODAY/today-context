@@ -161,7 +161,7 @@ public class RemoteThrowsAdvice implements ThrowsAdvice {
 ======
 
 与前面的 advice 不同，下一个示例声明了四个参数，以便它可以访问调用的方法、方法参数和目标对象。
-如果抛出 `MockException`，则调用以下 advice：
+如果抛出 `IllegalArgumentException`，则调用以下 advice：
 
 [tabs]
 ======
@@ -169,9 +169,9 @@ Java::
 +
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
-public class ServletThrowsAdviceWithArguments implements ThrowsAdvice {
+public class ArgumentValidationAdvice implements ThrowsAdvice {
 
-  public void afterThrowing(Method m, Object[] args, Object target, ServletException ex) {
+  public void afterThrowing(Method m, Object[] args, Object target, IllegalArgumentException ex) {
     // 对所有参数做点什么
   }
 }
@@ -179,7 +179,7 @@ public class ServletThrowsAdviceWithArguments implements ThrowsAdvice {
 
 ======
 
-最后一个示例说明了如何在处理 `RemoteException` 和 `MockException` 的单个类中使用这两个方法。
+最后一个示例说明了如何在同一个类中处理 `RemoteException` 和 `IllegalArgumentException`。
 任意数量的抛出 advice 方法可以组合在一个类中。以下清单显示了最后一个示例：
 
 [tabs]
@@ -194,7 +194,7 @@ public static class CombinedThrowsAdvice implements ThrowsAdvice {
     // 对远程异常做点什么
   }
 
-  public void afterThrowing(Method m, Object[] args, Object target, ServletException ex) {
+  public void afterThrowing(Method m, Object[] args, Object target, IllegalArgumentException ex) {
     // 对所有参数做点什么
   }
 }

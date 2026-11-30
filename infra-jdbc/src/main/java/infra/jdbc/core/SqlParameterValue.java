@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * @see JdbcTemplate#query(String, RowCallbackHandler, Object[])
  * @see JdbcTemplate#query(String, RowMapper, Object[])
  * @see JdbcTemplate#update(String, Object[])
- * @since 4.0
+ * @since 1.0
  */
 public class SqlParameterValue extends SqlParameter {
 

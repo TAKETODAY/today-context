@@ -96,7 +96,7 @@ import infra.util.ClassUtils;
  * @see ConfigurableBeanFactory#addPropertyEditorRegistrar
  * @see ConfigurableBeanFactory#registerCustomEditor
  * @see infra.validation.DataBinder#registerCustomEditor
- * @since 4.0 2022/2/17 18:16
+ * @since 1.0
  */
 public class CustomEditorConfigurer extends OrderedSupport implements BeanFactoryPostProcessor, Ordered {
 

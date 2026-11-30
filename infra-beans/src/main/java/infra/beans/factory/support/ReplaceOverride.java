@@ -39,7 +39,7 @@ import infra.util.ObjectUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 12:44
+ * @since 1.0
  */
 public class ReplaceOverride extends MethodOverride {
 
@@ -65,7 +65,6 @@ public class ReplaceOverride extends MethodOverride {
    * @param methodName the name of the method to override
    * @param methodReplacerBeanName the bean name of the {@link MethodReplacer}
    * @param typeIdentifiers a list of type identifiers for parameter types
-   * @since 5.0
    */
   public ReplaceOverride(String methodName, String methodReplacerBeanName, List<String> typeIdentifiers) {
     super(methodName);
@@ -95,7 +94,6 @@ public class ReplaceOverride extends MethodOverride {
    * Return the list of registered type identifiers (fragments of a class string).
    *
    * @see #addTypeIdentifier
-   * @since 5.0
    */
   public List<String> getTypeIdentifiers() {
     return Collections.unmodifiableList(this.typeIdentifiers);

@@ -28,7 +28,7 @@ import infra.core.annotation.MergedAnnotations;
  * to register testcontainer beans.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public interface TestcontainerBeanDefinition extends BeanDefinition {
 

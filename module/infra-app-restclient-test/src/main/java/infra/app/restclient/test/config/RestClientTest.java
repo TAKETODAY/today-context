@@ -68,7 +68,7 @@ import infra.restclient.RestTemplateBuilder;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author Artsiom Yudovin
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

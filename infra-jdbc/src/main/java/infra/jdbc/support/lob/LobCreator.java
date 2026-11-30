@@ -61,7 +61,7 @@ import infra.jdbc.core.support.AbstractLobCreatingPreparedStatementCallback;
  * @see PreparedStatement#setString
  * @see PreparedStatement#setAsciiStream
  * @see PreparedStatement#setCharacterStream
- * @since 04.12.2003
+ * @since 1.0
  */
 public interface LobCreator extends Closeable {
 

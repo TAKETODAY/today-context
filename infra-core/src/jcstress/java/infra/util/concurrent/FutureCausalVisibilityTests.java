@@ -39,7 +39,7 @@ import org.openjdk.jcstress.infra.results.II_Result;
  * ordering bug.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @JCStressTest
 @Description("成功完成后 result 内部字段必须可见（因果一致性）")

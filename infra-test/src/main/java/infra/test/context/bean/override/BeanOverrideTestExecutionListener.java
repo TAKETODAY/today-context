@@ -40,14 +40,13 @@ import infra.util.ReflectionUtils;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author Moritz Halbritter
- * @since 5.0
+ * @since 1.0
  */
 public class BeanOverrideTestExecutionListener extends AbstractTestExecutionListener {
 
   /**
    * The {@link #getOrder() order} value for this listener: {@value}.
    *
-   * @since 5.0
    */
   public static final int ORDER = 1950;
 

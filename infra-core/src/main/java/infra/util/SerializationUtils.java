@@ -41,7 +41,7 @@ import java.io.Serializable;
  * @author Loïc Ledoyen
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/9 21:17
+ * @since 1.0
  */
 public abstract class SerializationUtils {
 

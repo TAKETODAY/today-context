@@ -25,7 +25,7 @@ import infra.messaging.MessagingException;
  * An exception raised by {@link MessageConverter} implementations.
  *
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MessageConversionException extends MessagingException {

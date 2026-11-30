@@ -111,7 +111,7 @@ import infra.util.ObjectUtils;
  * <p>Subclasses can extend this class to provide additional functionality or override default behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/1/18 23:17
+ * @since 1.0
  */
 public abstract sealed class AbstractQuery implements AutoCloseable permits NamedQuery, Query {
 
@@ -1431,7 +1431,7 @@ public abstract sealed class AbstractQuery implements AutoCloseable permits Name
    * Iterable {@link ResultSet} that wraps {@link ResultSetHandlerIterator}.
    *
    * @param <T> result type
-   * @since 4.0
+   * @since 1.0
    */
   private final class ResultIterable<T extends @Nullable Object> extends ResultSetIterable<T> {
 
@@ -1470,7 +1470,7 @@ public abstract sealed class AbstractQuery implements AutoCloseable permits Name
 
   /**
    * @param <T> result type
-   * @since 4.0
+   * @since 1.0
    */
   abstract class CloseResultSetIterator<T extends @Nullable Object> extends ResultSetIterator<T> {
 
@@ -1496,7 +1496,7 @@ public abstract sealed class AbstractQuery implements AutoCloseable permits Name
 
   /**
    * @param <T> result type
-   * @since 4.0
+   * @since 1.0
    */
   final class ResultSetHandlerIterator<T extends @Nullable Object> extends CloseResultSetIterator<T> {
     private final ResultSetExtractor<T> handler;
@@ -1524,7 +1524,7 @@ public abstract sealed class AbstractQuery implements AutoCloseable permits Name
   }
 
   /**
-   * @since 4.0
+   * @since 1.0
    */
   final class TableResultSetIterator extends CloseResultSetIterator<Row> {
 

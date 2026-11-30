@@ -43,7 +43,7 @@ import infra.util.InfraStrategies;
  * @param <T> the enum type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnumerationValue
- * @since 4.0 2022/8/2 20:42
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 public class EnumerationValueTypeHandler<T extends Enum<T>> implements TypeHandler<T> {

@@ -53,7 +53,7 @@ import infra.util.InfraStrategies;
  * @see Scheduler
  * @see ForkJoinPool
  * @see ScheduledThreadPoolExecutor
- * @since 5.0 2024/8/7 11:20
+ * @since 1.0
  */
 final class DefaultScheduler implements Scheduler {
 

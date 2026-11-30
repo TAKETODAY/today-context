@@ -41,7 +41,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ServerResponse#async(Object)
- * @since 4.0
+ * @since 1.0
  */
 public interface AsyncServerResponse extends ServerResponse {
 

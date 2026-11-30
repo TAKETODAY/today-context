@@ -84,7 +84,7 @@ import infra.aot.hint.annotation.Reflective;
  * @see Connector
  * @see GroupOR
  * @see OR
- * @since 5.0
+ * @since 1.0
  */
 @Reflective
 @Target({ ElementType.FIELD, ElementType.METHOD })

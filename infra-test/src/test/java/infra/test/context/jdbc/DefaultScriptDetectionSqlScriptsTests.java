@@ -27,7 +27,7 @@ import infra.test.context.junit.jupiter.JUnitConfig;
  * Integration tests that verify support for default SQL script detection.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(EmptyDatabaseConfig.class)
 @Sql

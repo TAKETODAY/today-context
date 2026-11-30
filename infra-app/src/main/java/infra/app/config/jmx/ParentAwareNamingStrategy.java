@@ -40,7 +40,7 @@ import infra.util.ObjectUtils;
  *
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/9 18:38
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class ParentAwareNamingStrategy extends MetadataNamingStrategy implements ApplicationContextAware {

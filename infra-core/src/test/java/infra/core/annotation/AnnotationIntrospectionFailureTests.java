@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * @author Phillip Webb
  * @see AnnotationUtils
  * @see AnnotatedElementUtils
- * @since 4.0
+ * @since 1.0
  */
 class AnnotationIntrospectionFailureTests {
 

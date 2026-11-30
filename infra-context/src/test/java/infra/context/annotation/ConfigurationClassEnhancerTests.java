@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/7/6 17:31
+ * @since 1.0
  */
 class ConfigurationClassEnhancerTests {
 

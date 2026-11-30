@@ -56,7 +56,7 @@ import infra.util.StringUtils;
  * to the broker channel for delivery.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class UserDestinationMessageHandler implements MessageHandler, SmartLifecycle {
 
@@ -158,7 +158,6 @@ public class UserDestinationMessageHandler implements MessageHandler, SmartLifec
    * <p>By default, this is {@link SmartLifecycle#DEFAULT_PHASE}, but with
    * {@code @EnableWebSocketMessageBroker} configuration it is set to 0.
    *
-   * @since 5.0
    */
   public void setPhase(int phase) {
     this.phase = phase;

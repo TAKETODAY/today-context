@@ -37,7 +37,7 @@ import infra.util.ClassUtils;
  * @see #getInstrumentableClassLoader()
  * @see SimpleInstrumentableClassLoader
  * @see ReflectiveLoadTimeWeaver
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleLoadTimeWeaver implements LoadTimeWeaver {
 

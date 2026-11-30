@@ -56,7 +56,7 @@ import infra.util.StringUtils;
  * @author Madhura Bhave
  * @see #of(CharSequence)
  * @see ConfigurationPropertySource
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public final class ConfigurationPropertyName implements Comparable<ConfigurationPropertyName> {

@@ -57,7 +57,7 @@ import infra.test.context.transaction.TransactionalTestExecutionListener;
  * @author Sam Brannen
  * @see Rollback
  * @see TransactionalTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

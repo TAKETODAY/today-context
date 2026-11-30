@@ -24,7 +24,7 @@ import infra.test.web.mock.client.ExchangeResult;
  * Default implementation of {@link RestTestClientResponse}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 final class DefaultRestTestClientResponse implements RestTestClientResponse {
 

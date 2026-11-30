@@ -36,7 +36,7 @@ import java.sql.SQLException;
  * @author Rod Johnson
  * @see JdbcTemplate#batchUpdate(String, BatchPreparedStatementSetter)
  * @see InterruptibleBatchPreparedStatementSetter
- * @since March 2, 2003
+ * @since 1.0
  */
 public interface BatchPreparedStatementSetter {
 

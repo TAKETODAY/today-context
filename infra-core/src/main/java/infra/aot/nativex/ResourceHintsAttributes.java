@@ -41,7 +41,7 @@ import infra.aot.hint.ResourcePatternHints;
  * @see <a href="https://www.graalvm.org/jdk25/reference-manual/native-image/metadata/#resources">Accessing Resources in Native Images</a>
  * @see <a href="https://www.graalvm.org/jdk25/reference-manual/native-image/metadata/#resource-bundles">Accessing Resource Bundles in Native Images</a>
  * @see <a href="https://www.graalvm.org/jdk25/reference-manual/native-image/overview/BuildConfiguration">Native Image Build Configuration</a>
- * @since 5.0
+ * @since 1.0
  */
 class ResourceHintsAttributes {
 

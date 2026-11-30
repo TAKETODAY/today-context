@@ -28,7 +28,7 @@ import java.lang.annotation.Target;
  * Marker annotation to trigger {@link GlobalFruitContextCustomizerFactory}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)

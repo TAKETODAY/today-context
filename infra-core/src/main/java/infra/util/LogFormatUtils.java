@@ -29,7 +29,7 @@ import infra.logging.Logger;
  * Utility methods for formatting and logging messages.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0 2020/12/6 18:29
+ * @since 1.0
  */
 public abstract class LogFormatUtils {
 

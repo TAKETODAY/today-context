@@ -33,7 +33,7 @@ import infra.aop.support.AbstractBeanFactoryPointcutAdvisor;
  * @see #setAdviceBeanName
  * @see TransactionInterceptor
  * @see TransactionAttributeSourceAdvisor
- * @since 4.0
+ * @since 1.0
  */
 public class BeanFactoryTransactionAttributeSourceAdvisor extends AbstractBeanFactoryPointcutAdvisor {
 

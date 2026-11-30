@@ -57,7 +57,7 @@ import infra.web.util.UriTemplateHandler;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class DefaultRestClientBuilder implements RestClient.Builder {
 
@@ -82,7 +82,6 @@ final class DefaultRestClientBuilder implements RestClient.Builder {
 
   public @Nullable HttpHeaders defaultHeaders;
 
-  /** @since 5.0 */
   public @Nullable MultiValueMap<String, String> defaultCookies;
 
   public @Nullable Consumer<RestClient.RequestHeadersSpec<?>> defaultRequest;

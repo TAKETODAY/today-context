@@ -62,7 +62,7 @@ import infra.web.mock.support.GenericMockWebApplicationContext;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #loadContext(MergedContextConfiguration)
  * @see #loadContext(String...)
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractGenericWebContextLoader extends AbstractContextLoader implements AotContextLoader {
 

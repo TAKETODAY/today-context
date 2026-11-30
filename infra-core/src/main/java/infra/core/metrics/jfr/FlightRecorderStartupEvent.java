@@ -31,7 +31,7 @@ import jdk.jfr.Label;
  * as a single {@code String}, since Flight Recorder events do not support complex types.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 @Category("Spring Application")
 @Label("Startup Step")

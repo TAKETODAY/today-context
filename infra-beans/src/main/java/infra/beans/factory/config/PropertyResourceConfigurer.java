@@ -47,7 +47,7 @@ import infra.util.ObjectUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PropertyOverrideConfigurer
- * @since 4.0 2021/12/12 14:37
+ * @since 1.0
  */
 public abstract class PropertyResourceConfigurer extends PropertiesLoaderSupport implements BeanFactoryPostProcessor, PriorityOrdered {
 

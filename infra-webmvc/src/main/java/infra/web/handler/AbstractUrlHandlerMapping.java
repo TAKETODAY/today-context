@@ -47,19 +47,16 @@ import infra.web.util.pattern.PathPattern;
  * @author Juergen Hoeller
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2020/12/23 15:56
+ * @since 1.0
  */
 public abstract class AbstractUrlHandlerMapping extends AbstractHandlerMapping {
 
   private @Nullable Object rootHandler;
 
-  // @since 4.0
   private boolean lazyInitHandlers = false;
 
-  // @since 4.0
   private final LinkedHashMap<String, Object> handlerMap = new LinkedHashMap<>();
 
-  // @since 4.0
   private final LinkedHashMap<PathPattern, Object> pathPatternHandlerMap = new LinkedHashMap<>();
 
   /**
@@ -89,7 +86,6 @@ public abstract class AbstractUrlHandlerMapping extends AbstractHandlerMapping {
    * "lazy-init" will not work, as they are initialized through the
    * references from the handler mapping in this case.
    *
-   * @since 4.0
    */
   public void setLazyInitHandlers(boolean lazyInitHandlers) {
     this.lazyInitHandlers = lazyInitHandlers;
@@ -100,7 +96,6 @@ public abstract class AbstractUrlHandlerMapping extends AbstractHandlerMapping {
    *
    * @param request current HTTP request context
    * @return the handler instance, or {@code null} if none found
-   * @since 4.0
    */
   @Override
   protected @Nullable Object getHandlerInternal(ServerHttpExchange request) {
@@ -132,7 +127,6 @@ public abstract class AbstractUrlHandlerMapping extends AbstractHandlerMapping {
    *
    * @param request current HTTP request
    * @return a matching handler, or {@code null} if not found
-   * @since 4.0
    */
   protected @Nullable Object lookupHandler(ServerHttpExchange request) {
     PathContainer lookupPath = request.getRequestPath();
@@ -212,7 +206,6 @@ public abstract class AbstractUrlHandlerMapping extends AbstractHandlerMapping {
    * @param handler the name or bean instance of the handler bean
    * @throws BeansException if the handler couldn't be registered
    * @throws IllegalStateException if there is a conflicting handler registered
-   * @since 4.0
    */
   protected void registerHandler(String[] urlPaths, Object handler) throws BeansException, IllegalStateException {
     Assert.notNull(urlPaths, "URL path array is required");

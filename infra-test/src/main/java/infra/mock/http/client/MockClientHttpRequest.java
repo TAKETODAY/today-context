@@ -38,7 +38,7 @@ import infra.web.util.UriComponentsBuilder;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class MockClientHttpRequest extends MockHttpOutputMessage implements ClientHttpRequest {
 
@@ -76,7 +76,6 @@ public class MockClientHttpRequest extends MockHttpOutputMessage implements Clie
    * Create a {@code MockClientHttpRequest} with the given {@link HttpMethod},
    * URI template, and URI template variable values.
    *
-   * @since 5.0
    */
   public MockClientHttpRequest(HttpMethod httpMethod, String uriTemplate, Object... vars) {
     this(httpMethod, UriComponentsBuilder.forURIString(uriTemplate).buildAndExpand(vars).encode().toURI());

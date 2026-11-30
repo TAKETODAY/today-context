@@ -41,7 +41,7 @@ import infra.util.StringUtils;
  * @author Arjen Poutsma
  * @author Violeta Georgieva
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractListenerWriteProcessor<T> implements Processor<T, Void> {
 
@@ -67,10 +67,7 @@ public abstract class AbstractListenerWriteProcessor<T> implements Processor<T, 
   private volatile boolean sourceCompleted;
 
   /**
-   * Indicates we're waiting for one last isReady-onWritePossible cycle
-   * after "onComplete" because some Web containers expect this to take
-   * place before completing the async request.
-   * See https://github.com/eclipse-ee4j/servlet-api/issues/273
+   * Indicates that completion is waiting for a final write-readiness callback.
    */
   private volatile boolean readyToCompleteAfterLastWrite;
 
@@ -272,7 +269,6 @@ public abstract class AbstractListenerWriteProcessor<T> implements Processor<T, 
    * the process of being written when the error took place.
    *
    * @param data the data to be released
-   * @since 4.0
    */
   protected abstract void discardData(T data);
 

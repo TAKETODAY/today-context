@@ -36,7 +36,7 @@ import infra.util.ReflectionUtils;
  *
  * @author Joe Walnes
  * @author TODAY 2021/9/5 16:42
- * @since 4.0
+ * @since 1.0
  */
 public final class SunReflectionFactoryInstantiator extends BeanInstantiator {
 

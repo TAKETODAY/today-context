@@ -36,7 +36,7 @@ import infra.persistence.sql.Restriction;
  * @see Condition
  * @see PropertyConditionStrategy
  * @see EntityProperty
- * @since 5.0
+ * @since 1.0
  */
 public class PropertyCondition implements Condition {
 

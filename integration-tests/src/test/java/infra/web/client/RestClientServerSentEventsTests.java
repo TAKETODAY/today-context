@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/5/10 16:16
+ * @since 1.0
  */
 @TestPropertySource(properties = "logging.level.web=debug")
 @InfraTest(webEnvironment = WebEnvironment.RANDOM_PORT)

@@ -28,7 +28,7 @@ import java.util.List;
  *
  * @param <B> a self reference to the builder type
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractMockServerSpec<B extends WebTestClient.MockServerSpec<B>>
         implements WebTestClient.MockServerSpec<B> {

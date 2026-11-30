@@ -78,7 +78,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Juergen Hoeller
  * @author Chris Beams
  * @author Stephane Nicoll
- * @since 4.0 2021/12/9 21:53
+ * @since 1.0
  */
 class ClassPathScanningCandidateComponentProviderTests {
 

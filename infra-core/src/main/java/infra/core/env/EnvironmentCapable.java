@@ -38,7 +38,7 @@ package infra.core.env;
  * @see Environment
  * @see ConfigurableEnvironment
  * @see infra.context.ConfigurableApplicationContext#getEnvironment()
- * @since 4.0
+ * @since 1.0
  */
 public interface EnvironmentCapable {
 

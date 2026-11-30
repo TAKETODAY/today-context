@@ -28,7 +28,7 @@ import infra.test.web.mock.setup.ConfigurableMockMvcBuilder;
  *
  * @author Andy Wilkinson
  * @see MockMvcAutoConfiguration
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MockMvcBuilderCustomizer {

@@ -35,7 +35,7 @@ import infra.core.ssl.SslBundles;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see WebServerFactoryCustomizer
- * @since 4.0
+ * @since 1.0
  */
 public interface ConfigurableWebServerFactory extends WebServerFactory {
 
@@ -59,7 +59,6 @@ public interface ConfigurableWebServerFactory extends WebServerFactory {
    * Sets the bind address for the web server.
    *
    * @param bindAddress the bind address
-   * @since 5.0
    */
   void setBindAddress(@Nullable SocketAddress bindAddress);
 
@@ -104,7 +103,6 @@ public interface ConfigurableWebServerFactory extends WebServerFactory {
    *
    * @param forwardedRequestHeaders settings for forwarded request headers or
    * {@code null} if forwarded headers should not be considered
-   * @since 5.0
    */
   void setForwardedRequestHeaders(@Nullable ForwardedRequestHeaders forwardedRequestHeaders);
 

@@ -30,7 +30,7 @@ import org.jspecify.annotations.Nullable;
  * @author Moritz Halbritter
  * @author Andy Wilkinson
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public interface ConnectionDetailsFactory<S, D extends ConnectionDetails> {
 

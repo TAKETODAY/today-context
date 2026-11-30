@@ -41,7 +41,7 @@ import infra.cache.concurrent.ConcurrentMapCache;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleKey
  * @see CachingConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleKeyGenerator implements KeyGenerator {
 

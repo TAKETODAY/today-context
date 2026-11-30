@@ -61,7 +61,7 @@ import infra.beans.factory.annotation.Autowired;
  * @see ImportSelector
  * @see ImportResource
  * @see ImportBeanDefinitionRegistrar
- * @since 2019-10-01 17:27
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.TYPE, ElementType.METHOD })

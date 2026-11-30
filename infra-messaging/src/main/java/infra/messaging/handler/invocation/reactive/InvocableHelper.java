@@ -42,7 +42,7 @@ import reactor.core.publisher.Mono;
  * configuration necessary to do so.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 class InvocableHelper {
 
@@ -81,7 +81,6 @@ class InvocableHelper {
   /**
    * Return the configured resolvers.
    *
-   * @since 5.0
    */
   public HandlerMethodArgumentResolverComposite getArgumentResolvers() {
     return this.argumentResolvers;

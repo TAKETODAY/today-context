@@ -41,7 +41,7 @@ import infra.util.StringUtils;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @author TODAY 2021/10/2 22:45
- * @since 4.0
+ * @since 1.0
  */
 public final class BeanDefinitionBuilder {
 

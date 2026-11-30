@@ -30,7 +30,7 @@ import java.lang.annotation.Target;
  * containing multiple {@link ManagedNotification ManagedNotifications}.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

@@ -28,7 +28,7 @@ import java.io.Serializable;
  * for cache stores which otherwise do not support {@code null} values.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/9/25 10:42
+ * @since 1.0
  */
 public final class NullValue implements Serializable {
 

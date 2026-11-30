@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author Scott Frederick
  * @author Sangmin Park
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class JdkClientHttpRequestFactoryBuilder extends AbstractClientHttpRequestFactoryBuilder<JdkClientHttpRequestFactory> {
 
@@ -80,7 +80,6 @@ public final class JdkClientHttpRequestFactoryBuilder extends AbstractClientHttp
    *
    * @param proxySelector the new proxy selector
    * @return a new {@link JdkClientHttpRequestFactoryBuilder} instance
-   * @since 5.0
    */
   public JdkClientHttpRequestFactoryBuilder withProxySelector(ProxySelector proxySelector) {
     return new JdkClientHttpRequestFactoryBuilder(getCustomizers(), this.httpClientBuilder.withProxySelector(proxySelector));

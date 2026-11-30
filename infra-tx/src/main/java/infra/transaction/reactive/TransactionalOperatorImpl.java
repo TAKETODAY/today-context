@@ -40,7 +40,7 @@ import reactor.core.publisher.Mono;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #execute
  * @see ReactiveTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 final class TransactionalOperatorImpl implements TransactionalOperator {
   private static final Logger log = LoggerFactory.getLogger(TransactionalOperatorImpl.class);

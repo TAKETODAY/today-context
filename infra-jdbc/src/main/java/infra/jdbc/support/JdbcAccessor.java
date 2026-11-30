@@ -51,7 +51,7 @@ import infra.util.Assert;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public abstract class JdbcAccessor {
 

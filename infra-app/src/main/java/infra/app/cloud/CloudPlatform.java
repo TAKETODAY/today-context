@@ -38,7 +38,7 @@ import infra.core.env.StandardEnvironment;
  * @author Brian Clozel
  * @author Nguyen Sach
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/28 18:12
+ * @since 1.0
  */
 public enum CloudPlatform {
 

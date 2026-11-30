@@ -42,7 +42,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.format.datetime.standard.DateTimeFormatterRegistrar
  * @see FormatterRegistrar#registerFormatters
- * @since 4.0
+ * @since 1.0
  */
 public class DateFormatterRegistrar implements FormatterRegistrar {
 

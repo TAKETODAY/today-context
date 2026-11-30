@@ -31,7 +31,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  * from the application context.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0 2021/4/2 23:21
+ * @since 1.0
  */
 public class AutowiredParameterResolver implements ParameterResolvingStrategy {
 

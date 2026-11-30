@@ -52,7 +52,7 @@ import infra.core.codec.Encoder;
  * </ul>
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface ServerCodecConfigurer extends CodecConfigurer {
 

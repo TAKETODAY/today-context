@@ -41,7 +41,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RedirectModel
  * @see Model
- * @since 4.0 2022/4/27 16:51
+ * @since 1.0
  */
 public class ModelMethodProcessor implements ReturnValueHandler, ParameterResolvingStrategy {
 

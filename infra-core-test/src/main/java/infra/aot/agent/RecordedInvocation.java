@@ -36,7 +36,7 @@ import infra.util.ClassUtils;
  * to match them against an existing {@link infra.aot.hint.RuntimeHints} configuration.
  *
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 public final class RecordedInvocation {
 

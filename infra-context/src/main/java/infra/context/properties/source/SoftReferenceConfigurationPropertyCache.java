@@ -34,7 +34,7 @@ import java.util.function.UnaryOperator;
  * @param <T> the value type
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class SoftReferenceConfigurationPropertyCache<T> implements ConfigurationPropertyCaching {
 

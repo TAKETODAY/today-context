@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @author Marten Deinum
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class JdkClientHttpRequestFactory implements ClientHttpRequestFactory {
 
@@ -111,7 +111,6 @@ public class JdkClientHttpRequestFactory implements ClientHttpRequestFactory {
   /**
    * Set whether support for uncompressing "gzip" and "deflate" HTTP responses is enabled.
    *
-   * @since 5.0
    */
   public void enableCompression(boolean enable) {
     this.compression = enable;

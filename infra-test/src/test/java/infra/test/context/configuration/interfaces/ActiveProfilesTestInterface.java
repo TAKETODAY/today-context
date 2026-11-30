@@ -22,7 +22,7 @@ import infra.test.context.ActiveProfiles;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ActiveProfiles("dev")
 interface ActiveProfilesTestInterface {

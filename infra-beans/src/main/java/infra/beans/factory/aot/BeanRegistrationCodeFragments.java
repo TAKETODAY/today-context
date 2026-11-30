@@ -47,7 +47,7 @@ import infra.javapoet.CodeBlock;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanRegistrationCodeFragmentsDecorator
  * @see BeanRegistrationAotContribution#withCustomCodeFragments(UnaryOperator)
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanRegistrationCodeFragments {
 

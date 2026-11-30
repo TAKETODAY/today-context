@@ -39,7 +39,7 @@ import infra.jdbc.object.StoredProcedure;
  * @see java.sql.Types
  * @see CallableStatement#getObject
  * @see StoredProcedure#execute(java.util.Map)
- * @since 4.0
+ * @since 1.0
  */
 public interface SqlReturnType {
 

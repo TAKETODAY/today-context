@@ -38,7 +38,7 @@ import infra.util.comparator.ExceptionDepthComparator;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractExceptionHandlerMethodResolver {
 
@@ -117,7 +117,6 @@ public abstract class AbstractExceptionHandlerMethodResolver {
    *
    * @param exceptionType the exception type
    * @return a Method to handle the exception, or {@code null} if none found
-   * @since 5.0
    */
   public @Nullable Method resolveMethodByExceptionType(Class<? extends Throwable> exceptionType) {
     Method method = this.exceptionLookupCache.get(exceptionType);

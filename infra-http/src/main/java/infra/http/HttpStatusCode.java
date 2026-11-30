@@ -28,7 +28,7 @@ import java.io.Serializable;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://www.iana.org/assignments/http-status-codes">HTTP Status Code Registry</a>
  * @see <a href="https://en.wikipedia.org/wiki/List_of_HTTP_status_codes">List of HTTP status codes - Wikipedia</a>
- * @since 4.0 2022/4/1 21:31
+ * @since 1.0
  */
 public interface HttpStatusCode extends Serializable {
 

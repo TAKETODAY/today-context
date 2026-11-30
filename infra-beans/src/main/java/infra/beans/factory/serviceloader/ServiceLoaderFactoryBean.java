@@ -30,7 +30,7 @@ import infra.beans.factory.FactoryBean;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Juergen Hoeller
  * @see java.util.ServiceLoader
- * @since 4.0
+ * @since 1.0
  */
 public class ServiceLoaderFactoryBean extends AbstractServiceLoaderBasedFactoryBean implements BeanClassLoaderAware {
 

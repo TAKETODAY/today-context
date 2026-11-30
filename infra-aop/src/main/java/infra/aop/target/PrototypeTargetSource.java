@@ -35,7 +35,7 @@ import infra.beans.factory.BeanFactory;
  * @author TODAY 2021/2/1 20:46
  * @see #setBeanFactory
  * @see #setTargetBeanName
- * @since 3.0
+ * @since 1.0
  */
 public class PrototypeTargetSource extends AbstractPrototypeTargetSource {
 

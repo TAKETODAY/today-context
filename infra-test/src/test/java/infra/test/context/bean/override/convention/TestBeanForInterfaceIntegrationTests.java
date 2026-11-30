@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * in implemented interfaces.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class TestBeanForInterfaceIntegrationTests implements TestBeanFactory {

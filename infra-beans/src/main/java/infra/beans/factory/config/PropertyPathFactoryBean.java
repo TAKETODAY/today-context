@@ -73,7 +73,7 @@ import infra.util.StringUtils;
  * @see #setTargetObject
  * @see #setTargetBeanName
  * @see #setPropertyPath
- * @since 4.0 2021/11/30 15:08
+ * @since 1.0
  */
 public class PropertyPathFactoryBean implements FactoryBean<Object>, BeanNameAware, BeanFactoryAware {
   private static final Logger logger = LoggerFactory.getLogger(PropertyPathFactoryBean.class);

@@ -31,7 +31,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see BeanInstanceSupplier
  * @see AutowiredMethodArgumentsResolver
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface AutowiredArguments {

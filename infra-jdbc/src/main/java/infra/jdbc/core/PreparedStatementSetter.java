@@ -40,7 +40,7 @@ import java.sql.SQLException;
  * @author Rod Johnson
  * @see JdbcTemplate#update(String, PreparedStatementSetter)
  * @see JdbcTemplate#query(String, PreparedStatementSetter, ResultSetExtractor)
- * @since March 2, 2003
+ * @since 1.0
  */
 @FunctionalInterface
 public interface PreparedStatementSetter {

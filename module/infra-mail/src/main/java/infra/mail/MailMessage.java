@@ -36,7 +36,7 @@ import infra.mail.javamail.MimeMessageHelper;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleMailMessage
  * @see MimeMessageHelper
- * @since 4.0
+ * @since 1.0
  */
 public interface MailMessage {
 

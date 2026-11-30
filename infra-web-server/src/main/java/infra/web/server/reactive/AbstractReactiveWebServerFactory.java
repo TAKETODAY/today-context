@@ -25,7 +25,7 @@ import infra.web.server.AbstractConfigurableWebServerFactory;
  *
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractReactiveWebServerFactory extends AbstractConfigurableWebServerFactory
         implements ConfigurableReactiveWebServerFactory {

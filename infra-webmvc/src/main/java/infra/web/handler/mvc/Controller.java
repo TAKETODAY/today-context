@@ -26,10 +26,8 @@ import infra.web.HttpRequestHandler;
 import infra.web.ServerHttpExchange;
 
 /**
- * Base Controller interface, representing a component that receives
- * {@code ServerHttpExchange} instances just like a {@code HttpServlet}
- * but is able to participate in an MVC workflow. Controllers are
- * comparable to the notion of a Struts {@code Action}.
+ * Base interface for controllers that handle a {@link ServerHttpExchange}
+ * within the MVC workflow.
  *
  * <p>Any implementation of the Controller interface should be a
  * <i>reusable, thread-safe</i> class, capable of handling multiple
@@ -60,21 +58,16 @@ import infra.web.ServerHttpExchange;
  *
  * <h3>Notes on design and testing</h3>
  *
- * <p>The Controller interface is explicitly designed to operate on ServerHttpExchange
- * objects, just like an HttpServlet. It does not aim to  decouple itself from
- * the Web API, in contrast to, for example, WebWork, JSF or Tapestry.
- * Instead, the full power of the Web API is available, allowing Controllers to be
- * general-purpose: a Controller is able to not only handle web user interface
- * requests but also to process remoting protocols or to generate reports on demand.
+ * <p>Controllers can use the exchange to inspect request data and write the
+ * response directly, for example when generating a report on demand.
  *
  * <p>Controllers can easily be tested by passing in mock objects for the
  * ServerHttpExchange objects as parameters to the
  * {@link #handleRequest(ServerHttpExchange) handleRequest}
  * method. As a convenience, Framework ships with a set of Web API mocks
  * that are suitable for testing any kind of web components, but are particularly
- * suitable for testing web controllers. In contrast to a Struts Action,
- * there is no need to mock the ActionServlet or any other infrastructure;
- * mocking ServerHttpExchange is sufficient.
+ * suitable for testing web controllers. A test can invoke the controller
+ * directly with a mock {@code ServerHttpExchange}.
  *
  * <p>If Controllers need to be aware of specific environment references, they can
  * choose to implement specific awareness interfaces, just like any other bean in a
@@ -98,7 +91,7 @@ import infra.web.ServerHttpExchange;
  * @see AbstractController
  * @see ApplicationContextAware
  * @see ResourceLoaderAware
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Controller extends HttpRequestHandler {

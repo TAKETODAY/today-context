@@ -31,7 +31,7 @@ import infra.context.properties.sample.TestName;
  * @param namedComponent description of a named component
  * @param someByte last description in Javadoc
  * @author Pavel Anisimov
- * @since 1.0.0
+ * @since 1.0
  */
 @TestConfigurationProperties("record.descriptions")
 public record ExampleRecord(String someString, Integer someInteger, Boolean someBoolean, Long someLong,

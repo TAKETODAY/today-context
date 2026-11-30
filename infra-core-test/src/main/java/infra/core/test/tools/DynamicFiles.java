@@ -35,7 +35,7 @@ import java.util.stream.Stream;
  *
  * @param <F> the {@link DynamicFile} type
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 final class DynamicFiles<F extends DynamicFile> implements Iterable<F> {
 

@@ -50,7 +50,7 @@ import infra.jdbc.core.simple.JdbcClient;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SqlCharacterValue
  * @see SqlParameterValue
- * @since 4.0
+ * @since 1.0
  */
 public class SqlBinaryValue implements SqlTypeValue {
 

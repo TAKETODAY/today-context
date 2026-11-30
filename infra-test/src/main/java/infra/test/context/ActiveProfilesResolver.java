@@ -32,7 +32,7 @@ package infra.test.context;
  * @author Sam Brannen
  * @author Michail Nikolaev
  * @see ActiveProfiles
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ActiveProfilesResolver {

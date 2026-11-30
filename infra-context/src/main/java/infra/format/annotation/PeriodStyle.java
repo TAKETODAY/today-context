@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @author Yingzi Zhang
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Period
- * @since 4.0
+ * @since 1.0
  */
 public enum PeriodStyle {
 

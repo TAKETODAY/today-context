@@ -8,7 +8,7 @@ import infra.context.properties.ConfigurationProperties;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EntityManagerAutoConfiguration
- * @since 5.0 2026/1/29 14:31
+ * @since 1.0
  */
 @ConfigurationProperties("persistence")
 public class PersistenceProperties {

@@ -44,7 +44,7 @@ import infra.util.StringUtils;
  * @see <a href="https://tools.ietf.org/html/rfc7233">HTTP/1.1: Range Requests</a>
  * @see HttpHeaders#setRange(Collection)
  * @see HttpHeaders#getRange()
- * @since 4.0 2021/11/6 23:43
+ * @since 1.0
  */
 public abstract class HttpRange {
 
@@ -169,7 +169,6 @@ public abstract class HttpRange {
    * the {@code Range} header should be ignored
    * @throws IllegalArgumentException if the ranges cannot be parsed
    * @see <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.5">RFC 9110, Section 13.1.5</a>
-   * @since 5.0
    */
   public static List<HttpRange> resolveRanges(HttpHeaders requestHeaders, HttpHeaders responseHeaders) {
     Assert.notNull(requestHeaders, "Request headers must not be null");

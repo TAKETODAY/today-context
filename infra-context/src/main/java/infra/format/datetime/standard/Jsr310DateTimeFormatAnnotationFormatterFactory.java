@@ -48,7 +48,7 @@ import infra.util.StringUtils;
  * @author Kazuki Shimizu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DateTimeFormat
- * @since 4.0
+ * @since 1.0
  */
 public class Jsr310DateTimeFormatAnnotationFormatterFactory extends EmbeddedValueResolutionSupport
         implements AnnotationFormatterFactory<DateTimeFormat> {

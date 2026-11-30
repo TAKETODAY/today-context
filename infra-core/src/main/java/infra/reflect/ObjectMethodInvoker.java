@@ -31,7 +31,7 @@ import infra.util.ObjectUtils;
  * {@code getClass}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class ObjectMethodInvoker extends MethodInvoker implements MethodAccessor {
 

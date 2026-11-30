@@ -44,7 +44,7 @@ import infra.lang.Contract;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/21 10:41
+ * @since 1.0
  */
 class NotConstructorBoundInjectionFailureAnalyzer
         extends AbstractInjectionFailureAnalyzer<NoSuchBeanDefinitionException> implements Ordered {

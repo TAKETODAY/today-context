@@ -27,7 +27,7 @@ import org.skyscreamer.jsonassert.JSONAssert;
  * href="https://jsonassert.skyscreamer.org/">JSONassert</a> library.
  *
  * @author Sebastien Deleuze
- * @since 4.0
+ * @since 1.0
  */
 public class JsonExpectationsHelper {
 

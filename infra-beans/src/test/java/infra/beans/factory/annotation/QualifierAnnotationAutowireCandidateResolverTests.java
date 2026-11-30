@@ -36,7 +36,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
  * Unit tests for {@link QualifierAnnotationAutowireCandidateResolver}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class QualifierAnnotationAutowireCandidateResolverTests {
 

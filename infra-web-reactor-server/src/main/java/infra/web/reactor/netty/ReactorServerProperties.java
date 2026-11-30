@@ -29,7 +29,7 @@ import infra.util.DataSize;
  * ReactorNetty properties.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/13 17:10
+ * @since 1.0
  */
 @ConfigurationProperties("server.reactor-netty")
 public class ReactorServerProperties {

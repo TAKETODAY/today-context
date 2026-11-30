@@ -27,7 +27,7 @@ import infra.util.Assert;
  * single given DataSource, returned for any data source name.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class SingleDataSourceLookup implements DataSourceLookup {
 

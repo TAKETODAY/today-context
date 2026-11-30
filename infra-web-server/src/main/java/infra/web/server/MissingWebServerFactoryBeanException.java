@@ -28,7 +28,7 @@ import infra.web.server.context.WebServerApplicationContext;
  * @author Guirong Hu
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/8 21:22
+ * @since 1.0
  */
 public class MissingWebServerFactoryBeanException extends NoSuchBeanDefinitionException {
 

@@ -89,6 +89,16 @@ class MockMvcTesterTests {
   }
 
   @Test
+  void resultExposesThePerformedRequestAndResponse() {
+    MockMvcTester mockMvc = MockMvcTester.of(HelloController.class);
+    MvcTestResult result = mockMvc.perform(get("/hello").header("X-Test-Id", "hello-request"));
+
+    assertThat(result).hasStatusOk();
+    assertThat(result.getRequest().getHeader("X-Test-Id")).isEqualTo("hello-request");
+    assertThat(result.getResponse()).isSameAs(result.getMvcResult().getResponse());
+  }
+
+  @Test
   void createWithControllersShouldUseThemAsIs() {
     MockMvcTester mockMvc = MockMvcTester.of(new HelloController(),
             new CounterController(new AtomicInteger(41)));

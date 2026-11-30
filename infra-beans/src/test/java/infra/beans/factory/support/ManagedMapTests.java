@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/25 13:58
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 class ManagedMapTests {

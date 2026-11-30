@@ -52,7 +52,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Session
- * @since 2019-09-27 22:36
+ * @since 1.0
  */
 public class SessionMethodArgumentResolver extends SessionManagerOperations implements ParameterResolvingStrategy {
 

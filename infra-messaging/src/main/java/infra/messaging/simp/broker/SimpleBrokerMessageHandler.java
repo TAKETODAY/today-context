@@ -50,7 +50,7 @@ import infra.util.PathMatcher;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
 
@@ -120,7 +120,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
    * @see #setSubscriptionRegistry
    * @see DefaultSubscriptionRegistry#setPathMatcher
    * @see infra.util.AntPathMatcher
-   * @since 5.0
    */
   public void setPathMatcher(@Nullable PathMatcher pathMatcher) {
     this.pathMatcher = pathMatcher;
@@ -144,7 +143,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
    * @see #setSubscriptionRegistry
    * @see DefaultSubscriptionRegistry#setCacheLimit
    * @see DefaultSubscriptionRegistry#DEFAULT_CACHE_LIMIT
-   * @since 5.0
    */
   public void setCacheLimit(@Nullable Integer cacheLimit) {
     this.cacheLimit = cacheLimit;
@@ -177,7 +175,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
    * or blank to disable selector header support
    * @see #setSubscriptionRegistry
    * @see DefaultSubscriptionRegistry#setSelectorHeaderName(String)
-   * @since 5.0
    */
   public void setSelectorHeaderName(@Nullable String selectorHeaderName) {
     this.selectorHeaderName = selectorHeaderName;
@@ -196,7 +193,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
    * {@link #setHeartbeatValue heartbeatValue} to "10000, 10000".
    * <p>By default this is not set.
    *
-   * @since 5.0
    */
   public void setTaskScheduler(@Nullable TaskScheduler taskScheduler) {
     this.taskScheduler = taskScheduler;
@@ -208,7 +204,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
   /**
    * Return the configured TaskScheduler.
    *
-   * @since 5.0
    */
   public @Nullable TaskScheduler getTaskScheduler() {
     return this.taskScheduler;
@@ -222,7 +217,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
    * taskScheduler} in which case the default becomes "10000,10000"
    * (in milliseconds).
    *
-   * @since 5.0
    */
   public void setHeartbeatValue(long @Nullable [] heartbeat) {
     if (heartbeat != null && (heartbeat.length != 2 || heartbeat[0] < 0 || heartbeat[1] < 0)) {
@@ -234,7 +228,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
   /**
    * The configured value for the heart-beat settings.
    *
-   * @since 5.0
    */
   public long @Nullable [] getHeartbeatValue() {
     return this.heartbeatValue;
@@ -245,7 +238,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
    * of all messages sent to the client outbound channel.
    * <p>By default this property is not set.
    *
-   * @since 5.0
    */
   public void setHeaderInitializer(@Nullable MessageHeaderInitializer headerInitializer) {
     this.headerInitializer = headerInitializer;
@@ -254,7 +246,6 @@ public class SimpleBrokerMessageHandler extends AbstractBrokerMessageHandler {
   /**
    * Return the configured header initializer.
    *
-   * @since 5.0
    */
   public @Nullable MessageHeaderInitializer getHeaderInitializer() {
     return this.headerInitializer;

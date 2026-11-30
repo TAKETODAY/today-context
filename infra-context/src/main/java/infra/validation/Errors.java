@@ -47,7 +47,7 @@ import infra.beans.PropertyAccessor;
  * @see ValidationUtils
  * @see SimpleErrors
  * @see BindingResult
- * @since 4.0
+ * @since 1.0
  */
 public interface Errors {
 

@@ -47,7 +47,7 @@ import infra.util.function.SingletonSupplier;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableCaching
- * @since 4.0
+ * @since 1.0
  */
 @DisableDependencyInjection
 @Configuration(proxyBeanMethods = false)

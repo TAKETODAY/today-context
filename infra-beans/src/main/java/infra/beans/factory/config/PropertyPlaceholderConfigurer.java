@@ -53,7 +53,7 @@ import infra.util.PropertyPlaceholderHandler;
  * @see #setSystemPropertiesModeName
  * @see PlaceholderConfigurerSupport
  * @see PropertyOverrideConfigurer
- * @since 4.0 2022/1/5 23:28
+ * @since 1.0
  */
 public class PropertyPlaceholderConfigurer extends PlaceholderConfigurerSupport {
 

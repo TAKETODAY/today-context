@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @author Josh Cummings
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2018-07-07 21:33:52
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Converter<S, T extends @Nullable Object> {
@@ -60,7 +60,6 @@ public interface Converter<S, T extends @Nullable Object> {
    * and the composed {@link Converter}
    * @return a composed {@link Converter} that first applies this {@link Converter}
    * and then applies the {@code after} {@link Converter}
-   * @since 4.0
    */
   default <U extends @Nullable Object> Converter<S, @Nullable U> andThen(Converter<? super T, ? extends @Nullable U> after) {
     Assert.notNull(after, "After Converter is required");

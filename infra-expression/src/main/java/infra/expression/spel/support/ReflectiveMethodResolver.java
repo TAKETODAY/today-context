@@ -53,7 +53,7 @@ import infra.expression.spel.SpelMessage;
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see StandardEvaluationContext#addMethodResolver(MethodResolver)
- * @since 4.0
+ * @since 1.0
  */
 public class ReflectiveMethodResolver implements MethodResolver {
 

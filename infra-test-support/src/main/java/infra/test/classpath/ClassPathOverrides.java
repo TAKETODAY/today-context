@@ -30,7 +30,7 @@ import java.lang.annotation.Target;
  * Annotation used to override entries on the classpath.
  *
  * @author Andy Wilkinson
- * @since 4.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.TYPE, ElementType.METHOD })

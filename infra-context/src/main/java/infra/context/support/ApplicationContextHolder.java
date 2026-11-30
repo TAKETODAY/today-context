@@ -28,7 +28,7 @@ import infra.context.ApplicationContext;
  * {@link ApplicationContext} holder
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/10/12 22:39
+ * @since 1.0
  */
 public abstract class ApplicationContextHolder {
 

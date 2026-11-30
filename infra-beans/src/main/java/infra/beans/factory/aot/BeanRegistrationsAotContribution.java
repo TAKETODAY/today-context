@@ -49,7 +49,7 @@ import infra.javapoet.MethodSpec;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanRegistrationsAotProcessor
- * @since 4.0
+ * @since 1.0
  */
 class BeanRegistrationsAotContribution implements BeanFactoryInitializationAotContribution {
 

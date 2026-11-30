@@ -49,7 +49,7 @@ import infra.jdbc.BadSqlGrammarException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.sql.SQLException#getSQLState()
  * @see SQLErrorCodeSQLExceptionTranslator
- * @since 4.0
+ * @since 1.0
  */
 public class SQLStateSQLExceptionTranslator extends AbstractFallbackSQLExceptionTranslator {
 

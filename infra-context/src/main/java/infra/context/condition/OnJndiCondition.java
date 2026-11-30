@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnJndi
- * @since 4.0 2022/1/17 14:52
+ * @since 1.0
  */
 class OnJndiCondition extends InfraCondition implements Ordered {
 

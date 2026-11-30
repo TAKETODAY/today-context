@@ -43,7 +43,7 @@ import infra.util.InfraStrategies;
  *
  * @param <T> target
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-09-04 20:12
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 public abstract class AbstractClassGenerator<T> implements ClassGenerator {
@@ -75,10 +75,8 @@ public abstract class AbstractClassGenerator<T> implements ClassGenerator {
 
   private boolean attemptLoad;
 
-  // @since 4.0
   private @Nullable Class<?> neighbor;
 
-  // @since 4.0
   @Nullable
   private DefineClassStrategy defineClassStrategy;
 
@@ -321,7 +319,6 @@ public abstract class AbstractClassGenerator<T> implements ClassGenerator {
     }
   }
 
-  // @since 4.0
   public void setNeighbor(@Nullable Class<?> neighbor) {
     this.neighbor = neighbor;
   }

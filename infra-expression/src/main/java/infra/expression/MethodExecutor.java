@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MethodResolver
  * @see ConstructorExecutor
- * @since 4.0
+ * @since 1.0
  */
 public interface MethodExecutor {
 

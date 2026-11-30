@@ -46,7 +46,7 @@ import infra.util.InfraStrategies;
  * {@link ConditionalOnMissingBean @ConditionalOnMissingBean} annotations).
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/9/5 20:48
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @AutoConfigureBefore

@@ -49,7 +49,7 @@ import infra.util.ClassUtils;
  * @author Rick Evans
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConfigurableBeanFactory#registerScope
- * @since 2.1.7 2020-04-02 20:58
+ * @since 1.0
  */
 public class CustomScopeConfigurer extends OrderedSupport implements BeanFactoryPostProcessor, BeanClassLoaderAware, Ordered {
 

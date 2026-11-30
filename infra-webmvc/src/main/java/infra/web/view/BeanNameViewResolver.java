@@ -42,7 +42,7 @@ import infra.core.Ordered;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see UrlBasedViewResolver
- * @since 4.0
+ * @since 1.0
  */
 public class BeanNameViewResolver extends ApplicationObjectSupport implements ViewResolver, Ordered {
 

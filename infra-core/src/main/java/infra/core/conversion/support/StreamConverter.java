@@ -36,7 +36,7 @@ import infra.core.conversion.ConversionService;
  * element type if necessary.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class StreamConverter implements ConditionalGenericConverter {
 

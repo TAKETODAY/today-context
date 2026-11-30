@@ -47,7 +47,7 @@ import infra.util.ErrorHandler;
  * @author Juergen Hoeller
  * @author Mark Fisher
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class ReschedulingRunnable extends DelegatingErrorHandlingRunnable implements ScheduledFuture<Object> {
 

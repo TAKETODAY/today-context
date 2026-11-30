@@ -73,7 +73,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @param <T> the entity type
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class DefaultEntityResponseBuilder<T> implements EntityResponse.Builder<T> {
 

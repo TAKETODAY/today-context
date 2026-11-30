@@ -46,7 +46,7 @@ import infra.util.StreamUtils;
  * @author Juergen Hoeller
  * @author Kazuki Shimizu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceHttpMessageConverter extends AbstractHttpMessageConverter<Resource> {
 

@@ -48,7 +48,7 @@ import infra.context.ApplicationContextException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #loadBeanDefinitions
  * @see StandardBeanFactory
- * @since 4.0 2022/2/20 17:36
+ * @since 1.0
  */
 public abstract class AbstractRefreshableApplicationContext extends AbstractApplicationContext
         implements BeanDefinitionRegistry {

@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Tests for the {@link PathPatternRouteMatcher}.
  *
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 public class PathPatternRouteMatcherTests {
 

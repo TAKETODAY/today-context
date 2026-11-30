@@ -86,7 +86,7 @@ import infra.persistence.platform.Platform;
  * @see ParameterSource
  * @see StatementSequence
  * @see DebugDescriptive
- * @since 4.0 2024/2/16 14:45
+ * @since 1.0
  */
 public interface QueryStatement extends ParameterSource {
 

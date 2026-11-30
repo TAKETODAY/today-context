@@ -39,7 +39,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.transaction.interceptor.TransactionProxyFactoryBean
  * @see BeanNameAutoProxyCreator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MatchAlwaysTransactionAttributeSource implements TransactionAttributeSource, Serializable {

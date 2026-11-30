@@ -35,7 +35,7 @@ import reactor.core.publisher.Mono;
  * @see infra.transaction.interceptor.TransactionInterceptor
  * @see PlatformTransactionManager
  * @see ConfigurableTransactionManager
- * @since 4.0 2021/12/10 21:00
+ * @since 1.0
  */
 public interface ReactiveTransactionManager extends TransactionManager {
 

@@ -75,7 +75,7 @@ import infra.core.annotation.Order;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanFactory#getBeanProvider
  * @see Autowired
- * @since 3.0 2021/3/6 11:18
+ * @since 1.0
  */
 public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
 
@@ -87,7 +87,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * @see #orderedStream(Predicate)
    * @see infra.beans.factory.config.BeanDefinition#isAutowireCandidate()
    * @see infra.beans.factory.support.AbstractBeanDefinition#isDefaultCandidate()
-   * @since 5.0
    */
   Predicate<Class<?>> UNFILTERED = (clazz -> true);
 
@@ -123,7 +122,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * @return an instance of the bean
    * @throws BeansException in case of creation errors
    * @see #get()
-   * @since 4.0
    */
   default T get(@Nullable Object... args) throws BeansException {
     throw new UnsupportedOperationException("Retrieval with arguments not supported -" +
@@ -214,7 +212,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * (i.e. multiple candidates found with none marked as primary)
    * @throws BeansException in case of creation errors
    * @see #getIfUnique()
-   * @since 4.0
    */
   default T getIfUnique(Supplier<T> defaultSupplier) throws BeansException {
     T dependency = getIfUnique();
@@ -281,7 +278,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * any default filtering)
    * @see #stream()
    * @see #orderedStream(Predicate)
-   * @since 5.0
    */
   default Stream<T> stream(Predicate<Class<?>> customFilter) {
     return stream(customFilter, true);
@@ -298,7 +294,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * or just singletons (also applies to FactoryBeans)
    * @see #stream(Predicate)
    * @see #orderedStream(Predicate, boolean)
-   * @since 5.0
    */
   default Stream<T> stream(Predicate<Class<?>> customFilter, boolean includeNonSingletons) {
     if (!includeNonSingletons) {
@@ -336,7 +331,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * any default filtering)
    * @see #orderedStream()
    * @see #stream(Predicate)
-   * @since 5.0
    */
   default Stream<T> orderedStream(Predicate<Class<?>> customFilter) {
     return orderedStream(customFilter, true);
@@ -353,7 +347,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * or just singletons (also applies to FactoryBeans)
    * @see #orderedStream()
    * @see #stream(Predicate)
-   * @since 5.0
    */
   default Stream<T> orderedStream(Predicate<Class<?>> customFilter, boolean includeNonSingletons) {
     if (!includeNonSingletons) {
@@ -374,7 +367,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    * @see Stream#toList()
    * @see #iterator()
    * @see #orderedStream()
-   * @since 4.0
    */
   default ArrayList<T> orderedList() {
     ArrayList<T> ret = new ArrayList<>();
@@ -390,7 +382,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    *
    * @see Stream#toList()
    * @see #iterator()
-   * @since 4.0
    */
   default ArrayList<T> toList() {
     ArrayList<T> ret = new ArrayList<>();
@@ -412,7 +403,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    *
    * @see Stream#toList()
    * @see #iterator()
-   * @since 4.0
    */
   default void addOrderedTo(Collection<T> destination) {
     for (T t : this) {
@@ -426,7 +416,6 @@ public interface ObjectProvider<T> extends Supplier<T>, Iterable<T> {
    *
    * @see Stream#toList()
    * @see #iterator()
-   * @since 4.0
    */
   default void addTo(Collection<T> destination) {
     Iterator<T> iterator = stream().iterator();

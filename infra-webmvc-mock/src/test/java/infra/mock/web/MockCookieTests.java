@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  *
  * @author Vedran Pavic
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class MockCookieTests {
 

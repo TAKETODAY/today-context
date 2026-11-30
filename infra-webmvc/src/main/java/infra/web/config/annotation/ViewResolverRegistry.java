@@ -51,7 +51,7 @@ import infra.web.view.script.ScriptTemplateViewResolver;
  * @author Sebastien Deleuze
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/8 15:42
+ * @since 1.0
  */
 public class ViewResolverRegistry {
 

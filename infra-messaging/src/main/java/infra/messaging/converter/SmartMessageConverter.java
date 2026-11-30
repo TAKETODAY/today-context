@@ -29,7 +29,7 @@ import infra.messaging.MessageHeaders;
  * of calling the regular {@code fromMessage} / {@code toMessage} variants.
  *
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public interface SmartMessageConverter extends MessageConverter {
 

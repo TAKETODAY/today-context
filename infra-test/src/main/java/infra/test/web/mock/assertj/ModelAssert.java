@@ -39,7 +39,7 @@ import infra.web.view.ModelAndView;
  * to a {@linkplain ModelAndView#getModel() model}.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class ModelAssert extends AbstractMapAssert<ModelAssert, Map<String, Object>, String, Object> {
 

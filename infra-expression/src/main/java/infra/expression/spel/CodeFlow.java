@@ -43,7 +43,7 @@ import infra.util.CollectionUtils;
  * @author Andy Clement
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class CodeFlow implements Opcodes {
 
@@ -256,7 +256,6 @@ public class CodeFlow implements Opcodes {
    * @param requiredType the required type for the argument when invoking the
    * corresponding constructor or method
    * @see #generateCodeForArgument(MethodVisitor, SpelNode, String)
-   * @since 5.0
    */
   public void generateCodeForArgument(MethodVisitor methodVisitor, SpelNode argument, Class<?> requiredType) {
     generateCodeForArgument(methodVisitor, argument, toDescriptor(requiredType));
@@ -281,7 +280,6 @@ public class CodeFlow implements Opcodes {
    * when invoking the corresponding constructor or method
    * @see #generateCodeForArgument(MethodVisitor, SpelNode, Class)
    * @see #toDescriptor(Class)
-   * @since 5.0
    */
   public void generateCodeForArgument(MethodVisitor methodVisitor, SpelNode argument, String requiredTypeDesc) {
     enterCompilationScope();
@@ -1038,7 +1036,6 @@ public class CodeFlow implements Opcodes {
    * @param mv the method visitor into which instructions should be inserted
    * @param descriptor the descriptor of a type that may or may not need unwrapping
    * @see java.util.Optional#orElse(Object)
-   * @since 5.0
    */
   public static void insertOptionalUnwrapIfNecessary(MethodVisitor mv, @Nullable String descriptor) {
     if ("Ljava/util/Optional".equals(descriptor)) {

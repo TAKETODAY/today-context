@@ -37,7 +37,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/28 17:10</a>
  * @see AbstractAutoProxyCreator
  * @see AbstractAdvisingBeanPostProcessor
- * @since 4.0
+ * @since 1.0
  */
 public class ProxyProcessorSupport extends ProxyConfig implements Ordered, BeanClassLoaderAware, AopInfrastructureBean {
 

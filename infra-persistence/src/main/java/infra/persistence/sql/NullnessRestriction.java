@@ -23,7 +23,7 @@ import infra.persistence.platform.Platform;
  * Nullness restriction - IS (NOT)? NULL
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class NullnessRestriction implements Restriction {
 

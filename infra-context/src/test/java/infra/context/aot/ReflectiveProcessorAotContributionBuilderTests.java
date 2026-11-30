@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/10/29 15:32
+ * @since 1.0
  */
 class ReflectiveProcessorAotContributionBuilderTests {
 

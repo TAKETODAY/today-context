@@ -35,7 +35,7 @@ import infra.util.CollectionUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SetFactoryBean
  * @see ListFactoryBean
- * @since 4.0 2021/11/30 13:57
+ * @since 1.0
  */
 public class MapFactoryBean extends AbstractFactoryBean<Map<Object, Object>> {
 

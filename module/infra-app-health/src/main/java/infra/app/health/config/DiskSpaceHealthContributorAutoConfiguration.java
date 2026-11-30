@@ -36,7 +36,7 @@ import infra.context.properties.EnableConfigurationProperties;
  * @author Mattias Severson
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @AutoConfiguration(before = HealthContributorAutoConfiguration.class)
 @ConditionalOnClass(Health.class)

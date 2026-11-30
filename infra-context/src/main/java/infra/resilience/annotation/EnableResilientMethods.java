@@ -37,7 +37,7 @@ import infra.core.Ordered;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ConcurrencyLimitBeanPostProcessor
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

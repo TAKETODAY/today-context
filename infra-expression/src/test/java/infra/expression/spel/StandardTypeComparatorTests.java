@@ -21,12 +21,15 @@ package infra.expression.spel;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import infra.expression.EvaluationException;
 import infra.expression.TypeComparator;
 import infra.expression.spel.support.StandardTypeComparator;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * Unit tests for type comparison
@@ -35,6 +38,28 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Giovanni Dall'Oglio Risso
  */
 public class StandardTypeComparatorTests {
+
+  @Test
+  void comparesNarrowIntegersArbitraryPrecisionAndOtherNumbers() {
+    TypeComparator comparator = new StandardTypeComparator();
+
+    assertThat(comparator.compare(Byte.MIN_VALUE, Byte.MAX_VALUE)).isNegative();
+    assertThat(comparator.compare(Short.MAX_VALUE, Byte.MAX_VALUE)).isPositive();
+    assertThat(comparator.compare(BigInteger.valueOf(Long.MAX_VALUE).add(BigInteger.ONE), Long.MAX_VALUE)).isPositive();
+    assertThat(comparator.compare(new AtomicInteger(7), new AtomicInteger(7))).isZero();
+  }
+
+  @Test
+  void reportsIncompatibleTypesAsSpelErrors() {
+    TypeComparator comparator = new StandardTypeComparator();
+
+    assertThatExceptionOfType(SpelEvaluationException.class).isThrownBy(() -> comparator.compare("1", 1))
+            .withCauseInstanceOf(ClassCastException.class)
+            .satisfies(ex -> assertThat(ex.getMessageCode()).isEqualTo(SpelMessage.NOT_COMPARABLE));
+    assertThatExceptionOfType(SpelEvaluationException.class).isThrownBy(() -> comparator.compare(new Object(), 1))
+            .withNoCause()
+            .satisfies(ex -> assertThat(ex.getMessageCode()).isEqualTo(SpelMessage.NOT_COMPARABLE));
+  }
 
   @Test
   void testPrimitives() throws EvaluationException {

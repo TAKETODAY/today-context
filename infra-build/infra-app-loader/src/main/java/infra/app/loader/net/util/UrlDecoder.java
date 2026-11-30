@@ -28,7 +28,7 @@ import java.util.HexFormat;
  * @author Phillip Webb
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class UrlDecoder {
 

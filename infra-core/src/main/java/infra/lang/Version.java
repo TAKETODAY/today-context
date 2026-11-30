@@ -50,7 +50,7 @@ import java.util.Objects;
  * @param extension the version extension, may be {@code null}
  * @param implementationVersion the "Implementation-Version" manifest attribute
  * @author TODAY 2021/10/11 23:28
- * @since 4.0
+ * @since 1.0
  */
 public record Version(int major, int minor, int patch, String type, int step,
         @Nullable String extension, String implementationVersion) implements Comparable<Version> {

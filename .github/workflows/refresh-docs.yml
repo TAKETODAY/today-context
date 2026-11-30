@@ -1,0 +1,26 @@
+name: Refresh project documentation
+
+on:
+  push:
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  refresh-docs:
+    if: github.repository == 'today-tech/today-infrastructure' && !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create website workflow token
+        id: docs-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DOCS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DOCS_APP_PRIVATE_KEY }}
+          owner: today-tech
+          repositories: today-infra.cn
+          permission-actions: write
+      - name: Trigger the website Pages workflow
+        env:
+          GH_TOKEN: ${{ steps.docs-token.outputs.token }}
+        run: gh workflow run pages.yml --repo today-tech/today-infra.cn --ref main

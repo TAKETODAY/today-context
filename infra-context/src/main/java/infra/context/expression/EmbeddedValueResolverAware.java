@@ -31,7 +31,7 @@ import infra.core.StringValueResolver;
  * @see ConfigurableBeanFactory#resolveEmbeddedValue(String)
  * @see ConfigurableBeanFactory#getBeanExpressionResolver()
  * @see EmbeddedValueResolver
- * @since 4.0
+ * @since 1.0
  */
 public interface EmbeddedValueResolverAware extends Aware {
 

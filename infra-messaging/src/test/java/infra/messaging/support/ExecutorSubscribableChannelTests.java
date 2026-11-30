@@ -78,6 +78,15 @@ class ExecutorSubscribableChannelTests {
   }
 
   @Test
+  void defaultExecutorInterceptorDoesNotChangeDelivery() {
+    this.channel.addInterceptor(new ExecutorChannelInterceptor() { });
+    this.channel.subscribe(this.handler);
+
+    assertThat(this.channel.send(this.message)).isTrue();
+    verify(this.handler).handleMessage(this.message);
+  }
+
+  @Test
   void sendWithoutExecutor() {
     BeforeHandleInterceptor interceptor = new BeforeHandleInterceptor();
     this.channel.addInterceptor(interceptor);
@@ -155,6 +164,27 @@ class ExecutorSubscribableChannelTests {
     assertThat(this.channel.send(this.message)).isTrue();
     verify(logger).error("Exception from afterMessageHandled in " + last, failure);
     assertThat(first.wasAfterHandledInvoked()).isTrue();
+  }
+
+  @Test
+  void tracksAndLogsOnlyActualSubscriptionChanges() {
+    var channel = new ExecutorSubscribableChannel();
+    channel.setBeanName("events");
+    var logger = mock(Logger.class);
+    given(logger.isDebugEnabled()).willReturn(true);
+    channel.setLogger(logger);
+    var handler = mock(MessageHandler.class);
+
+    assertThat(channel.hasSubscription(handler)).isFalse();
+    assertThat(channel.subscribe(handler)).isTrue();
+    assertThat(channel.subscribe(handler)).isFalse();
+    assertThat(channel.hasSubscription(handler)).isTrue();
+    assertThat(channel.getSubscribers()).containsExactly(handler);
+    assertThat(channel.unsubscribe(handler)).isTrue();
+    assertThat(channel.unsubscribe(handler)).isFalse();
+    assertThat(channel.hasSubscription(handler)).isFalse();
+    verify(logger).debug("events added " + handler);
+    verify(logger).debug("events removed " + handler);
   }
 
   @Test

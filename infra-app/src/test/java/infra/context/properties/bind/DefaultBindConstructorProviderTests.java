@@ -32,11 +32,22 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/1/14 23:21
+ * @since 1.0
  */
 class DefaultBindConstructorProviderTests {
 
   private final DefaultBindConstructorProvider provider = new DefaultBindConstructorProvider();
+
+  @Test
+  void classOverloadPreservesTypeAndNestedBindingForCustomProvider() throws NoSuchMethodException {
+    Constructor<?> expected = OneConstructorWithoutAnnotations.class.getDeclaredConstructor(String.class, int.class);
+    BindConstructorProvider customProvider = (bindable, nested) ->
+            nested && bindable.getType().toClass() == OneConstructorWithoutAnnotations.class ? expected : null;
+
+    assertThat(customProvider.getBindConstructor(OneConstructorWithoutAnnotations.class, true)).isEqualTo(expected);
+    assertThat(customProvider.getBindConstructor(OneConstructorWithoutAnnotations.class, false)).isNull();
+    assertThat(customProvider.getBindConstructor(OnlyDefaultConstructor.class, true)).isNull();
+  }
 
   @Test
   void getBindConstructorWhenHasOnlyDefaultConstructorReturnsNull() {

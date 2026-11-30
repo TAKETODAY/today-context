@@ -40,7 +40,7 @@ import infra.core.TypeDescriptor;
  * @see GenericConverter
  * @see ConverterFactory
  * @see ConditionalGenericConverter
- * @since 4.0
+ * @since 1.0
  */
 public interface ConditionalConverter {
 

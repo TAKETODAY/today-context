@@ -69,7 +69,7 @@ import infra.web.handler.method.RequestMappingHandlerMapping;
  * @see RequestMappingHandlerMapping
  * @see RouterFunctionMapping
  * @see HandlerRegistries
- * @since 2019-12-08 23:06
+ * @since 1.0
  */
 @FunctionalInterface
 public interface HandlerMapping {
@@ -86,7 +86,6 @@ public interface HandlerMapping {
    * Name of the {@link ServerHttpExchange} attribute that contains the
    * resolved and parsed API version.
    *
-   * @since 5.0
    */
   String API_VERSION_ATTRIBUTE = HandlerMapping.class.getName() + ".apiVersion";
 

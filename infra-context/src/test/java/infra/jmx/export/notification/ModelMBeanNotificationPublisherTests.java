@@ -43,6 +43,12 @@ import static org.mockito.Mockito.mock;
 public class ModelMBeanNotificationPublisherTests {
 
   @Test
+  void notificationFailureCanReportARejectedNotificationWithoutAnUnderlyingCause() {
+    assertThat(new UnableToSendNotificationException("Notification rejected"))
+            .hasMessage("Notification rejected").hasNoCause();
+  }
+
+  @Test
   public void testCtorWithNullMBean() throws Exception {
     assertThatIllegalArgumentException().isThrownBy(() ->
             new ModelMBeanNotificationPublisher(null, createObjectName(), this));

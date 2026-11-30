@@ -28,7 +28,7 @@ import infra.jdbc.support.SqlValue;
  *
  * @author Juergen Hoeller
  * @see SqlLobValue
- * @since 4.0
+ * @since 1.0
  */
 public interface DisposableSqlTypeValue extends SqlTypeValue {
 

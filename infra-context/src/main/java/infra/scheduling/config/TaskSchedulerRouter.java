@@ -58,7 +58,7 @@ import infra.util.function.SingletonSupplier;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SchedulingAwareRunnable#getQualifier()
- * @since 4.0
+ * @since 1.0
  */
 public class TaskSchedulerRouter implements TaskScheduler, BeanNameAware, BeanFactoryAware, DisposableBean {
 

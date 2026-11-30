@@ -61,7 +61,7 @@ import infra.util.CollectionUtils;
  * @author Sam Brannen
  * @see EnableAsync
  * @see SchedulingConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public class ScheduledTaskRegistrar implements ScheduledTaskHolder, InitializingBean, DisposableBean {
 

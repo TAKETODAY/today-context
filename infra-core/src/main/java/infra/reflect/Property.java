@@ -53,7 +53,7 @@ import infra.util.StringUtils;
  * {@code TypeDescriptor} can then be used to convert from/to the property type.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/7/23 01:01
+ * @since 1.0
  */
 public class Property implements Member, AnnotatedElement, Serializable {
 
@@ -63,47 +63,34 @@ public class Property implements Member, AnnotatedElement, Serializable {
   private static final ConcurrentReferenceHashMap<Property, Annotation[]>
           annotationCache = new ConcurrentReferenceHashMap<>();
 
-  /** @since 3.0.4 */
   private transient @Nullable TypeDescriptor typeDescriptor;
 
-  /** @since 5.0 */
   private final boolean writeableField;
 
-  /** @since 4.0 */
   private @Nullable Class<?> propertyType;
 
-  /** @since 4.0 */
   private @Nullable Class<?> declaringClass;
 
-  /** @since 4.0 */
   private boolean fieldIsNull;
 
   private transient Annotation @Nullable [] annotations;
 
   private transient @Nullable MergedAnnotations mergedAnnotations;
 
-  // @since 4.0
   private transient @Nullable ResolvableType resolvableType;
 
-  // @since 4.0
   private transient @Nullable MethodParameter methodParameter;
 
-  // @since 4.0
   protected transient @Nullable MethodParameter writeMethodParameter;
 
   protected transient @Nullable Field field;
 
   protected final String name;
 
-  /** @since 4.0 */
   protected final @Nullable Method readMethod;
 
-  /** @since 4.0 */
   protected final @Nullable Method writeMethod;
 
-  /**
-   * @since 5.0
-   */
   public Property(Field field, @Nullable Method readMethod, @Nullable Method writeMethod) {
     this.name = field.getName();
     this.field = field;
@@ -140,7 +127,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * <p>This method caches the result to avoid repeated construction.
    *
    * @return the type descriptor for this property
-   * @since 3.0.4
    */
   public final TypeDescriptor getTypeDescriptor() {
     TypeDescriptor typeDescriptor = this.typeDescriptor;
@@ -156,7 +142,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * <p>This method caches the result to avoid repeated resolution.
    *
    * @return the resolvable type for this property
-   * @since 4.0
    */
   public final ResolvableType getResolvableType() {
     ResolvableType resolvableType = this.resolvableType;
@@ -309,7 +294,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * <p>A property is considered writable if it has a non-final field or a write method (setter).
    *
    * @return {@code true} if the property can be written to, {@code false} otherwise
-   * @since 4.0
    */
   public boolean isWriteable() {
     return writeableField || writeMethod != null;
@@ -323,7 +307,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * callers that need to obtain its value should check this method first.
    *
    * @return {@code true} if the property can be read from, {@code false} otherwise
-   * @since 4.0
    */
   public boolean isReadable() {
     return readMethod != null || getField() != null;
@@ -342,7 +325,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * @see Double#TYPE
    * @see Void#TYPE
    * @see Class#isPrimitive()
-   * @since 4.0
    */
   public boolean isPrimitive() {
     return getType().isPrimitive();
@@ -354,7 +336,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * annotation (such as from JSR-305 or the FindBugs set of annotations),
    * or a language-level nullable type declaration
    *
-   * @since 4.0
    */
   public boolean isNullable() {
     Field field = getField();
@@ -371,7 +352,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * Returns the {@code Class} object representing the class or interface
    * that declares the field represented by this {@code Field} object.
    *
-   * @since 4.0
    */
   @Override
   public Class<?> getDeclaringClass() {
@@ -412,7 +392,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * rather than a direct field access.
    *
    * @return {@code true} if the property is accessed via methods, {@code false} otherwise
-   * @since 5.0
    */
   public boolean isMethodBased() {
     return readMethod != null || writeMethod != null;
@@ -445,7 +424,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    *
    * @return the method parameter descriptor for this property
    * @throws IllegalStateException if the property is neither readable nor writeable
-   * @since 4.0
    */
   public MethodParameter getMethodParameter() {
     MethodParameter methodParameter = this.methodParameter;
@@ -491,7 +469,6 @@ public class Property implements Member, AnnotatedElement, Serializable {
    * prioritizing interface methods where applicable. The result is cached to avoid repeated resolution.
    *
    * @return the merged annotations for this property
-   * @since 5.0
    */
   public MergedAnnotations mergedAnnotations() {
     MergedAnnotations annotations = this.mergedAnnotations;

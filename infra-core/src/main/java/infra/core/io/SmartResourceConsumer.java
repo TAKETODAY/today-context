@@ -24,7 +24,7 @@ import infra.lang.Modifiable;
  * Extended ResourceConsumer
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/10/28 14:54
+ * @since 1.0
  */
 public interface SmartResourceConsumer extends ResourceConsumer {
 

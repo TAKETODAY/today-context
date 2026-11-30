@@ -38,7 +38,7 @@ import infra.util.ObjectUtils;
  *
  * @author Rob Harrop
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class IdentityNamingStrategy implements ObjectNamingStrategy {
 

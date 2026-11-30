@@ -57,7 +57,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://tools.ietf.org/html/rfc7231#section-3.1.1.1"> HTTP 1.1:
  * Semantics and Content, section 3.1.1.1</a>
- * @since 2.1.7 2019-12-08 20:02
+ * @since 1.0
  */
 public class MediaType extends MimeType implements Serializable {
 
@@ -94,7 +94,6 @@ public class MediaType extends MimeType implements Serializable {
   /**
    * Public constant media type for {@code application/yaml}.
    *
-   * @since 4.0
    */
   public static final MediaType APPLICATION_YAML = new MediaType("application", "yaml");
 
@@ -175,14 +174,12 @@ public class MediaType extends MimeType implements Serializable {
   /**
    * Public constant media type for {@code multipart/related}.
    *
-   * @since 4.0
    */
   public static final MediaType MULTIPART_RELATED = new MediaType(MULTIPART_TYPE, "related");
 
   /**
    * A String equivalent of {@link MediaType#MULTIPART_RELATED}.
    *
-   * @since 4.0
    */
   public static final String MULTIPART_RELATED_VALUE = "multipart/related";
 
@@ -214,14 +211,12 @@ public class MediaType extends MimeType implements Serializable {
   /**
    * Public constant media type for {@code application/x-protobuf}.
    *
-   * @since 5.0
    */
   public static final MediaType APPLICATION_PROTOBUF = new MediaType("application", "x-protobuf");
 
   /**
    * A String equivalent of {@link MediaType#APPLICATION_PROTOBUF}.
    *
-   * @since 5.0
    */
   public static final String APPLICATION_PROTOBUF_VALUE = "application/x-protobuf";
 
@@ -229,14 +224,12 @@ public class MediaType extends MimeType implements Serializable {
    * Media type for {@code application/jsonl} (JSON Lines).
    *
    * @see <a href="https://jsonlines.org/">JSON Lines</a>
-   * @since 5.0
    */
   public static final MediaType APPLICATION_JSONL = new MediaType("application", "jsonl");
 
   /**
    * A String equivalent of {@link MediaType#APPLICATION_JSONL}.
    *
-   * @since 5.0
    */
   public static final String APPLICATION_JSONL_VALUE = "application/jsonl";
 
@@ -374,7 +367,6 @@ public class MediaType extends MimeType implements Serializable {
    * @param charset the charset to use for encoding the boundary bytes
    * @return the boundary parameter value as a byte array, or {@code null} if not present
    * @throws NullPointerException if charset is {@code null}
-   * @since 5.0
    */
   public byte @Nullable [] getBoundary(Charset charset) {
     String boundary = getUnquotedParameter("boundary");
@@ -618,7 +610,6 @@ public class MediaType extends MimeType implements Serializable {
    * @see #isLessSpecific(MimeType)
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-5.3.2">HTTP 1.1: Semantics
    * and Content, section 5.3.2</a>
-   * @since 4.0
    */
   @Override
   public boolean isMoreSpecific(MimeType other) {
@@ -662,7 +653,6 @@ public class MediaType extends MimeType implements Serializable {
    * @see #isMoreSpecific(MimeType)
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-5.3.2">HTTP 1.1: Semantics
    * and Content, section 5.3.2</a>
-   * @since 4.0
    */
   @Override
   public boolean isLessSpecific(MimeType other) {

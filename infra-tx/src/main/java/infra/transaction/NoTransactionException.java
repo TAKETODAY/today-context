@@ -26,7 +26,7 @@ package infra.transaction;
  *
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-11-08 20:13
+ * @since 1.0
  */
 public class NoTransactionException extends TransactionUsageException {
 

@@ -18,7 +18,7 @@ package infra.logging;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-11-03 20:29
+ * @since 1.0
  */
 public enum Level {
 

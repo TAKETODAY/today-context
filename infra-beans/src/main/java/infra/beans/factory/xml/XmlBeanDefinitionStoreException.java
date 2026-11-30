@@ -32,7 +32,7 @@ import infra.beans.factory.BeanDefinitionStoreException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getLineNumber()
  * @see SAXParseException
- * @since 4.0
+ * @since 1.0
  */
 public class XmlBeanDefinitionStoreException extends BeanDefinitionStoreException {
 

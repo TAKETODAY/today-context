@@ -54,7 +54,7 @@ import static org.mockito.Mockito.verify;
  * and {@link DirtiesContextTestExecutionListener}
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @DisplayName("@DirtiesContext TestExecutionListener tests")
 class DirtiesContextTestExecutionListenerTests {

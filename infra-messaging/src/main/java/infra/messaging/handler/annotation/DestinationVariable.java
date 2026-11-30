@@ -35,7 +35,7 @@ import infra.messaging.simp.annotation.support.SimpAnnotationMethodMessageHandle
  * @author Rossen Stoyanchev
  * @see MessageMapping
  * @see SimpAnnotationMethodMessageHandler
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)

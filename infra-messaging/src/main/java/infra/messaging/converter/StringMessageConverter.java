@@ -33,7 +33,7 @@ import infra.util.MimeType;
  * payload converted to and from a String.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class StringMessageConverter extends AbstractMessageConverter {
 

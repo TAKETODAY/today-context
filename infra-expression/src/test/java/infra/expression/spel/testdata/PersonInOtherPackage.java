@@ -20,7 +20,7 @@ package infra.expression.spel.testdata;
 
 /**
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class PersonInOtherPackage {
 

@@ -28,7 +28,7 @@ import java.io.ObjectOutputStream;
  * serialization processes without serializing the entire session object structure.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/27 22:42
+ * @since 1.0
  */
 public interface SerializableSession {
 

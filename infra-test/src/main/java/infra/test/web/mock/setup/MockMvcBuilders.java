@@ -35,7 +35,7 @@ import infra.web.mock.api.MockContext;
  * @author Sam Brannen
  * @see #webAppContextSetup(ApplicationContext)
  * @see #standaloneSetup(Object...)
- * @since 4.0
+ * @since 1.0
  */
 public final class MockMvcBuilders {
 

@@ -25,7 +25,7 @@ import infra.beans.FatalBeanException;
  *
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-10-05 21:33
+ * @since 1.0
  */
 public class ApplicationContextException extends FatalBeanException {
 

@@ -32,7 +32,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/8 20:14
+ * @since 1.0
  */
 class NoConditionsQueryTests {
 

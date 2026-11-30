@@ -39,7 +39,7 @@ import java.io.ByteArrayOutputStream;
  * @author TODAY 2021/8/21 01:19
  * @see #resize
  * @see FastByteArrayOutputStream
- * @since 4.0
+ * @since 1.0
  */
 public class ResizableByteArrayOutputStream extends ByteArrayOutputStream {
 

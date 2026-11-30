@@ -74,7 +74,7 @@ import infra.web.handler.HandlerMethodMappingNamingStrategy;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/1 22:22
+ * @since 1.0
  */
 public abstract class AbstractHandlerMethodMapping<T> extends AbstractHandlerMapping implements InitializingBean {
 

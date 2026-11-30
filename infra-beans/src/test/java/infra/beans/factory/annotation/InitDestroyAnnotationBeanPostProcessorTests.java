@@ -54,7 +54,7 @@ import static org.mockito.Mockito.mock;
  * Tests for {@link InitDestroyAnnotationBeanPostProcessor}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/24 09:19
+ * @since 1.0
  */
 class InitDestroyAnnotationBeanPostProcessorTests {
 

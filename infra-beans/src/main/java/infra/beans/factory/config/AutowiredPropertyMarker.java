@@ -36,7 +36,7 @@ import infra.beans.factory.support.BeanDefinitionBuilder;
  * @see AutowireCapableBeanFactory#resolveDependency
  * @see BeanDefinition#getPropertyValues()
  * @see BeanDefinitionBuilder#addAutowiredProperty
- * @since 4.0 2022/3/6 21:15
+ * @since 1.0
  */
 public final class AutowiredPropertyMarker implements Serializable {
 

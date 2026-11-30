@@ -44,7 +44,7 @@ import infra.beans.PropertyEditorRegistry;
  * @see BeanPropertyBindingResult
  * @see DirectFieldBindingResult
  * @see MapBindingResult
- * @since 4.0
+ * @since 1.0
  */
 public interface BindingResult extends Errors {
 
@@ -151,7 +151,6 @@ public interface BindingResult extends Errors {
    * @param field the field to record the value for
    * @param type the type of the field
    * @param value the original value
-   * @since 4.0
    */
   default void recordFieldValue(String field, Class<?> type, @Nullable Object value) {
   }

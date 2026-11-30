@@ -35,7 +35,7 @@ import infra.util.ObjectUtils;
  * the target String conversion.
  *
  * @author Keith Donald
- * @since 3.0
+ * @since 1.0
  */
 final class ArrayToStringConverter implements ConditionalGenericConverter {
 

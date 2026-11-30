@@ -28,7 +28,7 @@ import java.util.List;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LogDelegateFactory#getCompositeLog
- * @since 4.0
+ * @since 1.0
  */
 final class CompositeLogger extends Logger {
 

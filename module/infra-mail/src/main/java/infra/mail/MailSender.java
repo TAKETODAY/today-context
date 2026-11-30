@@ -32,7 +32,7 @@ import infra.mail.javamail.JavaMailSender;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JavaMailSender
- * @since 4.0
+ * @since 1.0
  */
 public interface MailSender {
 

@@ -34,7 +34,7 @@ import infra.util.ClassUtils;
  * classpath and in the file system.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 // Since Spring test's AOT processing support does not invoke test lifecycle methods such
 // as @BeforeAll/@AfterAll, this test class simply is not supported for AOT processing.

@@ -32,7 +32,7 @@ import infra.util.ClassUtils;
  * @author Oliver Gierke
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 final class H2EmbeddedDatabaseConfigurer extends AbstractEmbeddedDatabaseConfigurer {
 

@@ -32,7 +32,7 @@ import infra.util.Assert;
  * are defined on {@link java.lang.reflect.AnnotatedElement}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/25 16:59
+ * @since 1.0
  */
 public abstract class CachedExpressionEvaluator {
 

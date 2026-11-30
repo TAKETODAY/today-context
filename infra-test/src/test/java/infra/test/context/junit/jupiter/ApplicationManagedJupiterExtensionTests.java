@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * a Infra {@code ApplicationContext}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestInstance(Lifecycle.PER_CLASS)

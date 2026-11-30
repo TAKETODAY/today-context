@@ -24,7 +24,7 @@ import infra.messaging.handler.invocation.MethodArgumentResolutionException;
  * Exception that indicates that a method argument has not the expected type.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MethodArgumentTypeMismatchException extends MethodArgumentResolutionException {

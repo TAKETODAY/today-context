@@ -37,7 +37,7 @@ import java.util.logging.LogManager;
  * &mdash; for example, under {@code src/test/resources}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class JavaUtilLoggingConfigurer implements TestExecutionListener {
 

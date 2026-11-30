@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RouterFunctions
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RouterFunction<T extends ServerResponse> {

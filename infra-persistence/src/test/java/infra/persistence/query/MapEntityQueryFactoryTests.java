@@ -41,7 +41,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/4/10 17:39
+ * @since 1.0
  */
 class MapEntityQueryFactoryTests {
 

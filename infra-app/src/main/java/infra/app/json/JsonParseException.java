@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * @author Anton Telechev
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class JsonParseException extends IllegalArgumentException {
 

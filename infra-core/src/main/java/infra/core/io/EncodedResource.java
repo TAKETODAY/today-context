@@ -44,8 +44,8 @@ import infra.util.function.IOConsumer;
  * @see Resource#getInputStream()
  * @see java.io.Reader
  * @see java.nio.charset.Charset
- * @since 2019-12-05 23:17
- * @since 4.0
+ * @since 1.0
+ * @since 1.0
  */
 public class EncodedResource implements InputStreamSource {
 
@@ -179,7 +179,6 @@ public class EncodedResource implements InputStreamSource {
    * @param consumer a consumer for each Reader
    * @throws IOException in case of general resolution/reading failures
    * @see Resource#consumeContent
-   * @since 5.0
    */
   public void consumeContent(IOConsumer<Reader> consumer) throws IOException {
     this.resource.consumeContent(inputStream -> consumer.accept(getReader(inputStream)));

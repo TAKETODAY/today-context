@@ -34,7 +34,7 @@ import java.util.List;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @DisableCachingByDefault(because = "Cacheability can only be determined by a concrete implementation")
 public abstract class AbstractAot extends JavaExec {

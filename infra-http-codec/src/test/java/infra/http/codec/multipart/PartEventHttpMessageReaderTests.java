@@ -47,7 +47,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.entry;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/22 9:47
+ * @since 1.0
  */
 class PartEventHttpMessageReaderTests extends AbstractLeakCheckingTests {
 

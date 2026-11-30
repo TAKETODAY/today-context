@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * when there are multiple candidates and only one that is not a fallback.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @DirtiesContext

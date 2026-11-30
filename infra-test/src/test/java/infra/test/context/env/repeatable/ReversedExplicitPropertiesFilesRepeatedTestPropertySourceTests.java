@@ -27,7 +27,7 @@ import infra.test.context.TestPropertySource;
  * with the order of the properties files reversed.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @TestPropertySource("second.properties")
 @TestPropertySource("first.properties")

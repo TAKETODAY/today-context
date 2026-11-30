@@ -45,7 +45,7 @@ import infra.util.PatternMatchUtils;
  * @see #isMatch
  * @see #setInterceptorNames
  * @see AbstractAutoProxyCreator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class BeanNameAutoProxyCreator extends AbstractAutoProxyCreator {

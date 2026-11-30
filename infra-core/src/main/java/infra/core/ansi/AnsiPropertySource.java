@@ -43,7 +43,7 @@ import infra.util.StringUtils;
  *
  * @author Phillip Webb
  * @author Toshiaki Maki
- * @since 4.0
+ * @since 1.0
  */
 public class AnsiPropertySource extends PropertySource<AnsiElement> {
 

@@ -48,7 +48,7 @@ import infra.persistence.event.UpdateEventListener;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultEntityEventRegistry
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("unchecked")
 final class EntityEventMulticaster {

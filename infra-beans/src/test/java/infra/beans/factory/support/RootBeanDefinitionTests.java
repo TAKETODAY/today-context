@@ -33,7 +33,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/6/9 23:35
+ * @since 1.0
  */
 class RootBeanDefinitionTests {
 

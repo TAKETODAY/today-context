@@ -29,7 +29,7 @@ import io.netty.handler.codec.http.DefaultHttpHeaders;
  * This adapter shares the underlying header store instead of copying every entry.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class Http1Headers extends DefaultHttpHeaders {
 

@@ -68,7 +68,7 @@ import java.util.Map;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see StandardEnvironment
  * @see infra.context.ConfigurableApplicationContext#getEnvironment
- * @since 4.0
+ * @since 1.0
  */
 public interface ConfigurableEnvironment extends Environment, ConfigurablePropertyResolver {
 

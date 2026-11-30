@@ -30,7 +30,7 @@ import java.lang.annotation.Target;
  * Repeatable container for {@link DisabledIfProcessUnavailable}.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

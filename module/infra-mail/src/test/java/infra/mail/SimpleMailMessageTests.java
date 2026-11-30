@@ -39,7 +39,7 @@ import static org.mockito.Mockito.verify;
  * @author Juergen Hoeller
  * @author Rick Evans
  * @author Chris Beams
- * @since 10.09.2003
+ * @since 1.0
  */
 class SimpleMailMessageTests {
 

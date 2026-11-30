@@ -52,7 +52,7 @@ import infra.util.ErrorHandler;
  * @author Brian Clozel
  * @author Chris Bono
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class EventPublishingStartupListener implements ApplicationStartupListener, Ordered, ErrorHandler {
 

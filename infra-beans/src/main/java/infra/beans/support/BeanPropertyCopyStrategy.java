@@ -29,7 +29,7 @@ import infra.util.Assert;
  * invoked, and is {@code null} when the source property or map entry is null.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BeanPropertyCopyStrategy {

@@ -23,7 +23,7 @@ package infra.sql.init;
  *
  * @author Andy Wilkinson
  * @see AbstractScriptDatabaseInitializer
- * @since 5.0
+ * @since 1.0
  */
 public enum DatabaseInitializationMode {
 

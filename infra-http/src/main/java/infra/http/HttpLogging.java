@@ -39,7 +39,7 @@ import infra.logging.LoggerFactory;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LogDelegateFactory
- * @since 4.0 2021/11/5 22:30
+ * @since 1.0
  */
 public abstract class HttpLogging {
 

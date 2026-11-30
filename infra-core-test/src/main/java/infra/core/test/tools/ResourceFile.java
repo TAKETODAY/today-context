@@ -31,7 +31,7 @@ import infra.util.FileCopyUtils;
  * {@link ResourceFileAssert} support.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public final class ResourceFile extends DynamicFile implements AssertProvider<ResourceFileAssert> {
 

@@ -54,7 +54,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
  * @author Chris Baldwin
  * @author Nicolas Debeissat
  * @see ScriptUtilsIntegrationTests
- * @since 4.0
+ * @since 1.0
  */
 public class ScriptUtilsUnitTests {
 
@@ -282,6 +282,15 @@ public class ScriptUtilsUnitTests {
     order.verify(statement).close();
     verify(statement, times(3)).getUpdateCount();
     verify(statement, times(4)).getMoreResults();
+  }
+
+  @Test
+  void parseExceptionRetainsTheResourceAndUnderlyingCause() {
+    var cause = new IllegalArgumentException("unexpected token");
+    var resource = new EncodedResource(script("SELECT"));
+
+    assertThat(new ScriptParseException("incomplete statement", resource, cause))
+            .hasMessageContaining("migration.sql", "incomplete statement").hasCause(cause);
   }
 
   @Test

@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * @author Chris Beams
  * @author Sam Brannen
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 class AnnotationAttributesTests {
 

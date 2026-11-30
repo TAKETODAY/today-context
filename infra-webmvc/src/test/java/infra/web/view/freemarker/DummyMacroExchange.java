@@ -29,7 +29,7 @@ import infra.web.util.UriComponentsBuilder;
  *
  * @author Darren Davison
  * @author Juergen Hoeller
- * @since 25.01.2005
+ * @since 1.0
  */
 public class DummyMacroExchange {
 

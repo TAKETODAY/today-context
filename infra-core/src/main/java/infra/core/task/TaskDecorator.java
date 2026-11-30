@@ -42,7 +42,7 @@ import infra.core.task.support.TaskExecutorAdapter;
  * @see TaskExecutor#execute(Runnable)
  * @see SimpleAsyncTaskExecutor#setTaskDecorator
  * @see TaskExecutorAdapter#setTaskDecorator
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TaskDecorator extends Decorator<Runnable> {

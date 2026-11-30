@@ -34,7 +34,7 @@ import java.util.List;
  * are skipped and written as-is, and parsing resumes right after them.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 final class CssLinkParser {
 

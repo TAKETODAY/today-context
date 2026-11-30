@@ -23,10 +23,10 @@ import infra.util.Assert;
 /**
  * Utility methods for writing content as
  * <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Server-Sent Events</a>,
- * shared by servlet and reactive SSE support.
+ * shared by MVC and reactive SSE support.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 public abstract class SseUtils {
 

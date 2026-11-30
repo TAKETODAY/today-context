@@ -50,7 +50,7 @@ import infra.util.StringUtils;
  * @see ResourceLoader
  * @see DefaultResourceLoader
  * @see PropertyResolver#resolvePlaceholders
- * @since 4.0 2022/2/17 17:49
+ * @since 1.0
  */
 public class ResourceEditor extends PropertyEditorSupport {
 

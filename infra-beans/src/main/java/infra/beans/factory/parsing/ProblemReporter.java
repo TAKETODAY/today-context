@@ -25,7 +25,7 @@ package infra.beans.factory.parsing;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @see Problem
- * @since 4.0
+ * @since 1.0
  */
 public interface ProblemReporter {
 

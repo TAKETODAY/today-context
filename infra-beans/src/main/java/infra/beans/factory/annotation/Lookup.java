@@ -55,7 +55,7 @@ import infra.beans.factory.BeanFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanFactory#getBean(Class, Object...)
  * @see BeanFactory#getBean(String, Object...)
- * @since 4.0 2022/3/8 13:44
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.METHOD)

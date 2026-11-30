@@ -64,7 +64,7 @@ import infra.util.DataSize;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getStatusCode()
- * @since 3.0 2020/12/6 17:06
+ * @since 1.0
  */
 public class ResponseEntity<T extends @Nullable Object> extends HttpEntity<T> {
 
@@ -118,7 +118,6 @@ public class ResponseEntity<T extends @Nullable Object> extends HttpEntity<T> {
    * @param body the entity body
    * @param headers the entity headers
    * @param rawStatus the status code value
-   * @since 4.0
    */
   public ResponseEntity(@Nullable T body, @Nullable HttpHeaders headers, int rawStatus) {
     this(body, headers, (Object) rawStatus);
@@ -268,7 +267,6 @@ public class ResponseEntity<T extends @Nullable Object> extends HttpEntity<T> {
    *
    * @param body the problem detail to use
    * @return the created builder
-   * @since 4.0
    */
   public static HeadersBuilder<?> of(ProblemDetail body) {
     return new DefaultBuilder(body.getStatus()) {
@@ -490,7 +488,6 @@ public class ResponseEntity<T extends @Nullable Object> extends HttpEntity<T> {
      * @param contentLength the content length
      * @return this builder
      * @see HttpHeaders#setContentLength(long)
-     * @since 5.0
      */
     BodyBuilder contentLength(DataSize contentLength);
 
@@ -511,7 +508,6 @@ public class ResponseEntity<T extends @Nullable Object> extends HttpEntity<T> {
      * @param contentType the content type
      * @return this builder
      * @see HttpHeaders#setContentType(MediaType)
-     * @since 5.0
      */
     BodyBuilder contentType(@Nullable String contentType);
 

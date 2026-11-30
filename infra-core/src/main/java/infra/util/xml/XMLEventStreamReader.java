@@ -41,7 +41,7 @@ import javax.xml.stream.events.XMLEvent;
  *
  * @author Arjen Poutsma
  * @see StaxUtils#createEventStreamReader(XMLEventReader)
- * @since 4.0
+ * @since 1.0
  */
 class XMLEventStreamReader extends AbstractXMLStreamReader {
 

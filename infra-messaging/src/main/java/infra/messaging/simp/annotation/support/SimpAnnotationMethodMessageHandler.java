@@ -94,7 +94,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class SimpAnnotationMethodMessageHandler extends AbstractMethodMessageHandler<SimpMessageMappingInfo>
         implements EmbeddedValueResolverAware, SmartLifecycle {
@@ -284,7 +284,6 @@ public class SimpAnnotationMethodMessageHandler extends AbstractMethodMessageHan
    *
    * @see SendToMethodReturnValueHandler#addHeaderFilter(Predicate)
    * @see SubscriptionMethodReturnValueHandler#addHeaderFilter(Predicate)
-   * @since 5.0
    */
   public void addHeaderFilter(Predicate<String> filter) {
     Assert.notNull(filter, "'headerFilter' predicate is required");
@@ -296,7 +295,6 @@ public class SimpAnnotationMethodMessageHandler extends AbstractMethodMessageHan
    * <p>By default, this is {@link SmartLifecycle#DEFAULT_PHASE}, but with
    * {@code @EnableWebSocketMessageBroker} configuration it is set to 0.
    *
-   * @since 5.0
    */
   public void setPhase(int phase) {
     this.phase = phase;
@@ -468,7 +466,6 @@ public class SimpAnnotationMethodMessageHandler extends AbstractMethodMessageHan
    * Resolve placeholder values in the given array of destinations.
    *
    * @return a new array with updated destinations
-   * @since 5.0
    */
   protected String[] resolveEmbeddedValuesInDestinations(String[] destinations) {
     if (this.valueResolver == null) {

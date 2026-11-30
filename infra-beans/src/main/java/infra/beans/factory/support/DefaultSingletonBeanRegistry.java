@@ -77,7 +77,7 @@ import infra.util.StringUtils;
  * @see #registerDisposableBean
  * @see DisposableBean
  * @see ConfigurableBeanFactory
- * @since 4.0 2021/10/1 22:47
+ * @since 1.0
  */
 public class DefaultSingletonBeanRegistry extends DefaultAliasRegistry implements SingletonBeanRegistry {
 
@@ -468,7 +468,6 @@ public class DefaultSingletonBeanRegistry extends DefaultAliasRegistry implement
    * explicitly not allowed to hold the lock and therefore forced to use lenient
    * fallback behavior, or {@code null} if there is no specific indication
    * (traditional behavior: forced to always hold a full lock)
-   * @since 5.0
    */
   @Nullable
   protected Boolean isCurrentThreadAllowedToHoldSingletonLock() {

@@ -36,7 +36,7 @@ import infra.web.ErrorResponseException;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author TODAY 2021/5/6 19:16
- * @since 3.0.1
+ * @since 1.0
  */
 public class ResponseStatusException extends ErrorResponseException {
 
@@ -93,7 +93,6 @@ public class ResponseStatusException extends ErrorResponseException {
    * @param status the HTTP status (required)
    * @param reason the associated reason (optional)
    * @param cause a nested exception (optional)
-   * @since 5.0
    */
   protected ResponseStatusException(HttpStatusCode status, @Nullable String reason, @Nullable Throwable cause,
           @Nullable String messageDetailCode, Object @Nullable [] messageDetailArguments) {

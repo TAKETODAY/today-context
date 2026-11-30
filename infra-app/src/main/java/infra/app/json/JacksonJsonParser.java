@@ -33,7 +33,7 @@ import tools.jackson.databind.json.JsonMapper;
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see JsonParser#lookup()
- * @since 4.0
+ * @since 1.0
  */
 public class JacksonJsonParser extends AbstractJsonParser {
 

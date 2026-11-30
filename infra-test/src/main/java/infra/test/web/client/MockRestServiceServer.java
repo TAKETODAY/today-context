@@ -66,7 +66,7 @@ import infra.restclient.support.RestGatewaySupport;
  *
  * @author Craig Walls
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public final class MockRestServiceServer {
 
@@ -190,7 +190,6 @@ public final class MockRestServiceServer {
    *
    * @param clientBuilder the RestClient builder to set up for mock testing
    * @return the mock server
-   * @since 5.0
    */
   public static MockRestServiceServer createServer(RestClient.Builder clientBuilder) {
     return bindTo(clientBuilder).build();

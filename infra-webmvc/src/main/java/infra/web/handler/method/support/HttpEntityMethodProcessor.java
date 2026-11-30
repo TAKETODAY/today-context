@@ -63,7 +63,7 @@ import infra.web.util.WebUtils;
  * @author Brian Clozel
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/23 17:43
+ * @since 1.0
  */
 public class HttpEntityMethodProcessor extends AbstractMessageConverterMethodProcessor implements HandlerMethodReturnValueHandler {
 
@@ -106,7 +106,6 @@ public class HttpEntityMethodProcessor extends AbstractMessageConverterMethodPro
    * with additional list of {@link ErrorResponse.Interceptor}s for return
    * value handling.
    *
-   * @since 5.0
    */
   public HttpEntityMethodProcessor(List<HttpMessageConverter<?>> converters, @Nullable ContentNegotiationManager manager,
           @Nullable List<Object> requestResponseBodyAdvice, @Nullable RedirectModelManager redirectModelManager, List<ErrorResponse.Interceptor> interceptors) {

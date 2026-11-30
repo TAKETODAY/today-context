@@ -29,7 +29,7 @@ import infra.beans.factory.BeanFactoryAware;
  * Framework AOP Advisor that can be used for any AspectJ pointcut expression.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AspectJExpressionPointcutAdvisor extends AbstractGenericPointcutAdvisor implements BeanFactoryAware {

@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  *
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface SslBundle {
 
@@ -192,7 +192,6 @@ public interface SslBundle {
    * Factory method to create a new {@link SslBundle} which uses the system defaults.
    *
    * @return a new {@link SslBundle} instance
-   * @since 5.0
    */
   static SslBundle systemDefault() {
     try {

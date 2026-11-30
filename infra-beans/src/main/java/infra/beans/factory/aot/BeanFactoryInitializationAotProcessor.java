@@ -45,7 +45,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanFactoryInitializationAotContribution
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BeanFactoryInitializationAotProcessor {

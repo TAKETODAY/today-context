@@ -73,7 +73,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/3/30 20:28
+ * @since 1.0
  */
 public class StaticListableBeanFactory extends SimpleBeanDefinitionRegistry implements BeanFactory {
 

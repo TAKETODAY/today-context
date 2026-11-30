@@ -25,7 +25,7 @@ import infra.transaction.PlatformTransactionManager;
  * based on the available beans in the application context and configured properties.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/28 20:25
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(after = {
         DataSourceAutoConfiguration.class, DataSourceTransactionManagerAutoConfiguration.class })

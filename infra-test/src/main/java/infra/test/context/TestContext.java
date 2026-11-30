@@ -45,7 +45,7 @@ import infra.test.annotation.DirtiesContext.HierarchyMode;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see TestContextManager
  * @see TestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 // Suppression required due to bug in javac in Java 8: presence of default method in a Serializable interface
 @SuppressWarnings("serial")
@@ -166,7 +166,6 @@ public interface TestContext extends AttributeAccessor, Serializable {
    * <p>This feature is primarily intended for use within the framework.
    *
    * @see TestContextManager#afterTestClass()
-   * @since 5.0
    */
   default void markApplicationContextUnused() {
   }
@@ -205,7 +204,6 @@ public interface TestContext extends AttributeAccessor, Serializable {
    * and return it from {@link #getMethodInvoker()}. Note that the standard
    * {@code TestContext} implementation in Infra overrides this method appropriately.
    *
-   * @since 5.0
    */
   default void setMethodInvoker(MethodInvoker methodInvoker) {
   }
@@ -217,7 +215,6 @@ public interface TestContext extends AttributeAccessor, Serializable {
    * to {@link #setMethodInvoker(MethodInvoker)}. Note that the standard
    * {@code TestContext} implementation in Infra overrides this method appropriately.
    *
-   * @since 5.0
    */
   default MethodInvoker getMethodInvoker() {
     return MethodInvoker.DEFAULT_INVOKER;

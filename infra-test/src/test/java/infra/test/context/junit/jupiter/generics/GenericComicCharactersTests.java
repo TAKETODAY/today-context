@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Framework and the {@link InfraExtension}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(TestConfig.class)
 abstract class GenericComicCharactersTests<T extends Character> {

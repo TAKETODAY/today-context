@@ -42,7 +42,7 @@ import java.util.List;
  * @author Simon Baslé
  * @author Stephane Nicoll
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public interface BeanOverrideProcessor {
 

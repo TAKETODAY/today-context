@@ -69,7 +69,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Juergen Hoeller
  * @see ReflectionUtils
  * @see AopTestUtils
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ReflectionTestUtils {
 

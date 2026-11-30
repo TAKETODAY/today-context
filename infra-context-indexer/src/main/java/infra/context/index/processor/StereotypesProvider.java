@@ -28,7 +28,7 @@ import javax.lang.model.element.Element;
  * of candidate components and each stereotype can be queried individually.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 interface StereotypesProvider {
 

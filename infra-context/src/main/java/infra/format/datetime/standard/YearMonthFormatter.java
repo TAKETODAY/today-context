@@ -31,7 +31,7 @@ import infra.format.Formatter;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see YearMonth#parse
- * @since 4.0
+ * @since 1.0
  */
 class YearMonthFormatter implements Formatter<YearMonth> {
 

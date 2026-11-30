@@ -117,21 +117,20 @@ import infra.util.StringUtils;
  * @see #createBean
  * @see AbstractAutowireCapableBeanFactory#createBean
  * @see StandardBeanFactory#getBeanDefinition
- * @since 2018-06-23 11:20:58
+ * @since 1.0
  */
 public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry implements ConfigurableBeanFactory {
 
   private final HashMap<String, Scope> scopes = new HashMap<>();
 
-  /** @since 4.0 */
   @Nullable
   private DependencyInjector dependencyInjector;
 
-  /** Parent bean factory, for bean inheritance support. @since 4.0 */
+  /** Parent bean factory, for bean inheritance support. */
   @Nullable
   private BeanFactory parentBeanFactory;
 
-  /** ClassLoader to resolve bean class names with, if necessary. @since 4.0 */
+  /** ClassLoader to resolve bean class names with, if necessary. */
   @Nullable
   private ClassLoader beanClassLoader = ClassUtils.getDefaultClassLoader();
 
@@ -139,7 +138,7 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
   @Nullable
   private ClassLoader tempClassLoader;
 
-  // @since 4.0 for bean-property conversion
+  // for bean-property conversion
   @Nullable
   private ConversionService conversionService;
 
@@ -147,14 +146,13 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
   @Nullable
   private BeanExpressionResolver beanExpressionResolver;
 
-  // @since 4.0
   @Nullable
   private volatile BeanPostProcessors postProcessorCache;
 
   /** Bean Post Processors */
   private final ArrayList<BeanPostProcessor> postProcessors = new ArrayList<>();
 
-  /** object from a factory-bean map @since 4.0 */
+  /** object from a factory-bean map */
   private final ConcurrentHashMap<String, Object> objectFromFactoryBeanCache = new ConcurrentHashMap<>(16);
 
   /** Names of beans that have already been created at least once. */
@@ -171,22 +169,22 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
   @Nullable
   private TypeConverter typeConverter;
 
-  /** Default PropertyEditorRegistrars to apply to the beans of this factory. @since 5.0 */
+  /** Default PropertyEditorRegistrars to apply to the beans of this factory. */
   private final LinkedHashSet<PropertyEditorRegistrar> defaultEditorRegistrars = new LinkedHashSet<>(4);
 
-  /** Custom PropertyEditorRegistrars to apply to the beans of this factory. @since 4.0 */
+  /** Custom PropertyEditorRegistrars to apply to the beans of this factory. */
   private final LinkedHashSet<PropertyEditorRegistrar> propertyEditorRegistrars = new LinkedHashSet<>(4);
 
-  /** Custom PropertyEditors to apply to the beans of this factory. @since 4.0 */
+  /** Custom PropertyEditors to apply to the beans of this factory. */
   private final HashMap<Class<?>, Class<? extends PropertyEditor>> customEditors = new HashMap<>(4);
 
-  /** Map from bean name to merged BeanDefinition. @since 4.0 */
+  /** Map from bean name to merged BeanDefinition. */
   private final ConcurrentHashMap<String, RootBeanDefinition> mergedBeanDefinitions = new ConcurrentHashMap<>(256);
 
   /** object factories */
   protected final ConcurrentHashMap<Class<?>, Object> resolvableDependencies = new ConcurrentHashMap<>(16);
 
-  /** Whether to cache bean metadata or rather reobtain it for every access. @since 4.0 */
+  /** Whether to cache bean metadata or rather reobtain it for every access. */
   private boolean cacheBeanMetadata = true;
 
   /** Application startup metrics. */
@@ -961,7 +959,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * @return the type for the bean if determinable, otherwise {@code ResolvableType.NONE}
    * @see FactoryBean#getObjectType()
    * @see #getBean(String)
-   * @since 4.0
    */
   @SuppressWarnings("NullAway")
   protected ResolvableType getTypeForFactoryBean(String beanName, RootBeanDefinition merged, boolean allowInit) {
@@ -1148,7 +1145,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
   // Implementation of DependencyInjectorProvider interface
   //---------------------------------------------------------------------
 
-  /** @since 4.0 */
   @Override
   public DependencyInjector getInjector() {
     DependencyInjector dependencyInjector = this.dependencyInjector;
@@ -1261,7 +1257,7 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
     this.conversionService = conversionService;
   }
 
-  //  @since 4.0 for bean-property conversion
+  // for bean-property conversion
   @Override
   @Nullable
   public ConversionService getConversionService() {
@@ -1366,7 +1362,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * by this factory. To be invoked during factory configuration.
    *
    * @see #addBeanPostProcessor
-   * @since 4.0
    */
   public void addBeanPostProcessors(Collection<? extends BeanPostProcessor> beanPostProcessors) {
     invalidatePostProcessorsCache();
@@ -1397,7 +1392,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
     return this.applicationStartup;
   }
 
-  // @since 4.0
   private void invalidatePostProcessorsCache() {
     postProcessorCache = null;
   }
@@ -1412,7 +1406,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * creation of the specified bean.
    *
    * @param beanName the name of the bean
-   * @since 4.0
    */
   protected void markBeanAsCreated(String beanName) {
     if (!alreadyCreated.contains(beanName)) {
@@ -1431,7 +1424,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * Perform appropriate cleanup of cached metadata after bean creation failed.
    *
    * @param beanName the name of the bean
-   * @since 4.0
    */
   protected void cleanupAfterBeanCreationFailure(String beanName) {
     this.alreadyCreated.remove(beanName);
@@ -1444,7 +1436,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * @param beanName the name of the bean
    * @return {@code true} if the bean's metadata may be cached
    * at this point already
-   * @since 4.0
    */
   protected boolean isBeanEligibleForMetadataCaching(String beanName) {
     return this.alreadyCreated.contains(beanName);
@@ -1456,7 +1447,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    *
    * @param beanName the name of the bean
    * @return {@code true} if actually removed, {@code false} otherwise
-   * @since 4.0
    */
   protected boolean removeSingletonIfCreatedForTypeCheckOnly(String beanName) {
     if (!this.alreadyCreated.contains(beanName)) {
@@ -1473,7 +1463,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * i.e. whether any bean has been marked as created in the meantime.
    *
    * @see #markBeanAsCreated
-   * @since 4.0
    */
   protected boolean hasBeanCreationStarted() {
     return !this.alreadyCreated.isEmpty();
@@ -1489,7 +1478,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * (within the current thread).
    *
    * @param beanName the name of the bean
-   * @since 4.0
    */
   protected boolean isPrototypeCurrentlyInCreation(String beanName) {
     Object curVal = this.prototypesCurrentlyInCreation.get();
@@ -1503,7 +1491,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    *
    * @param beanName the name of the prototype about to be created
    * @see #isPrototypeCurrentlyInCreation
-   * @since 4.0
    */
   @SuppressWarnings("unchecked")
   protected void beforePrototypeCreation(String beanName) {
@@ -1556,7 +1543,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * @param attributes the attributes to inspect
    * @return a {@link ResolvableType} extracted from the attributes or
    * {@code ResolvableType.NONE}
-   * @since 4.0
    */
   ResolvableType getTypeForFactoryBeanFromAttributes(AttributeAccessor attributes) {
     Object attribute = attributes.getAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE);
@@ -1834,7 +1820,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
     return result;
   }
 
-  // @since 4.0
   @Override
   public void addPropertyEditorRegistrar(PropertyEditorRegistrar registrar) {
     Assert.notNull(registrar, "PropertyEditorRegistrar is required");
@@ -1849,7 +1834,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
   /**
    * Return the set of PropertyEditorRegistrars.
    *
-   * @since 4.0
    */
   public Set<PropertyEditorRegistrar> getPropertyEditorRegistrars() {
     return this.propertyEditorRegistrars;
@@ -1863,7 +1847,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * Can be overridden in subclasses.
    *
    * @param bw the BeanWrapper to initialize
-   * @since 4.0
    */
   protected void initBeanWrapper(BeanWrapper bw) {
     bw.setConversionService(getConversionService());
@@ -1927,7 +1910,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * and factory method type conversion.
    *
    * @param registry the PropertyEditorRegistry to initialize
-   * @since 4.0
    */
   protected void registerCustomEditors(PropertyEditorRegistry registry) {
     if (registry instanceof PropertyEditorRegistrySupport rs) {
@@ -1996,7 +1978,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * @return a (potentially merged) RootBeanDefinition for the given bean
    * @throws NoSuchBeanDefinitionException if there is no bean with the given name
    * @throws BeanDefinitionStoreException in case of an invalid bean definition
-   * @since 4.0
    */
   @Override
   public BeanDefinition getMergedBeanDefinition(String name) throws BeansException {
@@ -2156,7 +2137,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    *
    * @param mbd the merged bean definition to cache
    * @param beanName the name of the bean
-   * @since 5.0
    */
   protected void cacheMergedBeanDefinition(RootBeanDefinition mbd, String beanName) {
     this.mergedBeanDefinitions.put(beanName, mbd);
@@ -2196,7 +2176,6 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * e.g. after applying a {@code BeanFactoryPostProcessor}. Note that metadata
    * for beans which have already been created at this point will be kept around.
    *
-   * @since 4.0
    */
   public void clearMetadataCache() {
     for (var entry : mergedBeanDefinitions.entrySet()) {
@@ -2277,7 +2256,7 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
    * default registrars, adding exception handling for circular reference
    * scenarios where an editor tries to refer back to the currently created bean.
    *
-   * @since 5.0
+   * @since 1.0
    */
   final class BeanFactoryDefaultEditorRegistrar implements PropertyEditorRegistrar {
 

@@ -33,7 +33,7 @@ import infra.origin.OriginProvider;
  * @author Phillip Webb
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class BindException extends RuntimeException implements OriginProvider {
 

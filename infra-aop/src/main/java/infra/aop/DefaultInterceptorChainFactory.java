@@ -43,7 +43,7 @@ import infra.util.CollectionUtils;
  * @author Rod Johnson
  * @author Adrian Colyer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultInterceptorChainFactory implements InterceptorChainFactory, Serializable {
 

@@ -60,7 +60,7 @@ import static org.assertj.core.api.Assertions.entry;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/8 21:27
+ * @since 1.0
  */
 class BeanFactoryGenericsTests {
 

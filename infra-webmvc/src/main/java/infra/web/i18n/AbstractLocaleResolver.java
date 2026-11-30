@@ -31,7 +31,7 @@ import infra.web.LocaleResolver;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setDefaultLocale
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractLocaleResolver implements LocaleResolver {
 

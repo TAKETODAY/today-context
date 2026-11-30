@@ -45,7 +45,7 @@ import infra.web.multipart.Part;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MockRequest#addPart
  * @see MockMemoryFilePart
- * @since 4.0
+ * @since 1.0
  */
 public class MockMemoryPart implements Part {
 

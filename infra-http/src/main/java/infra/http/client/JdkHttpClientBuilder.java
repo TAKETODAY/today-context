@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @author Andy Wilkinson
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class JdkHttpClientBuilder {
 
@@ -104,7 +104,6 @@ public final class JdkHttpClientBuilder {
    *
    * @param proxySelector the new proxy selector
    * @return a new {@link JdkHttpClientBuilder} instance
-   * @since 5.0
    */
   public JdkHttpClientBuilder withProxySelector(ProxySelector proxySelector) {
     Assert.notNull(proxySelector, "ProxySelector is required");

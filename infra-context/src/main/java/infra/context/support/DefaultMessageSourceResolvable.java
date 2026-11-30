@@ -34,7 +34,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.context.MessageSource#getMessage(MessageSourceResolvable, java.util.Locale)
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DefaultMessageSourceResolvable implements MessageSourceResolvable, Serializable {

@@ -45,7 +45,7 @@ import infra.web.config.annotation.ResourceChainRegistration;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ResourceChainRegistration
  * @see <a href="https://www.webjars.org">webjars.org</a>
- * @since 4.0
+ * @since 1.0
  */
 public class LiteWebJarsResourceResolver extends AbstractResourceResolver {
 

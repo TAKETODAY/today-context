@@ -66,7 +66,7 @@ import infra.lang.Constant;
  *
  * @author TODAY 2021/10/4 11:47
  * @see <a href="http://www.w3.org/DesignIssues/MatrixURIs.html">Matrix URIs</a>
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @RequestParam
@@ -84,7 +84,6 @@ public @interface MatrixVariable {
    * The name of the matrix variable.
    *
    * @see #value
-   * @since 4.0
    */
   @AliasFor(annotation = RequestParam.class, attribute = "name")
   String name() default "";

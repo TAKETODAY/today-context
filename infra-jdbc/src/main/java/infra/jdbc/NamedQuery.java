@@ -114,7 +114,7 @@ import infra.util.Assert;
  * use its own instance of {@code NamedQuery}.</p>
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class NamedQuery extends AbstractQuery {
 

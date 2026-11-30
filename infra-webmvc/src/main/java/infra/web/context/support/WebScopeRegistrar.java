@@ -32,7 +32,7 @@ import infra.web.ServerHttpExchange;
  * Registers web scopes and injectable request-context dependencies with a BeanFactory.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class WebScopeRegistrar {
 

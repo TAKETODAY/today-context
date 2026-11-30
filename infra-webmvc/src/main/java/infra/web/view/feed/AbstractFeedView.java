@@ -47,7 +47,7 @@ import infra.web.view.AbstractView;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AbstractRssFeedView
  * @see AbstractAtomFeedView
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractFeedView<T extends WireFeed> extends AbstractView {
 

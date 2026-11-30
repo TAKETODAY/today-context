@@ -45,7 +45,7 @@ import infra.persistence.EntityMetadata;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see EntityEventListener
  * @see EntityEventRegistry
- * @since 5.0
+ * @since 1.0
  */
 public interface DeleteEventListener<T> extends EntityEventListener<T> {
 

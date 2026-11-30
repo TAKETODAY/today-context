@@ -35,7 +35,7 @@ import infra.transaction.ReactiveTransaction;
  * @author Mark Paluch
  * @author Juergen Hoeller
  * @see TransactionalOperator
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TransactionCallback<T> {

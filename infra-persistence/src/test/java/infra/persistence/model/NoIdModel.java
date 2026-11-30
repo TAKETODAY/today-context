@@ -23,7 +23,7 @@ import infra.persistence.annotation.Table;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/20 21:18
+ * @since 1.0
  */
 @Table("t_no_id")
 public class NoIdModel {

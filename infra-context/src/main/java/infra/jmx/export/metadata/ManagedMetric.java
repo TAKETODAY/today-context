@@ -31,7 +31,7 @@ import infra.util.Assert;
  *
  * @author Jennifer Hickey
  * @see MetadataMBeanInfoAssembler
- * @since 4.0
+ * @since 1.0
  */
 public class ManagedMetric extends AbstractJmxAttribute {
 

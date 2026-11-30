@@ -25,7 +25,7 @@ import infra.core.DefaultAttributeAccessor;
  * for AttributeAccessor support
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/7/4 21:46
+ * @since 1.0
  */
 public abstract class AbstractHttpRequest extends DefaultAttributeAccessor implements HttpRequest {
 

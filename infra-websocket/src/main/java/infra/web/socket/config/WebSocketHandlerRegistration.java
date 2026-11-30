@@ -30,7 +30,7 @@ import infra.web.socket.server.HandshakeInterceptor;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/22 22:39
+ * @since 1.0
  */
 public interface WebSocketHandlerRegistration {
 

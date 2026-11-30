@@ -50,7 +50,7 @@ import infra.util.MultiValueMap;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/9 21:34
+ * @since 1.0
  */
 public class CandidateComponentsIndex {
 
@@ -82,7 +82,6 @@ public class CandidateComponentsIndex {
    *
    * @see #registerScan(String...)
    * @see #registerCandidateType(String, String...)
-   * @since 5.0
    */
   public CandidateComponentsIndex() {
     this.complete = false;
@@ -93,7 +92,6 @@ public class CandidateComponentsIndex {
    * as scanned.
    *
    * @see #registerCandidateType(String, String...)
-   * @since 5.0
    */
   public void registerScan(String... basePackages) {
     Collections.addAll(this.registeredScans, basePackages);
@@ -103,7 +101,6 @@ public class CandidateComponentsIndex {
    * Return the registered base packages (or base package patterns).
    *
    * @see #registerScan(String...)
-   * @since 5.0
    */
   public Set<String> getRegisteredScans() {
     return this.registeredScans;
@@ -113,7 +110,6 @@ public class CandidateComponentsIndex {
    * Determine whether this index contains an entry for the given base package
    * (or base package pattern).
    *
-   * @since 5.0
    */
   public boolean hasScannedPackage(String packageName) {
     return this.complete ||
@@ -127,7 +123,6 @@ public class CandidateComponentsIndex {
    * with the scan-specific base package accordingly.
    *
    * @see #registerScan(String...)
-   * @since 5.0
    */
   public void registerCandidateType(String type, String... stereotypes) {
     for (String stereotype : stereotypes) {
@@ -138,7 +133,6 @@ public class CandidateComponentsIndex {
   /**
    * Return the registered stereotype packages (or base package patterns).
    *
-   * @since 5.0
    */
   public Set<String> getRegisteredStereotypes() {
     return this.index.keySet();

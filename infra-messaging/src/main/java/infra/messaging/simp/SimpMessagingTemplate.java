@@ -49,7 +49,7 @@ import static infra.util.StringUtils.prependLeadingSlash;
  * UserDestinationResolver} for more on user destinations.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class SimpMessagingTemplate extends AbstractMessageSendingTemplate<String>
         implements SimpMessageSendingOperations {

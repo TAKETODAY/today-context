@@ -90,7 +90,7 @@ import infra.stereotype.Component;
  * @see Fallback
  * @see ComponentScan
  * @see Component
- * @since 3.0 2019-08-31 13:50
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

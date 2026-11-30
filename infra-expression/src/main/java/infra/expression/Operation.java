@@ -23,7 +23,7 @@ package infra.expression;
  * operands.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public enum Operation {
 

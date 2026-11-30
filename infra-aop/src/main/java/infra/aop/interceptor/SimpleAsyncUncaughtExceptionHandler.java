@@ -31,7 +31,7 @@ import infra.logging.LoggerFactory;
  * @author Stephane Nicoll
  * @author Juergen Hoeller
  * @author TODAY
- * @since 3.0
+ * @since 1.0
  */
 public class SimpleAsyncUncaughtExceptionHandler implements AsyncUncaughtExceptionHandler {
   private static final Logger log = LoggerFactory.getLogger(SimpleAsyncUncaughtExceptionHandler.class);

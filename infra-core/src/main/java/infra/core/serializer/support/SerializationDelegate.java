@@ -34,7 +34,7 @@ import infra.util.Assert;
  * itself, so can also be passed into such more specific callback methods.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class SerializationDelegate implements Serializer<Object>, Deserializer<Object> {
 

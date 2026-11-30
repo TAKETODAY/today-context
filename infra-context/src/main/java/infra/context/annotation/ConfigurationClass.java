@@ -51,7 +51,7 @@ import infra.util.MultiValueMap;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ComponentMethod
  * @see ConfigurationClassParser
- * @since 4.0
+ * @since 1.0
  */
 final class ConfigurationClass {
 

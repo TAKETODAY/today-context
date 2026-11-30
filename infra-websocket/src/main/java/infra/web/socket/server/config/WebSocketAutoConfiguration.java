@@ -35,7 +35,7 @@ import infra.web.socket.server.support.WebSocketHandlerMapping;
  * {@link EnableAutoConfiguration Auto-configuration} WebSocket
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/5 21:52
+ * @since 1.0
  */
 @Lazy
 @DisableDIAutoConfiguration

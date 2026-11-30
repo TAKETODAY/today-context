@@ -27,7 +27,7 @@ import infra.messaging.tcp.reactor.TcpMessageCodec;
  * {@link StompEncoder}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class StompTcpMessageCodec implements TcpMessageCodec<byte[]> {
 

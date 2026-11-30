@@ -111,7 +111,7 @@ import infra.util.LinkedCaseInsensitiveMap;
  * @see RowMapper
  * @see SQLExceptionTranslator
  * @see NamedParameterJdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public class JdbcTemplate extends JdbcAccessor implements JdbcOperations, InitializingBean {
 
@@ -188,7 +188,6 @@ public class JdbcTemplate extends JdbcAccessor implements JdbcOperations, Initia
    * Copy constructor for a derived JdbcTemplate.
    *
    * @param original the original template to copy from
-   * @since 5.0
    */
   public JdbcTemplate(JdbcAccessor original) {
     this(original, original.getDataSource());
@@ -199,7 +198,6 @@ public class JdbcTemplate extends JdbcAccessor implements JdbcOperations, Initia
    *
    * @param original the accessor to copy configuration from
    * @param dataSource the non-null DataSource to use
-   * @since 5.0
    */
   public JdbcTemplate(JdbcAccessor original, DataSource dataSource) {
     super(original, dataSource);

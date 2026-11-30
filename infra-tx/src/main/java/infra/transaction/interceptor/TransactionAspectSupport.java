@@ -90,7 +90,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @see #setTransactionManager
  * @see #setTransactionAttributes
  * @see #setTransactionAttributeSource
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public abstract class TransactionAspectSupport implements BeanFactoryAware, InitializingBean {
@@ -783,7 +783,6 @@ public abstract class TransactionAspectSupport implements BeanFactoryAware, Init
      * @param failure the application exception that triggered the rollback
      * @param execution the current transaction status
      * @see TransactionAttribute#rollbackOn(Throwable)
-     * @since 5.0
      */
     default void onRollback(Throwable failure, TransactionExecution execution) {
     }

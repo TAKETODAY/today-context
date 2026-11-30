@@ -42,7 +42,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DurationFormat
  * @see DurationUnit
- * @since 4.0
+ * @since 1.0
  */
 final class StringToDurationConverter implements GenericConverter {
 

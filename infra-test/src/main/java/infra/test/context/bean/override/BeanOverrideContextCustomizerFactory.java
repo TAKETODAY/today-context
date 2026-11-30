@@ -36,7 +36,7 @@ import infra.test.context.ContextCustomizerFactory;
  * @author Stephane Nicoll
  * @author Sam Brannen
  * @see BeanOverride
- * @since 5.0
+ * @since 1.0
  */
 class BeanOverrideContextCustomizerFactory implements ContextCustomizerFactory {
 

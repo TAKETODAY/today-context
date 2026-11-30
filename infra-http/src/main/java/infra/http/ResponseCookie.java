@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @see <a href="https://tools.ietf.org/html/rfc6265">RFC 6265</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class ResponseCookie extends HttpCookie {
 
@@ -124,7 +124,6 @@ public final class ResponseCookie extends HttpCookie {
    * Return {@code true} if the cookie has the "Partitioned" attribute.
    *
    * @see <a href="https://datatracker.ietf.org/doc/html/draft-cutler-httpbis-partitioned-cookies#section-2.1">The Partitioned attribute spec</a>
-   * @since 5.0
    */
   public boolean isPartitioned() {
     return this.partitioned;
@@ -232,7 +231,6 @@ public final class ResponseCookie extends HttpCookie {
    *
    * @param cookie the source cookie to copy from
    * @return a builder to create the cookie with
-   * @since 5.0
    */
   public static Builder builder(java.net.HttpCookie cookie) {
     return ResponseCookie.builder(cookie.getName(), cookie.getValue())
@@ -318,7 +316,6 @@ public final class ResponseCookie extends HttpCookie {
      * Add the "Partitioned" attribute to the cookie.
      *
      * @see <a href="https://datatracker.ietf.org/doc/html/draft-cutler-httpbis-partitioned-cookies#section-2.1">The Partitioned attribute spec</a>
-     * @since 5.0
      */
     Builder partitioned(boolean partitioned);
 
@@ -341,7 +338,7 @@ public final class ResponseCookie extends HttpCookie {
   /**
    * Contract to parse {@code "Set-Cookie"} headers.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public interface Parser {
 

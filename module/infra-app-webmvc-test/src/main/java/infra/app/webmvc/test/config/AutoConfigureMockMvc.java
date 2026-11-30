@@ -40,7 +40,7 @@ import infra.test.web.mock.assertj.MockMvcTester;
  * @author Phillip Webb
  * @see MockMvcAutoConfiguration
  * @see InfraMockMvcBuilderCustomizer
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

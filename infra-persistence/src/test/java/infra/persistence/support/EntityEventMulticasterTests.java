@@ -40,7 +40,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class EntityEventMulticasterTests {
 
@@ -220,6 +220,21 @@ class EntityEventMulticasterTests {
     multicaster.onPostDelete(null, 42, metadata, 1);
 
     assertThat(received).containsExactly("persist", "update", "delete");
+  }
+
+  @Test
+  void defaultUpdateCallbacksPreserveTheStrategyAndOriginalFailure() {
+    registry.addListener(new UpdateEventListener<UserModel>() { });
+    UserModel entity = UserModel.male("example", 10);
+    var strategy = PropertyUpdateStrategy.noneNull();
+    var failure = new IllegalStateException("update failed");
+
+    assertThat(multicaster.onPreUpdate(entity, metadata, strategy)).isSameAs(strategy);
+    multicaster.onPostUpdate(entity, metadata, List.of(), 1);
+    multicaster.onUpdateFailed(entity, new EntityFailureContext(metadata, EntityOperationPhase.EXECUTION,
+            null, null, failure));
+
+    assertThat(failure.getSuppressed()).isEmpty();
   }
 
   @Test

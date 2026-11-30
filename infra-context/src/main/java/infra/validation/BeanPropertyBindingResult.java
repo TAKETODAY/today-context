@@ -43,7 +43,7 @@ import infra.util.Assert;
  * @see DataBinder#getBindingResult()
  * @see DataBinder#initBeanPropertyAccess()
  * @see DirectFieldBindingResult
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class BeanPropertyBindingResult extends AbstractPropertyBindingResult implements Serializable {
@@ -92,7 +92,6 @@ public class BeanPropertyBindingResult extends AbstractPropertyBindingResult imp
    * @param autoGrowNestedPaths whether to auto-grow null nested paths
    * @param autoGrowCollectionLimit the collection auto-growing limit
    * @param maxNestedPathDepth the non-negative maximum nesting depth
-   * @since 5.0
    */
   public BeanPropertyBindingResult(@Nullable Object target, String objectName,
           boolean autoGrowNestedPaths, int autoGrowCollectionLimit, int maxNestedPathDepth) {

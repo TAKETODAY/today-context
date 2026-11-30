@@ -28,7 +28,7 @@ import infra.web.config.WebProperties.ForwardedHeaders.Naming;
  * @param usePrefix if the 'prefix' forward header should be used
  * @author Brian Clozel
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public record ForwardedRequestHeaders(Naming naming, boolean usePrefix) {
 

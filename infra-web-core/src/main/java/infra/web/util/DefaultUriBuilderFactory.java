@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see UriComponentsBuilder
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultUriBuilderFactory implements UriBuilderFactory {
 
@@ -105,7 +105,6 @@ public class DefaultUriBuilderFactory implements UriBuilderFactory {
    * @param parserType the parser type
    * @see UriComponentsBuilder.ParserType
    * @see UriComponentsBuilder#forURIString(String, UriComponentsBuilder.ParserType)
-   * @since 5.0
    */
   public void setParserType(UriComponentsBuilder.ParserType parserType) {
     this.parserType = parserType;
@@ -114,7 +113,6 @@ public class DefaultUriBuilderFactory implements UriBuilderFactory {
   /**
    * Return the configured parser type.
    *
-   * @since 5.0
    */
   public UriComponentsBuilder.@Nullable ParserType getParserType() {
     return this.parserType;

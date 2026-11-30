@@ -43,7 +43,7 @@ import infra.web.annotation.RequestMapping;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RequestMapping#consumes()
  * @see RequestMapping#produces()
- * @since 4.0
+ * @since 1.0
  */
 final class MediaTypeExpression implements Comparable<MediaTypeExpression> {
 

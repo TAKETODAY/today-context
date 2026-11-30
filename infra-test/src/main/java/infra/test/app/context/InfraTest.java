@@ -72,7 +72,7 @@ import infra.web.reactive.context.ReactiveWebApplicationContext;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @see ContextConfiguration
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
@@ -135,7 +135,6 @@ public @interface InfraTest {
    * under test.
    *
    * @return the type of main method usage
-   * @since 5.0
    */
   UseMainMethod useMainMethod() default UseMainMethod.NEVER;
 
@@ -195,7 +194,7 @@ public @interface InfraTest {
    * {@link InfraConfiguration @InfraConfiguration}-annotated class is used
    * when creating and running the {@link Application} under test.
    *
-   * @since 5.0
+   * @since 1.0
    */
   enum UseMainMethod {
 

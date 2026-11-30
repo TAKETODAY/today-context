@@ -32,7 +32,7 @@ import java.util.function.Function;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ThrowingFunction<T extends @Nullable Object, R extends @Nullable Object> extends Function<T, R> {

@@ -82,7 +82,7 @@ import infra.bytecode.Type;
  * @author Eric Bruneton
  * @author Prashant Deva
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class GeneratorAdapter extends LocalVariablesSorter {
 
@@ -311,7 +311,6 @@ public class GeneratorAdapter extends LocalVariablesSorter {
     }
   }
 
-  // since 4.0
   public void aconst_null() {
     mv.visitInsn(Opcodes.ACONST_NULL);
   }

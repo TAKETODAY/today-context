@@ -33,7 +33,7 @@ import infra.web.util.WebUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class RelativeRedirectResponseWrapper extends DelegatingServerHttpExchange {
 
@@ -53,11 +53,11 @@ final class RelativeRedirectResponseWrapper extends DelegatingServerHttpExchange
     flush();
   }
 
-  public static ServerHttpExchange wrapIfNecessary(ServerHttpExchange context, HttpStatusCode redirectStatus) {
-    RelativeRedirectResponseWrapper wrapper = WebUtils.getNativeContext(context, RelativeRedirectResponseWrapper.class);
+  public static ServerHttpExchange wrapIfNecessary(ServerHttpExchange exchange, HttpStatusCode redirectStatus) {
+    RelativeRedirectResponseWrapper wrapper = WebUtils.findExchange(exchange, RelativeRedirectResponseWrapper.class);
 
-    return wrapper != null ? context :
-            new RelativeRedirectResponseWrapper(context, redirectStatus);
+    return wrapper != null ? exchange :
+            new RelativeRedirectResponseWrapper(exchange, redirectStatus);
   }
 
 }

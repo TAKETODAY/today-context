@@ -76,7 +76,7 @@ import infra.transaction.support.TransactionSynchronizationManager;
  * @see DataSourceUtils#doGetConnection
  * @see DataSourceUtils#applyTransactionTimeout
  * @see DataSourceUtils#doReleaseConnection
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionAwareDataSourceProxy extends DelegatingDataSource {
 

@@ -37,7 +37,7 @@ import infra.util.CollectionUtils;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/5 11:13
+ * @since 1.0
  */
 public class SynchronizationInfo implements Serializable {
 
@@ -201,7 +201,6 @@ public class SynchronizationInfo implements Serializable {
    * @throws IllegalStateException if transaction synchronization is not active
    * @see #bindResource
    * @see #registerSynchronization
-   * @since 5.0
    */
   public void bindSynchronizedResource(Object key, Object value) throws IllegalStateException {
     Set<TransactionSynchronization> synchs = synchronizations;

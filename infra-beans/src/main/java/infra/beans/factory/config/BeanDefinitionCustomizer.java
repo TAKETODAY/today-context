@@ -24,7 +24,7 @@ package infra.beans.factory.config;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/10/4 21:46
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BeanDefinitionCustomizer {

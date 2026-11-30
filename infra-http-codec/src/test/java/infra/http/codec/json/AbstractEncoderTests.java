@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * helper methods like {@link #testEncodeAll}.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractEncoderTests<E extends Encoder<?>> extends AbstractLeakCheckingTests {
 

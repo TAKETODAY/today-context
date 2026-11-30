@@ -34,7 +34,7 @@ import infra.util.Assert;
  * or the source object might simply be {@code null}.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 public class Location {
 

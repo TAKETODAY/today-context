@@ -67,7 +67,7 @@ import infra.logging.LoggerFactory;
  * @see SqlParameter
  * @see SqlTypeValue
  * @see SqlLobValue
- * @since 4.0
+ * @since 1.0
  */
 public abstract class StatementCreatorUtils {
 

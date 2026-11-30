@@ -36,7 +36,7 @@ import infra.util.concurrent.Future;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface HttpExchangeAdapter {
 
@@ -49,7 +49,6 @@ public interface HttpExchangeAdapter {
    * Perform the given request
    *
    * @param requestValues the request to perform
-   * @since 5.0
    */
   <T> Future<T> exchangeAsyncBody(HttpRequestValues requestValues, ParameterizedTypeReference<T> bodyTypeRef);
 
@@ -57,7 +56,6 @@ public interface HttpExchangeAdapter {
    * Perform the given request, and release the response content, if any.
    *
    * @param requestValues the request to perform
-   * @since 5.0
    */
   Future<Void> exchangeAsyncVoid(HttpRequestValues requestValues);
 
@@ -101,7 +99,6 @@ public interface HttpExchangeAdapter {
    * access to the response status and headers.
    *
    * @return the response entity with status and headers.
-   * @since 5.0
    */
   Future<ResponseEntity<Void>> exchangeForBodilessEntityAsync(HttpRequestValues requestValues);
 
@@ -118,7 +115,6 @@ public interface HttpExchangeAdapter {
    * with additional access to the response status and headers.
    *
    * @return the response entity with status, headers, and body.
-   * @since 5.0
    */
   <T> Future<ResponseEntity<T>> exchangeForEntityAsync(HttpRequestValues requestValues, ParameterizedTypeReference<T> bodyType);
 

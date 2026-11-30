@@ -37,7 +37,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author Andy Clement
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class MapAccessor implements CompilablePropertyAccessor {
 
@@ -57,7 +57,6 @@ public class MapAccessor implements CompilablePropertyAccessor {
    *
    * @param allowWrite whether to allow write operations on a target instance
    * @see #canWrite
-   * @since 5.0
    */
   public MapAccessor(boolean allowWrite) {
     this.allowWrite = allowWrite;

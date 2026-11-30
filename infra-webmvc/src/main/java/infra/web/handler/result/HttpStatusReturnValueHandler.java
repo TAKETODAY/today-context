@@ -24,7 +24,7 @@ import infra.web.handler.method.HandlerMethod;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2020/12/23 20:12
+ * @since 1.0
  */
 public class HttpStatusReturnValueHandler implements HandlerMethodReturnValueHandler {
 

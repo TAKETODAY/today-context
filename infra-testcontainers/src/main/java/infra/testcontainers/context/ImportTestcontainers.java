@@ -41,7 +41,7 @@ import infra.context.annotation.config.ImportAutoConfiguration;
  * </ul>
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

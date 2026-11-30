@@ -51,7 +51,7 @@ import java.util.function.Function;
  * @author Juergen Hoeller
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-12-08 20:20
+ * @since 1.0
  */
 public class LinkedCaseInsensitiveMap<V extends @Nullable Object> implements Map<String, V>, Serializable, Cloneable {
 

@@ -50,7 +50,7 @@ import infra.util.StringUtils;
  * @see #getParameters()
  * @see AnnotatedElementUtils
  * @see SynthesizingMethodParameter
- * @since 5.0
+ * @since 1.0
  */
 public class AnnotatedMethod {
 
@@ -135,7 +135,6 @@ public class AnnotatedMethod {
    *
    * @return The number of formal parameters for the executable this
    * object represents
-   * @since 4.0
    */
   public final int getParameterCount() {
     return parameters.length;

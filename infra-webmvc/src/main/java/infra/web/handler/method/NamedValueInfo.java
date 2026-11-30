@@ -26,7 +26,7 @@ import infra.beans.factory.config.EmbeddedValueResolver;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.web.annotation.RequestParam
- * @since 4.0 2022/1/19 21:50
+ * @since 1.0
  */
 public final class NamedValueInfo {
 

@@ -34,7 +34,7 @@ import infra.messaging.Message;
  *
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public class HandlerMethodArgumentResolverComposite implements HandlerMethodArgumentResolver {
 
@@ -54,7 +54,6 @@ public class HandlerMethodArgumentResolverComposite implements HandlerMethodArgu
   /**
    * Add the given {@link HandlerMethodArgumentResolver HandlerMethodArgumentResolvers}.
    *
-   * @since 5.0
    */
   public HandlerMethodArgumentResolverComposite addResolvers(
           @Nullable HandlerMethodArgumentResolver... resolvers) {

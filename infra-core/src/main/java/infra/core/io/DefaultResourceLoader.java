@@ -58,7 +58,7 @@ import static infra.core.io.PatternResourceLoader.CLASSPATH_ALL_URL_PREFIX;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/10/7 17:06
+ * @since 1.0
  */
 public class DefaultResourceLoader implements ResourceLoader {
 
@@ -94,7 +94,7 @@ public class DefaultResourceLoader implements ResourceLoader {
    * Specify the ClassLoader to load class path resources with, or {@code null}
    * for using the thread context class loader at the time of actual resource access.
    * <p>The default is that ClassLoader access will happen using the thread context
-   * class loader at the time of actual resource access (since 4.0).
+   * class loader at the time of actual resource access.
    */
   public void setClassLoader(@Nullable ClassLoader classLoader) {
     this.classLoader = classLoader;
@@ -222,7 +222,7 @@ public class DefaultResourceLoader implements ResourceLoader {
    * A multi-content ClassPathResource handle that can expose the content
    * from all matching resources in the classpath.
    *
-   * @since 5.0
+   * @since 1.0
    */
   protected static class ClassPathAllResource extends ClassPathResource {
 

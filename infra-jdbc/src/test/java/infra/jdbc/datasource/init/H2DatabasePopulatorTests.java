@@ -21,6 +21,7 @@ package infra.jdbc.datasource.init;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.List;
 
 import javax.sql.DataSource;
@@ -33,21 +34,35 @@ import infra.jdbc.datasource.embedded.EmbeddedDatabaseFactory;
 import infra.jdbc.datasource.embedded.EmbeddedDatabaseType;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class H2DatabasePopulatorTests extends AbstractDatabasePopulatorTests {
+
+  @Test
+  void scriptFailureCanReportADiagnosticWithoutAnUnderlyingCause() {
+    assertThat(new UncategorizedScriptException("SQL script failed"))
+            .hasMessage("SQL script failed").hasNoCause();
+  }
+
+  @Test
+  void populatorWrapsUncategorizedFailureWithItsCause() {
+    SQLException cause = new SQLException("Processing failed");
+    DatabasePopulator populator = connection -> { throw cause; };
+
+    assertThatExceptionOfType(UncategorizedScriptException.class)
+            .isThrownBy(() -> DatabasePopulator.execute(populator, db))
+            .withMessage("Failed to execute database script").withCause(cause);
+  }
 
   @Override
   protected EmbeddedDatabaseType getEmbeddedDatabaseType() {
     return EmbeddedDatabaseType.H2;
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void scriptWithH2Alias() throws Exception {
     databasePopulator.addScript(usersSchema());
@@ -64,7 +79,6 @@ class H2DatabasePopulatorTests extends AbstractDatabasePopulatorTests {
   /**
    * https://github.com/spring-projects/spring-framework/issues/27008
    *
-   * @since 4.0
    */
   @Test
   void automaticallyCommitsIfAutoCommitIsDisabled() throws Exception {

@@ -44,7 +44,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InstrumentationSavingAgent
- * @since 4.0
+ * @since 1.0
  */
 public class InstrumentationLoadTimeWeaver implements LoadTimeWeaver {
 

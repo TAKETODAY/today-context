@@ -52,7 +52,7 @@ import infra.lang.Contract;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see HandlerExecutionChain
- * @since 4.0 2022/12/7 23:06
+ * @since 1.0
  */
 public interface HandlerWrapper {
 

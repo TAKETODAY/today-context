@@ -42,7 +42,7 @@ import tools.jackson.dataformat.smile.SmileMapper;
  * </ul>
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public class JacksonSmileHttpMessageConverter extends AbstractJacksonHttpMessageConverter<SmileMapper> {
 

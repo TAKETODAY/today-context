@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/12/2 16:48
+ * @since 1.0
  */
 @ExtendWith(OutputCaptureExtension.class)
 class ErrorHandlerTests {
@@ -116,6 +116,15 @@ class ErrorHandlerTests {
             .contains("Test message")
             .contains("test.logger")
             .contains("Test error");
+  }
+
+  @Test
+  void propagatesAnErrorWithoutWrappingIt(CapturedOutput output) {
+    ErrorHandler handler = ErrorHandler.forPropagating("Task failed", "task.error");
+    var failure = new AssertionError("unexpected task state");
+
+    assertThatThrownBy(() -> handler.handleError(failure)).isSameAs(failure);
+    assertThat(output.toString()).contains("Task failed", "unexpected task state");
   }
 
   @Test

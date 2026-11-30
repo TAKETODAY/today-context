@@ -41,7 +41,7 @@ import static infra.app.Banner.BANNER_LOCATION_TXT;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/29 17:58
+ * @since 1.0
  */
 class InfraBannerPrinter {
 

@@ -45,7 +45,7 @@ import infra.core.ArraySizeTrimmer;
  * @author Arjen Poutsma
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.7 2020-01-27 13:15
+ * @since 1.0
  */
 @SuppressWarnings({ "unchecked" })
 public class MappingMultiValueMap<K, V> extends MultiValueMapAdapter<K, V>
@@ -114,7 +114,6 @@ public class MappingMultiValueMap<K, V> extends MultiValueMapAdapter<K, V>
   /**
    * @param key they key
    * @param values the values to be added
-   * @since 4.0
    */
   @Override
   public void addAll(K key, @Nullable Enumeration<? extends V> values) {
@@ -173,7 +172,6 @@ public class MappingMultiValueMap<K, V> extends MultiValueMapAdapter<K, V>
    * the storage of an <tt>ArrayList</tt> instance.
    *
    * @see ArrayList#trimToSize()
-   * @since 4.0
    */
   @Override
   public void trimToSize() {

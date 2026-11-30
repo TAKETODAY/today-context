@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author Juergen Hoeller
- * @since 20.10.2004
+ * @since 1.0
  */
 public class DataAccessUtilsTests {
 

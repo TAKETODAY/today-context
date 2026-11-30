@@ -83,7 +83,7 @@ import infra.transaction.UnexpectedRollbackException;
  * @see #setTransactionSynchronization
  * @see TransactionSynchronizationManager
  * @see infra.transaction.jta.JtaTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractPlatformTransactionManager
         extends AbstractTransactionManager implements PlatformTransactionManager, ConfigurableTransactionManager, Serializable {

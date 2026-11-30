@@ -29,7 +29,7 @@ import java.lang.reflect.Method;
  *
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/2/1 18:24
+ * @since 1.0
  */
 final class TrueMethodMatcher implements MethodMatcher, Serializable {
 

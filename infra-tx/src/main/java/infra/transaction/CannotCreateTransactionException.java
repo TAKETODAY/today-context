@@ -23,7 +23,7 @@ package infra.transaction;
  * transaction API such as JTA.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-11-09 15:48
+ * @since 1.0
  */
 public class CannotCreateTransactionException extends TransactionException {
 

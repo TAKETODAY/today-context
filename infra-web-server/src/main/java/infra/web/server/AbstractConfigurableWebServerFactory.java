@@ -45,7 +45,7 @@ import infra.util.StringUtils;
  * @author Eddú Meléndez
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractConfigurableWebServerFactory implements ConfigurableWebServerFactory {
 
@@ -73,7 +73,6 @@ public abstract class AbstractConfigurableWebServerFactory implements Configurab
    * Return the forwarded request headers configuration.
    *
    * @return the configuration or {@code null}
-   * @since 5.0
    */
   public @Nullable ForwardedRequestHeaders getForwardedRequestHeaders() {
     return this.forwardedRequestHeaders;
@@ -193,7 +192,6 @@ public abstract class AbstractConfigurableWebServerFactory implements Configurab
    * Returns the application temporary directory.
    *
    * @return the application temporary directory
-   * @since 4.0
    */
   public ApplicationTemp getApplicationTemp() {
     return applicationTemp;
@@ -203,7 +201,6 @@ public abstract class AbstractConfigurableWebServerFactory implements Configurab
    * Sets the bind address for the web server.
    *
    * @param bindAddress the bind address
-   * @since 5.0
    */
   @Override
   public void setBindAddress(@Nullable SocketAddress bindAddress) {
@@ -214,7 +211,6 @@ public abstract class AbstractConfigurableWebServerFactory implements Configurab
    * Returns the bind address for the web server.
    *
    * @return the bind address, or {@code null} if not set
-   * @since 5.0
    */
   public @Nullable SocketAddress getBindAddress() {
     return bindAddress;
@@ -272,9 +268,6 @@ public abstract class AbstractConfigurableWebServerFactory implements Configurab
     return Collections.emptyMap();
   }
 
-  /**
-   * @since 5.0
-   */
   protected final void addBundleUpdateHandler(Ssl ssl, BiConsumer<@Nullable String, SslBundle> updateHandler) {
     if (sslBundles != null) {
       addBundleUpdateHandler(sslBundles, null, ssl.bundle, updateHandler);

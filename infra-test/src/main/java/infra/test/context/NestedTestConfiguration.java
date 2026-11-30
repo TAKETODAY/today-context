@@ -100,7 +100,7 @@ import infra.test.context.web.WebAppConfiguration;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnclosingConfiguration#INHERIT
  * @see EnclosingConfiguration#OVERRIDE
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

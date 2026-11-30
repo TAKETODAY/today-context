@@ -37,7 +37,7 @@ import infra.util.Assert;
  *
  * @author Arjen Poutsma
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 class ListBasedXMLEventReader extends AbstractXMLEventReader {
 

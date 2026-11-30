@@ -42,7 +42,7 @@ import infra.util.function.SingletonSupplier;
  * @author Scott Frederick
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class JksSslStoreBundle implements SslStoreBundle {
 
@@ -71,7 +71,6 @@ public class JksSslStoreBundle implements SslStoreBundle {
    * @param keyStoreDetails the key store details
    * @param trustStoreDetails the trust store details
    * @param resourceLoader the resource loader used to load content
-   * @since 5.0
    */
   public JksSslStoreBundle(@Nullable JksSslStoreDetails keyStoreDetails, @Nullable JksSslStoreDetails trustStoreDetails, ResourceLoader resourceLoader) {
     Assert.notNull(resourceLoader, "ResourceLoader is required");

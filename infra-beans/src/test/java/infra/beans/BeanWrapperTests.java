@@ -44,9 +44,28 @@ import static org.mockito.Mockito.mock;
  * @author Chris Beams
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 22:02
+ * @since 1.0
  */
 class BeanWrapperTests extends AbstractPropertyAccessorTests {
+
+  @Test
+  void createsABeanBeforeSettingPropertiesWhenGivenAClass() {
+    BeanWrapper wrapper = BeanWrapper.forBeanPropertyAccess(TestBean.class);
+    wrapper.setPropertyValue("age", "42");
+
+    assertThat(wrapper.getWrappedInstance()).isInstanceOfSatisfying(TestBean.class,
+            bean -> assertThat(bean.getAge()).isEqualTo(42));
+  }
+
+  @Test
+  void convertsUsingFieldMetadataAndReportsUnsupportedTypes() throws NoSuchFieldException {
+    var converter = new SimpleTypeConverter();
+    var field = TestBean.class.getDeclaredField("age");
+
+    assertThat(converter.convertIfNecessary("42", int.class, field)).isEqualTo(42);
+    assertThatExceptionOfType(ConversionNotSupportedException.class)
+            .isThrownBy(() -> converter.convertIfNecessary(new Object(), Runnable.class));
+  }
 
   @Test
   void typeConverterDefaultRejectsTypeDescriptorResolution() {

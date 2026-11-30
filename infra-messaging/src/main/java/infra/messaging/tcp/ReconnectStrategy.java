@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * A contract to determine the frequency of reconnect attempts after connection failure.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ReconnectStrategy {

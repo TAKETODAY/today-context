@@ -20,7 +20,7 @@ package infra.aop.framework;
  * Proxy Creator
  *
  * @author TODAY 2021/3/18 21:39
- * @since 3.0
+ * @since 1.0
  */
 public interface ProxyCreator {
 

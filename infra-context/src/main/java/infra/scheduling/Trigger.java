@@ -33,7 +33,7 @@ import infra.scheduling.support.CronTrigger;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TaskScheduler#schedule(Runnable, Trigger)
  * @see CronTrigger
- * @since 4.0
+ * @since 1.0
  */
 public interface Trigger {
 

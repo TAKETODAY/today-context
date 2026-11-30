@@ -31,7 +31,7 @@ import infra.test.web.client.response.MockRestResponseCreators;
  * Implementations can be obtained via {@link MockRestResponseCreators}.
  *
  * @author Craig Walls
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ResponseCreator {

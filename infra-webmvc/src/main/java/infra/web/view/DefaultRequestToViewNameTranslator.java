@@ -56,7 +56,7 @@ import infra.web.util.WebUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RequestToViewNameTranslator
  * @see ViewResolver
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultRequestToViewNameTranslator implements RequestToViewNameTranslator {
 

@@ -44,7 +44,7 @@ import infra.lang.Constant;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see StreamUtils
  * @see FileSystemUtils
- * @since 4.0 2021/8/21 00:04
+ * @since 1.0
  */
 public abstract class FileCopyUtils {
 

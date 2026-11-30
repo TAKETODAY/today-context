@@ -31,7 +31,7 @@ import infra.http.server.PathContainer.PathSegment;
  * must be at least one character to bind to the variable.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 class CaptureVariablePathElement extends PathElement implements VariableNameProvider {
 

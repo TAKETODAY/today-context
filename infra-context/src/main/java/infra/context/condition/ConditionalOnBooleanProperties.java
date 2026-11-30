@@ -33,7 +33,7 @@ import infra.context.annotation.Conditional;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ConditionalOnBooleanProperty
- * @since 5.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.TYPE, ElementType.METHOD })

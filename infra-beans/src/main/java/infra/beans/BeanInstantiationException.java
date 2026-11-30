@@ -29,7 +29,7 @@ import java.lang.reflect.Method;
  *
  * @author Juergen Hoeller
  * @author TODAY 2020-02-19 21:36
- * @since 2.17
+ * @since 1.0
  */
 public class BeanInstantiationException extends FatalBeanException {
 

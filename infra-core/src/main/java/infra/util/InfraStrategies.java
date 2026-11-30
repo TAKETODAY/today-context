@@ -94,7 +94,7 @@ import static infra.util.function.SupplierUtils.always;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/9/5 13:57
+ * @since 1.0
  */
 public class InfraStrategies {
 
@@ -183,7 +183,6 @@ public class InfraStrategies {
    * @return {@code true} if the property is set to the string "true"
    * (ignoring case), {@code} false if it is set to any other value,
    * {@code null} if it is not set at all
-   * @since 5.0
    */
   public static @Nullable Boolean checkFlag(String key) {
     String flag = getProperty(key);

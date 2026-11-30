@@ -43,7 +43,7 @@ import infra.core.annotation.AliasFor;
  * {@code @EnableAutoConfiguration} and {@code @ComponentScan}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/3 13:28
+ * @since 1.0
  */
 @Inherited
 @Documented

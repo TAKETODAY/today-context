@@ -26,7 +26,7 @@ import infra.expression.TypedValue;
  * Expression language AST node that represents a long integer literal.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class LongLiteral extends Literal {
 

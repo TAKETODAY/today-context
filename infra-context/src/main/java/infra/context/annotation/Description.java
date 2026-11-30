@@ -33,7 +33,7 @@ import infra.stereotype.Component;
  *
  * @author Juergen Hoeller
  * @see BeanDefinition#getDescription()
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

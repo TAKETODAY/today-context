@@ -32,7 +32,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see NamedThreadLocal
- * @since 4.0 2021/9/11 12:13
+ * @since 1.0
  */
 public class NamedInheritableThreadLocal<T extends @Nullable Object> extends InheritableThreadLocal<T> {
 
@@ -61,7 +61,6 @@ public class NamedInheritableThreadLocal<T extends @Nullable Object> extends Inh
    * @param supplier the supplier to be used to determine the initial value
    * @return a new thread local variable
    * @throws IllegalArgumentException if the specified supplier is null
-   * @since 4.0
    */
   public static <S extends @Nullable Object> NamedInheritableThreadLocal<S> withInitial(String name, Supplier<? extends S> supplier) {
     Assert.notNull(supplier, "Supplier is required");

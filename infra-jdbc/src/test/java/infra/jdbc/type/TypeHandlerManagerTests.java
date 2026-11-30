@@ -45,11 +45,17 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/1/23 14:45
+ * @since 1.0
  */
 class TypeHandlerManagerTests {
 
   final TypeHandlerManager manager = new TypeHandlerManager();
+
+  @Test
+  void typeExceptionCanReportADiagnosticWithoutAnUnderlyingCause() {
+    assertThat(new TypeException("Unsupported JDBC type"))
+            .hasMessage("Unsupported JDBC type").hasNoCause();
+  }
 
   @Test
   void addHandlerResolver() {

@@ -37,7 +37,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/6 17:51
+ * @since 1.0
  */
 class ServiceLocatorFactoryBeanTests {
 

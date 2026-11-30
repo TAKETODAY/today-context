@@ -36,7 +36,7 @@ import infra.cache.interceptor.CacheOperation;
  * @author Juergen Hoeller
  * @see AnnotationCacheOperationSource
  * @see DefaultCacheAnnotationParser
- * @since 4.0
+ * @since 1.0
  */
 public interface CacheAnnotationParser {
 
@@ -53,7 +53,6 @@ public interface CacheAnnotationParser {
    * @return {@code false} if the class is known to have no cache operation
    * annotations at class or method level; {@code true} otherwise. The default
    * implementation returns {@code true}, leading to regular introspection.
-   * @since 4.0
    */
   default boolean isCandidateClass(Class<?> targetClass) {
     return true;

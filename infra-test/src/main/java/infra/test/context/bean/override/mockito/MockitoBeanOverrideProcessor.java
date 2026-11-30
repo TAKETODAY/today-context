@@ -39,7 +39,7 @@ import infra.test.context.bean.override.BeanOverrideProcessor;
  * @author Sam Brannen
  * @see MockitoBean @MockitoBean
  * @see MockitoSpyBean @MockitoSpyBean
- * @since 5.0
+ * @since 1.0
  */
 class MockitoBeanOverrideProcessor implements BeanOverrideProcessor {
 

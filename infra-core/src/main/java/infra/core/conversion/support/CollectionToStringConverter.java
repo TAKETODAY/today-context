@@ -33,7 +33,7 @@ import infra.core.conversion.ConversionService;
  * Converts a Collection to a comma-delimited String.
  *
  * @author Keith Donald
- * @since 3.0
+ * @since 1.0
  */
 final class CollectionToStringConverter implements ConditionalGenericConverter {
 

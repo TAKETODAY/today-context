@@ -94,7 +94,7 @@ import infra.web.ServerHttpExchange;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ParameterResolvingStrategy
  * @see ArraySizeTrimmer
- * @since 4.0 2021/9/26 21:07
+ * @since 1.0
  */
 public class ParameterResolvingStrategies implements ArraySizeTrimmer, Iterable<ParameterResolvingStrategy>, ParameterResolvingStrategy {
 
@@ -323,7 +323,6 @@ public class ParameterResolvingStrategies implements ArraySizeTrimmer, Iterable<
   /**
    * Trim the internal storage to the current number of strategies.
    *
-   * @since 4.0
    */
   @Override
   public void trimToSize() {

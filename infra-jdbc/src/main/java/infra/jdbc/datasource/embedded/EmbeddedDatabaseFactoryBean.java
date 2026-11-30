@@ -42,7 +42,7 @@ import infra.jdbc.datasource.init.DatabasePopulator;
  *
  * @author Keith Donald
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class EmbeddedDatabaseFactoryBean extends EmbeddedDatabaseFactory
         implements FactoryBean<DataSource>, InitializingBean, DisposableBean {

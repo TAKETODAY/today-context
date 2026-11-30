@@ -48,7 +48,7 @@ import infra.beans.factory.support.BeanDefinitionRegistry;
  * @author Erik Wiersma
  * @see DefaultBeanDefinitionDocumentReader
  * @see NamespaceHandlerResolver
- * @since 4.0
+ * @since 1.0
  */
 public interface NamespaceHandler {
 

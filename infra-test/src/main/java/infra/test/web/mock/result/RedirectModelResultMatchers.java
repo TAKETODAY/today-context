@@ -34,7 +34,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  * {@link MockMvcResultMatchers#redirectModel()}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class RedirectModelResultMatchers {
 

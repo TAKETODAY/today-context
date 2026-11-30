@@ -40,7 +40,7 @@ import infra.util.Assert;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class TypeHint implements ConditionalHint {
 
@@ -134,7 +134,6 @@ public final class TypeHint implements ConditionalHint {
    * Return whether this hint registers the type for Java serialization.
    *
    * @return whether the type is registered for Java serialization
-   * @since 5.0
    */
   public boolean hasJavaSerialization() {
     return this.javaSerialization;
@@ -294,7 +293,6 @@ public final class TypeHint implements ConditionalHint {
      *
      * @param javaSerialization whether to register this type for Java serialization.
      * @return {@code this}, to facilitate method chaining
-     * @since 5.0
      */
     public Builder withJavaSerialization(boolean javaSerialization) {
       this.javaSerialization = javaSerialization;

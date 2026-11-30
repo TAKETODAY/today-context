@@ -30,7 +30,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractBeanDefinition#applyDefaults
- * @since 4.0 2021/12/22 21:43
+ * @since 1.0
  */
 public class BeanDefinitionDefaults {
 

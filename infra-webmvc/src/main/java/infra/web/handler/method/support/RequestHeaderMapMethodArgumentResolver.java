@@ -43,7 +43,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/27 17:45
+ * @since 1.0
  */
 public class RequestHeaderMapMethodArgumentResolver implements ParameterResolvingStrategy {
 

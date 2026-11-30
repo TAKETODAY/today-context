@@ -48,7 +48,7 @@ import infra.messaging.rsocket.RSocketRequester;
  * {@link Builder Builder}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public final class RSocketServiceProxyFactory {
 

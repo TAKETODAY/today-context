@@ -49,7 +49,7 @@ package infra.persistence.event;
  * @see PostLoadEventListener
  * @see PostTruncateEventListener
  * @see EntityEventRegistry
- * @since 5.0
+ * @since 1.0
  */
 public interface EntityEventListener<T> extends Listener {
 

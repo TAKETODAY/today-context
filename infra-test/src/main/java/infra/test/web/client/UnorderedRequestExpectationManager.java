@@ -27,7 +27,7 @@ import infra.http.client.ClientHttpRequest;
  * regardless of the order of declaration of expected requests.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class UnorderedRequestExpectationManager extends AbstractRequestExpectationManager {
 

@@ -1,6 +1,0 @@
-infra.profiles.active: test, another-test
-message: default
----
-context:
-  profiles: test,another-test
-message: multiprofile

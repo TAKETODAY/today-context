@@ -57,7 +57,7 @@ import infra.persistence.sql.Restrictions;
  * @see In
  * @see Between
  * @see Range
- * @since 5.0
+ * @since 1.0
  */
 final class MultiValueConditionStrategy implements PropertyConditionStrategy {
 

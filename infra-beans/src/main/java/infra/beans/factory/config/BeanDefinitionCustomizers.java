@@ -28,7 +28,7 @@ import infra.util.ObjectUtils;
  * Container for {@link BeanDefinitionCustomizer} instances.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/24 17:37
+ * @since 1.0
  */
 public class BeanDefinitionCustomizers {
 

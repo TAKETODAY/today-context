@@ -48,7 +48,7 @@ import infra.jdbc.ResultSetIterator;
  *
  * @param <T> the type of elements returned by this iterator
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/22 19:38
+ * @since 1.0
  */
 public abstract class EntityIterator<T extends @Nullable Object> extends ResultSetIterator<T> {
 

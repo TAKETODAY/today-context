@@ -33,7 +33,7 @@ import infra.util.CollectionUtils;
  *
  * @author Juergen Hoeller
  * @author Rick Evans
- * @since 4.0
+ * @since 1.0
  */
 class HeaderValueHolder {
 

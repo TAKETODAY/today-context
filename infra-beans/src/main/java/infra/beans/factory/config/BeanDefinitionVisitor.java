@@ -46,7 +46,7 @@ import infra.util.ObjectUtils;
  * @see BeanDefinition
  * @see BeanDefinition#getPropertyValues
  * @see PlaceholderConfigurerSupport
- * @since 4.0 2021/12/12 14:42
+ * @since 1.0
  */
 public class BeanDefinitionVisitor {
 

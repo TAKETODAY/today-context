@@ -53,7 +53,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/11 23:14
+ * @since 1.0
  */
 class NettyWebServerFactoryAutoConfigurationTests {
 

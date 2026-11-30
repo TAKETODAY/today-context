@@ -38,7 +38,7 @@ import infra.context.properties.bind.Binder;
  * @author Moritz Halbritter
  * @author Andy Wilkinson
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 @ConfigurationProperties(DockerComposeProperties.NAME)
 public class DockerComposeProperties {

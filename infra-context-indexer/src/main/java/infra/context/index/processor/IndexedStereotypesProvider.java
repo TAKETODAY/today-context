@@ -33,7 +33,7 @@ import javax.lang.model.element.ElementKind;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class IndexedStereotypesProvider implements StereotypesProvider {
   private static final String INDEXED_ANNOTATION = "infra.stereotype.Indexed";

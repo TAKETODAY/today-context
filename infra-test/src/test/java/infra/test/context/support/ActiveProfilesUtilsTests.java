@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  *
  * @author Sam Brannen
  * @author Michail Nikolaev
- * @since 4.0
+ * @since 1.0
  */
 class ActiveProfilesUtilsTests extends AbstractContextConfigurationUtilsTests {
 
@@ -102,115 +102,73 @@ class ActiveProfilesUtilsTests extends AbstractContextConfigurationUtilsTests {
     assertResolvedProfiles(Animals.class, "dog", "cat");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithMetaAnnotation() {
     assertResolvedProfiles(MetaLocationsFoo.class, "foo");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithMetaAnnotationAndOverrides() {
     assertResolvedProfiles(MetaLocationsFooWithOverrides.class, "foo");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithMetaAnnotationAndOverriddenAttributes() {
     assertResolvedProfiles(MetaLocationsFooWithOverriddenAttributes.class, "foo1", "foo2");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithLocalAndInheritedMetaAnnotations() {
     assertResolvedProfiles(MetaLocationsBar.class, "foo", "bar");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithOverriddenMetaAnnotation() {
     assertResolvedProfiles(MetaAnimals.class, "dog", "cat");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithResolver() {
     assertResolvedProfiles(FooActiveProfilesResolverTestCase.class, "foo");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithInheritedResolver() {
     assertResolvedProfiles(InheritedFooActiveProfilesResolverTestCase.class, "foo");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithMergedInheritedResolver() {
     assertResolvedProfiles(MergedInheritedFooActiveProfilesResolverTestCase.class, "foo", "bar");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithOverridenInheritedResolver() {
     assertResolvedProfiles(OverriddenInheritedFooActiveProfilesResolverTestCase.class, "bar");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithResolverAndProfiles() {
     assertResolvedProfiles(ResolverAndProfilesTestCase.class, "bar");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithResolverAndValue() {
     assertResolvedProfiles(ResolverAndValueTestCase.class, "bar");
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithConflictingProfilesAndValue() {
     assertThatExceptionOfType(AnnotationConfigurationException.class).isThrownBy(() ->
             resolveActiveProfiles(ConflictingProfilesAndValueTestCase.class));
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void resolveActiveProfilesWithResolverWithoutDefaultConstructor() {
     assertThatIllegalStateException().isThrownBy(() ->
             resolveActiveProfiles(NoDefaultConstructorActiveProfilesResolverTestCase.class));
   }
 
-  /**
-   * @since 4.0
-   */
   void resolveActiveProfilesWithResolverThatReturnsNull() {
     assertResolvedProfiles(NullActiveProfilesResolverTestCase.class);
   }
@@ -219,7 +177,6 @@ class ActiveProfilesUtilsTests extends AbstractContextConfigurationUtilsTests {
    * This test verifies that the actual test class, not the composed annotation,
    * is passed to the resolver.
    *
-   * @since 4.0
    */
   @Test
   void resolveActiveProfilesWithMetaAnnotationAndTestClassVerifyingResolver() {
@@ -230,7 +187,6 @@ class ActiveProfilesUtilsTests extends AbstractContextConfigurationUtilsTests {
   /**
    * This test verifies that {@link DefaultActiveProfilesResolver} can be declared explicitly.
    *
-   * @since 4.0
    */
   @Test
   void resolveActiveProfilesWithDefaultActiveProfilesResolver() {
@@ -240,7 +196,6 @@ class ActiveProfilesUtilsTests extends AbstractContextConfigurationUtilsTests {
   /**
    * This test verifies that {@link DefaultActiveProfilesResolver} can be extended.
    *
-   * @since 4.0
    */
   @Test
   void resolveActiveProfilesWithExtendedDefaultActiveProfilesResolver() {

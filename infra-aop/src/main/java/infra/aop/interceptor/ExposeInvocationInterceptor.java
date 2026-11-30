@@ -43,7 +43,7 @@ import infra.core.Ordered;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/2/3 23:40
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public final class ExposeInvocationInterceptor implements MethodInterceptor, Ordered, Serializable {

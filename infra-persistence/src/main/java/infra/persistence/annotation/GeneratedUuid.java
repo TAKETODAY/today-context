@@ -37,7 +37,7 @@ import infra.persistence.GenerationType;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see GeneratedId
- * @since 5.0
+ * @since 1.0
  */
 @GeneratedId(strategy = GenerationType.UUID)
 @Documented

@@ -55,7 +55,7 @@ import java.lang.annotation.Target;
  * @see infra.aot.AotDetector#useGeneratedArtifacts() AotDetector.useGeneratedArtifacts()
  * @see org.junit.jupiter.api.condition.EnabledInNativeImage @EnabledInNativeImage
  * @see org.junit.jupiter.api.condition.DisabledInNativeImage @DisabledInNativeImage
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -74,7 +74,6 @@ public @interface DisabledInAotMode {
    * in a combined reason like the following:
    * {@code "Disabled in Infra AOT mode ==> @ContextHierarchy is not supported"}.
    *
-   * @since 5.0
    */
   String value() default "";
 

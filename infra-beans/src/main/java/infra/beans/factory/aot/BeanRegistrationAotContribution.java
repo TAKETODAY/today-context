@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanRegistrationAotProcessor
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BeanRegistrationAotContribution {

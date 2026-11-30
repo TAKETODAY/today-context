@@ -42,7 +42,7 @@ import infra.util.Assert;
  * @author Scott Frederick
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public final class PropertiesSslBundle implements SslBundle {
@@ -114,7 +114,6 @@ public final class PropertiesSslBundle implements SslBundle {
    * @param properties the source properties
    * @param resourceLoader the resource loader used to load content
    * @return an {@link SslBundle} instance
-   * @since 5.0
    */
   public static SslBundle get(PemSslBundleProperties properties, ResourceLoader resourceLoader) {
     PemSslStore keyStore = getPemSslStore("keystore", properties.getKeystore(), resourceLoader);
@@ -159,7 +158,6 @@ public final class PropertiesSslBundle implements SslBundle {
    * @param properties the source properties
    * @param resourceLoader the resource loader used to load content
    * @return an {@link SslBundle} instance
-   * @since 5.0
    */
   public static SslBundle get(JksSslBundleProperties properties, ResourceLoader resourceLoader) {
     SslStoreBundle storeBundle = asSslStoreBundle(properties, resourceLoader);

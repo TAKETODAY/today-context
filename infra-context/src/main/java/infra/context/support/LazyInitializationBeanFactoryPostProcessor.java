@@ -48,7 +48,7 @@ import infra.core.Ordered;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LazyInitializationExcludeFilter
- * @since 4.0 2022/3/29 17:52
+ * @since 1.0
  */
 public final class LazyInitializationBeanFactoryPostProcessor implements BeanFactoryPostProcessor, Ordered {
 

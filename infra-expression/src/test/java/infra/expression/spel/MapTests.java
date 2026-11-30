@@ -38,7 +38,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * Test usage of inline maps.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class MapTests extends AbstractExpressionTests {
 

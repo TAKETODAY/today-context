@@ -47,7 +47,7 @@ import infra.util.FileCopyUtils;
  * @see DefaultLobHandler#setCreateTemporaryLob
  * @see java.sql.Connection#createBlob()
  * @see java.sql.Connection#createClob()
- * @since 4.0
+ * @since 1.0
  */
 public class TemporaryLobCreator implements LobCreator {
 

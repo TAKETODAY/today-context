@@ -46,7 +46,7 @@ import infra.util.ReflectionUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationsProcessor
- * @since 4.0
+ * @since 1.0
  */
 abstract class AnnotationsScanner {
 
@@ -362,7 +362,6 @@ abstract class AnnotationsScanner {
    * @param rootMethod the potentially overriding method
    * @param candidateMethod the potentially overridden method
    * @return {@code true} if the root method overrides the candidate method
-   * @since 5.0
    */
   static boolean isOverride(Method rootMethod, Method candidateMethod) {
     return !Modifier.isPrivate(candidateMethod.getModifiers())

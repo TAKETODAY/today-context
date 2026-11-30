@@ -40,7 +40,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationMBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 class MBeanServerBeanDefinitionParser extends AbstractBeanDefinitionParser {
 

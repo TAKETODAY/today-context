@@ -47,7 +47,7 @@ import infra.util.StringUtils;
  * @see MimeMessagePreparator
  * @see MimeMessageHelper
  * @see MimeMailMessage
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SimpleMailMessage implements MailMessage, Serializable {

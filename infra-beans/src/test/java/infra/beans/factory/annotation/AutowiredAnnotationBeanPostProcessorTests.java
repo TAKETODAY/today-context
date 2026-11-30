@@ -93,7 +93,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/20 21:28
+ * @since 1.0
  */
 public class AutowiredAnnotationBeanPostProcessorTests {
 

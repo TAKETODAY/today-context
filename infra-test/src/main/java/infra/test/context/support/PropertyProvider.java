@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * <p>Primarily intended for use within the framework.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface PropertyProvider {

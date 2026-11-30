@@ -37,7 +37,7 @@ import infra.util.ObjectUtils;
  * @see ConfigurableBeanFactory#resolveEmbeddedValue(String)
  * @see ConfigurableBeanFactory#getBeanExpressionResolver()
  * @see BeanExpressionContext
- * @since 4.0 2021/12/7 11:24
+ * @since 1.0
  */
 public class EmbeddedValueResolver implements StringValueResolver {
   private final ExpressionEvaluator expressionEvaluator;

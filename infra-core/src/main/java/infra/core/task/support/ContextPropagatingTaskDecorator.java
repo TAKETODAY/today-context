@@ -36,7 +36,7 @@ import io.micrometer.context.ContextSnapshotFactory;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CompositeTaskDecorator
- * @since 4.0 2023/9/3 12:53
+ * @since 1.0
  */
 public class ContextPropagatingTaskDecorator implements TaskDecorator {
 

@@ -60,7 +60,7 @@ import infra.beans.factory.BeanInitializationException;
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #convertPropertyValue
- * @since 4.0 2021/12/12 14:59
+ * @since 1.0
  */
 public class PropertyOverrideConfigurer extends PropertyResourceConfigurer {
 

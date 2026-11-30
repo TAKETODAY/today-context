@@ -61,9 +61,6 @@ class BeanInstantiatorGenerator extends GeneratorSupport<ConstructorAccessor> im
     return 1;
   }
 
-  /**
-   * @since 4.0
-   */
   @Override
   protected void generateConstructor(ClassEmitter ce) {
     MethodSignature signature = MethodSignature.forConstructor(Type.forClass(Constructor.class));
@@ -107,7 +104,6 @@ class BeanInstantiatorGenerator extends GeneratorSupport<ConstructorAccessor> im
 
   /**
    * @throws Exception handle in fallback {@link #fallbackIfNecessary(Exception)}
-   * @since 4.0
    */
   @Override
   protected ConstructorAccessor newInstance(Class<ConstructorAccessor> accessorClass) throws Exception {

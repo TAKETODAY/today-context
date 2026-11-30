@@ -27,7 +27,7 @@ import infra.test.web.mock.setup.MockMvcBuilders;
  * Simple wrapper around a {@link DefaultMockMvcBuilder}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 class ApplicationContextMockMvcSpec extends AbstractMockMvcServerSpec<ApplicationContextMockMvcSpec> {
 

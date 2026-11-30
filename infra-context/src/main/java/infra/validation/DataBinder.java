@@ -130,7 +130,7 @@ import infra.validation.annotation.ValidationAnnotationUtils;
  * @see DefaultMessageCodesResolver
  * @see DefaultBindingErrorProcessor
  * @see infra.context.MessageSource
- * @since 4.0
+ * @since 1.0
  */
 public class DataBinder implements PropertyEditorRegistry, TypeConverter {
 
@@ -140,7 +140,6 @@ public class DataBinder implements PropertyEditorRegistry, TypeConverter {
   /**
    * Default limit for array and collection growing: 256.
    *
-   * @since 4.0
    */
   public static final int DEFAULT_AUTO_GROW_COLLECTION_LIMIT = 256;
 
@@ -257,14 +256,13 @@ public class DataBinder implements PropertyEditorRegistry, TypeConverter {
    * <p>If "true", a null path location will be populated with a default object value and traversed
    * instead of resulting in an exception. This flag also enables auto-growth of collection elements
    * when accessing an out-of-bounds index.
-   * <p>Default is "true" on a standard DataBinder. Note that since 4.0 this feature is supported
+   * <p>Default is "true" on a standard DataBinder. this feature is supported
    * for bean property access (DataBinder's default mode) and field access.
    * <p>Used for setter/field injection via {@link #bind(PropertyValues)}, and not
    * applicable to constructor binding via {@link #construct(ValueResolver)}.
    *
    * @see #initBeanPropertyAccess()
    * @see BeanWrapper#setAutoGrowNestedPaths
-   * @since 4.0
    */
   public void setAutoGrowNestedPaths(boolean autoGrowNestedPaths) {
     Assert.state(this.bindingResult == null,
@@ -275,7 +273,6 @@ public class DataBinder implements PropertyEditorRegistry, TypeConverter {
   /**
    * Return whether "auto-growing" of nested paths has been activated.
    *
-   * @since 4.0
    */
   public boolean isAutoGrowNestedPaths() {
     return this.autoGrowNestedPaths;
@@ -291,7 +288,6 @@ public class DataBinder implements PropertyEditorRegistry, TypeConverter {
    *
    * @see #initBeanPropertyAccess()
    * @see BeanWrapper#setAutoGrowCollectionLimit
-   * @since 4.0
    */
   public void setAutoGrowCollectionLimit(int autoGrowCollectionLimit) {
     Assert.state(this.bindingResult == null,
@@ -302,7 +298,6 @@ public class DataBinder implements PropertyEditorRegistry, TypeConverter {
   /**
    * Return the current limit for array and collection auto-growing.
    *
-   * @since 4.0
    */
   public int getAutoGrowCollectionLimit() {
     return this.autoGrowCollectionLimit;
@@ -317,7 +312,6 @@ public class DataBinder implements PropertyEditorRegistry, TypeConverter {
    *
    * @param maxNestedPathDepth the non-negative maximum depth
    * @see ConfigurablePropertyAccessor#setMaxNestedPathDepth(int)
-   * @since 5.0
    */
   public void setMaxNestedPathDepth(int maxNestedPathDepth) {
     Assert.state(this.bindingResult == null,
@@ -329,7 +323,6 @@ public class DataBinder implements PropertyEditorRegistry, TypeConverter {
   /**
    * Return the maximum depth of a nested property path.
    *
-   * @since 5.0
    */
   public int getMaxNestedPathDepth() {
     return this.maxNestedPathDepth;

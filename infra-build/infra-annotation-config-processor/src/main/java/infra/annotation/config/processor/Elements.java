@@ -28,7 +28,7 @@ import javax.lang.model.type.TypeMirror;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 final class Elements {
 

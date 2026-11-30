@@ -69,7 +69,7 @@ import jakarta.xml.bind.annotation.XmlType;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 public class Jaxb2CollectionHttpMessageConverter<T extends Collection>

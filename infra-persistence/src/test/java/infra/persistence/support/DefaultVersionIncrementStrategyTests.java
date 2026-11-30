@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/5/6 19:14
+ * @since 1.0
  */
 class DefaultVersionIncrementStrategyTests {
 

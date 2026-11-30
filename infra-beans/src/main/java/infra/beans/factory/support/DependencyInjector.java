@@ -42,7 +42,7 @@ import static infra.beans.factory.support.StandardBeanFactory.raiseNoMatchingBea
  * then delegating to the bean factory or resolving strategies for remaining dependencies.</p>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/27 21:06
+ * @since 1.0
  */
 public class DependencyInjector {
 

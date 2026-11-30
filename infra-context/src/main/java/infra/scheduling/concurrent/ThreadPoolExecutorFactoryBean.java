@@ -63,7 +63,7 @@ import infra.beans.factory.FactoryBean;
  * @see ExecutorService
  * @see Executors
  * @see ThreadPoolExecutor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ThreadPoolExecutorFactoryBean extends ExecutorConfigurationSupport

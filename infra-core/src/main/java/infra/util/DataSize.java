@@ -49,7 +49,7 @@ import java.util.regex.Pattern;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataUnit
- * @since 2.1.3
+ * @since 1.0
  */
 public final class DataSize implements Comparable<DataSize>, Serializable {
 
@@ -104,7 +104,6 @@ public final class DataSize implements Comparable<DataSize>, Serializable {
    * Return the number of bytes in this instance.
    *
    * @return the number of bytes
-   * @since 4.0
    */
   public int toBytesInt() {
     return Math.toIntExact(this.bytes);
@@ -114,7 +113,6 @@ public final class DataSize implements Comparable<DataSize>, Serializable {
    * Return the number of bytes in this instance.
    *
    * @return the number of bytes
-   * @since 5.0
    */
   public Number bytes() {
     return this.bytes;
@@ -314,7 +312,7 @@ public final class DataSize implements Comparable<DataSize>, Serializable {
   /**
    * Static nested class to support lazy loading of the {@link #PATTERN}.
    *
-   * @since 4.0
+   * @since 1.0
    */
   private static final class DataSizeUtils {
 

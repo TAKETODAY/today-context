@@ -35,7 +35,7 @@ import infra.core.Ordered;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see GenericApplicationListener
  * @see GenericApplicationListenerAdapter
- * @since 4.0
+ * @since 1.0
  */
 public interface SmartApplicationListener extends ApplicationListener<ApplicationEvent>, Ordered {
 

@@ -33,7 +33,7 @@ import java.util.Properties;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/9/28 22:26
+ * @since 1.0
  */
 public class PropertyPlaceholderHandler {
 

@@ -36,7 +36,7 @@ import infra.util.ReflectionUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see AnnotationUtils#synthesizeAnnotation
  * @see AnnotationUtils#synthesizeAnnotationArray
- * @since 4.0
+ * @since 1.0
  */
 public class SynthesizingMethodParameter extends MethodParameter {
 

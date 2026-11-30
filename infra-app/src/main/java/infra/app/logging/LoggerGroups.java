@@ -31,7 +31,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author HaiTao Zhang
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 #see {@link LoggerGroup}
+ * @see LoggerGroup
+ * @since 1.0
  */
 public final class LoggerGroups implements Iterable<LoggerGroup> {
 

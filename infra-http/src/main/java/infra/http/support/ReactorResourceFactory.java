@@ -53,7 +53,7 @@ import reactor.netty.resources.LoopResources;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReactorResourceFactory implements ApplicationContextAware, InitializingBean, DisposableBean, SmartLifecycle {
 
@@ -348,7 +348,6 @@ public class ReactorResourceFactory implements ApplicationContextAware, Initiali
    * Returns {@code false} to indicate that a {@code ReactorResourceFactory}
    * should be skipped in a pause scenario.
    *
-   * @since 5.0
    */
   @Override
   public boolean isPausable() {

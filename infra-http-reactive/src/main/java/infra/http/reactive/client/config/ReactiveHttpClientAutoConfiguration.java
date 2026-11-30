@@ -52,7 +52,7 @@ import reactor.core.publisher.Mono;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see infra.http.client.config.HttpClientAutoConfiguration
- * @since 5.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(afterName = "infra.http.client.config.HttpClientAutoConfiguration")
 @ConditionalOnClass({ ClientHttpConnector.class, Mono.class })

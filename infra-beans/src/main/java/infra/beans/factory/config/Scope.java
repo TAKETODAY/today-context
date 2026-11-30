@@ -57,7 +57,7 @@ import infra.beans.factory.DisposableBean;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConfigurableBeanFactory#registerScope
  * @see CustomScopeConfigurer
- * @since 3.0 2018-07-02 22:38:57
+ * @since 1.0
  */
 public interface Scope {
 
@@ -66,7 +66,6 @@ public interface Scope {
    * Custom scopes can be added to {@link ConfigurableBeanFactory}.
    *
    * @see ConfigurableBeanFactory#registerScope
-   * @since 2.1.7
    */
   String SINGLETON = "singleton";
 
@@ -75,7 +74,6 @@ public interface Scope {
    * Custom scopes can be added to {@link ConfigurableBeanFactory}.
    *
    * @see ConfigurableBeanFactory#registerScope
-   * @since 2.1.7
    */
   String PROTOTYPE = "prototype";
 
@@ -153,7 +151,6 @@ public interface Scope {
    * @param key the contextual key
    * @return the corresponding object, or {@code null} if none found
    * @throws IllegalStateException if the underlying scope is not currently active
-   * @since 4.0
    */
   @Nullable
   Object resolveContextualObject(String key);
@@ -173,7 +170,6 @@ public interface Scope {
    * @return the conversation ID, or {@code null} if there is no
    * conversation ID for the current scope
    * @throws IllegalStateException if the underlying scope is not currently active
-   * @since 4.0
    */
   @Nullable
   default String getConversationId() {

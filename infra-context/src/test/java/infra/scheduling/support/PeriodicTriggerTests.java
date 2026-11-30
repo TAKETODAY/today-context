@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 
 /**
  * @author Mark Fisher
- * @since 3.0
+ * @since 1.0
  */
 public class PeriodicTriggerTests {
 

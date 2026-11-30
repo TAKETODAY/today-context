@@ -24,7 +24,7 @@ import infra.http.HttpStatus;
  * Exception thrown when an internal server error occurs (HTTP status code 500).
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-12-02 09:14
+ * @since 1.0
  */
 public class InternalServerException extends ResponseStatusException {
 

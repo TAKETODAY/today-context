@@ -20,7 +20,7 @@ package infra.aop.aspectj.autoproxy;
 
 /**
  * @author Adrian Colyer
- * @since 2.0
+ * @since 1.0
  */
 class AnnotatedTestBeanImpl implements AnnotatedTestBean {
 

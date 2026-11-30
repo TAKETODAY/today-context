@@ -20,18 +20,31 @@ import org.junit.jupiter.api.Test;
 
 import infra.test.context.MergedContextConfiguration;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 /**
  * Unit tests for {@link GenericPropertiesContextLoader}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("deprecation")
 class GenericPropertiesContextLoaderTests {
 
   private static final String[] EMPTY_STRING_ARRAY = new String[0];
+
+  @Test
+  void detectsAndLoadsTheDefaultPropertiesResource() throws Exception {
+    var loader = new GenericPropertiesContextLoader();
+    String[] locations = loader.processLocations(getClass());
+    assertThat(locations).singleElement().asString().endsWith("GenericPropertiesContextLoaderTests-context.properties");
+    var config = new MergedContextConfiguration(getClass(), locations, new Class<?>[0], EMPTY_STRING_ARRAY, loader);
+
+    try (var context = (infra.context.ConfigurableApplicationContext) loader.loadContext(config)) {
+      assertThat(context.getBean("example", StringBuilder.class)).isEmpty();
+    }
+  }
 
   @Test
   void configMustNotContainAnnotatedClasses() throws Exception {

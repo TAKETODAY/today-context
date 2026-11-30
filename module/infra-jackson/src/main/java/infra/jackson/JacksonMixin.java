@@ -33,7 +33,7 @@ import infra.core.annotation.AliasFor;
  * @author Guirong Hu
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JacksonMixinModule
- * @since 4.0 2022/10/29 21:29
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.TYPE)

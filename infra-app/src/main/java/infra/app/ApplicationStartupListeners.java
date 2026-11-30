@@ -36,7 +36,7 @@ import infra.logging.Logger;
  * @author Brian Clozel
  * @author Chris Bono
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 20:01
+ * @since 1.0
  */
 final class ApplicationStartupListeners implements ApplicationStartupListener {
 

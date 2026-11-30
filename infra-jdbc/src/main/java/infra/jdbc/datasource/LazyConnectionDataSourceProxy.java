@@ -94,7 +94,7 @@ import infra.logging.LoggerFactory;
  * @author Chengang Guan
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataSourceTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 public class LazyConnectionDataSourceProxy extends DelegatingDataSource {
 

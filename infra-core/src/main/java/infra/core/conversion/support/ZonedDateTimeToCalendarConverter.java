@@ -35,7 +35,7 @@ import infra.core.conversion.Converter;
  *
  * @author Juergen Hoeller
  * @see GregorianCalendar#from(ZonedDateTime)
- * @since 4.0
+ * @since 1.0
  */
 final class ZonedDateTimeToCalendarConverter implements Converter<ZonedDateTime, Calendar> {
 

@@ -49,7 +49,7 @@ import infra.util.StringUtils;
  * @see Like
  * @see PrefixLike
  * @see SuffixLike
- * @since 4.0 2024/2/28 22:48
+ * @since 1.0
  */
 final class FuzzyQueryConditionStrategy implements PropertyConditionStrategy {
 

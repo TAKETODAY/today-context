@@ -40,7 +40,7 @@ import infra.util.ObjectUtils;
  * @author Keith Donald
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultValueStyler implements ValueStyler {
 
@@ -89,7 +89,6 @@ public class DefaultValueStyler implements ValueStyler {
    * <p>The default implementation returns {@code "[null]"}.
    *
    * @return a styled version of {@code null}
-   * @since 5.0
    */
   protected String styleNull() {
     return NULL;
@@ -101,7 +100,6 @@ public class DefaultValueStyler implements ValueStyler {
    * single quotes.
    *
    * @return a styled version of the supplied string
-   * @since 5.0
    */
   protected String styleString(String str) {
     return "'" + str + "'";
@@ -112,7 +110,6 @@ public class DefaultValueStyler implements ValueStyler {
    * <p>The default implementation delegates to {@link ClassUtils#getShortName(Class)}.
    *
    * @return a styled version of the supplied class
-   * @since 5.0
    */
   protected String styleClass(Class<?> clazz) {
     return ClassUtils.getShortName(clazz);
@@ -126,7 +123,6 @@ public class DefaultValueStyler implements ValueStyler {
    * the {@code "@"} symbol.
    *
    * @return a styled version of the supplied method
-   * @since 5.0
    */
   protected String styleMethod(Method method) {
     return method.getName() + "@" + ClassUtils.getShortName(method.getDeclaringClass());
@@ -136,7 +132,6 @@ public class DefaultValueStyler implements ValueStyler {
    * Generate a styled version of the supplied {@link Map}.
    *
    * @return a styled version of the supplied map
-   * @since 5.0
    */
   protected <K, V> String styleMap(Map<K, V> map) {
     if (map.isEmpty()) {
@@ -154,7 +149,6 @@ public class DefaultValueStyler implements ValueStyler {
    * Generate a styled version of the supplied {@link Map.Entry}.
    *
    * @return a styled version of the supplied map entry
-   * @since 5.0
    */
   protected String styleMapEntry(Map.Entry<?, ?> entry) {
     return style(entry.getKey()) + " -> " + style(entry.getValue());
@@ -164,7 +158,6 @@ public class DefaultValueStyler implements ValueStyler {
    * Generate a styled version of the supplied {@link Collection}.
    *
    * @return a styled version of the supplied collection
-   * @since 5.0
    */
   protected String styleCollection(Collection<?> collection) {
     String collectionType = getCollectionTypeString(collection);
@@ -184,7 +177,6 @@ public class DefaultValueStyler implements ValueStyler {
    * Generate a styled version of the supplied array.
    *
    * @return a styled version of the supplied array
-   * @since 5.0
    */
   protected String styleArray(Object[] array) {
     if (array.length == 0) {
@@ -206,7 +198,6 @@ public class DefaultValueStyler implements ValueStyler {
    * <p>The default implementation delegates to {@link String#valueOf(Object)}.
    *
    * @return a styled version of the supplied object
-   * @since 5.0
    */
   protected String styleObject(Object obj) {
     return String.valueOf(obj);

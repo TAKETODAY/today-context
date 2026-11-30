@@ -37,7 +37,7 @@ import infra.cache.interceptor.CacheResolver;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see CacheResultOperation#getExceptionCacheName()
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleExceptionCacheResolver extends AbstractCacheResolver {
 

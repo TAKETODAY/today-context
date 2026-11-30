@@ -36,7 +36,7 @@ import infra.core.TypeDescriptor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConstructorExecutor
  * @see MethodResolver
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ConstructorResolver {

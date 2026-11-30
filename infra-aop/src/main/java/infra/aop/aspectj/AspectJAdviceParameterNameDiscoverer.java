@@ -126,7 +126,7 @@ import infra.util.StringUtils;
  *
  * @author Adrian Colyer
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class AspectJAdviceParameterNameDiscoverer extends ParameterNameDiscoverer {
 

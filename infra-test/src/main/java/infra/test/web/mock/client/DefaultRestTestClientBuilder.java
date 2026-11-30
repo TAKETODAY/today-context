@@ -48,7 +48,7 @@ import infra.web.util.UriBuilderFactory;
  * @param <B> the type of the builder
  * @author Rob Worsnop
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 class DefaultRestTestClientBuilder<B extends RestTestClient.Builder<B>> implements RestTestClient.Builder<B> {
 

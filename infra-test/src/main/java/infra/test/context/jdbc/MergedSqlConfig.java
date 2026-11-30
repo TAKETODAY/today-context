@@ -38,7 +38,7 @@ import infra.test.context.TestContextAnnotationUtils;
  *
  * @author Sam Brannen
  * @see SqlConfig
- * @since 4.0
+ * @since 1.0
  */
 class MergedSqlConfig {
 
@@ -180,7 +180,6 @@ class MergedSqlConfig {
    * Get the prefixes that identify single-line comments within the SQL scripts.
    *
    * @see SqlConfig#commentPrefixes()
-   * @since 4.0
    */
   String[] getCommentPrefixes() {
     return this.commentPrefixes;

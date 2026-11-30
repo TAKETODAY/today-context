@@ -39,7 +39,7 @@ import infra.logging.LoggerFactory;
  *
  * @author Phillip Webb
  * @author Madhura Bhave
- * @since 4.0
+ * @since 1.0
  */
 class ConfigDataImporter {
   private final Logger logger = LoggerFactory.getLogger(getClass());

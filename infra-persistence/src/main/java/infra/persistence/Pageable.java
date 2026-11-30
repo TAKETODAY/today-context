@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Page
- * @since 4.0 2024/3/31 15:09
+ * @since 1.0
  */
 public interface Pageable {
 

@@ -30,7 +30,7 @@ import infra.context.ConfigurableApplicationContext;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Artsiom Yudovin
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ApplicationContextInitializedEvent extends ApplicationStartupEvent {

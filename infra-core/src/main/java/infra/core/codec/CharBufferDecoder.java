@@ -41,7 +41,7 @@ import infra.util.MimeType;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CharSequenceEncoder
- * @since 4.0
+ * @since 1.0
  */
 public final class CharBufferDecoder extends AbstractCharSequenceDecoder<CharBuffer> {
 

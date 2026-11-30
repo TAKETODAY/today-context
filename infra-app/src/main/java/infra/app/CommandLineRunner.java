@@ -33,7 +33,7 @@ import infra.core.annotation.Order;
  * @author Dave Syer
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationRunner
- * @since 4.0 2022/1/16 20:54
+ * @since 1.0
  */
 @FunctionalInterface
 public interface CommandLineRunner extends ApplicationRunner {

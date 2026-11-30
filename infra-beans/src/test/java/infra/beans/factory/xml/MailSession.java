@@ -20,7 +20,7 @@ import java.util.Properties;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/15 19:36
+ * @since 1.0
  */
 public class MailSession {
 

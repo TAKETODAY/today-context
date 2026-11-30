@@ -51,7 +51,7 @@ import static infra.test.context.bean.override.BeanOverrideStrategy.REPLACE_OR_C
  * @author Simon Baslé
  * @author Sam Brannen
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 class TestBeanOverrideProcessor implements BeanOverrideProcessor {
 

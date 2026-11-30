@@ -26,7 +26,7 @@ package infra.app;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Application#addBootstrapRegistryInitializer(BootstrapRegistryInitializer)
  * @see BootstrapRegistry
- * @since 4.0 2022/3/29 10:45
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BootstrapRegistryInitializer {

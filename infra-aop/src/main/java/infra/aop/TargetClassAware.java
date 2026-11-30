@@ -33,7 +33,7 @@ import infra.aop.support.AopUtils;
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 18:45
  * @see AopUtils#getTargetClass(Object)
- * @since 3.0
+ * @since 1.0
  */
 public interface TargetClassAware {
 

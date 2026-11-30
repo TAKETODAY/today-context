@@ -24,7 +24,7 @@ import infra.util.StringUtils;
  * {@link ParseState} entry representing a JavaBean property.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 public class PropertyEntry implements ParseState.Entry {
 

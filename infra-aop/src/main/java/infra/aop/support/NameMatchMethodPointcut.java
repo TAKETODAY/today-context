@@ -38,7 +38,7 @@ import infra.util.PatternMatchUtils;
  * @author Rob Harrop
  * @author TODAY 2021/2/3 23:50
  * @see #isMatch
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class NameMatchMethodPointcut

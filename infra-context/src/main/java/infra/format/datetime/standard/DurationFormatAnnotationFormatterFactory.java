@@ -35,7 +35,7 @@ import infra.format.annotation.DurationFormat;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see DurationFormat
  * @see DurationFormatter
- * @since 5.0
+ * @since 1.0
  */
 public class DurationFormatAnnotationFormatterFactory extends EmbeddedValueResolutionSupport
         implements AnnotationFormatterFactory<DurationFormat> {

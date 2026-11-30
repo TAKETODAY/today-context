@@ -30,7 +30,7 @@ import infra.core.TypeDescriptor;
  * @author Phillip Webb
  * @see GenericConverter
  * @see ConditionalConverter
- * @since 4.0
+ * @since 1.0
  */
 public interface ConditionalGenericConverter extends GenericConverter, ConditionalConverter {
 

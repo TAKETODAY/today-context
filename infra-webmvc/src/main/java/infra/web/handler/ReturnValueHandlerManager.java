@@ -80,16 +80,14 @@ import infra.web.view.ViewReturnValueHandler;
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see SelectableReturnValueHandler
- * @since 2019-12-28 13:47
+ * @since 1.0
  */
 public class ReturnValueHandlerManager extends ApplicationObjectSupport implements ArraySizeTrimmer, ReturnValueHandler, Iterable<ReturnValueHandler> {
 
   private final ArrayList<ReturnValueHandler> handlers = new ArrayList<>(8);
 
-  // @since 4.0
   private final SelectableReturnValueHandler delegate = new SelectableReturnValueHandler(handlers);
 
-  // @since 4.0
   private final ArrayList<Object> bodyAdvice = new ArrayList<>();
 
   private final ArrayList<ErrorResponse.Interceptor> errorResponseInterceptors = new ArrayList<>();
@@ -101,7 +99,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * for {@link infra.http.ProblemDetail} responses.
    *
    * @param resolver the resolver, or {@code null} to use message converters
-   * @since 5.0
    */
   public void setErrorResponseViewResolver(@Nullable ErrorResponseViewResolver resolver) {
     this.errorResponseViewResolver = resolver;
@@ -111,33 +108,26 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * Return the configured problem detail view resolver, if any.
    *
    * @return the resolver, or {@code null} if none is configured
-   * @since 5.0
    */
   public @Nullable ErrorResponseViewResolver getErrorResponseViewResolver() {
     return this.errorResponseViewResolver;
   }
 
-  // @since 4.0
   @SuppressWarnings("NullAway.Init")
   private List<HttpMessageConverter<?>> messageConverters;
 
-  // @since 4.0
   private ContentNegotiationManager contentNegotiationManager = new ContentNegotiationManager();
 
   private String imageFormatName = RenderedImageReturnValueHandler.IMAGE_PNG;
 
   private ReactiveAdapterRegistry reactiveAdapterRegistry = ReactiveAdapterRegistry.getSharedInstance();
 
-  /**
-   * @since 3.0.1
-   */
   private @Nullable RedirectModelManager redirectModelManager;
 
   private @Nullable ViewReturnValueHandler viewReturnValueHandler;
 
   private @Nullable ObjectHandlerMethodReturnValueHandler objectHandler;
 
-  // @since 4.0
   private @Nullable ViewResolver viewResolver;
 
   private @Nullable AsyncTaskExecutor taskExecutor;
@@ -244,7 +234,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * {@link infra.http.ProblemDetail} response.
    *
    * @param interceptors the interceptors to use
-   * @since 5.0
    */
   public void setErrorResponseInterceptors(List<ErrorResponse.Interceptor> interceptors) {
     this.errorResponseInterceptors.clear();
@@ -254,7 +243,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
   /**
    * Return the live, mutable list of configured error response interceptors.
    *
-   * @since 5.0
    */
   public List<ErrorResponse.Interceptor> getErrorResponseInterceptors() {
     return this.errorResponseInterceptors;
@@ -436,7 +424,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    *
    * @param filter the predicate that identifies handlers to remove
    * @return {@code true} if any handler was removed
-   * @since 4.0
    */
   public boolean removeIf(Predicate<ReturnValueHandler> filter) {
     return handlers.removeIf(filter);
@@ -447,7 +434,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    *
    * @param handlerClass the type to look for, or {@code null} to return {@code false}
    * @return {@code true} if a matching handler is registered
-   * @since 4.0
    */
   public boolean contains(@Nullable Class<?> handlerClass) {
     return handlerClass != null && contains(handlerClass, handlers);
@@ -459,7 +445,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * @param handlerClass the type to look for
    * @param handlers the handlers to search
    * @return {@code true} if the list contains an instance of the given type
-   * @since 4.0
    */
   protected boolean contains(Class<?> handlerClass, List<ReturnValueHandler> handlers) {
     return get(handlerClass, handlers) != null;
@@ -471,7 +456,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * @param <T> the requested handler type
    * @param handlerClass the type to look for, or {@code null} to return {@code null}
    * @return the first matching handler, or {@code null} if none matches
-   * @since 4.0
    */
   public <T> @Nullable T get(@Nullable Class<T> handlerClass) {
     if (handlerClass == null) {
@@ -487,7 +471,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * @param handlerClass the type to look for
    * @param handlers the handlers to search in list order
    * @return the first matching handler, or {@code null} if none matches
-   * @since 4.0
    */
   @SuppressWarnings("unchecked")
   protected final <T> @Nullable T get(Class<T> handlerClass, List<ReturnValueHandler> handlers) {
@@ -502,7 +485,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
   /**
    * Trim the backing list's capacity to the number of registered handlers.
    *
-   * @since 4.0
    */
   @Override
   public void trimToSize() {
@@ -580,7 +562,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    *
    * @param contentNegotiationManager the manager to use, or {@code null} to use
    * a {@linkplain ContentNegotiationManager#ContentNegotiationManager() default manager}
-   * @since 4.0
    */
   public void setContentNegotiationManager(@Nullable ContentNegotiationManager contentNegotiationManager) {
     this.contentNegotiationManager = contentNegotiationManager == null
@@ -593,7 +574,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    *
    * @param messageConverters the converter list to use (never {@code null});
    * must not be empty when registering the default handlers
-   * @since 4.0
    */
   public void setMessageConverters(List<HttpMessageConverter<?>> messageConverters) {
     Assert.notNull(messageConverters, "messageConverters is required");
@@ -603,7 +583,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
   /**
    * Return the configured converter list, not a copy.
    *
-   * @since 4.0
    */
   public List<HttpMessageConverter<?>> getMessageConverters() {
     return this.messageConverters;
@@ -615,7 +594,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * @param list the advice entries to append, or {@code null} to leave the list unchanged
    * @see RequestBodyAdvice
    * @see ResponseBodyAdvice
-   * @since 4.0
    */
   public void addRequestResponseBodyAdvice(@Nullable List<Object> list) {
     CollectionUtils.addAll(bodyAdvice, list);
@@ -627,7 +605,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    * @param list the replacement advice entries, or {@code null} to clear existing entries
    * @see RequestBodyAdvice
    * @see ResponseBodyAdvice
-   * @since 4.0
    */
   public void setRequestResponseBodyAdvice(@Nullable List<Object> list) {
     bodyAdvice.clear();
@@ -637,7 +614,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
   /**
    * Return the live, mutable list of configured request and response body advice entries.
    *
-   * @since 4.0
    */
   public List<Object> getRequestResponseBodyAdvice() {
     return bodyAdvice;
@@ -661,7 +637,6 @@ public class ReturnValueHandlerManager extends ApplicationObjectSupport implemen
    *
    * @param taskExecutor the executor to use
    * @see #setReactiveAdapterRegistry(ReactiveAdapterRegistry)
-   * @since 4.0
    */
   public void setTaskExecutor(AsyncTaskExecutor taskExecutor) {
     this.taskExecutor = taskExecutor;

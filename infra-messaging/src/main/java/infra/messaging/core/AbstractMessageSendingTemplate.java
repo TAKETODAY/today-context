@@ -41,7 +41,7 @@ import infra.messaging.converter.SmartMessageConverter;
  * @author Rossen Stoyanchev
  * @author Stephane Nicoll
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMessageSendingTemplate<D> implements MessageSendingOperations<D> {
 
@@ -50,7 +50,6 @@ public abstract class AbstractMessageSendingTemplate<D> implements MessageSendin
    * (for example, a {@code MethodParameter} instance) about the origin of the
    * payload, to be taken into account as a conversion hint.
    *
-   * @since 5.0
    */
   public static final String CONVERSION_HINT_HEADER = "conversionHint";
 

@@ -44,7 +44,7 @@ import infra.persistence.sql.Restrictions;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Where
- * @since 4.0 2024/2/25 00:02
+ * @since 1.0
  */
 final class WhereAnnotationConditionStrategy implements PropertyConditionStrategy {
 

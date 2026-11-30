@@ -31,7 +31,7 @@ import infra.core.annotation.OrderUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @see SimpleMetadataAwareAspectInstanceFactory
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class SingletonMetadataAwareAspectInstanceFactory extends SingletonAspectInstanceFactory

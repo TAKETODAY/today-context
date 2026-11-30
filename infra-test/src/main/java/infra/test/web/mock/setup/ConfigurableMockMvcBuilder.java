@@ -42,7 +42,7 @@ import infra.web.mock.MockDispatcherHandler;
  * @author Rossen Stoyanchev
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ConfigurableMockMvcBuilder<B extends ConfigurableMockMvcBuilder<B>> extends MockMvcBuilder {
 
@@ -83,7 +83,6 @@ public interface ConfigurableMockMvcBuilder<B extends ConfigurableMockMvcBuilder
    * of {@link ApiVersionInserter} for a list of choices.
    *
    * @param versionInserter the inserter to use
-   * @since 5.0
    */
   <T extends B> T apiVersionInserter(@Nullable ApiVersionInserter versionInserter);
 

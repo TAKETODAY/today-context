@@ -56,7 +56,7 @@ import infra.util.StringUtils;
  *
  * @author Costin Leau
  * @see SimplePropertyNamespaceHandler
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleConstructorNamespaceHandler implements NamespaceHandler {
 

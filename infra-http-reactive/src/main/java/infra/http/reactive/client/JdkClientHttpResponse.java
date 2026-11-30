@@ -40,7 +40,7 @@ import reactor.core.publisher.Flux;
  * @author Julien Eyraud
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class JdkClientHttpResponse extends AbstractClientHttpResponse {
 

@@ -28,7 +28,7 @@ import infra.util.InvalidMimeTypeException;
  *
  * @author Juergen Hoeller
  * @author TODAY
- * @since 2019-12-08 20:03
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class InvalidMediaTypeException extends IllegalArgumentException {

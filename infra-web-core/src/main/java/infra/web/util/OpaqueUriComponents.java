@@ -35,7 +35,7 @@ import infra.util.MultiValueMap;
  * @author Arjen Poutsma
  * @author Phillip Webb
  * @see <a href="https://tools.ietf.org/html/rfc3986#section-1.2.3">Hierarchical vs Opaque URIs</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 final class OpaqueUriComponents extends UriComponents {

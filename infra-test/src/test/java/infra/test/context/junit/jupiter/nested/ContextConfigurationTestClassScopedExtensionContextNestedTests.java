@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Sam Brannen
  * @see ConstructorInjectionTestClassScopedExtensionContextNestedTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig(ContextConfigurationTestClassScopedExtensionContextNestedTests.TopLevelConfig.class)
 @InfraExtensionConfig(useTestClassScopedExtensionContext = true)

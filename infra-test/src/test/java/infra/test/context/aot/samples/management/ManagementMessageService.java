@@ -26,7 +26,7 @@ import infra.test.context.aot.samples.common.MessageService;
  * <p>See <a href="https://github.com/spring-projects/spring-framework/issues/30861">gh-30861</a>.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class ManagementMessageService implements MessageService {
 

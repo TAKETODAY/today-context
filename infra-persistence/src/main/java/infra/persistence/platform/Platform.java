@@ -71,7 +71,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see GenericPlatform
  * @see MySQLPlatform
- * @since 4.0 2021/10/10 13:11
+ * @since 1.0
  */
 public abstract class Platform {
 
@@ -143,7 +143,6 @@ public abstract class Platform {
    *
    * @param sql the buffer to append to
    * @param name the bare identifier name to quote
-   * @since 5.0
    */
   public void appendQuotedIdentifier(StringBuilder sql, String name) {
     sql.append(openQuote()).append(name).append(closeQuote());
@@ -235,7 +234,6 @@ public abstract class Platform {
    * @param operator the logical operator to render, never {@code null}
    * @return the operator token
    * @throws UnsupportedOperationException if this platform cannot render the operator
-   * @since 5.0
    */
   public String getLogicalOperator(LogicalOperator operator) {
     if (operator == LogicalOperator.XOR) {
@@ -250,7 +248,6 @@ public abstract class Platform {
    *
    * @param tableName the name of the table to truncate
    * @return the {@code TRUNCATE TABLE} statement
-   * @since 5.0
    */
   public String getTruncateTableStatement(Identifier tableName) {
     return "TRUNCATE TABLE " + tableName.render(this);
@@ -262,7 +259,6 @@ public abstract class Platform {
    *
    * @param countSql the buffer to append to
    * @param tableName the name of the table to count
-   * @since 5.0
    */
   public void selectCountFrom(StringBuilder countSql, Identifier tableName) {
     countSql.append("SELECT COUNT(*) FROM ")
@@ -281,7 +277,6 @@ public abstract class Platform {
    * @param limit the maximum row count, or {@code null} for no limit
    * @param offset the number of rows to skip, or {@code null} for no offset
    * @throws IllegalArgumentException if either value is negative
-   * @since 5.0
    */
   public void appendPagination(StringBuilder sql, @Nullable Integer limit, @Nullable Integer offset) {
     if ((limit != null && limit < 0) || (offset != null && offset < 0)) {
@@ -310,7 +305,6 @@ public abstract class Platform {
    *
    * @return a new {@link MySQLPlatform}
    * @see MySQLPlatform
-   * @since 5.0
    */
   public static Platform mysql() {
     return new MySQLPlatform();
@@ -329,7 +323,6 @@ public abstract class Platform {
    * @return the matching platform, never {@code null}
    * @see #forDatabaseMetaData(DatabaseMetaData)
    * @see #forDatabaseProductName(String)
-   * @since 5.0
    */
   public static Platform forDataSource(@Nullable DataSource dataSource) {
     if (dataSource == null) {
@@ -354,7 +347,6 @@ public abstract class Platform {
    * @throws SQLException if the database product name cannot be read from the
    * metadata
    * @see #forDatabaseProductName(String)
-   * @since 5.0
    */
   public static Platform forDatabaseMetaData(DatabaseMetaData metaData) throws SQLException {
     return forDatabaseProductName(metaData.getDatabaseProductName());
@@ -370,7 +362,6 @@ public abstract class Platform {
    * @param productName the database product name, possibly {@code null}
    * @return the matching platform, never {@code null}
    * @see #forDriver(DatabaseDriver)
-   * @since 5.0
    */
   public static Platform forDatabaseProductName(@Nullable String productName) {
     return forDriver(DatabaseDriver.fromProductName(productName));
@@ -383,7 +374,6 @@ public abstract class Platform {
    * @return the matching platform, never {@code null}
    * @see #generic()
    * @see #mysql()
-   * @since 5.0
    */
   public static Platform forDriver(DatabaseDriver driver) {
     return switch (driver) {

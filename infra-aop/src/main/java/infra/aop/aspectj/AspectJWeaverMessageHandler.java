@@ -42,7 +42,7 @@ import infra.logging.LoggerFactory;
  *
  * @author Adrian Colyer
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class AspectJWeaverMessageHandler implements IMessageHandler {
 

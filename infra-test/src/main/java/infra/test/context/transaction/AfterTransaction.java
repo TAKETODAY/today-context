@@ -42,7 +42,7 @@ import java.lang.annotation.Target;
  * @author Sam Brannen
  * @see infra.transaction.annotation.Transactional
  * @see BeforeTransaction
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.METHOD, ElementType.ANNOTATION_TYPE })
 @Retention(RetentionPolicy.RUNTIME)

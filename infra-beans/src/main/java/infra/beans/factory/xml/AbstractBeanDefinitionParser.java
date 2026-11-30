@@ -49,7 +49,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Rick Evans
  * @author Dave Syer
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractBeanDefinitionParser implements BeanDefinitionParser {
 

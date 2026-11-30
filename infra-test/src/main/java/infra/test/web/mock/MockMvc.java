@@ -68,7 +68,7 @@ import infra.web.mock.api.MockContext;
  * @author Rossen Stoyanchev
  * @author Rob Winch
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public final class MockMvc {
 

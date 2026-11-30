@@ -44,7 +44,7 @@ import jakarta.xml.bind.JAXBElement;
  *
  * @author Arjen Poutsma
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class MarshallingView extends AbstractView {
 

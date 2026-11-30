@@ -47,7 +47,7 @@ import infra.transaction.support.TransactionSynchronizationManager;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PlatformTransactionManager#getTransaction(TransactionDefinition)
- * @since 2018-10-09 11:51
+ * @since 1.0
  */
 public interface TransactionDefinition {
 
@@ -289,7 +289,6 @@ public interface TransactionDefinition {
    * {@link infra.transaction.support.DefaultTransactionDefinition}
    * instead.
    *
-   * @since 4.0
    */
   static TransactionDefinition withDefaults() {
     return StaticTransactionDefinition.INSTANCE;
@@ -299,7 +298,6 @@ public interface TransactionDefinition {
    * Return a {@code DefaultTransactionDefinition} initialized with read-only mode enabled.
    *
    * @return a new {@code DefaultTransactionDefinition} instance with read-only flag set to {@code true}
-   * @since 4.0
    */
   static TransactionDefinition forReadOnly() {
     DefaultTransactionDefinition definition = new DefaultTransactionDefinition();
@@ -312,7 +310,6 @@ public interface TransactionDefinition {
    *
    * @param timeout the timeout value to set in seconds
    * @return a new {@code DefaultTransactionDefinition} instance with the specified timeout
-   * @since 4.0
    */
   static TransactionDefinition forTimeout(int timeout) {
     DefaultTransactionDefinition definition = new DefaultTransactionDefinition();
@@ -330,7 +327,6 @@ public interface TransactionDefinition {
    * @see #ISOLATION_READ_COMMITTED
    * @see #ISOLATION_REPEATABLE_READ
    * @see #ISOLATION_SERIALIZABLE
-   * @since 4.0
    */
   static TransactionDefinition forIsolationLevel(int isolationLevel) {
     DefaultTransactionDefinition definition = new DefaultTransactionDefinition();
@@ -343,7 +339,6 @@ public interface TransactionDefinition {
    *
    * @param isolation the Isolation enum value to set
    * @return a new {@code DefaultTransactionDefinition} instance with the specified isolation level
-   * @since 4.0
    */
   static TransactionDefinition forIsolationLevel(Isolation isolation) {
     DefaultTransactionDefinition definition = new DefaultTransactionDefinition();

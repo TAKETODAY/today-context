@@ -76,7 +76,7 @@ import infra.stereotype.Controller;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Controller
  * @see RestControllerAdvice
- * @since 2.3.7 2019-06-18 14:27
+ * @since 1.0
  */
 @Component
 @Documented
@@ -87,7 +87,6 @@ public @interface ControllerAdvice {
   /**
    * Alias for {@link Component#value}.
    *
-   * @since 4.0
    */
   @AliasFor(annotation = Component.class, attribute = "value")
   String[] name() default {};
@@ -99,7 +98,6 @@ public @interface ControllerAdvice {
    * {@code @ControllerAdvice(basePackages = "org.my.pkg")}.
    *
    * @see #basePackages
-   * @since 4.0
    */
   @AliasFor("basePackages")
   String[] value() default {};
@@ -115,7 +113,6 @@ public @interface ControllerAdvice {
    * <p>Also consider using {@link #basePackageClasses} as a type-safe
    * alternative to String-based package names.
    *
-   * @since 4.0
    */
   @AliasFor("value")
   String[] basePackages() default {};
@@ -127,7 +124,6 @@ public @interface ControllerAdvice {
    * <p>Consider creating a special no-op marker class or interface in each package
    * that serves no purpose other than being referenced by this attribute.
    *
-   * @since 4.0
    */
   Class<?>[] basePackageClasses() default {};
 
@@ -136,7 +132,6 @@ public @interface ControllerAdvice {
    * <p>Controllers that are assignable to at least one of the given types
    * will be advised by the {@code @ControllerAdvice} annotated class.
    *
-   * @since 4.0
    */
   Class<?>[] assignableTypes() default {};
 
@@ -147,7 +142,6 @@ public @interface ControllerAdvice {
    * <p>Consider creating a custom composed annotation or use a predefined one,
    * like {@link RestController @RestController}.
    *
-   * @since 4.0
    */
   Class<? extends Annotation>[] annotations() default {};
 

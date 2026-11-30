@@ -43,7 +43,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author Juergen Hoeller
- * @since 05.08.2005
+ * @since 1.0
  */
 public class JndiJtaTransactionManagerTests {
 

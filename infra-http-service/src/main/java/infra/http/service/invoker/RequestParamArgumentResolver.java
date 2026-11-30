@@ -56,7 +56,7 @@ import infra.web.annotation.RequestParam;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class RequestParamArgumentResolver extends AbstractNamedValueArgumentResolver {
 
@@ -65,7 +65,6 @@ public class RequestParamArgumentResolver extends AbstractNamedValueArgumentReso
   /**
    * Resolving RequestParam non-annotated arguments as request parameter
    *
-   * @since 5.0
    */
   private final boolean fallbackResolving;
 
@@ -85,7 +84,6 @@ public class RequestParamArgumentResolver extends AbstractNamedValueArgumentReso
    *
    * @param conversionService the ConversionService to use
    * @param fallbackResolving whether to resolve non-annotated arguments as request parameters
-   * @since 5.0
    */
   public RequestParamArgumentResolver(ConversionService conversionService, boolean fallbackResolving) {
     super(conversionService);
@@ -99,7 +97,6 @@ public class RequestParamArgumentResolver extends AbstractNamedValueArgumentReso
    * <p>By default, this is {@code false} in which case formatting is not applied,
    * and a separate parameter with the same name is created for each value.
    *
-   * @since 5.0
    */
   public void setFavorSingleValue(boolean favorSingleValue) {
     this.favorSingleValue = favorSingleValue;
@@ -108,7 +105,6 @@ public class RequestParamArgumentResolver extends AbstractNamedValueArgumentReso
   /**
    * Return the setting for {@link #setFavorSingleValue favorSingleValue}.
    *
-   * @since 5.0
    */
   public boolean isFavorSingleValue() {
     return this.favorSingleValue;
@@ -141,7 +137,6 @@ public class RequestParamArgumentResolver extends AbstractNamedValueArgumentReso
    * The default implementation uses {@link #isFavorSingleValue()} to decide
    * unless the content type is form data, or it is a multipart request.
    *
-   * @since 5.0
    */
   protected boolean supportsMultipleValues(MethodParameter parameter, HttpRequestValues.Metadata metadata) {
     return (!isFavorSingleValue() || isFormOrMultipartContent(metadata));
@@ -150,7 +145,6 @@ public class RequestParamArgumentResolver extends AbstractNamedValueArgumentReso
   /**
    * Whether the content type is form data, or it is a multipart request.
    *
-   * @since 5.0
    */
   protected boolean isFormOrMultipartContent(HttpRequestValues.Metadata metadata) {
     MediaType mediaType = metadata.getContentType();

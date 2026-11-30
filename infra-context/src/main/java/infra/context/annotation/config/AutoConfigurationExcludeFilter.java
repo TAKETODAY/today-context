@@ -35,7 +35,7 @@ import infra.util.InfraStrategies;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 23:44
+ * @since 1.0
  */
 public class AutoConfigurationExcludeFilter implements TypeFilter, BeanClassLoaderAware {
 

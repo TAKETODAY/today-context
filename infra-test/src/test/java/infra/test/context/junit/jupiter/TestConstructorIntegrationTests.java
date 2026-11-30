@@ -42,7 +42,7 @@ import static org.junit.platform.testkit.engine.TestExecutionResultConditions.me
  * Integration tests for {@link TestConstructor @TestConstructor} support.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class TestConstructorIntegrationTests {
 

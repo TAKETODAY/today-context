@@ -39,7 +39,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Validator
  * @see Errors
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ValidationUtils {
 

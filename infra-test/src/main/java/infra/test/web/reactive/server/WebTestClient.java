@@ -71,7 +71,7 @@ import infra.web.util.UriBuilderFactory;
  * @see StatusAssertions
  * @see HeaderAssertions
  * @see JsonPathAssertions
- * @since 4.0
+ * @since 1.0
  */
 public interface WebTestClient {
 

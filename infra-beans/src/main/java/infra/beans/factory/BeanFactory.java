@@ -128,7 +128,7 @@ import infra.lang.Modifiable;
  * @see DestructionAwareBeanPostProcessor#postProcessBeforeDestruction
  * @see DisposableBean#destroy
  * @see BeanDefinition#getDestroyMethodName()
- * @since 2018-06-23 11:22:26
+ * @since 1.0
  */
 public interface BeanFactory extends DependencyInjectorProvider {
 
@@ -143,7 +143,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
   /**
    * Character variant of {@link #FACTORY_BEAN_PREFIX}.
    *
-   * @since 5.0
    */
   char FACTORY_BEAN_PREFIX_CHAR = '&';
 
@@ -180,7 +179,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * the affected bean isn't a prototype
    * @throws BeansException if the bean could not be created
    * @throws NoSuchBeanDefinitionException if there is no such bean definition
-   * @since 4.0
    */
   @Nullable
   Object getBean(String name, @Nullable Object @Nullable ... args) throws BeansException;
@@ -220,7 +218,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @throws BeanNotOfRequiredTypeException if the bean does not match
    * @throws BeansException if bean creation fails
    * @see #getBean(String, Class)
-   * @since 5.0
    */
   <T> T getBean(String name, ParameterizedTypeReference<T> typeReference) throws BeansException;
 
@@ -295,7 +292,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @throws NoSuchBeanDefinitionException if there is no bean with the given name
    * @see #getBean
    * @see #isTypeMatch
-   * @since 4.0
    */
   @Nullable
   Class<?> getType(String name, boolean allowFactoryBeanInit) throws NoSuchBeanDefinitionException;
@@ -314,7 +310,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @return the annotation of the given type if found, or {@code null} otherwise
    * @throws NoSuchBeanDefinitionException if there is no bean with the given name
    * @see #getAnnotatedBeans
-   * @since 3.0
    */
   @Nullable
   <A extends Annotation> A findSynthesizedAnnotation(String beanName, Class<A> annotationType)
@@ -333,7 +328,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @see #getBeanNamesForAnnotation
    * @see #getBeansWithAnnotation
    * @see #getType(String)
-   * @since 3.0
    */
   <A extends Annotation> MergedAnnotation<A> findAnnotationOnBean(String beanName, Class<A> annotationType)
           throws NoSuchBeanDefinitionException;
@@ -353,7 +347,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @see #getBeanNamesForAnnotation
    * @see #getBeansWithAnnotation
    * @see #getType(String, boolean)
-   * @since 4.0
    */
   <A extends Annotation> MergedAnnotation<A> findAnnotationOnBean(String beanName, Class<A> annotationType, boolean allowFactoryBeanInit)
           throws NoSuchBeanDefinitionException;
@@ -373,7 +366,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @see #getBeanNamesForAnnotation(Class)
    * @see #findAnnotationOnBean(String, Class, boolean)
    * @see #getType(String, boolean)
-   * @since 4.0
    */
   @Modifiable
   <A extends Annotation> Set<A> findAllAnnotationsOnBean(String beanName, Class<A> annotationType, boolean allowFactoryBeanInit)
@@ -394,7 +386,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    *
    * @param name the name of the bean to query
    * @return whether a bean with the given name is present
-   * @since 4.0
    */
   boolean containsBean(String name);
 
@@ -407,7 +398,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @param beanName the name of the bean to look for
    * @return if this bean factory contains a bean definition with the given name
    * @see #containsBean(String)
-   * @since 4.0
    */
   boolean containsBeanDefinition(String beanName);
 
@@ -425,7 +415,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @throws NoSuchBeanDefinitionException if there is no bean with the given name
    * @see #getBean
    * @see #getType
-   * @since 4.0
    */
   boolean isTypeMatch(String name, ResolvableType typeToMatch) throws NoSuchBeanDefinitionException;
 
@@ -443,7 +432,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @throws NoSuchBeanDefinitionException if there is no bean with the given name
    * @see #getBean
    * @see #getType
-   * @since 4.0
    */
   boolean isTypeMatch(String name, Class<?> typeToMatch) throws NoSuchBeanDefinitionException;
 
@@ -484,7 +472,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @throws NoUniqueBeanDefinitionException if more than one bean of the given type was found
    * @throws BeansException if the bean could not be created
    * @throws NoSuchBeanDefinitionException if no bean of the given type was found
-   * @since 3.0
    */
   <T> T getBean(Class<T> requiredType) throws BeansException;
 
@@ -505,7 +492,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * the affected bean isn't a prototype
    * @throws NoSuchBeanDefinitionException if there is no such bean definition
    * @throws BeansException if the bean could not be created
-   * @since 4.0
    */
   <T> T getBean(Class<T> requiredType, @Nullable Object @Nullable ... args) throws BeansException;
 
@@ -521,7 +507,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * keys and the corresponding bean instances as values, never be {@code null}
    * @throws BeansException if a bean could not be created
    * @see #findSynthesizedAnnotation
-   * @since 3.0
    */
   @Modifiable
   @SuppressWarnings("unchecked")
@@ -541,7 +526,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * keys and the corresponding bean instances as values, never be {@code null}
    * @throws BeansException if a bean could not be created
    * @see #findSynthesizedAnnotation
-   * @since 3.0
    */
   @Modifiable
   default Map<String, Object> getBeansWithAnnotation(Class<? extends Annotation> annotationType) throws BeansException {
@@ -562,7 +546,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * keys and the corresponding bean instances as values, never be {@code null}
    * @throws BeansException if a bean could not be created
    * @see #findSynthesizedAnnotation
-   * @since 3.0
    */
   @Modifiable
   Map<String, Object> getBeansWithAnnotation(Class<? extends Annotation> annotationType, boolean includeNonSingletons)
@@ -573,7 +556,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    *
    * @param requiredType Given bean type
    * @return A set of beans with given type, never be {@code null}
-   * @since 2.1.2
    */
   @Modifiable
   default <T> List<T> getBeans(Class<T> requiredType) {
@@ -610,7 +592,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @throws BeansException if a bean could not be created
    * @see FactoryBean#getObjectType
    * @see BeanFactoryUtils#beansOfTypeIncludingAncestors(BeanFactory, Class)
-   * @since 2.1.6
    */
   @Modifiable
   default <T> Map<String, T> getBeansOfType(Class<T> type) {
@@ -655,7 +636,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @throws BeansException if a bean could not be created
    * @see FactoryBean#getObjectType
    * @see BeanFactoryUtils#beansOfTypeIncludingAncestors(BeanFactory, Class, boolean, boolean)
-   * @since 3.0
    */
   @Modifiable
   <T> Map<String, T> getBeansOfType(@Nullable Class<T> type, boolean includeNonSingletons, boolean allowEagerInit)
@@ -698,7 +678,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * keys and the corresponding bean instances as values
    * @throws BeansException if a bean could not be created
    * @see FactoryBean#getObjectType
-   * @since 3.0
    */
   @Modifiable
   <T> Map<String, T> getBeansOfType(ResolvableType type, boolean includeNonSingletons, boolean allowEagerInit);
@@ -728,7 +707,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * the given object type (including subclasses), or an empty array if none
    * @see FactoryBean#getObjectType
    * @see BeanFactoryUtils#beanNamesForTypeIncludingAncestors(BeanFactory, Class)
-   * @since 3.0
    */
   String[] getBeanNamesForType(@Nullable Class<?> type);
 
@@ -763,7 +741,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * the given object type (including subclasses), or an empty array if none
    * @see FactoryBean#getObjectType
    * @see BeanFactoryUtils#beanNamesForTypeIncludingAncestors(BeanFactory, Class, boolean, boolean)
-   * @since 3.0
    */
   String[] getBeanNamesForType(@Nullable Class<?> type, boolean includeNonSingletons, boolean allowEagerInit);
 
@@ -791,7 +768,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @see #isTypeMatch(String, ResolvableType)
    * @see FactoryBean#getObjectType
    * @see BeanFactoryUtils#beanNamesForTypeIncludingAncestors(BeanFactory, ResolvableType)
-   * @since 4.0
    */
   String[] getBeanNamesForType(ResolvableType type);
 
@@ -826,7 +802,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * the given object type (including subclasses), or an empty array if none
    * @see FactoryBean#getObjectType
    * @see BeanFactoryUtils#beanNamesForTypeIncludingAncestors(BeanFactory, ResolvableType, boolean, boolean)
-   * @since 4.0
    */
   String[] getBeanNamesForType(ResolvableType type, boolean includeNonSingletons, boolean allowEagerInit);
 
@@ -840,7 +815,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * (at class, interface or factory method level of the specified bean)
    * @return the names of all matching beans
    * @see #findSynthesizedAnnotation(String, Class)
-   * @since 4.0
    */
   String[] getBeanNamesForAnnotation(Class<? extends Annotation> annotationType);
 
@@ -852,7 +826,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @param requiredType type the bean must match; can be an interface or superclass
    * @return a corresponding provider handle
    * @see #getBeanProvider(ResolvableType)
-   * @since 3.0
    */
   <T> ObjectProvider<T> getBeanProvider(Class<T> requiredType);
 
@@ -876,7 +849,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @see ObjectProvider#iterator()
    * @see ObjectProvider#stream()
    * @see ObjectProvider#orderedStream()
-   * @since 4.0
    */
   <T> ObjectProvider<T> getBeanProvider(ResolvableType requiredType);
 
@@ -897,7 +869,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @see #getBeanProvider(Class)
    * @see #getBeansOfType(Class, boolean, boolean)
    * @see #getBeanNamesForType(Class, boolean, boolean)
-   * @since 4.0
    */
   <T> ObjectProvider<T> getBeanProvider(Class<T> requiredType, boolean allowEagerInit);
 
@@ -914,7 +885,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @param requiredType a captured generic type that the bean must match
    * @return a corresponding provider handle
    * @see #getBeanProvider(ResolvableType)
-   * @since 5.0
    */
   default <T> ObjectProvider<T> getBeanProvider(ParameterizedTypeReference<T> requiredType) {
     return getBeanProvider(ResolvableType.forType(requiredType), true);
@@ -942,7 +912,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @see ObjectProvider#stream()
    * @see ObjectProvider#orderedStream()
    * @see #getBeanNamesForType(ResolvableType, boolean, boolean)
-   * @since 4.0
    */
   <T> ObjectProvider<T> getBeanProvider(ResolvableType requiredType, boolean allowEagerInit);
 
@@ -957,7 +926,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * other means than bean definitions.
    *
    * @return the number of beans defined in the factory
-   * @since 4.0
    */
   int getBeanDefinitionCount();
 
@@ -969,7 +937,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    *
    * @return the names of all beans defined in this factory,
    * or an empty array if none defined
-   * @since 4.0
    */
   String[] getBeanDefinitionNames();
 
@@ -984,7 +951,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * @param name the bean name to check for aliases
    * @return the aliases, or an empty array if none
    * @see #getBean
-   * @since 4.0
    */
   String[] getAliases(String name);
 
@@ -992,7 +958,6 @@ public interface BeanFactory extends DependencyInjectorProvider {
    * unwrap this BeanFactory to {@code requiredType}
    *
    * @throws IllegalArgumentException this bean factory not a requiredType
-   * @since 4.0
    */
   @SuppressWarnings("unchecked")
   default <T> T unwrap(Class<T> requiredType) {

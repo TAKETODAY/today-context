@@ -29,7 +29,7 @@ import java.util.Arrays;
  *
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class JavaCompilerPluginConfiguration {
 

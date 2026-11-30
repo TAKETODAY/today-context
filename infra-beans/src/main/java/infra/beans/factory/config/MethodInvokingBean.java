@@ -67,7 +67,7 @@ import infra.util.ReflectiveMethodInvoker;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MethodInvokingFactoryBean
  * @see ReflectiveMethodInvoker
- * @since 4.0 2022/2/18 11:13
+ * @since 1.0
  */
 public class MethodInvokingBean extends ArgumentConvertingMethodInvoker
         implements BeanClassLoaderAware, BeanFactoryAware, InitializingBean {

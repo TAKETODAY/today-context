@@ -30,7 +30,7 @@ import infra.util.Assert;
  *
  * @author Tadaya Tsuyukubo
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class CompositeTaskDecorator implements TaskDecorator {
 

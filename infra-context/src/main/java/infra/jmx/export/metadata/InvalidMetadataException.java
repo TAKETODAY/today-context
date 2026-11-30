@@ -29,7 +29,7 @@ import infra.jmx.export.assembler.MetadataMBeanInfoAssembler;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JmxAttributeSource
  * @see MetadataMBeanInfoAssembler
- * @since 4.0
+ * @since 1.0
  */
 public class InvalidMetadataException extends JmxException {
 

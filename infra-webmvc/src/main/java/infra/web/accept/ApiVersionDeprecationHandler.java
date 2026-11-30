@@ -28,7 +28,7 @@ import infra.web.ServerHttpExchange;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see StandardApiVersionDeprecationHandler
- * @since 5.0
+ * @since 1.0
  */
 public interface ApiVersionDeprecationHandler {
 

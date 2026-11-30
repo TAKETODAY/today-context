@@ -54,7 +54,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/5/3 11:05
+ * @since 1.0
  */
 class NettyRequestUpgradeStrategyTests {
 

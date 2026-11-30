@@ -23,7 +23,7 @@ package infra.transaction.config;
  *
  * @author Chris Beams
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TransactionManagementConfigUtils {
 

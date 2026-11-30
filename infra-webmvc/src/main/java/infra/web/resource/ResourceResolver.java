@@ -37,7 +37,7 @@ import infra.web.ServerHttpExchange;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.web.resource.ResourceResolvingChain
- * @since 4.0
+ * @since 1.0
  */
 public interface ResourceResolver {
 

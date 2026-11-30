@@ -2,7 +2,9 @@
 
 本目录包含 TODAY Infrastructure 的参考文档及文档站点构建配置。
 
-在线参考手册位于 <https://today-infra.cn/docs>。[`today-tech/today-infra.cn`](https://github.com/today-tech/today-infra.cn/blob/main/.github/workflows/pages.yml) 定期从本仓库的 `master` 构建并发布文档，也支持手动触发。
+在线参考手册位于 <https://today-infra.cn/docs>。本仓库的 `master` 更新后，[刷新工作流](../.github/workflows/refresh-docs.yml) 会通知 [`today-tech/today-infra.cn` 的 Pages 工作流](https://github.com/today-tech/today-infra.cn/blob/main/.github/workflows/pages.yml) 构建和发布文档，也可在官网仓库手动运行 Pages 工作流。[发版工作流](../.github/workflows/release.yml) 等待制品同步后会触发官网的版本归档工作流。
+
+跨仓库触发使用 `today-tech` 组织的 GitHub App。将 App 仅安装到 `today-tech/today-infra.cn`，并授予仓库权限 **Actions: Read and write**。在本仓库的 Actions 设置中，将 App 的 Client ID 保存为变量 `DOCS_APP_CLIENT_ID`，将 PEM 私钥保存为 Secret `DOCS_APP_PRIVATE_KEY`。工作流每次运行时生成短期安装令牌。
 
 ## Gradle 插件文档
 

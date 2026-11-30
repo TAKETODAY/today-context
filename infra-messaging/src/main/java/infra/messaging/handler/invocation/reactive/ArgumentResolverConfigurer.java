@@ -29,7 +29,7 @@ import infra.util.Assert;
  * At present, it supports only providing a list of custom resolvers.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class ArgumentResolverConfigurer {
 

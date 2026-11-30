@@ -42,7 +42,7 @@ import infra.jndi.JndiTemplate;
  *
  * @author Juergen Hoeller
  * @see jakarta.enterprise.concurrent.ManagedExecutorService
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultManagedTaskExecutor extends ConcurrentTaskExecutor implements InitializingBean {
 

@@ -29,7 +29,7 @@ import static org.mockito.Mockito.when;
  *
  * @author Madhura Bhave
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class MockitoBeanAndGenericsIntegrationTests extends AbstractMockitoBeanAndGenericsIntegrationTests<ThingImpl, SomethingImpl> {
 

@@ -58,7 +58,7 @@ import infra.util.FileCopyUtils;
  * @author Juergen Hoeller
  * @see LobHandler
  * @see LobRetrievalFailureException
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractLobStreamingResultSetExtractor<T> implements ResultSetExtractor<T> {
 

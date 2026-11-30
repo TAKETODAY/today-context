@@ -27,7 +27,7 @@ import infra.transaction.TransactionManager;
  * @param <T> the transaction manager type
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TransactionManagerCustomizer<T extends TransactionManager> {

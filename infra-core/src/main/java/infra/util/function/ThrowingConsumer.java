@@ -31,7 +31,7 @@ import java.util.function.Consumer;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ThrowingConsumer<T extends @Nullable Object> extends Consumer<T> {

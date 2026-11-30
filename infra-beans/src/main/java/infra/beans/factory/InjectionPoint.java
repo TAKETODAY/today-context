@@ -41,7 +41,7 @@ import infra.util.ObjectUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang 2021/11/16 21:29</a>
  * @see UnsatisfiedDependencyException#getInjectionPoint()
  * @see DependencyDescriptor
- * @since 4.0
+ * @since 1.0
  */
 public class InjectionPoint {
 

@@ -26,7 +26,7 @@ import infra.messaging.Message;
  * in the context of a given {@link Message}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface HandlerMethodArgumentResolver {
 

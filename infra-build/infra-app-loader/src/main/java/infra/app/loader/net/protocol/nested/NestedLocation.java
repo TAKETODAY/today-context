@@ -52,7 +52,7 @@ import infra.app.loader.net.util.UrlDecoder;
  * @author Phillip Webb
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public record NestedLocation(Path path, String nestedEntryName) {
 

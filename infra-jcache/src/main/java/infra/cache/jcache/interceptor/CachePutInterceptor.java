@@ -32,7 +32,7 @@ import infra.cache.interceptor.CacheOperationInvoker;
  * Intercept methods annotated with {@link CachePut}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 class CachePutInterceptor extends AbstractKeyCacheInterceptor<CachePutOperation, CachePut> {

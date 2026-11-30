@@ -53,7 +53,7 @@ import infra.logging.LoggerFactory;
  * @see MBeanServerFactory#newMBeanServer
  * @see MBeanServerConnectionFactoryBean
  * @see ConnectorServerFactoryBean
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanServerFactoryBean implements FactoryBean<MBeanServer>, InitializingBean, DisposableBean {
 

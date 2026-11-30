@@ -30,7 +30,7 @@ import infra.expression.spel.support.BooleanTypedValue;
  * Implements the not-equal operator.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class OpNE extends Operator {
 

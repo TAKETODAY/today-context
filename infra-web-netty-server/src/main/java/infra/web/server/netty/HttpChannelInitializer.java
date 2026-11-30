@@ -39,7 +39,7 @@ import io.netty.util.AsciiString;
  * Netty channel initializer for HTTP/HTTP2 support
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-07-02 21:34
+ * @since 1.0
  */
 sealed class HttpChannelInitializer extends ChannelInitializer<Channel> permits SecuredHttpChannelInitializer {
 

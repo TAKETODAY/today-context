@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/9/11 15:44
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class CustomizableThreadCreator implements Serializable {

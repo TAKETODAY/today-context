@@ -131,7 +131,7 @@ import jakarta.xml.bind.attachment.AttachmentUnmarshaller;
  * @see #setMarshallerListener
  * @see #setUnmarshallerListener
  * @see #setAdapters
- * @since 4.0
+ * @since 1.0
  */
 public class Jaxb2Marshaller implements MimeMarshaller, MimeUnmarshaller,
         GenericMarshaller, GenericUnmarshaller, BeanClassLoaderAware, InitializingBean {

@@ -46,7 +46,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @see #flush
  * @see #reset
- * @since 4.0
+ * @since 1.0
  */
 public class BatchSqlUpdate extends SqlUpdate {
   private static final Logger log = LoggerFactory.getLogger(BatchSqlUpdate.class);

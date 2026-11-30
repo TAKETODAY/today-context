@@ -48,7 +48,7 @@ import infra.aot.hint.annotation.Reflective;
  * @see String#trim()
  * @see Where
  * @see Like
- * @since 5.0
+ * @since 1.0
  */
 @Reflective
 @Target({ ElementType.TYPE, ElementType.METHOD, ElementType.FIELD })

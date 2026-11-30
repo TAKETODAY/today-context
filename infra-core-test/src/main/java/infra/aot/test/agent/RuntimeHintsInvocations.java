@@ -32,7 +32,7 @@ import infra.aot.agent.RecordedInvocation;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RuntimeHintsInvocationsAssert
- * @since 4.0
+ * @since 1.0
  */
 public class RuntimeHintsInvocations implements AssertProvider<RuntimeHintsInvocationsAssert> {
 

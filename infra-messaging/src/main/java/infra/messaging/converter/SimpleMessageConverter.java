@@ -32,7 +32,7 @@ import infra.util.ClassUtils;
  * message headers and should not be used if payload conversion is actually required.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class SimpleMessageConverter implements MessageConverter {
 

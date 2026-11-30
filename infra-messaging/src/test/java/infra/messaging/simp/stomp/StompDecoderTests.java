@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+// Modifications Copyright 2017 - 2026 the TODAY authors.
+
 package infra.messaging.simp.stomp;
 
 import org.junit.jupiter.api.Test;
@@ -39,6 +41,14 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 class StompDecoderTests {
 
   private final StompDecoder decoder = new StompDecoder();
+
+  @Test
+  void conversionExceptionPreservesTheUnderlyingFailure() {
+    var cause = new IllegalArgumentException("Invalid header value");
+
+    assertThat(new StompConversionException("Could not decode frame", cause))
+            .hasMessage("Could not decode frame").hasCause(cause);
+  }
 
   @Test
   void decodeFrameWithCrLfEols() {

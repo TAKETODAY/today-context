@@ -81,7 +81,7 @@ import infra.util.ClassUtils;
  * @see AnnotationMetadata
  * @see ScannedGenericBeanDefinition
  * @see CandidateComponentsIndex
- * @since 4.0 2021/12/9 21:33
+ * @since 1.0
  */
 public class ClassPathScanningCandidateComponentProvider extends ClassPathScanningComponentProvider implements EnvironmentCapable {
 

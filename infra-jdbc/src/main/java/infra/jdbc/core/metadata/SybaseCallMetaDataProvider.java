@@ -29,7 +29,7 @@ import java.sql.SQLException;
  *
  * @author Thomas Risberg
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class SybaseCallMetaDataProvider extends GenericCallMetaDataProvider {
 

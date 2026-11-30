@@ -31,7 +31,7 @@ import infra.context.ApplicationContext;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Application#getShutdownHandlers()
  * @see Application#setRegisterShutdownHook(boolean)
- * @since 4.0 2022/3/30 11:32
+ * @since 1.0
  */
 public interface ApplicationShutdownHandlers {
 

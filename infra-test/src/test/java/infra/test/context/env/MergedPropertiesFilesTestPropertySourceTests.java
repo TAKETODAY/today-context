@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * files to the Infra {@code Environment} via {@link TestPropertySource @TestPropertySource}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @TestPropertySource("extended.properties")
 // Since ExplicitPropertiesFileTestPropertySourceTests is disabled in AOT mode, this class must be also.

@@ -36,7 +36,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ClientCodecConfigurer#create()
  * @see ServerCodecConfigurer#create()
- * @since 4.0
+ * @since 1.0
  */
 final class CodecConfigurerFactory {
 

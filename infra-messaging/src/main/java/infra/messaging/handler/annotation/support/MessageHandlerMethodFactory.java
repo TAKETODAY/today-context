@@ -29,7 +29,7 @@ import infra.messaging.handler.invocation.InvocableHandlerMethod;
  * signature.
  *
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public interface MessageHandlerMethodFactory {
 

@@ -35,7 +35,7 @@ import infra.scheduling.concurrent.ThreadPoolTaskExecutor;
  *
  * @author Rossen Stoyanchev
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class ChannelRegistration {
 
@@ -72,7 +72,6 @@ public class ChannelRegistration {
    * registration} if any.
    *
    * @param executor the executor to use
-   * @since 5.0
    */
   public ChannelRegistration executor(Executor executor) {
     this.executor = executor;
@@ -83,7 +82,6 @@ public class ChannelRegistration {
    * Configure the given interceptors for this message channel,
    * adding them to the channel's current list of interceptors.
    *
-   * @since 5.0
    */
   public ChannelRegistration interceptors(ChannelInterceptor... interceptors) {
     this.interceptors.addAll(Arrays.asList(interceptors));
@@ -108,7 +106,6 @@ public class ChannelRegistration {
    * @param fallback a supplier of a fallback executor in case none is configured
    * @param customizer further customizations
    * @return the executor to use
-   * @since 5.0
    */
   protected Executor getExecutor(Supplier<Executor> fallback, Consumer<Executor> customizer) {
     if (this.executor != null) {

@@ -46,7 +46,7 @@ import infra.beans.factory.support.BeanDefinitionRegistry;
  * @see #getBeanClass
  * @see #getBeanClassName
  * @see #doParse
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractSingleBeanDefinitionParser extends AbstractBeanDefinitionParser {
 

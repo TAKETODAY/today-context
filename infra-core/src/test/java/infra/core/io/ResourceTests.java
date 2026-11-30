@@ -22,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -38,14 +39,20 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.net.URLConnection;
+import java.net.URLStreamHandler;
 import java.nio.ByteBuffer;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayDeque;
 import java.util.Base64;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.jar.JarEntry;
+import java.util.jar.JarOutputStream;
 import java.util.stream.Stream;
 
 import infra.util.FileCopyUtils;
@@ -63,11 +70,192 @@ import static org.junit.jupiter.api.Named.named;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 /**
  * @author TODAY 2021/3/9 20:14
  */
 class ResourceTests {
+
+  @Test
+  void rejectsHttpErrorsAfterProbingWithHead() throws Exception {
+    var missing = mock(HttpURLConnection.class);
+    var rejectedHead = mock(HttpURLConnection.class);
+    var missingGet = mock(HttpURLConnection.class);
+    var unavailable = mock(HttpURLConnection.class);
+    given(missing.getResponseCode()).willReturn(HttpURLConnection.HTTP_NOT_FOUND);
+    given(rejectedHead.getResponseCode()).willReturn(HttpURLConnection.HTTP_BAD_METHOD);
+    given(missingGet.getResponseCode()).willReturn(HttpURLConnection.HTTP_NOT_FOUND);
+    given(unavailable.getResponseCode()).willReturn(HttpURLConnection.HTTP_UNAVAILABLE);
+    given(unavailable.getContentLengthLong()).willReturn(-1L);
+
+    assertThat(urlResource("http", rejectedHead, missingGet).exists()).isFalse();
+    assertThat(urlResource("http", missing).isReadable()).isFalse();
+    assertThat(urlResource("http", unavailable).exists()).isFalse();
+    verify(rejectedHead).setRequestMethod("HEAD");
+    verify(missing).disconnect();
+    verify(unavailable).disconnect();
+  }
+
+  @Test
+  void fallsBackToOpeningAStreamWhenTheLengthIsUnknown() throws Exception {
+    var unknownLength = mock(URLConnection.class);
+    var stream = mock(InputStream.class);
+    given(unknownLength.getContentLengthLong()).willReturn(-1L);
+    given(unknownLength.getInputStream()).willReturn(stream);
+
+    assertThat(urlResource("sample", unknownLength, unknownLength).exists()).isTrue();
+    assertThat(urlResource("sample", unknownLength, unknownLength).isReadable()).isTrue();
+    verify(stream, times(2)).close();
+
+    var empty = mock(URLConnection.class);
+    assertThat(urlResource("sample", empty).isReadable()).isFalse();
+  }
+
+  @Test
+  void readsJarEntriesWithoutTreatingDirectoriesAsReadable(@TempDir Path directory) throws Exception {
+    Path archive = directory.resolve("sample.jar");
+    try (var jar = new JarOutputStream(Files.newOutputStream(archive))) {
+      jar.putNextEntry(new JarEntry("sample/"));
+      jar.closeEntry();
+      jar.putNextEntry(new JarEntry("sample/data.txt"));
+      jar.write("data".getBytes(UTF_8));
+      jar.closeEntry();
+    }
+    String base = "jar:" + archive.toUri() + "!/";
+    var file = new UrlResource(base + "sample/data.txt");
+    file.setUseCaches(false);
+
+    assertThat(file.exists()).isTrue();
+    assertThat(file.isReadable()).isTrue();
+    assertThat(file.lastModified()).isEqualTo(archive.toFile().lastModified());
+    try (var channel = file.readableChannel()) {
+      var buffer = ByteBuffer.allocate(4);
+      assertThat(channel.read(buffer)).isEqualTo(4);
+      assertThat(buffer.array()).containsExactly("data".getBytes(UTF_8));
+    }
+    assertThat(new UrlResource(base).isReadable()).isFalse();
+    assertThat(new UrlResource(base + "sample/").isReadable()).isFalse();
+  }
+
+  private static UrlResource urlResource(String protocol, URLConnection... connections) throws MalformedURLException {
+    var remaining = new ArrayDeque<>(List.of(connections));
+    return new UrlResource(new URL(null, protocol + "://example.test/resource", new URLStreamHandler() {
+      @Override
+      protected URLConnection openConnection(URL url) {
+        return remaining.removeFirst();
+      }
+    }));
+  }
+
+  @Test
+  void abstractResourceDefaultsToStreamAndClosesItAfterProbing() throws Exception {
+    var closed = new AtomicBoolean();
+    var resource = new AbstractResource() {
+      @Override
+      public String toString() {
+        return "sample stream resource";
+      }
+
+      @Override
+      public InputStream getInputStream() {
+        return new ByteArrayInputStream(new byte[513]) {
+          @Override
+          public void close() throws IOException {
+            closed.set(true);
+            throw new IOException("close failed");
+          }
+        };
+      }
+    };
+    assertThat(resource.getName()).isNull();
+    assertThat(resource.isOpen()).isFalse();
+    assertThat(resource.isFile()).isFalse();
+    assertThat(resource.exists()).isFalse();
+    assertThat(closed.get()).isTrue();
+    closed.set(false);
+    assertThat(resource.contentLength()).isEqualTo(513);
+    assertThat(closed.get()).isTrue();
+    assertThatExceptionOfType(FileNotFoundException.class).isThrownBy(resource::getURL);
+    assertThatExceptionOfType(FileNotFoundException.class).isThrownBy(resource::getFile);
+    assertThatExceptionOfType(FileNotFoundException.class).isThrownBy(() -> resource.createRelative("sibling"));
+  }
+
+  @Test
+  void abstractResourceUsesFileForExistenceAndTimestamp(@TempDir Path directory) throws Exception {
+    Path path = directory.resolve("sample.txt");
+    var resource = new AbstractResource() {
+      @Override
+      public String toString() {
+        return path.toString();
+      }
+
+      @Override
+      public boolean isFile() {
+        return true;
+      }
+
+      @Override
+      public File getFile() {
+        return path.toFile();
+      }
+
+      @Override
+      public InputStream getInputStream() {
+        throw new AssertionError("File-backed existence must not open a stream");
+      }
+    };
+    assertThat(resource.exists()).isFalse();
+    assertThatExceptionOfType(FileNotFoundException.class).isThrownBy(resource::lastModified);
+    Files.writeString(path, "sample");
+    assertThat(resource.isReadable()).isTrue();
+    assertThat(resource.lastModified()).isEqualTo(path.toFile().lastModified());
+  }
+
+  @Test
+  void abstractResourceUsesUrlForIdentityAndReportsInvalidUri() throws Exception {
+    URL url = URI.create("file:/sample").toURL();
+    var first = abstractLocation(url);
+    var second = abstractLocation(url);
+    assertThat(first.getURI()).isEqualTo(url.toURI());
+    assertThat(first).isEqualTo(second);
+    assertThat(first.hashCode()).isEqualTo(first.toString().hashCode());
+    assertThat(first.equals(first)).isTrue();
+    assertThat(first).isNotEqualTo("sample");
+    assertThat(first.toString()).contains("file:/sample");
+    var invalid = abstractLocation(new URL("file:/invalid path"));
+    assertThatExceptionOfType(IOException.class).isThrownBy(invalid::getURI).withCauseInstanceOf(URISyntaxException.class);
+    var connection = mock(HttpURLConnection.class);
+    first.customizeConnection((URLConnection) connection);
+    verify(connection).setRequestMethod("HEAD");
+    assertThat(first.exists()).isTrue();
+    assertThat(first).isNotEqualTo(new DescriptiveResource("different location"));
+  }
+
+  private static AbstractResource abstractLocation(URL url) {
+    return new AbstractResource() {
+      @Override
+      public URL getURL() {
+        return url;
+      }
+
+      @Override
+      public boolean isFile() {
+        return true;
+      }
+
+      @Override
+      public File getFile() throws IOException {
+        throw new IOException("No direct file access");
+      }
+
+      @Override
+      public InputStream getInputStream() {
+        return InputStream.nullInputStream();
+      }
+    };
+  }
 
   @ParameterizedTest(name = "{index}: {0}")
   @MethodSource("resource")

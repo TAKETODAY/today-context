@@ -63,7 +63,7 @@ import infra.persistence.Order;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see OrderByClause
  * @see infra.persistence.sql.OrderSpecSource
- * @since 4.0 2024/3/31 17:21
+ * @since 1.0
  */
 @Reflective
 @Target({ ElementType.ANNOTATION_TYPE, ElementType.METHOD, ElementType.FIELD })

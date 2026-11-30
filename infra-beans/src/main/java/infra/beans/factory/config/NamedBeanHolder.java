@@ -28,7 +28,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author TODAY 2021/10/26 21:49
  * @see AutowireCapableBeanFactory#resolveNamedBean(Class)
- * @since 4.0
+ * @since 1.0
  */
 public class NamedBeanHolder<T> implements NamedBean {
 

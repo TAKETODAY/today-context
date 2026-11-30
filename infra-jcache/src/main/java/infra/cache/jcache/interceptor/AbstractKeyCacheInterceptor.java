@@ -32,7 +32,7 @@ import infra.cache.interceptor.KeyGenerator;
  * @param <O> the operation type
  * @param <A> the annotation type
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 abstract class AbstractKeyCacheInterceptor<O extends AbstractJCacheKeyOperation<A>, A extends Annotation>

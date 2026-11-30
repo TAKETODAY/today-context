@@ -119,7 +119,7 @@ import infra.test.context.bean.override.BeanOverride;
  * @see infra.test.context.bean.override.mockito.MockitoBeans @MockitoBeans
  * @see infra.test.context.bean.override.mockito.MockitoSpyBean @MockitoSpyBean
  * @see infra.test.context.bean.override.convention.TestBean @TestBean
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.FIELD, ElementType.PARAMETER, ElementType.TYPE })
 @Retention(RetentionPolicy.RUNTIME)

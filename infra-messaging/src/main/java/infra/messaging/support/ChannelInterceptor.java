@@ -30,7 +30,7 @@ import infra.messaging.MessageChannel;
  * @author Rossen Stoyanchev
  * @see Message
  * @see MessageChannel
- * @since 5.0
+ * @since 1.0
  */
 public interface ChannelInterceptor {
 
@@ -57,7 +57,6 @@ public interface ChannelInterceptor {
    * <p>Note that this will be invoked only if {@link #preSend} successfully
    * completed and returned a Message, i.e. it did not return {@code null}.
    *
-   * @since 5.0
    */
   default void afterSendCompletion(
           Message<?> message, MessageChannel channel, boolean sent, @Nullable Exception ex) {
@@ -88,7 +87,6 @@ public interface ChannelInterceptor {
    * <p>Note that this will be invoked only if {@link #preReceive} successfully
    * completed and returned {@code true}.
    *
-   * @since 5.0
    */
   default void afterReceiveCompletion(@Nullable Message<?> message, MessageChannel channel,
           @Nullable Exception ex) {

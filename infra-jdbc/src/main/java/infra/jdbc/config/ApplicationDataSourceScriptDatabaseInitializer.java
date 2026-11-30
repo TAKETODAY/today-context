@@ -32,7 +32,7 @@ import infra.sql.init.DatabaseInitializationSettings;
  * @author Andy Wilkinson
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class ApplicationDataSourceScriptDatabaseInitializer extends DataSourceScriptDatabaseInitializer
         implements ApplicationScriptDatabaseInitializer {

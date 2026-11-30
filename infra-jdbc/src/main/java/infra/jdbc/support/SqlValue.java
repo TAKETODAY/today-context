@@ -36,7 +36,7 @@ import infra.jdbc.core.SqlTypeValue;
  * @author Juergen Hoeller
  * @see SqlTypeValue
  * @see DisposableSqlTypeValue
- * @since 4.0
+ * @since 1.0
  */
 public interface SqlValue {
 

@@ -32,7 +32,7 @@ import infra.core.env.PropertySource;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface ConfigDataEnvironmentUpdateListener extends EventListener {
 
@@ -69,7 +69,6 @@ public interface ConfigDataEnvironmentUpdateListener extends EventListener {
    * @param options the options as provided by
    * {@link ConfigData#getOptions(PropertySource)}
    * @return the actual options that should be used
-   * @since 5.0
    */
   default Options onConfigDataOptions(ConfigData configData, PropertySource<?> propertySource,
           Options options) {

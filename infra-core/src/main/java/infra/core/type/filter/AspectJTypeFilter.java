@@ -44,7 +44,7 @@ import infra.core.type.classreading.MetadataReaderFactory;
  * @author Ramnivas Laddad
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/15 23:01
+ * @since 1.0
  */
 public class AspectJTypeFilter implements TypeFilter {
 

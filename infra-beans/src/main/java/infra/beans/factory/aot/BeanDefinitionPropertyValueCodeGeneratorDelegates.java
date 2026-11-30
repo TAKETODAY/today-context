@@ -49,7 +49,7 @@ import infra.javapoet.CodeBlock;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class BeanDefinitionPropertyValueCodeGeneratorDelegates {
 
@@ -87,7 +87,6 @@ public abstract class BeanDefinitionPropertyValueCodeGeneratorDelegates {
    * @param customDelegates additional delegates that should be considered first
    * @return a configured value code generator
    * @see ValueCodeGenerator#add(List)
-   * @since 5.0
    */
   public static ValueCodeGenerator createValueCodeGenerator(GeneratedMethods generatedMethods, List<Delegate> customDelegates) {
     ArrayList<Delegate> allDelegates = new ArrayList<>();

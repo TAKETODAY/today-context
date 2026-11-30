@@ -154,7 +154,7 @@ import infra.util.ReflectionUtils;
  * @see ApplicationEventMulticaster
  * @see infra.context.ApplicationListener
  * @see infra.context.MessageSource
- * @since 2018-09-09 22:02
+ * @since 1.0
  */
 @SuppressWarnings({ "unchecked" })
 public abstract class AbstractApplicationContext extends DefaultResourceLoader implements ConfigurableApplicationContext {
@@ -196,16 +196,15 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
 
   private final ArrayList<BeanFactoryPostProcessor> beanFactoryPostProcessors = new ArrayList<>();
 
-  /** Statically specified listeners. @since 4.0 */
+  /** Statically specified listeners. */
   private final LinkedHashSet<ApplicationListener<?>> applicationListeners = new LinkedHashSet<>();
 
-  /** @since 4.0 */
   private final PatternResourceLoader patternResourceLoader = getPatternResourceLoader();
 
   /** Flag that indicates whether this context is currently active. */
   private final AtomicBoolean active = new AtomicBoolean();
 
-  /** Flag that indicates whether this context has been closed already. @since 4.0 */
+  /** Flag that indicates whether this context has been closed already. */
   private final AtomicBoolean closed = new AtomicBoolean();
 
   /** Synchronization lock for "refresh" and "close". */
@@ -213,20 +212,18 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
 
   private Instant startupDate = Instant.now();
 
-  // @since 2.1.5
   private State state = State.NONE;
 
-  /** Unique id for this context, if any. @since 4.0 */
+  /** Unique id for this context, if any. */
   private String id = ObjectUtils.identityToString(this);
 
   /** Display name. */
   private String displayName = ObjectUtils.identityToString(this);
 
-  /** Parent context. @since 4.0 */
+  /** Parent context. */
   @Nullable
   private ApplicationContext parent;
 
-  /** @since 4.0 */
 
   @Nullable
   private ExpressionEvaluator expressionEvaluator;
@@ -239,23 +236,23 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
   @Nullable
   private volatile Thread startupShutdownThread;
 
-  /** LifecycleProcessor for managing the lifecycle of beans within this context. @since 4.0 */
+  /** LifecycleProcessor for managing the lifecycle of beans within this context. */
   @Nullable
   private LifecycleProcessor lifecycleProcessor;
 
-  /** Helper class used in event publishing. @since 4.0 */
+  /** Helper class used in event publishing. */
   @Nullable
   private ApplicationEventMulticaster applicationEventMulticaster;
 
-  /** Local listeners registered before refresh. @since 4.0 */
+  /** Local listeners registered before refresh. */
   @Nullable
   private Set<ApplicationListener<?>> earlyApplicationListeners;
 
-  /** ApplicationEvents published before the multicaster setup. @since 4.0 */
+  /** ApplicationEvents published before the multicaster setup. */
   @Nullable
   private Set<ApplicationEvent> earlyApplicationEvents;
 
-  /** MessageSource we delegate our implementation of this interface to. @since 4.0 */
+  /** MessageSource we delegate our implementation of this interface to. */
   @Nullable
   private MessageSource messageSource;
 
@@ -285,14 +282,13 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
   }
 
   //---------------------------------------------------------------------
-  // BootstrapContext @since 4.0
+  // BootstrapContext
   //---------------------------------------------------------------------
 
   /**
    * Return the DefinitionLoadingContext to use for loading this context
    *
    * @return the DefinitionLoadingContext for this context
-   * @since 4.0
    */
   protected BootstrapContext createBootstrapContext() {
     return new BootstrapContext(getBeanFactory(), this);
@@ -302,7 +298,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * set BootstrapContext
    *
    * @param bootstrapContext BootstrapContext
-   * @since 4.0
    */
   public void setBootstrapContext(@Nullable BootstrapContext bootstrapContext) {
     this.bootstrapContext = bootstrapContext;
@@ -312,7 +307,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * Returns BootstrapContext
    *
    * @return Returns BootstrapContext
-   * @since 4.0
    */
   @Override
   public BootstrapContext getBootstrapContext() {
@@ -408,7 +402,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * Typically done during initialization of concrete context implementations.
    * <p>Default is the object id of the context instance.
    *
-   * @since 4.0
    */
   public void setDisplayName(String displayName) {
     Assert.hasLength(displayName, "Display name must not be empty");
@@ -419,7 +412,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * Return a friendly name for this context.
    *
    * @return a display name for this context (never {@code null})
-   * @since 4.0
    */
   @Override
   public String getDisplayName() {
@@ -526,7 +518,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * @see ReflectionUtils#clearCache()
    * @see AnnotationUtils#clearCache()
    * @see ResolvableType#clearCache()
-   * @since 4.0
    */
   protected void resetCommonCaches() {
     ReflectionUtils.clearCache();
@@ -634,7 +625,7 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
     this.closed.set(false);
     this.active.set(true);
     applyState(State.STARTING);
-    ApplicationContextHolder.register(this); // @since 4.0
+    ApplicationContextHolder.register(this);
 
     logger.info("Starting application context at '{}'", startupDate);
 
@@ -726,7 +717,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * @return the fresh BeanFactory instance
    * @see #refreshBeanFactory()
    * @see #getBeanFactory()
-   * @since 4.0
    */
   protected ConfigurableBeanFactory obtainFreshBeanFactory() {
     refreshBeanFactory();
@@ -759,7 +749,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
       beanFactory.setTempClassLoader(new ContextTypeMatchClassLoader(beanFactory.getBeanClassLoader()));
     }
 
-    // @since 4.0
     beanFactory.ignoreDependencyInterface(EnvironmentAware.class);
     beanFactory.ignoreDependencyInterface(EmbeddedValueResolverAware.class);
     beanFactory.ignoreDependencyInterface(ResourceLoaderAware.class);
@@ -886,7 +875,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * @see ContextClosedEvent
    * @see #destroyBeans()
    * @see #close()
-   * @since 4.0
    */
   protected void doClose() {
     // Check whether an actual close attempt is necessary...
@@ -1069,7 +1057,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    *
    * @see #getBeanFactory()
    * @see ConfigurableBeanFactory#destroySingletons()
-   * @since 4.0
    */
   protected void destroyBeans() {
     getBeanFactory().destroySingletons();
@@ -1083,7 +1070,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * needs to execute while the BeanFactory is still active, override
    * the {@link #destroyBeans()} method instead.
    *
-   * @since 4.0
    */
   protected void onClose() {
     // For subclasses: do nothing by default.
@@ -1182,7 +1168,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * Return the list of BeanFactoryPostProcessors that will get applied
    * to the internal BeanFactory.
    *
-   * @since 5.0
    */
   public List<BeanFactoryPostProcessor> getBeanFactoryPostProcessors() {
     return this.beanFactoryPostProcessors;
@@ -1624,7 +1609,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * {@link PayloadApplicationEvent#PayloadApplicationEvent(Object, Object, ResolvableType)}
    * instead for such scenarios.
    * @see ApplicationEventMulticaster#multicastEvent(ApplicationEvent, ResolvableType)
-   * @since 4.0
    */
   protected void publishEvent(Object event, @Nullable ResolvableType typeHint) {
     Assert.notNull(event, "Event is required");
@@ -1834,7 +1818,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * @throws BeansException if initialization of the bean factory failed
    * @throws IllegalStateException if already initialized and multiple refresh
    * attempts are not supported
-   * @since 4.0
    */
   protected abstract void refreshBeanFactory() throws BeansException, IllegalStateException;
 
@@ -1843,7 +1826,6 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader i
    * This method gets invoked by {@link #close()} after all other shutdown work.
    * <p>Should never throw an exception but rather log shutdown failures.
    *
-   * @since 4.0
    */
   protected void closeBeanFactory() {
   }

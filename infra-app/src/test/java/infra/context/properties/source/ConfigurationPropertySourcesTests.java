@@ -49,6 +49,24 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ConfigurationPropertySourcesTests {
 
   @Test
+  void identifiesTheAttachedSourceAndResolvesThroughAnExistingResolver() {
+    var environment = new StandardEnvironment();
+    var sources = environment.getPropertySources();
+    var original = new MapPropertySource("test-region", Map.of("sample.regionName", "east"));
+    sources.addFirst(original);
+    ConfigurationPropertySources.attach(environment);
+    var attached = sources.iterator().next();
+    var resolver = ConfigurationPropertySources.createPropertyResolver(sources);
+
+    assertThat(ConfigurationPropertySources.isAttachedConfigurationPropertySource(attached)).isTrue();
+    assertThat(ConfigurationPropertySources.isAttachedConfigurationPropertySource(original)).isFalse();
+    assertThat(resolver.getProperty("sample.region-name")).isEqualTo("east");
+
+    sources.replace("test-region", new MapPropertySource("test-region", Map.of("sample.regionName", "west")));
+    assertThat(resolver.getProperty("sample.region-name")).isEqualTo("west");
+  }
+
+  @Test
   void attachShouldAddAdapterAtBeginning() {
     ConfigurableEnvironment environment = new StandardEnvironment();
     PropertySources sources = environment.getPropertySources();

@@ -80,7 +80,7 @@ import static infra.util.StringUtils.prependLeadingSlash;
  * @see #create()
  * @see #forPath(String)
  * @see #forURI(URI)
- * @since 4.0
+ * @since 1.0
  */
 public class UriComponentsBuilder implements UriBuilder, Cloneable {
 
@@ -752,7 +752,7 @@ public class UriComponentsBuilder implements UriBuilder, Cloneable {
   /**
    * Enum to provide a choice of URI parsers to use in {@link #forURIString(String, ParserType)}.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public enum ParserType {
 

@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * registered by default.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @DirtiesContext

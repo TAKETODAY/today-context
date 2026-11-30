@@ -27,7 +27,7 @@ import java.util.EventListener;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Session
  * @see Session#setAttribute(String, Object)
- * @since 4.0 2022/10/30 14:17
+ * @since 1.0
  */
 public interface AttributeBindingListener extends EventListener {
 

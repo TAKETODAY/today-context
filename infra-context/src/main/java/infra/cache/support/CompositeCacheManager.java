@@ -54,7 +54,7 @@ import infra.cache.concurrent.ConcurrentMapCacheManager;
  * @author TODAY <br>
  * @see #setFallbackToNoOpCache
  * @see ConcurrentMapCacheManager#setCacheNames
- * @since 2019-02-28 16:38
+ * @since 1.0
  */
 public class CompositeCacheManager implements CacheManager, InitializingBean {
 

@@ -33,7 +33,7 @@ import infra.core.type.AnnotatedTypeMetadata;
  * @author Phillip Webb
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/4 13:33
+ * @since 1.0
  */
 public abstract class ResourceCondition extends InfraCondition {
 

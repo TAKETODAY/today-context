@@ -26,7 +26,7 @@ import javax.management.ObjectName;
  *
  * @author Rob Harrop
  * @see MBeanExporter#setListeners
- * @since 4.0
+ * @since 1.0
  */
 public interface MBeanExporterListener {
 

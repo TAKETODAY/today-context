@@ -36,7 +36,7 @@ import infra.util.Assert;
  * hand operand, in the same way that {@code instanceof} does in Java.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class OperatorInstanceof extends Operator {
 

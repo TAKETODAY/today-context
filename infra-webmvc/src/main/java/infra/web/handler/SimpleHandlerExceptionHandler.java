@@ -138,7 +138,7 @@ import infra.web.util.WebUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ResponseEntityExceptionHandler
- * @since 2020-03-29 21:01
+ * @since 1.0
  */
 public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandler implements HandlerExceptionHandler {
 
@@ -150,7 +150,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
     setWarnLogCategory(getClass().getName());
   }
 
-  // @since 4.0
   @Nullable
   @Override
   protected Object handleInternal(ServerHttpExchange request, @Nullable Object handler, Throwable ex) {
@@ -249,7 +248,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * at the time of the exception (for example, if multipart resolution failed)
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex,
@@ -270,7 +268,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex,
@@ -291,7 +288,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleHttpMediaTypeNotAcceptable(HttpMediaTypeNotAcceptableException ex,
@@ -310,7 +306,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleMissingPathVariable(MissingPathVariableException ex,
@@ -329,7 +324,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleMissingRequestParameter(MissingRequestParameterException ex,
@@ -347,7 +341,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleMissingRequestPartException(MissingRequestPartException ex,
@@ -367,7 +360,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleRequestBindingException(RequestBindingException ex,
@@ -386,7 +378,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleMethodArgumentNotValidException(MethodArgumentNotValidException ex,
@@ -406,7 +397,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * at the time of the exception (for example, if multipart resolution failed)
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleHandlerNotFoundException(HandlerNotFoundException ex,
@@ -427,7 +417,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * at the time of the exception (for example, if multipart resolution failed)
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   @Nullable
   protected Object handleAsyncRequestTimeoutException(AsyncRequestTimeoutException ex,
@@ -448,7 +437,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler, or {@code null} if none chosen
    * at the time of the exception (for example, if multipart resolution failed)
    * @return an empty ModelAndView indicating the exception was handled
-   * @since 5.0
    */
   protected Object handleDisconnectedClientException(Throwable ex, ServerHttpExchange request, @Nullable Object handler) {
     // Attempt to send 500 in case of onward (rather than client) connection issue
@@ -472,7 +460,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   protected Object handleErrorResponse(ErrorResponse errorResponse,
           ServerHttpExchange response, @Nullable Object handler) throws IOException {
@@ -502,7 +489,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   protected Object handleConversionNotSupported(ConversionNotSupportedException ex,
           ServerHttpExchange request, @Nullable Object handler) throws IOException {
@@ -521,7 +507,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   protected Object handleTypeMismatch(TypeMismatchException ex,
           ServerHttpExchange request, @Nullable Object handler) throws IOException {
@@ -544,7 +529,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   protected Object handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
           ServerHttpExchange request, @Nullable Object handler) throws IOException {
@@ -571,7 +555,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   protected Object handleHttpMessageNotWritable(HttpMessageNotWritableException ex,
           ServerHttpExchange request, @Nullable Object handler) throws IOException {
@@ -592,7 +575,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * @param handler the executed handler
    * @return an empty Object indicating the exception was handled
    * @throws IOException potentially thrown from {@link ServerHttpExchange#sendError}
-   * @since 4.0
    */
   protected Object handleBindException(BindException ex, ServerHttpExchange request,
           @Nullable Object handler) throws IOException {
@@ -606,7 +588,6 @@ public class SimpleHandlerExceptionHandler extends AbstractHandlerExceptionHandl
    * request attribute {@link WebUtils#ERROR_EXCEPTION_ATTRIBUTE} to the Exception.
    *
    * @see WebUtils#ERROR_EXCEPTION_ATTRIBUTE
-   * @since 4.0
    */
   protected void sendServerError(Throwable ex, ServerHttpExchange request) throws IOException {
     request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex);

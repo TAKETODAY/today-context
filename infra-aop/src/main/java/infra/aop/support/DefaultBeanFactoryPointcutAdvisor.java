@@ -35,7 +35,7 @@ import infra.aop.Pointcut;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setPointcut
  * @see #setAdviceBeanName
- * @since 4.0 2021/12/10 21:20
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DefaultBeanFactoryPointcutAdvisor extends AbstractBeanFactoryPointcutAdvisor {

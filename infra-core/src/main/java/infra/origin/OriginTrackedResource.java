@@ -39,7 +39,7 @@ import infra.core.io.WritableResource;
  * @see #from(Resource, Origin)
  * @see #from(WritableResource, Origin)
  * @see OriginProvider
- * @since 4.0
+ * @since 1.0
  */
 public class OriginTrackedResource extends DelegatingResource implements Resource, OriginProvider {
 

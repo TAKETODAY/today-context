@@ -37,7 +37,7 @@ import infra.context.ConfigurableApplicationContext;
  * @author Chris Bono
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationFailedEvent
- * @since 4.0
+ * @since 1.0
  */
 public class ApplicationReadyEvent extends ApplicationStartupEvent {
 

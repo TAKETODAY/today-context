@@ -40,7 +40,7 @@ import javax.xml.stream.events.Namespace;
  * that writes to a {@link javax.xml.stream.util.XMLEventConsumer}.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 class StaxEventHandler extends AbstractStaxHandler {
 

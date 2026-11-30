@@ -32,7 +32,7 @@ import infra.beans.factory.BeanFactory;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 21:27
- * @since 3.0
+ * @since 1.0
  */
 public class SimpleBeanTargetSource extends AbstractBeanFactoryTargetSource {
   @Serial

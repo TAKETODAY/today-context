@@ -100,7 +100,7 @@ import static infra.flyway.config.FlywayAutoConfiguration.FlywayDataSourceCondit
  * @author Moritz Halbritter
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(after = DataSourceAutoConfiguration.class)
 @ConditionalOnClass(Flyway.class)

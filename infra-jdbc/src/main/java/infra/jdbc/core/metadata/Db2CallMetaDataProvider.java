@@ -30,7 +30,7 @@ import java.util.Locale;
  *
  * @author Thomas Risberg
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class Db2CallMetaDataProvider extends GenericCallMetaDataProvider {
 

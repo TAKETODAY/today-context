@@ -73,7 +73,7 @@ import infra.util.StringUtils;
  * @author Andy Wilkinson
  * @author Christoph Dreis
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class ModifiedClassPathClassLoader extends URLClassLoader {
 

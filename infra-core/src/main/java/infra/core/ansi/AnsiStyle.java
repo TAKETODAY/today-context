@@ -22,7 +22,7 @@ package infra.core.ansi;
  * {@link AnsiElement Ansi} styles.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public enum AnsiStyle implements AnsiElement {
 

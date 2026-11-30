@@ -41,7 +41,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/14 14:05
+ * @since 1.0
  */
 class InstrumentationLoadTimeWeaverTests {
 

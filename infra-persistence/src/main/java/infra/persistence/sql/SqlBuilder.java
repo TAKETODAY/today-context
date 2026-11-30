@@ -32,7 +32,7 @@ import infra.persistence.platform.Platform;
  * containing their own placeholders must manage those bindings separately.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class SqlBuilder {
 

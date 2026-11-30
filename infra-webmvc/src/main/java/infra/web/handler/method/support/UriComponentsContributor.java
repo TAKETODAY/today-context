@@ -33,7 +33,7 @@ import infra.web.util.UriComponentsBuilder;
  * @author Oliver Gierke
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/7 22:04
+ * @since 1.0
  */
 public interface UriComponentsContributor {
 

@@ -79,7 +79,7 @@ import reactor.util.context.Context;
  * @author Sebastien Deleuze
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface WebClient {
 
@@ -174,7 +174,6 @@ public interface WebClient {
    *
    * @param baseURI the base URI for all requests
    * @see #builder()
-   * @since 5.0
    */
   static WebClient create(URI baseURI) {
     return new DefaultWebClientBuilder().baseURI(baseURI).build();
@@ -229,7 +228,6 @@ public interface WebClient {
      * @return this builder
      * @see DefaultUriBuilderFactory#DefaultUriBuilderFactory(String)
      * @see #uriBuilderFactory(UriBuilderFactory)
-     * @since 5.0
      */
     Builder baseURI(@Nullable URI baseURI);
 
@@ -289,7 +287,6 @@ public interface WebClient {
      *
      * @param headers the headers
      * @return this builder
-     * @since 5.0
      */
     Builder defaultHeaders(HttpHeaders headers);
 
@@ -299,7 +296,6 @@ public interface WebClient {
      *
      * @param version the version to use
      * @return this builder
-     * @since 5.0
      */
     Builder defaultApiVersion(Object version);
 
@@ -309,7 +305,6 @@ public interface WebClient {
      * is inserted into the request.
      *
      * @param apiVersionInserter the inserter to use
-     * @since 5.0
      */
     Builder apiVersionInserter(@Nullable ApiVersionInserter apiVersionInserter);
 
@@ -335,7 +330,6 @@ public interface WebClient {
      * if the request does not already contain such a cookie.
      *
      * @param cookies the cookies
-     * @since 5.0
      */
     Builder defaultCookies(MultiValueMap<String, String> cookies);
 
@@ -482,7 +476,6 @@ public interface WebClient {
      * Specify the URI starting with a URI template and finishing off with a
      * {@link UriBuilder} created from the template.
      *
-     * @since 4.0
      */
     S uri(String uri, Function<UriBuilder, URI> uriFunction);
 
@@ -543,7 +536,6 @@ public interface WebClient {
      * @param cookies the cookies
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     S cookies(@Nullable MultiValueMap<String, String> cookies);
 
@@ -590,7 +582,6 @@ public interface WebClient {
      * @param headers the headers
      * @return this builder
      * @see MultiValueMap#setAll(Map)
-     * @since 5.0
      */
     S headers(@Nullable HttpHeaders headers);
 
@@ -602,7 +593,6 @@ public interface WebClient {
      * @param version the API version of the request; this can be a String or
      * some Object that can be formatted the inserter, e.g. through an
      * {@link ApiVersionFormatter}.
-     * @since 5.0
      */
     S apiVersion(@Nullable Object version);
 
@@ -630,7 +620,6 @@ public interface WebClient {
      * @param attributes the attributes to add
      * @return this builder
      * @see Map#putAll(Map)
-     * @since 5.0
      */
     S attributes(@Nullable Map<String, Object> attributes);
 
@@ -851,7 +840,6 @@ public interface WebClient {
      * @return this builder
      * @throws IllegalArgumentException if {@code body} is a
      * {@link Publisher} or producer known to {@link ReactiveAdapterRegistry}
-     * @since 5.0
      */
     <T> RequestHeadersSpec<?> bodyValue(T body, ParameterizedTypeReference<T> bodyType);
 
@@ -1106,7 +1094,6 @@ public interface WebClient {
      * to customize error response handling.
      *
      * @see #toBodilessEntity()
-     * @since 5.0
      */
     Mono<Void> toBodiless();
 

@@ -37,7 +37,7 @@ import java.util.List;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionAttributeEditor
- * @since 4.0
+ * @since 1.0
  */
 public class RuleBasedTransactionAttribute extends DefaultTransactionAttribute implements Serializable {
 

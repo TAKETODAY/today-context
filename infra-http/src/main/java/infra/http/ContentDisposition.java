@@ -48,7 +48,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
  * @author Sergey Tsypanov
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://tools.ietf.org/html/rfc6266">RFC 6266</a>
- * @since 2020-01-31 12:37
+ * @since 1.0
  */
 public final class ContentDisposition {
 

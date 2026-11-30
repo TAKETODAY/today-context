@@ -38,7 +38,7 @@ import infra.web.handler.method.HandlerMethod;
  * @param <T> the mapping type
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/1 21:58
+ * @since 1.0
  */
 @FunctionalInterface
 public interface HandlerMethodMappingNamingStrategy<T> {

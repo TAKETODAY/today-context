@@ -27,7 +27,7 @@ import infra.test.context.junit.jupiter.comics.Dog;
  * with the TestContext Framework and the {@link InfraExtension}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class DogInterfaceDefaultMethodsTests implements GenericComicCharactersInterfaceDefaultMethodsTests<Dog> {
 

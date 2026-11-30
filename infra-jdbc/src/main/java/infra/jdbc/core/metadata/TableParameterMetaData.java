@@ -23,7 +23,7 @@ package infra.jdbc.core.metadata;
  *
  * @author Thomas Risberg
  * @see GenericTableMetaDataProvider
- * @since 4.0
+ * @since 1.0
  */
 public class TableParameterMetaData {
 

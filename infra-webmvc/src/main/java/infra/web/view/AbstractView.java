@@ -65,7 +65,7 @@ import infra.web.util.WebUtils;
  * @see #setAttributes
  * @see #setAttributesMap
  * @see #renderMergedOutputModel
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractView extends ApplicationObjectSupport implements View, BeanNameAware {
 
@@ -82,7 +82,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
    * Template views enable this by default.
    *
    * @param exposeBindings whether to expose bindings
-   * @since 5.0
    */
   public void setExposeBindings(boolean exposeBindings) {
     this.exposeBindings = exposeBindings;
@@ -91,7 +90,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
   /**
    * Return whether automatic binding exposure is enabled.
    *
-   * @since 5.0
    */
   public boolean isExposeBindings() {
     return this.exposeBindings;
@@ -129,7 +127,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
    * When disabled, the name is available to application models.
    *
    * @param exposeMessages whether to expose the message accessor
-   * @since 5.0
    */
   public void setExposeMessages(boolean exposeMessages) {
     this.exposeMessages = exposeMessages;
@@ -139,7 +136,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
    * Return whether automatic message exposure is enabled.
    *
    * @return whether to expose the message accessor
-   * @since 5.0
    */
   public boolean isExposeMessages() {
     return this.exposeMessages;
@@ -465,7 +461,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
    * @param model the merged output model
    * @param context the HTTP context to expose to the view
    * @throws Exception if model preparation fails
-   * @since 5.0
    */
   protected void prepareModel(Map<String, Object> model, ServerHttpExchange context) throws Exception {
     if (this.exposeBindings) {
@@ -487,7 +482,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
    *
    * @param context current HTTP request
    * @return the rendering locale
-   * @since 5.0
    */
   protected Locale resolveLocale(ServerHttpExchange context) {
     return WebUtils.resolveLocale(context);
@@ -499,7 +493,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
    * @param context current HTTP request
    * @param locale the rendering locale
    * @return the message accessor
-   * @since 5.0
    */
   protected MessageSourceAccessor createMessageSourceAccessor(ServerHttpExchange context, Locale locale) {
     return new MessageSourceAccessor(context.getMessageSource(), locale);
@@ -512,7 +505,6 @@ public abstract class AbstractView extends ApplicationObjectSupport implements V
    * @param model the final rendering model
    * @param locale the effective rendering locale
    * @return the binding accessor
-   * @since 5.0
    */
   protected BindingAccessor createBindingAccessor(ServerHttpExchange context, Map<String, Object> model, Locale locale) {
     return new BindingAccessor(context, model, new MessageSourceAccessor(context.getMessageSource(), locale));

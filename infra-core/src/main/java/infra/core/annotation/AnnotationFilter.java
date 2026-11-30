@@ -32,7 +32,7 @@ import java.lang.annotation.Annotation;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see MergedAnnotations
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface AnnotationFilter {

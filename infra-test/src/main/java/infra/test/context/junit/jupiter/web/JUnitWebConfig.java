@@ -47,7 +47,7 @@ import infra.test.context.web.WebAppConfiguration;
  * @see ContextConfiguration
  * @see WebAppConfiguration
  * @see JUnitConfig
- * @since 4.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextConfiguration

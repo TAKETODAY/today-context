@@ -37,6 +37,7 @@ import infra.app.context.config.ConfigData.Options;
 import infra.context.ConfigurableApplicationContext;
 import infra.core.env.MapPropertySource;
 import infra.core.env.PropertySource;
+import infra.test.classpath.resources.WithResource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -60,6 +61,10 @@ class ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegra
   }
 
   @Test
+  @WithResource(name = "configimportwithprofilespecific.properties", content = """
+      app.config.import=icwps:
+      prop=fromfile
+      """)
   void testWithoutProfile() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=configimportwithprofilespecific");
@@ -68,6 +73,11 @@ class ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegra
   }
 
   @Test
+  @WithResource(name = "configimportwithprofilespecific.properties", content = """
+      app.config.import=icwps:
+      prop=fromfile
+      """)
+  @WithResource(name = "configimportwithprofilespecific-prod.properties", content = "prop=fromprofilefile")
   void testWithProfile() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=configimportwithprofilespecific", "--infra.profiles.active=prod");

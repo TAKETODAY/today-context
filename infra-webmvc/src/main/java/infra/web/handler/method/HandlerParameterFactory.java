@@ -32,7 +32,7 @@ import infra.util.ObjectUtils;
  * optionally caching them based on the underlying {@link java.lang.reflect.Method}.</p>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/3/21 13:58
+ * @since 1.0
  */
 public class HandlerParameterFactory {
 

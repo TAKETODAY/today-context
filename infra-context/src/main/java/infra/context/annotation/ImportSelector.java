@@ -99,7 +99,6 @@ public interface ImportSelector {
    *
    * @return the filter predicate for fully-qualified candidate class names
    * of transitively imported configuration classes, or {@code null} if none
-   * @since 4.0
    */
   @Nullable
   default Predicate<String> getExclusionFilter() {

@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Uses configuration identical to {@link BasicInfraJupiterTests}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(classes = { BasicTestConfiguration.class, ManagementConfiguration.class }, loader = AnnotationConfigContextLoader.class)
 @TestPropertySource(properties = "test.engine = jupiter")

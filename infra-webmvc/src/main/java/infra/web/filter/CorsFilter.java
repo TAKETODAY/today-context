@@ -46,7 +46,7 @@ import infra.web.cors.UrlBasedCorsConfigurationSource;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://www.w3.org/TR/cors/">CORS W3C recommendation</a>
  * @see UrlBasedCorsConfigurationSource
- * @since 5.0
+ * @since 1.0
  */
 public class CorsFilter implements Filter {
 

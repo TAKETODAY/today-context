@@ -31,7 +31,7 @@ import infra.test.web.support.AbstractXpathAssertions;
  * XPath assertions for the {@link RestTestClient}.
  *
  * @author Rob Worsnop
- * @since 5.0
+ * @since 1.0
  */
 public class XpathAssertions extends AbstractXpathAssertions<RestTestClient.BodyContentSpec> {
 

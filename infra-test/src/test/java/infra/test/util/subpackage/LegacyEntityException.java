@@ -22,7 +22,7 @@ package infra.test.util.subpackage;
  * Exception thrown by a {@link LegacyEntity}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class LegacyEntityException extends RuntimeException {

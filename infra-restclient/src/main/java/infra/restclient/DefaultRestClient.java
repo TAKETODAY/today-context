@@ -81,7 +81,7 @@ import infra.web.util.UriBuilderFactory;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class DefaultRestClient implements RestClient {
 
@@ -1189,7 +1189,7 @@ final class DefaultRestClient implements RestClient {
   }
 
   /**
-   * @since 5.0
+   * @since 1.0
    */
   interface ResponseConsumer {
 

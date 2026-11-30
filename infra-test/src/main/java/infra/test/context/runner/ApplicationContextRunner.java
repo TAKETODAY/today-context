@@ -33,7 +33,7 @@ import infra.test.context.assertj.AssertableApplicationContext;
  * @author Stephane Nicoll
  * @author Andy Wilkinson
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class ApplicationContextRunner extends AbstractApplicationContextRunner<ApplicationContextRunner,
         ConfigurableApplicationContext, AssertableApplicationContext> {

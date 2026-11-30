@@ -38,7 +38,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getExitCode()
  * @see ExitCodeGenerator
- * @since 4.0 2022/1/16 20:36
+ * @since 1.0
  */
 class ExitCodeGenerators implements Iterable<ExitCodeGenerator> {
 

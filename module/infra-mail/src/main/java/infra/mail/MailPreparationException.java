@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.ui.freemarker.FreeMarkerTemplateUtils#processTemplateIntoString
- * @since 4.0
+ * @since 1.0
  */
 public class MailPreparationException extends MailException {
 

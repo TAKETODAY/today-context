@@ -33,7 +33,7 @@ import infra.util.StringUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see <a href="https://datatracker.ietf.org/doc/html/rfc7232">RFC 7232</a>
- * @since 5.0
+ * @since 1.0
  */
 public record ETag(String tag, boolean weak) {
 

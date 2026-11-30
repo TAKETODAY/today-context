@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * annotated with {@code @Trim}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/10/12 19:34
+ * @since 1.0
  */
 class FuzzyQueryConditionStrategyTests {
 

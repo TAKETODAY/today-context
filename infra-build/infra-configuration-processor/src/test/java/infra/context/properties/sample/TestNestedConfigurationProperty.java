@@ -28,7 +28,7 @@ import java.lang.annotation.Target;
  *
  * @author Stephane Nicoll
  * @author Phillip Webb
- * @since 1.2.0
+ * @since 1.0
  */
 @Target({ ElementType.FIELD, ElementType.RECORD_COMPONENT, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

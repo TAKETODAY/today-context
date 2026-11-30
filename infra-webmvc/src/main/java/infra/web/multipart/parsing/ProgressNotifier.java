@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  * Internal class, which is used to invoke the {@link ProgressListener}.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/28 22:22
+ * @since 1.0
  */
 final class ProgressNotifier {
 

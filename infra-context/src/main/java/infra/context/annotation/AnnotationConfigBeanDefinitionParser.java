@@ -35,7 +35,7 @@ import infra.beans.factory.xml.ParserContext;
  * @author Christian Dupuis
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationConfigUtils
- * @since 4.0 2022/3/7 18:04
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class AnnotationConfigBeanDefinitionParser implements BeanDefinitionParser {

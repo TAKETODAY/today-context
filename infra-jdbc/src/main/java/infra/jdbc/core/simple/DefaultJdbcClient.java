@@ -70,7 +70,7 @@ import infra.util.Assert;
  * @see JdbcClient#create(DataSource)
  * @see JdbcClient#create(JdbcOperations)
  * @see JdbcClient#create(NamedParameterJdbcOperations)
- * @since 4.0
+ * @since 1.0
  */
 final class DefaultJdbcClient implements JdbcClient {
 

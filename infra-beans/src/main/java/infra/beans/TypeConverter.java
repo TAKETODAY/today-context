@@ -39,7 +39,7 @@ import infra.core.conversion.Converter;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleTypeConverter
  * @see BeanWrapperImpl
- * @since 4.0 2022/2/17 18:01
+ * @since 1.0
  */
 public interface TypeConverter {
 

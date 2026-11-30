@@ -29,7 +29,7 @@ import infra.messaging.MessagingException;
  * @author Mark Fisher
  * @author Rossen Stoyanchev
  * @see DestinationResolver
- * @since 5.0
+ * @since 1.0
  */
 public interface DestinationResolvingMessageReceivingOperations<D> extends MessageReceivingOperations<D> {
 

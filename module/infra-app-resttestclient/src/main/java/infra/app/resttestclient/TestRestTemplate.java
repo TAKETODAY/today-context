@@ -86,7 +86,7 @@ import infra.web.util.UriTemplateHandler;
  * @author Andy Wilkinson
  * @author Kristine Jetzke
  * @author Dmytro Nosan
- * @since 4.0
+ * @since 1.0
  */
 public class TestRestTemplate {
 
@@ -1012,7 +1012,6 @@ public class TestRestTemplate {
    *
    * @param cookieHandling the new cookie handling
    * @return the new template
-   * @since 5.0
    */
   public TestRestTemplate withCookieHandling(HttpCookieHandling cookieHandling) {
     return withClientSettings((settings) -> settings.withCookieHandling(cookieHandling));

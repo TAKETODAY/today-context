@@ -35,7 +35,7 @@ import infra.web.ServerHttpExchange;
  * @author Juergen Hoeller
  * @see #addCookie
  * @see #removeCookie
- * @since 4.0
+ * @since 1.0
  */
 public class CookieGenerator {
   /**

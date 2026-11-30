@@ -22,7 +22,7 @@ package infra.web;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Filter
  * @see DispatcherHandler
- * @since 5.0
+ * @since 1.0
  */
 public interface FilterChain {
 

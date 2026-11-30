@@ -70,7 +70,7 @@ import infra.util.ReflectionUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see TypeMappedAnnotations
- * @since 4.0
+ * @since 1.0
  */
 final class TypeMappedAnnotation<A extends Annotation> extends AbstractMergedAnnotation<A> {
 

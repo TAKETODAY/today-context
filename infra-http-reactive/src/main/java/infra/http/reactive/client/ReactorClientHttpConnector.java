@@ -52,14 +52,13 @@ import reactor.netty.resources.LoopResources;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see reactor.netty.http.client.HttpClient
- * @since 4.0
+ * @since 1.0
  */
 public class ReactorClientHttpConnector implements ClientHttpConnector, SmartLifecycle {
 
   /**
    * Channel attribute key under which {@code WebClient} request attributes are stored as a Map.
    *
-   * @since 5.0
    */
   public static final AttributeKey<@Nullable Map<String, Object>> ATTRIBUTES_KEY =
           AttributeKey.valueOf(ReactorClientHttpRequest.class.getName() + ".ATTRIBUTES");
@@ -96,7 +95,6 @@ public class ReactorClientHttpConnector implements ClientHttpConnector, SmartLif
    * Constructor with a pre-configured {@code HttpClient} instance.
    *
    * @param httpClient the client to use
-   * @since 5.0
    */
   public ReactorClientHttpConnector(HttpClient httpClient) {
     Assert.notNull(httpClient, "HttpClient is required");

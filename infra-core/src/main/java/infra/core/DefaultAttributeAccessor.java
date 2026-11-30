@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.7 2020-02-22 12:47
+ * @since 1.0
  */
 public class DefaultAttributeAccessor implements AttributeAccessor {
 
@@ -147,9 +147,6 @@ public class DefaultAttributeAccessor implements AttributeAccessor {
     }
   }
 
-  /**
-   * @since 3.0
-   */
   @Override
   public void clearAttributes() {
     if (attributes != null) {
@@ -161,7 +158,6 @@ public class DefaultAttributeAccessor implements AttributeAccessor {
    * Returns {@code true} if this map contains no key-value mappings.
    *
    * @return {@code true} if this map contains no key-value mappings
-   * @since 4.0
    */
   @Override
   public boolean hasAttributes() {

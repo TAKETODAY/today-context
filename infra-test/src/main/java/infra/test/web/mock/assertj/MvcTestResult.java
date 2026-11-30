@@ -47,7 +47,7 @@ import infra.web.mock.MockResponse;
  * @author Stephane Nicoll
  * @author Brian Clozel
  * @see infra.test.web.mock.assertj.MockMvcTester
- * @since 5.0
+ * @since 1.0
  */
 public interface MvcTestResult extends AssertProvider<MvcTestResultAssert> {
 

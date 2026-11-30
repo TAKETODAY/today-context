@@ -83,7 +83,7 @@ import static org.junit.jupiter.params.provider.Arguments.argumentSet;
  * Checks SpelCompiler behavior. This should cover compilation all compiled node types.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class SpelCompilationCoverageTests extends AbstractExpressionTests {
 

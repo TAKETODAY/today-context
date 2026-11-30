@@ -29,7 +29,7 @@ import infra.test.context.junit.jupiter.comics.Person;
  * Demo config for tests.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Configuration
 public class TestConfig {

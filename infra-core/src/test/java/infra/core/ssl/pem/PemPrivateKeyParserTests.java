@@ -192,7 +192,7 @@ class PemPrivateKeyParserTests {
 
   @Test
   void parseWithNonKeyTextWillThrowException() {
-    assertThatIllegalStateException().isThrownBy(() -> parse(read("test-banner.txt")));
+    assertThatIllegalStateException().isThrownBy(() -> parse("Running a Test!"));
   }
 
   @ParameterizedTest

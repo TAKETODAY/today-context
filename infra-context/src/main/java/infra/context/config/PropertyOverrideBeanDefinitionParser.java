@@ -29,7 +29,7 @@ import infra.beans.factory.xml.ParserContext;
  *
  * @author Juergen Hoeller
  * @author Dave Syer
- * @since 4.0
+ * @since 1.0
  */
 class PropertyOverrideBeanDefinitionParser extends AbstractPropertyLoadingBeanDefinitionParser {
 

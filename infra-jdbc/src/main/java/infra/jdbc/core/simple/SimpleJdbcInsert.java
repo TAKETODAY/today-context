@@ -49,7 +49,7 @@ import infra.jdbc.support.KeyHolder;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.sql.DatabaseMetaData
  * @see JdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleJdbcInsert extends AbstractJdbcInsert implements SimpleJdbcInsertOperations {
 

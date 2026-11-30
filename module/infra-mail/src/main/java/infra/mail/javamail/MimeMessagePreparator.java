@@ -37,7 +37,7 @@ import jakarta.mail.internet.MimeMessage;
  * @see JavaMailSender#send(MimeMessagePreparator)
  * @see JavaMailSender#send(MimeMessagePreparator[])
  * @see MimeMessageHelper
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MimeMessagePreparator {

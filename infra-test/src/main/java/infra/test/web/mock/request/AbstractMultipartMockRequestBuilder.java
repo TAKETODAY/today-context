@@ -46,7 +46,7 @@ import infra.web.multipart.Part;
  * @author Rossen Stoyanchev
  * @author Arjen Poutsma
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMultipartMockRequestBuilder<B extends AbstractMultipartMockRequestBuilder<B>>
         extends AbstractMockRequestBuilder<B> {

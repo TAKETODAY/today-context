@@ -137,7 +137,7 @@ import static infra.core.annotation.AnnotationUtils.loadAnnotationType;
  * @see #setResourceFactory
  * @see InitDestroyAnnotationBeanPostProcessor
  * @see AutowiredAnnotationBeanPostProcessor
- * @since 4.0 2022/3/5 12:09
+ * @since 1.0
  */
 public class CommonAnnotationBeanPostProcessor extends InitDestroyAnnotationBeanPostProcessor
         implements DependenciesBeanPostProcessor, BeanFactoryAware, Serializable {
@@ -366,7 +366,6 @@ public class CommonAnnotationBeanPostProcessor extends InitDestroyAnnotationBean
    *
    * @param bean the target instance to process
    * @throws BeanCreationException if resource injection failed
-   * @since 5.0
    */
   public void processInjection(Object bean) throws BeanCreationException {
     Class<?> clazz = bean.getClass();

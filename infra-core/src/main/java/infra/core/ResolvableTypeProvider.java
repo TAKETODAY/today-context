@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Stephane Nicoll
  * @author TODAY 2021/3/23 22:01
- * @since 3.0
+ * @since 1.0
  */
 public interface ResolvableTypeProvider {
 

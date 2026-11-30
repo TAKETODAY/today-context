@@ -28,7 +28,7 @@ import infra.util.FileCopyUtils;
  * In memory representation of a Java class.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public final class ClassFile {
 

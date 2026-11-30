@@ -35,7 +35,7 @@ import reactor.core.publisher.Mono;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see BodyInserters
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BodyInserter<T, M extends ReactiveHttpOutputMessage> {

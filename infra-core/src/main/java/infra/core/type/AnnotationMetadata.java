@@ -42,7 +42,7 @@ import infra.core.type.classreading.MetadataReader;
  * @see StandardAnnotationMetadata
  * @see MetadataReader#getAnnotationMetadata()
  * @see AnnotatedTypeMetadata
- * @since 4.0
+ * @since 1.0
  */
 public interface AnnotationMetadata extends ClassMetadata, AnnotatedTypeMetadata {
 

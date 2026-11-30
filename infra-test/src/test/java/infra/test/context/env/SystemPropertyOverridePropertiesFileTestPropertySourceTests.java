@@ -38,7 +38,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * system property.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextConfiguration

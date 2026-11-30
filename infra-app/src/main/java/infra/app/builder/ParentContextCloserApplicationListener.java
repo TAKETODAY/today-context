@@ -41,7 +41,7 @@ import infra.util.ObjectUtils;
  * @author Dave Syer
  * @author Eric Bottard
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ParentContextCloserApplicationListener extends OrderedSupport
         implements ApplicationListener<ParentContextAvailableEvent>, ApplicationContextAware, Ordered {

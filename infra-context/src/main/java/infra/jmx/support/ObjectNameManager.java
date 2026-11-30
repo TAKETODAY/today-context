@@ -29,7 +29,7 @@ import javax.management.ObjectName;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @see ObjectName#getInstance(String)
- * @since 4.0
+ * @since 1.0
  */
 public final class ObjectNameManager {
 

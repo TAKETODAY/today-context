@@ -22,7 +22,7 @@ import java.io.Serial;
 
 /**
  * @author TODAY 2021/11/5 22:53
- * @since 4.0
+ * @since 1.0
  */
 final class NoOpLogger extends Logger {
 

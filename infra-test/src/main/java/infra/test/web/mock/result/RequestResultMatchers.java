@@ -46,7 +46,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class RequestResultMatchers {
 

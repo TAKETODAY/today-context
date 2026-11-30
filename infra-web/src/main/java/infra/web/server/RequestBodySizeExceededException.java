@@ -23,7 +23,7 @@ import infra.http.HttpStatus;
  * Web applications.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class RequestBodySizeExceededException extends ResponseStatusException {

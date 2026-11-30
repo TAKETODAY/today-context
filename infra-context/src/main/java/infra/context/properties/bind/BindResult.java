@@ -36,7 +36,7 @@ import infra.util.ObjectUtils;
  * @param <T> the result type
  * @author Phillip Webb
  * @author Madhura Bhave
- * @since 4.0
+ * @since 1.0
  */
 public final class BindResult<T> {
 

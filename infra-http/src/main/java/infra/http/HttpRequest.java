@@ -31,7 +31,7 @@ import infra.core.AttributeAccessor;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface HttpRequest extends HttpMessage, AttributeAccessor {
 
@@ -64,7 +64,6 @@ public interface HttpRequest extends HttpMessage, AttributeAccessor {
   /**
    * Return a mutable map of request attributes for this request.
    *
-   * @since 5.0
    */
   @Override
   Map<String, @Nullable Object> getAttributes();

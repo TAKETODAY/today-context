@@ -158,7 +158,7 @@ import infra.util.StringUtils;
  * @see #setAutowiredAnnotationType
  * @see Autowired
  * @see Value
- * @since 4.0 2022/3/20 21:12
+ * @since 1.0
  */
 public class AutowiredAnnotationBeanPostProcessor extends OrderedSupport implements SmartInstantiationAwareBeanPostProcessor,
         MergedBeanDefinitionPostProcessor, BeanRegistrationAotProcessor, PriorityOrdered, BeanFactoryAware, DependenciesBeanPostProcessor {

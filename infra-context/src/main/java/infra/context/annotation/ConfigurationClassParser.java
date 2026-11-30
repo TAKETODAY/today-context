@@ -98,7 +98,7 @@ import infra.util.StringUtils;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConfigurationClassBeanDefinitionReader
- * @since 4.0
+ * @since 1.0
  */
 class ConfigurationClassParser {
 
@@ -720,7 +720,6 @@ class ConfigurationClassParser {
    * Parse for the @{@link ComponentScan} annotation.
    *
    * @see ClassPathBeanDefinitionScanner#scan(String...)
-   * @since 5.0
    */
   Set<BeanDefinitionHolder> parseComponentScan(MergedAnnotation<ComponentScan> componentScan, String declaringClass) {
     var scanner = new ClassPathBeanDefinitionScanner(

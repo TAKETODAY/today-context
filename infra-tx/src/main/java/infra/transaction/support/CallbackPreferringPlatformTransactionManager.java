@@ -42,7 +42,7 @@ import infra.transaction.TransactionException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionTemplate
  * @see infra.transaction.interceptor.TransactionInterceptor
- * @since 4.0
+ * @since 1.0
  */
 public interface CallbackPreferringPlatformTransactionManager extends PlatformTransactionManager {
 

@@ -33,7 +33,7 @@ import infra.core.JavaVersion;
  *
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/1 23:17
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

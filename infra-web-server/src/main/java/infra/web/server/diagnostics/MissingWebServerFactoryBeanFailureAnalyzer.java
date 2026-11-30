@@ -32,7 +32,7 @@ import infra.web.server.reactive.ReactiveWebServerFactory;
  * @author Guirong Hu
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/8 21:23
+ * @since 1.0
  */
 class MissingWebServerFactoryBeanFailureAnalyzer
         extends AbstractFailureAnalyzer<MissingWebServerFactoryBeanException> implements Ordered {

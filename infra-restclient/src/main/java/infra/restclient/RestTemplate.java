@@ -86,7 +86,7 @@ import infra.web.util.UriTemplateHandler;
  * @see RequestCallback
  * @see ResponseExtractor
  * @see ResponseErrorHandler
- * @since 4.0
+ * @since 1.0
  */
 public class RestTemplate extends InterceptingHttpAccessor implements RestOperations {
 

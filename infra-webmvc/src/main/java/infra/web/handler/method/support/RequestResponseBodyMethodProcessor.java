@@ -50,7 +50,7 @@ import infra.web.view.ViewRef;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/23 17:14
+ * @since 1.0
  */
 public class RequestResponseBodyMethodProcessor extends AbstractMessageConverterMethodProcessor
         implements HandlerMethodReturnValueHandler {
@@ -97,7 +97,6 @@ public class RequestResponseBodyMethodProcessor extends AbstractMessageConverter
    * with an additional {@link ErrorResponse.Interceptor} argument for return
    * value handling.
    *
-   * @since 5.0
    */
   public RequestResponseBodyMethodProcessor(List<HttpMessageConverter<?>> converters, @Nullable ContentNegotiationManager manager,
           @Nullable List<Object> requestResponseBodyAdvice, List<ErrorResponse.Interceptor> interceptors) {

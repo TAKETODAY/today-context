@@ -65,7 +65,7 @@ import joptsimple.OptionSpec;
  * @see CommandLinePropertySource
  * @see joptsimple.OptionParser
  * @see joptsimple.OptionSet
- * @since 4.0
+ * @since 1.0
  */
 public class JOptCommandLinePropertySource extends CommandLinePropertySource<OptionSet> {
 

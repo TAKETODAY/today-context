@@ -47,7 +47,7 @@ import infra.web.handler.method.ExceptionHandlerAnnotationExceptionHandler;
  * @see CompositeHandlerExceptionHandler
  * @see ExceptionHandlerAnnotationExceptionHandler
  * @see SimpleHandlerExceptionHandler
- * @since 2020-03-29 20:52
+ * @since 1.0
  */
 public interface HandlerExceptionHandler {
 

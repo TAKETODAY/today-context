@@ -56,11 +56,11 @@ class WebMockTestExecutionListenerTests {
 
     MockRequest request = new MockRequest();
     MockResponse response = new MockResponse();
-    ServerHttpExchange servletWebRequest = new MockServerHttpExchange(null, request, response);
+    ServerHttpExchange exchange = new MockServerHttpExchange(null, request, response);
 
     request.setAttribute(SET_UP_OUTSIDE_OF_STEL, "true");
 
-    HttpExchangeHolder.set(servletWebRequest);
+    HttpExchangeHolder.set(exchange);
     assertSetUpOutsideOfStelAttributeExists();
   }
 
@@ -148,9 +148,6 @@ class WebMockTestExecutionListenerTests {
     assertWebAppConfigTestCase();
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void activateListenerWithoutExistingRequestAttributes() throws Exception {
     BDDMockito.<Class<?>>given(testContext.getTestClass()).willReturn(NoAtWebAppConfigWebTestCase.class);

@@ -28,7 +28,7 @@ import reactor.core.publisher.Mono;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ContextPathCompositeHandler
- * @since 4.0
+ * @since 1.0
  */
 public interface HttpHandler {
 

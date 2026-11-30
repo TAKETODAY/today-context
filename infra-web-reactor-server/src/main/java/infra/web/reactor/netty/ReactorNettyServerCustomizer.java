@@ -28,7 +28,7 @@ import reactor.netty.http.server.HttpServer;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ReactorNettyReactiveWebServerFactory
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ReactorNettyServerCustomizer extends Function<HttpServer, HttpServer> {

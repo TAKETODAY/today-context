@@ -38,7 +38,7 @@ import infra.core.env.Environment;
  * {@link Environment} with a {@value #PROPERTY} property.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public enum TestcontainersStartup {
 

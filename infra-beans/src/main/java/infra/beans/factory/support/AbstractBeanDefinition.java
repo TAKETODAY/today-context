@@ -69,7 +69,7 @@ import infra.util.StringUtils;
  * @see GenericBeanDefinition
  * @see RootBeanDefinition
  * @see ChildBeanDefinition
- * @since 4.0 2022/3/8 21:11
+ * @since 1.0
  */
 public abstract class AbstractBeanDefinition extends BeanMetadataAttributeAccessor
         implements BeanDefinition, Cloneable, Serializable {
@@ -1294,7 +1294,6 @@ public abstract class AbstractBeanDefinition extends BeanMetadataAttributeAccess
    *
    * @see #setLazyInit
    * @see StandardBeanFactory#setBootstrapExecutor
-   * @since 4.0
    */
   public void setBackgroundInit(boolean backgroundInit) {
     this.backgroundInit = backgroundInit;
@@ -1305,7 +1304,6 @@ public abstract class AbstractBeanDefinition extends BeanMetadataAttributeAccess
    * the main pre-instantiation thread for non-lazy singleton beans and the caller
    * thread for prototype beans.
    *
-   * @since 4.0
    */
   public boolean isBackgroundInit() {
     return this.backgroundInit;

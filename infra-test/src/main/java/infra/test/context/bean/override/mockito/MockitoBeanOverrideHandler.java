@@ -49,7 +49,7 @@ import static infra.test.context.bean.override.BeanOverrideStrategy.REPLACE_OR_C
  * @author Phillip Webb
  * @author Stephane Nicoll
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class MockitoBeanOverrideHandler extends AbstractMockitoBeanOverrideHandler {
 

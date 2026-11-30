@@ -45,7 +45,7 @@ import infra.bytecode.Type;
  *
  * @author Eric Bruneton
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotationNode extends AnnotationVisitor {
 

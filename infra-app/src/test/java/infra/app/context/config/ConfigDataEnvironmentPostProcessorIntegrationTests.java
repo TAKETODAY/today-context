@@ -28,6 +28,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -59,7 +60,10 @@ import infra.core.io.ClassPathResource;
 import infra.core.io.Resource;
 import infra.core.io.ResourceLoader;
 import infra.origin.Origin;
+import infra.test.classpath.resources.ResourcePath;
+import infra.test.classpath.resources.ResourcesRoot;
 import infra.test.classpath.resources.WithResource;
+import infra.test.classpath.resources.WithResourceDirectory;
 import infra.util.FileCopyUtils;
 import infra.util.ObjectUtils;
 import infra.util.StringUtils;
@@ -76,6 +80,132 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
  * @author Phillip Webb
  */
 class ConfigDataEnvironmentPostProcessorIntegrationTests {
+
+  private static final String APPLICATION_PROPERTIES = """
+      foo: bucket
+      value: 1234
+      my.property: fromapplicationproperties
+      sample.app.test.prop: *
+      my.placeholder: ${my.fallback}
+      duplicate=properties
+      """;
+
+  private static final String TESTPROPERTIES = """
+      my.property=frompropertiesfile
+      the.property=frompropertiesfile
+      """;
+
+  private static final String TESTPROFILES = """
+      ---
+      my:
+        property: fromyamlfile
+        other: notempty
+      ---
+      app.config.activate.on-profile: dev
+      my:
+        property: fromdevprofile
+      ---
+      app.config.activate.on-profile: other
+      my:
+        property: fromotherprofile
+      """;
+
+  private static final String MULTI_DOCUMENT_PROFILES = """
+      ---
+      my:
+        property: fromyamlfile
+        other: notempty
+      ---
+      app.config.activate.on-profile: dev
+      my:
+        property: fromdevprofile
+      dev:
+        property: devproperty
+      ---
+      app.config.activate.on-profile: other
+      my:
+        property: fromotherprofile
+      ---
+      app.config.activate.on-profile: prod
+      app.config.import: file:./non-existent.yml
+      """;
+
+  private static final String ENABLEPROFILE = """
+      infra.profiles.active=myprofile
+      my.property=frompropertiesfile
+      the.property=frompropertiesfile
+      one.more=${my.property}
+      """;
+
+  private static final String ENABLEPROFILE_OTHER = "other.property=fromotherpropertiesfile";
+
+  private static final String ENABLEPROFILE_MYPROFILE = """
+      my.property=fromprofilepropertiesfile
+      the.property=fromprofilepropertiesfile
+      """;
+
+  private static final String TESTPROFILEEXPRESSION = """
+      ---
+      my:
+        property: fromyamlfile
+      ---
+      app.config.activate.on-profile: dev & other
+      my:
+        property: devandother
+      ---
+      app.config.activate.on-profile: (dev | other) & another
+      my:
+        property: devorotherandanother
+      ---
+      """;
+
+  private static final String TESTNEGATEDPROFILES = """
+      ---
+      my:
+        property: fromyamlfile
+        other: notempty
+      ---
+      app.config.activate.on-profile: dev
+      my:
+        property: fromdevprofile
+      ---
+      app.config.activate.on-profile: other
+      my:
+        property: fromotherprofile
+      ---
+      app.config.activate.on-profile: "!other"
+      my:
+        property: fromnototherprofile
+        notother: foo
+      """;
+
+  private static final String SPECIFICLOCATION = """
+      my.property=fromspecificlocation
+      the.property=fromspecificlocation
+      """;
+
+  private static final String OVERRIDE = """
+      foo=bar
+      bar=override
+      SPAM=BUCKET
+      THE_NAME=NAME
+      """;
+
+  private static final String SOME = """
+      foo=spam
+      bar=some
+      spam=bucket
+      the-name=name
+      """;
+
+  private static final String APPLICATION_IMPORT_WITH_PLACEHOLDER = """
+      my.import=application-import-with-placeholder-imported
+      app.config.import=classpath:${my.import}.properties
+      """;
+
+  private static final String APPLICATION_IMPORT_WITH_PROFILE_VARIANT_IMPORTED = "my.value=application-import-with-profile-variant-imported";
+
+  private static final String APPLICATION_IMPORT_WITH_PROFILE_VARIANT_IMPORTED_DEV = "my.value=application-import-with-profile-variant-imported-dev";
 
   private Application application;
 
@@ -117,6 +247,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
   void runLoadsApplicationPropertiesOnClasspath() {
     ConfigurableApplicationContext context = this.application.run();
     String property = context.getEnvironment().getProperty("foo");
@@ -124,6 +255,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "customapplication.yml", content = "yamlkey: yamlvalue")
   void runLoadsApplicationYamlOnClasspath() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=customapplication");
     String property = context.getEnvironment().getProperty("yamlkey");
@@ -131,6 +263,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testproperties.properties", content = TESTPROPERTIES)
   void runLoadsFileWithCustomName() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testproperties");
     String property = context.getEnvironment().getProperty("the.property");
@@ -138,6 +271,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
+  @WithResource(name = "application.yml", content = "duplicate: yaml")
   void runWhenPropertiesAndYamlShouldPreferProperties() {
     ConfigurableApplicationContext context = this.application.run();
     String property = context.getEnvironment().getProperty("duplicate");
@@ -145,6 +280,11 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "moreproperties.properties", content = """
+      my.property=frommorepropertiesfile
+      the.property=frommorepropertiesfile
+      """)
+  @WithResource(name = "testproperties.properties", content = TESTPROPERTIES)
   void runWhenMultipleCustomNamesLoadsEachName() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=moreproperties,testproperties");
@@ -153,6 +293,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testprofiles.yml", content = TESTPROFILES)
+  @WithResource(name = "testprofiles-default.properties", content = "my.property=fromdefaultpropertiesfile")
   void runWhenNoActiveProfilesLoadsDefaultProfileFile() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testprofiles");
     String property = context.getEnvironment().getProperty("my.property");
@@ -160,6 +302,20 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofilesdocument.yml", content = """
+      ---
+      my:
+        property: fromyamlfile
+        other: notempty
+      ---
+      app.config.activate.on-profile: thedefault
+      my:
+        property: fromdefaultprofile
+      ---
+      app.config.activate.on-profile: other
+      my:
+        property: fromotherprofile
+      """)
   void runWhenActiveProfilesDoesNotLoadDefault() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testprofilesdocument",
             "--app.config.location=classpath:configdata/profiles/", "--infra.profiles.default=thedefault",
@@ -169,6 +325,11 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testprofiles.yml", content = TESTPROFILES)
+  @WithResource(name = "testprofiles-thedefault.properties", content = """
+      my.property=fromdefaultpropertiesfile
+      the.property=fromdefaultpropertiesfile
+      """)
   void runWhenHasCustomDefaultProfileLoadsDefaultProfileFile() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testprofiles",
             "--infra.profiles.default=thedefault");
@@ -177,6 +338,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
+  @WithResource(name = "testproperties.properties", content = TESTPROPERTIES)
   void runWhenHasCustomInfraConfigLocationLoadsAllFromSpecifiedLocation() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.location=classpath:application.properties,classpath:testproperties.properties");
@@ -189,6 +352,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
+  @WithResource(name = "testproperties.properties", content = TESTPROPERTIES)
   void runWhenOneCustomLocationDoesNotExistLoadsOthers() {
     ConfigurableApplicationContext context = this.application.run(
             "--app.config.location=classpath:application.properties,classpath:testproperties.properties,optional:classpath:nonexistent.properties");
@@ -197,6 +362,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofiles.yml", content = MULTI_DOCUMENT_PROFILES)
   void runWhenProfileSpecificMandatoryLocationDoesNotExistShouldNotFail() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testprofiles",
             "--app.config.location=classpath:configdata/profiles/");
@@ -205,6 +371,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofiles.yml", content = MULTI_DOCUMENT_PROFILES)
   void runWhenProfileSpecificMandatoryLocationDoesNotExistShouldFailWhenProfileActive() {
     this.application.setAdditionalProfiles("prod");
     assertThatExceptionOfType(ConfigDataResourceNotFoundException.class).isThrownBy(() -> this.application
@@ -212,6 +379,13 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "enableprofile.properties", content = ENABLEPROFILE)
+  @WithResource(name = "enableother.properties", content = """
+      infra.profiles.active=other
+      my.property=fromenableotherpropertiesfile
+      one.more=${my.property}
+      """)
+  @WithResource(name = "enableprofile-other.properties", content = ENABLEPROFILE_OTHER)
   void runWhenHasActiveProfilesFromMultipleLocationsActivatesProfileFromOneLocation() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.location=classpath:enableprofile.properties,classpath:enableother.properties");
@@ -222,6 +396,12 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "enabletwoprofiles.properties", content = """
+      infra.profiles.active=myprofile,another
+      my.property=fromtwopropertiesfile
+      """)
+  @WithResource(name = "enableprofile.properties", content = ENABLEPROFILE)
+  @WithResource(name = "enableprofile-myprofile.properties", content = ENABLEPROFILE_MYPROFILE)
   void runWhenHasActiveProfilesFromMultipleAdditionaLocationsWithOneSwitchedOffLoadsExpectedProperties() {
     ConfigurableApplicationContext context = this.application.run(
             "--app.config.additional-location=classpath:enabletwoprofiles.properties,classpath:enableprofile.properties");
@@ -232,6 +412,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
   void runWhenHaslocalFileLoadsWithLocalFileTakingPrecedenceOverClasspath() throws Exception {
     File localFile = new File(new File("."), "application.properties");
     assertThat(localFile.exists()).isFalse();
@@ -251,6 +432,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testproperties.properties", content = TESTPROPERTIES)
   void runWhenHasCommandLinePropertiesLoadsWithCommandLineTakingPrecedence() {
     StandardEnvironment environment = new StandardEnvironment();
     environment.getPropertySources()
@@ -262,6 +444,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testproperties.properties", content = TESTPROPERTIES)
   void runWhenHasSystemPropertyLoadsWithSystemPropertyTakingPrecedence() {
     System.setProperty("the.property", "fromsystem");
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testproperties");
@@ -278,6 +461,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testproperties.properties", content = TESTPROPERTIES)
   void runWhenHasDefaultPropertiesWithConfigLocationConfigurationLoadsExpectedProperties() {
     this.application.setDefaultProperties(Collections.singletonMap("app.config.name", "testproperties"));
     ConfigurableApplicationContext context = this.application.run();
@@ -286,6 +470,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "enableprofile.properties", content = ENABLEPROFILE)
   void runWhenHasActiveProfilesFromDefaultPropertiesAndFileLoadsWithFileTakingPrecedence() {
     this.application.setDefaultProperties(Collections.singletonMap("infra.profiles.active", "dev"));
     ConfigurableApplicationContext context = this.application.run("--app.config.name=enableprofile");
@@ -293,6 +478,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-other.properties", content = "my.property=fromotherpropertiesfile")
   void runWhenProgrammaticallySetProfilesLoadsWithSetProfilesTakePrecedenceOverDefaultProfile() {
     this.application.setAdditionalProfiles("other");
     ConfigurableApplicationContext context = this.application.run();
@@ -301,6 +487,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-other.properties", content = "my.property=fromotherpropertiesfile")
+  @WithResource(name = "application-dev.properties", content = "my.property=fromdevpropertiesfile")
   void runWhenTwoProfilesSetProgrammaticallyLoadsWithPreservedProfileOrder() {
     this.application.setAdditionalProfiles("other", "dev");
     ConfigurableApplicationContext context = this.application.run();
@@ -309,6 +497,9 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "enableprofile.properties", content = ENABLEPROFILE)
+  @WithResource(name = "enableprofile-myprofile.properties", content = ENABLEPROFILE_MYPROFILE)
+  @WithResource(name = "enableprofile-other.properties", content = ENABLEPROFILE_OTHER)
   void runWhenProfilesPresentBeforeConfigFileProcessingAugmentsProfileActivatedByConfigFile() {
     this.application.setAdditionalProfiles("other");
     ConfigurableApplicationContext context = this.application.run("--app.config.name=enableprofile");
@@ -320,6 +511,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "enableprofile.properties", content = ENABLEPROFILE)
+  @WithResource(name = "enableprofile-myprofile.properties", content = ENABLEPROFILE_MYPROFILE)
   void runWhenProfilePropertiesUsedInPlaceholdersLoadsWithResolvedPlaceholders() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=enableprofile");
     String property = context.getEnvironment().getProperty("one.more");
@@ -327,6 +520,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-dev.properties", content = "my.property=fromdevpropertiesfile")
+  @WithResource(name = "application-other.properties", content = "my.property=fromotherpropertiesfile")
   void runWhenDuplicateProfileSetProgrammaticallyAndViaPropertyLoadsWithProfiles() {
     this.application.setAdditionalProfiles("dev");
     ConfigurableApplicationContext context = this.application.run("--infra.profiles.active=dev,other");
@@ -335,6 +530,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-dev.properties", content = "my.property=fromdevpropertiesfile")
+  @WithResource(name = "application-other.properties", content = "my.property=fromotherpropertiesfile")
   void runWhenProfilesActivatedViaBracketNotationSetsProfiles() {
     ConfigurableApplicationContext context = this.application.run("--infra.profiles.active[0]=dev",
             "--infra.profiles.active[1]=other");
@@ -343,6 +540,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofiles.yml", content = MULTI_DOCUMENT_PROFILES)
   void loadWhenProfileInMultiDocumentFilesLoadsExpectedProperties() {
     this.application.setAdditionalProfiles("dev");
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testprofiles",
@@ -354,6 +552,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofiles.yml", content = MULTI_DOCUMENT_PROFILES)
   void runWhenMultipleActiveProfilesWithMultiDocumentFilesLoadsInOrderOfDocument() {
     this.application.setAdditionalProfiles("other", "dev");
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testprofiles",
@@ -367,21 +566,25 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofileexpression.yml", content = TESTPROFILEEXPRESSION)
   void runWhenHasAndProfileExpressionLoadsExpectedProperties() {
     assertProfileExpression("devandother", "dev", "other");
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofileexpression.yml", content = TESTPROFILEEXPRESSION)
   void runWhenHasComplexProfileExpressionsLoadsExpectedProperties() {
     assertProfileExpression("devorotherandanother", "dev", "another");
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testprofileexpression.yml", content = TESTPROFILEEXPRESSION)
   void runWhenProfileExpressionsDoNotMatchLoadsExpectedProperties() {
     assertProfileExpression("fromyamlfile", "dev");
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testnegatedprofiles.yml", content = TESTNEGATEDPROFILES)
   void runWhenHasNegatedProfilesLoadsExpectedProperties() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testnegatedprofiles",
             "--app.config.location=classpath:configdata/profiles/");
@@ -392,6 +595,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testnegatedprofiles.yml", content = TESTNEGATEDPROFILES)
   void runWhenHasNegatedProfilesWithProfileActiveLoadsExpectedProperties() {
     this.application.setAdditionalProfiles("other");
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testnegatedprofiles",
@@ -403,6 +607,18 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/testsetprofiles.yml", content = """
+      ---
+      infra:
+        profiles:
+          active: dev
+      my:
+        property: fromyamlfile
+      ---
+      app.config.activate.on-profile: dev
+      my:
+        property: fromdevprofile
+      """)
   void runWhenHasActiveProfileConfigurationInMultiDocumentFileLoadsInExpectedOrder() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testsetprofiles",
             "--app.config.location=classpath:configdata/profiles/");
@@ -416,18 +632,38 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testsetmultiprofiles.yml", content = """
+      ---
+      infra:
+        profiles:
+          active: dev,healthcheck
+      """)
   void runWhenHasYamlWithCommaSeparatedMultipleProfilesLoadsExpectedProperties() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testsetmultiprofiles");
     assertThat(context.getEnvironment().getActiveProfiles()).containsExactly("dev", "healthcheck");
   }
 
   @Test
+  @WithResource(name = "testsetmultiprofileslist.yml", content = """
+      ---
+      infra:
+        profiles:
+          active:
+            - dev
+            - healthcheck
+      """)
   void runWhenHasYamlWithListProfilesLoadsExpectedProperties() {
     ConfigurableApplicationContext context = this.application.run("--app.config.name=testsetmultiprofileslist");
     assertThat(context.getEnvironment().getActiveProfiles()).containsExactly("dev", "healthcheck");
   }
 
   @Test
+  @WithResource(name = "testsetmultiprofileswhitespace.yml", content = """
+      ---
+      infra:
+        profiles:
+          active: dev, healthcheck
+      """)
   void loadWhenHasWhitespaceTrims() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=testsetmultiprofileswhitespace");
@@ -435,25 +671,27 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
-  void loadWhenHasConfigLocationAsFile() {
-    String location = "file:src/test/resources/specificlocation.properties";
+  @WithResource(name = "specificlocation.properties", content = SPECIFICLOCATION)
+  void loadWhenHasConfigLocationAsFile(@ResourcePath("specificlocation.properties") Path resource) {
+    String location = "file:" + resource;
 
     ConfigurableApplicationContext context = this.application.run("--app.config.location=" + location);
     assertThat(context.getEnvironment())
-            .has(matchingPropertySource("Config resource 'file [" +
-                    String.join(File.separator, "src", "test", "resources", "specificlocation.properties") + "]' via location '" + location + "'"));
+            .has(matchingPropertySource("Config resource 'file [" + resource + "]' via location '" + location + "'"));
   }
 
   @Test
-  void loadWhenHasRelativeConfigLocationUsesFileLocation() {
-    String location = "src/test/resources/specificlocation.properties";
+  @WithResource(name = "specificlocation.properties", content = SPECIFICLOCATION)
+  void loadWhenHasRelativeConfigLocationUsesFileLocation(@ResourcePath("specificlocation.properties") Path resource) {
+    String location = Path.of("").toAbsolutePath().relativize(resource).toString();
     ConfigurableApplicationContext context = this.application.run("--app.config.location=" + location);
-    assertThat(context.getEnvironment()).has(matchingPropertySource("Config resource 'file [" +
-            String.join(File.separator, "src", "test", "resources", "specificlocation.properties")
+    assertThat(context.getEnvironment()).has(matchingPropertySource("Config resource 'file [" + location
             + "]' via location '" + location + "'"));
   }
 
   @Test
+  @WithResource(name = "application-dev.properties", content = "my.property=fromdevpropertiesfile")
+  @WithResource(name = "application-customdefault.properties", content = "customdefault=true")
   void loadWhenCustomDefaultProfileAndActiveFromPreviousSourceDoesNotActivateDefault() {
     ConfigurableApplicationContext context = this.application.run("--infra.profiles.default=customdefault",
             "--infra.profiles.active=dev");
@@ -463,6 +701,13 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "configdata/profiles/customprofile.properties", content = """
+      infra.profiles.active=customdefault
+      customprofile=true
+      """)
+  @WithResource(name = "configdata/profiles/customprofile-customdefault.properties", content = """
+      customprofile-customdefault=true
+      """)
   void runWhenCustomDefaultProfileSameAsActiveFromFileActivatesProfile() {
     ConfigurableApplicationContext context = this.application.run(
             "--app.config.location=classpath:configdata/profiles/", "--infra.profiles.default=customdefault",
@@ -474,6 +719,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "testactiveprofiles.properties", content = "infra.profiles.active=${activeProfile:propertiesfile}")
   void runWhenActiveProfilesCanBeConfiguredUsingPlaceholdersResolvedAgainstTheEnvironmentLoadsExpectedProperties() {
     ConfigurableApplicationContext context = this.application.run("--activeProfile=testPropertySource",
             "--app.config.name=testactiveprofiles");
@@ -481,6 +727,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
+  @WithResource(name = "override.properties", content = OVERRIDE)
   void runWhenHasAdditionalLocationLoadsWithAdditionalTakingPrecedenceOverDefaultLocation() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.additional-location=classpath:override.properties");
@@ -489,6 +737,9 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
+  @WithResource(name = "override.properties", content = OVERRIDE)
+  @WithResource(name = "some.properties", content = SOME)
   void runWhenMultipleAdditionalLocationsLoadsWithLastWinning() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.additional-location=classpath:override.properties,classpath:some.properties");
@@ -497,6 +748,9 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = APPLICATION_PROPERTIES)
+  @WithResource(name = "override.properties", content = OVERRIDE)
+  @WithResource(name = "some.properties", content = SOME)
   void runWhenAdditionalLocationAndLocationLoadsWithAdditionalTakingPrecedenceOverConfigured() {
     ConfigurableApplicationContext context = this.application.run(
             "--app.config.location=classpath:some.properties",
@@ -506,12 +760,14 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.custom")
   void runWhenPropertiesFromCustomPropertySourceLoaderShouldLoadFromCustomSource() {
     ConfigurableApplicationContext context = this.application.run();
     assertThat(context.getEnvironment().getProperty("customloader1")).isEqualTo("true");
   }
 
   @Test
+  @WithResource(name = "gh17001.properties", content = "gh17001loaded=true")
   void runWhenCustomDefaultPropertySourceLoadsWithoutReplacingCustomSource() {
     // gh-17011
     Map<String, Object> source = new HashMap<>();
@@ -579,6 +835,7 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application.properties", content = "foo=bucket")
   void runWhenConfigLocationHasNonOptionalEmptyFileDoesNotThrowException() throws IOException {
     File location = new File(this.temp, "application.properties");
     FileCopyUtils.copy(new byte[0], location);
@@ -595,12 +852,15 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
 
   @Test
 //  @Disabled("Disabled until infra.profiles suppport is dropped")
+  @WithResource(name = "invalidproperty.properties", content = "infra.profiles=a")
   void runWhenUsingInvalidPropertyThrowsException() {
     assertThatExceptionOfType(InvalidConfigDataPropertyException.class).isThrownBy(
             () -> this.application.run("--app.config.location=classpath:invalidproperty.properties"));
   }
 
   @Test
+  @WithResource(name = "application-import-with-placeholder.properties", content = APPLICATION_IMPORT_WITH_PLACEHOLDER)
+  @WithResource(name = "application-import-with-placeholder-imported.properties", content = "my.value=iwasimported")
   void runWhenImportUsesPlaceholder() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.location=classpath:application-import-with-placeholder.properties");
@@ -608,6 +868,12 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-import-with-placeholder-in-document.properties", content = """
+      my.import=application-import-with-placeholder-imported
+      #---
+      app.config.import=classpath:${my.import}.properties
+      """)
+  @WithResource(name = "application-import-with-placeholder-imported.properties", content = "my.value=iwasimported")
   void runWhenImportFromEarlierDocumentUsesPlaceholder() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.location=classpath:application-import-with-placeholder-in-document.properties");
@@ -616,6 +882,15 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
 
   @Test
     // gh-26858
+  @WithResource(name = "application-import-with-profile-variant.properties", content = """
+      app.config.import=classpath:application-import-with-profile-variant-imported.properties
+      my.value=application-import-with-profile-variant
+      """)
+  @WithResource(name = "application-import-with-profile-variant-dev.properties", content = """
+      my.value=application-import-with-profile-variant-dev
+      """)
+  @WithResource(name = "application-import-with-profile-variant-imported.properties", content = APPLICATION_IMPORT_WITH_PROFILE_VARIANT_IMPORTED)
+  @WithResource(name = "application-import-with-profile-variant-imported-dev.properties", content = APPLICATION_IMPORT_WITH_PROFILE_VARIANT_IMPORTED_DEV)
   void runWhenImportWithProfileVariantOrdersPropertySourcesCorrectly() {
     this.application.setAdditionalProfiles("dev");
     ConfigurableApplicationContext context = this.application
@@ -625,6 +900,16 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-import-with-profile-variant-and-direct-profile-import.properties", content = """
+      app.config.import=classpath:application-import-with-profile-variant-imported.properties
+      my.value=application-import-with-profile-variant-and-direct-profile-import
+      """)
+  @WithResource(name = "application-import-with-profile-variant-and-direct-profile-import-dev.properties", content = """
+      app.config.import=classpath:application-import-with-profile-variant-imported-dev.properties
+      my.value=application-import-with-profile-variant-and-direct-profile-import-dev
+      """)
+  @WithResource(name = "application-import-with-profile-variant-imported.properties", content = APPLICATION_IMPORT_WITH_PROFILE_VARIANT_IMPORTED)
+  @WithResource(name = "application-import-with-profile-variant-imported-dev.properties", content = APPLICATION_IMPORT_WITH_PROFILE_VARIANT_IMPORTED_DEV)
   void runWhenImportWithProfileVariantAndDirectProfileImportOrdersPropertySourcesCorrectly() {
     this.application.setAdditionalProfiles("dev");
     ConfigurableApplicationContext context = this.application.run(
@@ -634,6 +919,15 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-import-with-placeholder-in-profile-document.properties", content = """
+      my.import=application-import-with-placeholder-imported
+      #---
+      app.config.import=classpath:${my.import}.properties
+      #---
+      my.import=badbadbad
+      app.config.activate.on-profile=missing
+      """)
+  @WithResource(name = "application-import-with-placeholder-imported.properties", content = "my.value=iwasimported")
   void runWhenHasPropertyInProfileDocumentThrowsException() {
     assertThatExceptionOfType(BindException.class).isThrownBy(() -> this.application.run(
                     "--app.config.location=classpath:application-import-with-placeholder-in-profile-document.properties"))
@@ -642,6 +936,17 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
 
   @Test
     // gh-29386
+  @WithResource(name = "application-import-with-placeholder-in-earlier-profile-document.properties", content = """
+      my.value=application-import-with-placeholder-in-earlier-profile-document
+      #---
+      my.import=application-import-with-placeholder-in-earlier-profile-document-imported
+      app.config.activate.on-profile=missing
+      #---
+      app.config.import=classpath:${my.import}.properties
+      """)
+  @WithResource(name = "application-import-with-placeholder-in-earlier-profile-document-imported.properties", content = """
+      my.value=application-import-with-placeholder-in-earlier-profile-document-imported
+      """)
   void runWhenHasPropertyInEarlierProfileDocumentThrowsException() {
     assertThatExceptionOfType(BindException.class).isThrownBy(() -> this.application.run(
                     "--app.config.location=classpath:application-import-with-placeholder-in-earlier-profile-document.properties"))
@@ -650,6 +955,17 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
 
   @Test
     // gh-29386
+  @WithResource(name = "application-import-with-placeholder-in-earlier-document.properties", content = """
+      my.import=application-import-with-placeholder-in-earlier-document-imported
+      #---
+      my.value=should-be-ignored
+      app.config.activate.on-profile=missing
+      #---
+      app.config.import=classpath:${my.import}.properties
+      """)
+  @WithResource(name = "application-import-with-placeholder-in-earlier-document-imported.properties", content = """
+      my.value=application-import-with-placeholder-in-earlier-document-imported
+      """)
   void runWhenHasPropertyInEarlierDocumentLoads() {
     ConfigurableApplicationContext context = this.application.run(
             "--app.config.location=classpath:application-import-with-placeholder-in-earlier-document.properties");
@@ -670,6 +986,14 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-include-profiles.properties", content = """
+      infra.profiles.active=p1
+      infra.profiles.include=p2
+      #---
+      infra.profiles.include=p3,p4
+      #---
+      infra.profiles.include=p5
+      """)
   void runWhenHasIncludedProfilesActivatesProfiles() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.location=classpath:application-include-profiles.properties");
@@ -678,6 +1002,16 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-include-profiles-with-placeholder.properties", content = """
+      infra.profiles.active=p1
+      infra.profiles.include=p2
+      #---
+      myprofile=p4
+      infra.profiles.include=p3,${myprofile}
+      #---
+      myotherprofile=p5
+      infra.profiles.include=${myotherprofile}
+      """)
   void runWhenHasIncludedProfilesWithPlaceholderActivatesProfiles() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.location=classpath:application-include-profiles-with-placeholder.properties");
@@ -686,12 +1020,25 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-include-profiles-in-profile-specific-document.properties", content = """
+      infra.profiles.active=p1
+      infra.profiles.include=p2
+      #---
+      app.config.activate.on-profile=p2
+      infra.profiles.include=p3
+      """)
   void runWhenHasIncludedProfilesWithProfileSpecificDocumentThrowsException() {
     assertThatExceptionOfType(InactiveConfigDataAccessException.class).isThrownBy(() -> this.application.run(
             "--app.config.location=classpath:application-include-profiles-in-profile-specific-document.properties"));
   }
 
   @Test
+  @WithResource(name = "application-include-profiles-list-in-profile-specific-file-test.yml", content = """
+      infra:
+        profiles:
+          include:
+          - p
+      """)
   void runWhenHasIncludedProfilesWithListSyntaxWithProfileSpecificDocumentThrowsException() {
     assertThatExceptionOfType(InvalidConfigDataPropertyException.class).isThrownBy(() -> this.application.run(
             "--app.config.name=application-include-profiles-list-in-profile-specific-file",
@@ -699,6 +1046,8 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-import-with-placeholder.properties", content = APPLICATION_IMPORT_WITH_PLACEHOLDER)
+  @WithResource(name = "application-import-with-placeholder-imported.properties", content = "my.value=iwasimported")
   void runWhenImportingIncludesParentOrigin() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.location=classpath:application-import-with-placeholder.properties");
@@ -722,12 +1071,18 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
-  void runWhenHasWildcardLocationLoadsFromAllMatchingLocations() {
+  @WithResource(name = "config/1-first/testproperties.properties", content = "first.property=apple")
+  @WithResource(name = "config/2-second/testproperties.properties", content = "second.property=ball")
+  @WithResource(name = "config/..hidden/testproperties.properties", content = "fourth.property=shouldbehidden")
+  @WithResource(name = "config/nested/3-third/testproperties.properties", content = "third.property=shouldnotbefound")
+  void runWhenHasWildcardLocationLoadsFromAllMatchingLocations(@ResourcesRoot Path resourcesRoot) {
     ConfigurableApplicationContext context = this.application.run(
-            "--app.config.location=file:src/test/resources/config/*/", "--app.config.name=testproperties");
+            "--app.config.location=file:" + resourcesRoot + "/config/*/", "--app.config.name=testproperties");
     ConfigurableEnvironment environment = context.getEnvironment();
     assertThat(environment.getProperty("first.property")).isEqualTo("apple");
     assertThat(environment.getProperty("second.property")).isEqualTo("ball");
+    assertThat(environment.getProperty("third.property")).isNull();
+    assertThat(environment.getProperty("fourth.property")).isNull();
   }
 
   @Test
@@ -743,17 +1098,19 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
-  void runWhenMandatoryWildcardLocationHasEmptyFileDirectory() {
+  @WithResourceDirectory("config/empty")
+  void runWhenMandatoryWildcardLocationHasEmptyFileDirectory(@ResourcesRoot Path resourcesRoot) {
     assertThatNoException()
-            .isThrownBy(() -> this.application.run("--app.config.location=file:src/test/resources/config/*/"));
+            .isThrownBy(() -> this.application.run("--app.config.location=file:" + resourcesRoot + "/config/*/"));
   }
 
   @Test
-  void runWhenMandatoryWildcardLocationHasNoSubdirectories() {
+  @WithResourceDirectory("config/empty")
+  void runWhenMandatoryWildcardLocationHasNoSubdirectories(@ResourcesRoot Path resourcesRoot) {
+    String location = "file:" + resourcesRoot + "/config/empty/*/";
     assertThatExceptionOfType(ConfigDataLocationNotFoundException.class).isThrownBy(
-                    () -> this.application.run("--app.config.location=file:src/test/resources/config/0-empty/*/"))
-            .withMessage(
-                    "Config data location 'file:src/test/resources/config/0-empty/*/' contains no subdirectories");
+                    () -> this.application.run("--app.config.location=" + location))
+            .withMessage("Config data location '" + location + "' contains no subdirectories");
   }
 
   @Test
@@ -769,13 +1126,23 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
-  void runWhenOptionalWildcardLocationHasNoSubdirectoriesDoesNotThrow() {
+  @WithResourceDirectory("config/empty")
+  void runWhenOptionalWildcardLocationHasNoSubdirectoriesDoesNotThrow(@ResourcesRoot Path resourcesRoot) {
     assertThatNoException().isThrownBy(() -> this.application
-            .run("--app.config.location=optional:file:src/test/resources/config/0-empty/*/"));
+            .run("--app.config.location=optional:file:" + resourcesRoot + "/config/empty/*/"));
   }
 
   @Test
     // gh-24990
+  @WithResource(name = "application-activate-on-profile-in-profile-specific-file.properties", content = """
+      infra.profiles.active=test,other
+      """)
+  @WithResource(name = "application-activate-on-profile-in-profile-specific-file-test.properties", content = """
+      test1=test1
+      #---
+      app.config.activate.on-profile=other
+      test2=test2
+      """)
   void runWhenHasProfileSpecificFileWithActiveOnProfileProperty() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=application-activate-on-profile-in-profile-specific-file");
@@ -786,6 +1153,23 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
 
   @Test
     // gh-26960
+  @WithResource(name = "application-profile-specific-import-with-import.properties", content = """
+      infra.profiles.active=p1,p2
+      application-profile-specific-import-with-import=true
+      """)
+  @WithResource(name = "application-profile-specific-import-with-import-p1.properties", content = """
+      application-profile-specific-import-with-import-p1=true
+      app.config.import=application-profile-specific-import-with-import-import.properties
+      """)
+  @WithResource(name = "application-profile-specific-import-with-import-import.properties", content = """
+      application-profile-specific-import-with-import-import=true
+      """)
+  @WithResource(name = "application-profile-specific-import-with-import-import-p1.properties", content = """
+      application-profile-specific-import-with-import-import-p1=true
+      """)
+  @WithResource(name = "application-profile-specific-import-with-import-import-p2.properties", content = """
+      application-profile-specific-import-with-import-import-p2=true
+      """)
   void runWhenHasProfileSpecificImportWithImportImportsSecondProfileSpecificFile() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=application-profile-specific-import-with-import");
@@ -799,6 +1183,12 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-profile-specific-import-with-custom-import.properties", content = """
+      infra.profiles.active=p1,p2
+      """)
+  @WithResource(name = "application-profile-specific-import-with-custom-import-p1.properties", content = """
+      app.config.import:test:boot
+      """)
   void runWhenHasProfileSpecificImportWithCustomImportResolvesProfileSpecific() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=application-profile-specific-import-with-custom-import");
@@ -808,6 +1198,36 @@ class ConfigDataEnvironmentPostProcessorIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "file-in-root-and-config-with-profile.properties", content = """
+      file-in-root-and-config-with-profile=true
+      v1=file-in-root-and-config-with-profile
+      v2=file-in-root-and-config-with-profile
+      """)
+  @WithResource(name = "file-in-root-and-config-with-profile-p1.properties", content = """
+      file-in-root-and-config-with-profile-p1=true
+      v1=file-in-root-and-config-with-profile-p1
+      v2=file-in-root-and-config-with-profile-p1
+      """)
+  @WithResource(name = "file-in-root-and-config-with-profile-p2.properties", content = """
+      file-in-root-and-config-with-profile-p2=true
+      v1=file-in-root-and-config-with-profile-p2
+      v2=file-in-root-and-config-with-profile-p2
+      """)
+  @WithResource(name = "config/file-in-root-and-config-with-profile.properties", content = """
+      config-file-in-root-and-config-with-profile=true
+      v1=config-file-in-root-and-config-with-profile
+      v2=config-file-in-root-and-config-with-profile
+      """)
+  @WithResource(name = "config/file-in-root-and-config-with-profile-p1.properties", content = """
+      config-file-in-root-and-config-with-profile-p1=true
+      v1=config-file-in-root-and-config-with-profile-p1
+      #v2 intentionally missing
+      """)
+  @WithResource(name = "config/file-in-root-and-config-with-profile-p2.properties", content = """
+      config-file-in-root-and-config-with-profile-p2=true
+      v1=config-file-in-root-and-config-with-profile-p2
+      #v2 intentionally missing
+      """)
   void runWhenHasFilesInRootAndConfigWithProfiles() {
     ConfigurableApplicationContext context = this.application
             .run("--app.config.name=file-in-root-and-config-with-profile", "--infra.profiles.active=p1,p2");

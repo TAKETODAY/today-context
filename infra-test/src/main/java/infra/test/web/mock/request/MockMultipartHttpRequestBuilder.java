@@ -47,7 +47,7 @@ import infra.web.multipart.Part;
  *
  * @author Rossen Stoyanchev
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public class MockMultipartHttpRequestBuilder extends MockHttpRequestBuilder {
 

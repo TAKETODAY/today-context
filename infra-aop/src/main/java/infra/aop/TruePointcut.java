@@ -26,7 +26,7 @@ import java.io.Serializable;
  *
  * @author Rod Johnson
  * @author TODAY 2021/2/1 18:24
- * @since 3.0
+ * @since 1.0
  */
 final class TruePointcut implements Pointcut, Serializable {
   @Serial

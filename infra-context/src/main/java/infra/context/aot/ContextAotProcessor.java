@@ -47,7 +47,7 @@ import infra.util.CollectionUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.test.context.aot.TestAotProcessor
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ContextAotProcessor extends AbstractAotProcessor<ClassName> {
 
@@ -123,7 +123,6 @@ public abstract class ContextAotProcessor extends AbstractAotProcessor<ClassName
    * target is used.
    *
    * @return the name generator
-   * @since 5.0
    */
   protected NameGenerator createNameGenerator() {
     return new NameGenerator(ClassName.get(getApplicationClass()));

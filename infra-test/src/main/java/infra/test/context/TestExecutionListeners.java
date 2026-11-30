@@ -71,7 +71,7 @@ import infra.test.context.web.WebMockTestExecutionListener;
  * @see TestExecutionListener
  * @see TestContextManager
  * @see ContextConfiguration
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

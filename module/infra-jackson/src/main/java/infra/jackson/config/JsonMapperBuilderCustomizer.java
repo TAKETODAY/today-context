@@ -27,7 +27,7 @@ import tools.jackson.databind.json.JsonMapper;
  *
  * @author Grzegorz Poznachowski
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface JsonMapperBuilderCustomizer {

@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * @see ApiVersionInserter#forHeader(String)
  * @see ApiVersionInserter#forQueryParam(String)
  * @see ApiVersionInserter#forPathSegment(Integer)
- * @since 5.0
+ * @since 1.0
  */
 final class DefaultApiVersionInserterBuilder implements ApiVersionInserter.Builder {
 

@@ -36,7 +36,7 @@ import java.util.TreeMap;
  * {@link #wrap} returns the original statement so the normal path has no overhead.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class LoggingPreparedStatement implements InvocationHandler {
 

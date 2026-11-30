@@ -35,7 +35,7 @@ import infra.util.DataSize;
  * mapped to {@link DataSize#ofBytes(long) DataSize.ofBytes(0)}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class DataSizeTypeHandler extends BasicTypeHandler<DataSize> {
 

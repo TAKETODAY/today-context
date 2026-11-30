@@ -36,7 +36,7 @@ import infra.stereotype.Component;
  * @author Stephane Nicoll
  * @see EnableCaching
  * @see CachingConfigurationSelector
- * @since 4.0
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

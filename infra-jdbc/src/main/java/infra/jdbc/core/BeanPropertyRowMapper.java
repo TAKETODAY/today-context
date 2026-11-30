@@ -88,7 +88,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataClassRowMapper
- * @since 4.0
+ * @since 1.0
  */
 public class BeanPropertyRowMapper<T extends @Nullable Object> implements RowMapper<T> {
   private static final Logger log = LoggerFactory.getLogger(BeanPropertyRowMapper.class);
@@ -275,7 +275,6 @@ public class BeanPropertyRowMapper<T extends @Nullable Object> implements RowMap
 
   /**
    * Determine whether there are any mapped properties to check.
-   * @since 5.0
    */
   protected boolean hasMappedProperties() {
     return (this.mappedFields != null && !this.mappedFields.isEmpty())

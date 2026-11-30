@@ -30,7 +30,7 @@ import infra.web.handler.SimpleNotFoundHandler;
  * appropriate error responses (e.g., 404 Not Found) or performing custom fallback logic.</p>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/1/9 23:05
+ * @since 1.0
  */
 public interface NotFoundHandler {
 

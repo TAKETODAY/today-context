@@ -33,7 +33,7 @@ import reactor.netty.NettyOutbound;
  *
  * @param <P> the type of payload for outbound messages
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class ReactorNettyTcpConnection<P> implements TcpConnection<P> {
 

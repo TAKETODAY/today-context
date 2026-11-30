@@ -31,7 +31,7 @@ import infra.beans.factory.xml.DocumentDefaultsDefinition;
  * @author Juergen Hoeller
  * @see DocumentDefaultsDefinition
  * @see ReaderEventListener#defaultsRegistered(DefaultsDefinition)
- * @since 4.0
+ * @since 1.0
  */
 public interface DefaultsDefinition extends BeanMetadataElement {
 

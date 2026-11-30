@@ -51,7 +51,7 @@ import infra.util.ConcurrentReferenceHashMap;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationTypeMapping
- * @since 4.0
+ * @since 1.0
  */
 final class AnnotationTypeMappings implements Iterable<AnnotationTypeMapping> {
   private static final IntrospectionFailureLogger failureLogger = IntrospectionFailureLogger.DEBUG;

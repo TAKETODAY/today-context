@@ -22,7 +22,7 @@ import java.lang.reflect.Method;
 
 /**
  * @author TODAY 2021/1/7 17:43
- * @since 3.0
+ * @since 1.0
  */
 final class MethodAccessorSetterMethod implements SetterMethod {
   private final MethodInvoker accessor;

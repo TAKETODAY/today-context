@@ -51,7 +51,7 @@ import infra.core.Ordered;
  * @see TransactionalEventListener
  * @see TransactionalApplicationListenerAdapter
  * @see #forPayload
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionalApplicationListener<E extends ApplicationEvent>
         extends ApplicationListener<E>, Ordered {

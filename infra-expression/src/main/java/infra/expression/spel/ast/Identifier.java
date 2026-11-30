@@ -26,7 +26,7 @@ import infra.expression.spel.SpelNode;
  * An 'identifier' {@link SpelNode}.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 public class Identifier extends SpelNodeImpl {
 

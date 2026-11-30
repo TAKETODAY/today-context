@@ -31,7 +31,7 @@ import infra.util.StringUtils;
  * @author Nicholas Williams
  * @see ZoneId
  * @see TimeZoneEditor
- * @since 4.0
+ * @since 1.0
  */
 public class ZoneIdEditor extends PropertyEditorSupport {
 

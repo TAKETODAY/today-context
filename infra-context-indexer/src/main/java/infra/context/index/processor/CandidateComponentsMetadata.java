@@ -26,7 +26,7 @@ import java.util.List;
  * Meta-data for candidate components.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class CandidateComponentsMetadata {
 

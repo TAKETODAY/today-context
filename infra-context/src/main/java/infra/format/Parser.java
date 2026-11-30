@@ -26,7 +26,7 @@ import java.util.Locale;
  *
  * @param <T> the type of object this Parser produces
  * @author Keith Donald
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Parser<T> {

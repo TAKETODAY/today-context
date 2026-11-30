@@ -49,7 +49,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Brian Clozel
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class DefaultHttpMessageConverters implements HttpMessageConverters {
 

@@ -74,7 +74,7 @@ import infra.util.StringUtils;
  *
  * @author Steve Ebersole
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/12 19:19
+ * @since 1.0
  */
 public class SqlStatementLogger {
 
@@ -91,7 +91,6 @@ public class SqlStatementLogger {
    * Default maximum number of characters logged for a {@code CharSequence} parameter
    * value.
    *
-   * @since 5.0
    */
   public static final int DEFAULT_STRING_PREVIEW_LENGTH = 10;
 
@@ -126,16 +125,12 @@ public class SqlStatementLogger {
    */
   private final long logSlowQuery;
 
-  /**
-   * @since 5.0
-   */
   private final String stdoutOnlyPrefix;
 
   /**
    * Maximum number of characters logged for a {@code CharSequence} parameter value; a
    * non-positive value disables truncation.
    *
-   * @since 5.0
    */
   private final int stringPreviewLength;
 
@@ -182,7 +177,6 @@ public class SqlStatementLogger {
    * output, or {@code null} to use {@link #DEFAULT_LOG_PREFIX}
    * @param stringPreviewLength maximum number of characters logged for a
    * {@code CharSequence} parameter value; a non-positive value disables truncation
-   * @since 5.0
    */
   public SqlStatementLogger(boolean logToStdout, boolean format, boolean highlight, boolean stdoutOnly,
           long logSlowQuery, @Nullable String stdoutOnlyPrefix, int stringPreviewLength) {
@@ -206,7 +200,6 @@ public class SqlStatementLogger {
    * @param trace whether to collect parameter and result details when DEBUG logging
    * or standard output is enabled, even if the SQL logger is not enabled at TRACE
    * level; does not change the underlying logger's level
-   * @since 5.0
    */
   public SqlStatementLogger(boolean logToStdout, boolean format, boolean highlight, boolean stdoutOnly,
           long logSlowQuery, @Nullable String stdoutOnlyPrefix, int stringPreviewLength, boolean trace) {
@@ -237,7 +230,6 @@ public class SqlStatementLogger {
    * output. Standard-output options alone do not enable detail collection.
    *
    * @return whether statement parameters and results should be logged
-   * @since 5.0
    */
   public boolean isTraceEnabled() {
     return sqlLogger.isTraceEnabled() || (trace && isDebugEnabled());

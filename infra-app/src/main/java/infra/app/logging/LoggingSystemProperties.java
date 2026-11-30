@@ -43,7 +43,7 @@ import infra.util.Assert;
  * @author Eddú Meléndez
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LoggingSystemProperty
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class LoggingSystemProperties {

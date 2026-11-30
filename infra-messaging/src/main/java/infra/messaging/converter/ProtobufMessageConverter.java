@@ -55,7 +55,7 @@ import static infra.util.MimeType.TEXT_PLAIN;
  *
  * @author Parviz Rozikov
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class ProtobufMessageConverter extends AbstractMessageConverter {
 

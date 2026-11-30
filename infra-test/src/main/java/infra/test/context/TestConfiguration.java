@@ -37,7 +37,7 @@ import infra.core.annotation.AliasFor;
  *
  * @author Phillip Webb
  * @see infra.test.app.context.InfraTestContextBootstrapper
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
@@ -76,7 +76,6 @@ public @interface TestConfiguration {
    * equivalent to removing the {@code @Configuration} stereotype.
    *
    * @return whether to proxy {@code @Bean} methods
-   * @since 4.0
    */
   @AliasFor(annotation = Configuration.class)
   boolean proxyBeanMethods() default true;

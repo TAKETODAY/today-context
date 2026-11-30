@@ -25,7 +25,7 @@ import java.util.concurrent.CompletableFuture;
  *
  * @param <P> the type of payload for inbound and outbound messages
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface TcpOperations<P> {
 
@@ -35,7 +35,6 @@ public interface TcpOperations<P> {
    * @param connectionHandler a handler to manage the connection
    * @return a CompletableFuture that can be used to determine when and if the
    * connection is successfully established
-   * @since 5.0
    */
   CompletableFuture<@Nullable Void> connectAsync(TcpConnectionHandler<P> connectionHandler);
 
@@ -46,7 +45,6 @@ public interface TcpOperations<P> {
    * @param reconnectStrategy a strategy for reconnecting
    * @return a CompletableFuture that can be used to determine when and if the
    * initial connection is successfully established
-   * @since 5.0
    */
   CompletableFuture<@Nullable Void> connectAsync(TcpConnectionHandler<P> connectionHandler, ReconnectStrategy reconnectStrategy);
 
@@ -55,7 +53,6 @@ public interface TcpOperations<P> {
    *
    * @return a CompletableFuture that can be used to determine when and if the
    * connection is successfully closed
-   * @since 5.0
    */
   CompletableFuture<@Nullable Void> shutdownAsync();
 

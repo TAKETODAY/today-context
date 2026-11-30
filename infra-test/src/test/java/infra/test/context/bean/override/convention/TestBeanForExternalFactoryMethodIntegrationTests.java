@@ -29,7 +29,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * in external classes.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class TestBeanForExternalFactoryMethodIntegrationTests {

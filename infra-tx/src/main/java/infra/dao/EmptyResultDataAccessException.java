@@ -25,7 +25,7 @@ package infra.dao;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see IncorrectResultSizeDataAccessException
- * @since 4.0
+ * @since 1.0
  */
 public class EmptyResultDataAccessException extends IncorrectResultSizeDataAccessException {
 

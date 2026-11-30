@@ -35,7 +35,7 @@ import infra.util.StringUtils;
  * @param password the password used to unlock the store or {@code null}
  * @author Scott Frederick
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public record JksSslStoreDetails(
         @Nullable String type, @Nullable String provider, @Nullable String location, @Nullable String password) {

@@ -37,7 +37,7 @@ import infra.web.mock.api.Cookie;
  * @author Vedran Pavic
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("removal")
 public class MockCookie extends Cookie {

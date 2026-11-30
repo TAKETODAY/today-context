@@ -27,7 +27,7 @@ package infra.http.converter;
  * @author Juergen Hoeller
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class AllEncompassingFormHttpMessageConverter extends FormHttpMessageConverter {
 
@@ -44,7 +44,6 @@ public class AllEncompassingFormHttpMessageConverter extends FormHttpMessageConv
    * using the given message converters.
    *
    * @param converters the message converters to use for part conversion
-   * @since 5.0
    */
   public AllEncompassingFormHttpMessageConverter(Iterable<HttpMessageConverter<?>> converters) {
     for (HttpMessageConverter<?> converter : converters) {

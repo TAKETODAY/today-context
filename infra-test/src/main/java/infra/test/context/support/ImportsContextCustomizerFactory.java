@@ -41,7 +41,7 @@ import infra.util.ReflectionUtils;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ImportsContextCustomizer
- * @since 4.0
+ * @since 1.0
  */
 class ImportsContextCustomizerFactory implements ContextCustomizerFactory {
 

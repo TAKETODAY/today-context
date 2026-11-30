@@ -32,7 +32,7 @@ import reactor.core.scheduler.Schedulers;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ReactiveHealthIndicator
  * @see CompositeReactiveHealthContributor
- * @since 5.0
+ * @since 1.0
  */
 public sealed interface ReactiveHealthContributor permits ReactiveHealthIndicator, CompositeReactiveHealthContributor {
 

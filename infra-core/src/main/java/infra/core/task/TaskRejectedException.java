@@ -34,7 +34,7 @@ import java.util.concurrent.RejectedExecutionException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TaskExecutor#execute(Runnable)
  * @see TaskTimeoutException
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class TaskRejectedException extends RejectedExecutionException {

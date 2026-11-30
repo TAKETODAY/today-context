@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Andrei Nevedomskii
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @DisplayName("InstantFormatter unit tests")
 @DisplayNameGeneration(ReplaceUnderscores.class)

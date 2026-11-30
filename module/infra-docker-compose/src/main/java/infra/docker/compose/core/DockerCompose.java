@@ -34,7 +34,7 @@ import infra.docker.compose.core.DockerCli.DockerComposeOptions;
  * @author Moritz Halbritter
  * @author Andy Wilkinson
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public interface DockerCompose {
 

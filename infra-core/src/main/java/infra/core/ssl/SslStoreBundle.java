@@ -27,7 +27,7 @@ import java.security.KeyStore;
  *
  * @author Scott Frederick
  * @see SslBundle#getStores()
- * @since 4.0
+ * @since 1.0
  */
 public interface SslStoreBundle {
 

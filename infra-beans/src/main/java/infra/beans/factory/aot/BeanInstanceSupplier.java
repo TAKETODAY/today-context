@@ -82,7 +82,7 @@ import infra.util.function.ThrowingSupplier;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AutowiredArguments
- * @since 4.0
+ * @since 1.0
  */
 public final class BeanInstanceSupplier<T> extends AutowiredElementResolver implements InstanceSupplier<T> {
 

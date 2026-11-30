@@ -35,7 +35,7 @@ import static infra.aot.hint.ExecutableMode.INVOKE;
  * {@link ReflectiveProcessor} that processes {@link TestBean @TestBean} annotations.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class TestBeanReflectiveProcessor implements ReflectiveProcessor {
 

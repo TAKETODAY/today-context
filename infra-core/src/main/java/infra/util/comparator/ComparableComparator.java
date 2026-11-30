@@ -28,7 +28,7 @@ import java.util.Comparator;
  * @param <T> the type of comparable objects that may be compared by this comparator
  * @author Keith Donald
  * @see Comparable
- * @since 4.0
+ * @since 1.0
  */
 public class ComparableComparator<T extends Comparable<T>> implements Comparator<T> {
 

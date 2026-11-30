@@ -39,7 +39,7 @@ import infra.web.view.UrlBasedViewResolver;
  * @author Eddú Meléndez
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/16 15:34
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "web.mvc")
 public class WebMvcProperties {

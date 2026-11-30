@@ -32,7 +32,7 @@ import infra.util.ReflectionUtils;
  *
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class SimpleAsyncTaskExecutorAssert
     extends AbstractAssert<SimpleAsyncTaskExecutorAssert, SimpleAsyncTaskExecutor> {

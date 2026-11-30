@@ -19,16 +19,41 @@ package infra.aot.agent;
 import org.junit.jupiter.api.Test;
 
 import infra.bytecode.Handle;
+import infra.bytecode.MethodVisitor;
 import infra.bytecode.Opcodes;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/1 17:08
+ * @since 1.0
  */
 class InvocationsRecorderClassVisitorTests {
+
+  @Test
+  void rewritesAReflectionInvocationAndItsMethodReferenceToTheSameBridge() {
+    var recorder = new InvocationsRecorderClassVisitor();
+    var delegate = mock(MethodVisitor.class);
+    var visitor = recorder.new InvocationsRecorderMethodVisitor(delegate);
+    String owner = "java/lang/Class";
+    String descriptor = "()[Ljava/lang/reflect/Method;";
+    String bridgeOwner = "infra/aot/agent/InstrumentedBridgeMethods";
+    String bridgeDescriptor = "(Ljava/lang/Class;)[Ljava/lang/reflect/Method;";
+    var bootstrap = new Handle(Opcodes.H_INVOKESTATIC, "java/lang/invoke/LambdaMetafactory", "metafactory",
+            "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;", false);
+
+    visitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, owner, "getDeclaredMethods", descriptor, false);
+    visitor.visitInvokeDynamicInsn("apply", "()Ljava/util/function/Function;", bootstrap,
+            new Handle(Opcodes.H_INVOKEVIRTUAL, owner, "getDeclaredMethods", descriptor, false));
+
+    assertThat(recorder.isTransformed()).isTrue();
+    then(delegate).should().visitMethodInsn(Opcodes.INVOKESTATIC, bridgeOwner, "classgetDeclaredMethods", bridgeDescriptor, false);
+    then(delegate).should().visitInvokeDynamicInsn("apply", "()Ljava/util/function/Function;", bootstrap,
+            new Handle(Opcodes.H_INVOKESTATIC, bridgeOwner, "classgetDeclaredMethods", bridgeDescriptor, false));
+  }
 
   @Test
   void shouldCreateClassVisitor() {

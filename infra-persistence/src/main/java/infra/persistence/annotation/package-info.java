@@ -15,7 +15,6 @@
  * <p>Update behavior is customized with {@link UpdateBy}, which marks the
  * properties used as the matching condition when updating an entity.
  *
- * @since 5.0
  */
 @NullMarked
 package infra.persistence.annotation;

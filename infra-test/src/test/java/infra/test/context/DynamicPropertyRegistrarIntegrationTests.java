@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThatRuntimeException;
  *
  * @author Sam Brannen
  * @see DynamicPropertySourceIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestPropertySource(properties = "api.url.1: https://example.com/test")

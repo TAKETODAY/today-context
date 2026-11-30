@@ -33,7 +33,7 @@ import infra.transaction.support.DelegatingTransactionDefinition;
  *
  * @author Juergen Hoeller
  * @author Mark Paluch
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class DelegatingTransactionAttribute extends DelegatingTransactionDefinition

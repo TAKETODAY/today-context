@@ -56,7 +56,7 @@ import infra.web.annotation.ExceptionHandler;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 22:12
+ * @since 1.0
  */
 public class ExceptionHandlerMethodResolver {
 

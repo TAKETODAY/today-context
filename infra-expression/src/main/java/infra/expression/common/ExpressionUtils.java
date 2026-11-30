@@ -32,7 +32,7 @@ import infra.util.ClassUtils;
  *
  * @author Andy Clement
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ExpressionUtils {
 

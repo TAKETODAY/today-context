@@ -27,7 +27,7 @@ import java.util.stream.Stream;
  * Gather the need for using proxies at runtime.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public class ProxyHints {
 

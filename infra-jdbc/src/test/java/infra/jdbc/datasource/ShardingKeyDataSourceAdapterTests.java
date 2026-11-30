@@ -36,7 +36,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/12/11 23:19
+ * @since 1.0
  */
 class ShardingKeyDataSourceAdapterTests {
 
@@ -91,6 +91,15 @@ class ShardingKeyDataSourceAdapterTests {
     when(shardConnectionBuilder.build()).thenReturn(shardConnection);
 
     assertThat(dataSourceAdapter.getConnection()).isEqualTo(shardConnection);
+  }
+
+  @Test
+  void simpleKeyProviderDoesNotRequireSuperShardingKey() throws SQLException {
+    ShardingKeyProvider provider = () -> shardingKey;
+    var adapter = new ShardingKeyDataSourceAdapter(dataSource, provider);
+    when(connectionBuilder.shardingKey(shardingKey).superShardingKey(null)).thenReturn(shardConnectionBuilder);
+    when(shardConnectionBuilder.build()).thenReturn(shardConnection);
+    assertThat(adapter.getConnection()).isSameAs(shardConnection);
   }
 
   @Test

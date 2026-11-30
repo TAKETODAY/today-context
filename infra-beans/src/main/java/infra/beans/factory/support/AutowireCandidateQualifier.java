@@ -31,7 +31,7 @@ import infra.util.Assert;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Qualifier
- * @since 4.0 2021/12/22 23:33
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AutowireCandidateQualifier extends BeanMetadataAttributeAccessor {

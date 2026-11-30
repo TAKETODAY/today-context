@@ -44,7 +44,7 @@ import static org.hamcrest.Matchers.nullValue;
  *
  * @author Sam Brannen
  * @author Rob Winch
- * @since 4.0
+ * @since 1.0
  */
 @JUnitWebConfig
 @TestInstance(Lifecycle.PER_CLASS)

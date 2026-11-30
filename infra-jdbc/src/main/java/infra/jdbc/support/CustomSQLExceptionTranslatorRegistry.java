@@ -33,7 +33,7 @@ import infra.logging.LoggerFactory;
  *
  * @author Thomas Risberg
  * @see SQLErrorCodesFactory
- * @since 4.0
+ * @since 1.0
  */
 public final class CustomSQLExceptionTranslatorRegistry {
   private static final Logger logger = LoggerFactory.getLogger(CustomSQLExceptionTranslatorRegistry.class);

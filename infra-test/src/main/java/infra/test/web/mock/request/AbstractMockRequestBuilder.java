@@ -76,7 +76,7 @@ import infra.web.util.UriUtils;
  * @author Arjen Poutsma
  * @author Sam Brannen
  * @author Kamill Sokol
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMockRequestBuilder<B extends AbstractMockRequestBuilder<B>>
         implements ConfigurableSmartRequestBuilder<B>, Mergeable {

@@ -26,17 +26,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/28 22:14
+ * @since 1.0
  */
 class RequestPathUtilsTests {
 
   @Test
   void parseAndCache() {
-    // basic
-    testParseAndCache("/a/b/c", "/a/b/c");
-
-    // contextPath only, servletPathOnly, contextPath and servletPathOnly
-    testParseAndCache("/a/b/c", "/a/b/c");
     testParseAndCache("/a/b/c", "/a/b/c");
     testParseAndCache("/", "/");
 

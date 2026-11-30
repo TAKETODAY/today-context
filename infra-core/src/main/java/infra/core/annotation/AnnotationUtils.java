@@ -105,7 +105,7 @@ import infra.util.StringUtils;
  * @see java.lang.reflect.AnnotatedElement#getAnnotations()
  * @see java.lang.reflect.AnnotatedElement#getAnnotation(Class)
  * @see java.lang.reflect.AnnotatedElement#getDeclaredAnnotations()
- * @since 4.0 2021/7/28 21:15
+ * @since 1.0
  */
 public abstract class AnnotationUtils {
 
@@ -258,7 +258,6 @@ public abstract class AnnotationUtils {
    *
    * @param annotationName the fully-qualified name of the annotation type
    * @return the annotation type as a {@code Class}, or {@code null} if not found
-   * @since 5.0
    */
   public static @Nullable Class<? extends Annotation> loadAnnotationType(String annotationName) {
     return ClassUtils.load(annotationName, AnnotationUtils.class.getClassLoader());
@@ -1135,7 +1134,6 @@ public abstract class AnnotationUtils {
    * @param method the method to invoke
    * @param annotation the annotation on which to invoke the method
    * @return the value returned from the method invocation
-   * @since 5.0
    */
   @Nullable
   static Object invokeAnnotationMethod(Method method, @Nullable Object annotation) {

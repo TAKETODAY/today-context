@@ -45,7 +45,7 @@ import reactor.core.publisher.Mono;
  * Helps to collect metadata values and mime types, and encode them.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 final class MetadataEncoder {
 
@@ -267,7 +267,7 @@ final class MetadataEncoder {
   /**
    * Holder for the metadata value and mime type.
    *
-   * @since 5.0
+   * @since 1.0
    */
   private static class MetadataEntry {
 

@@ -32,7 +32,7 @@ import infra.web.mock.api.MockOutputStream;
  *
  * @author Juergen Hoeller
  * @see MockResponse
- * @since 4.0
+ * @since 1.0
  */
 public class DelegatingMockOutputStream extends MockOutputStream {
 

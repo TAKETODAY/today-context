@@ -67,7 +67,7 @@ import infra.persistence.IdGenerator;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/14 21:11
+ * @since 1.0
  */
 @Id
 @Reflective

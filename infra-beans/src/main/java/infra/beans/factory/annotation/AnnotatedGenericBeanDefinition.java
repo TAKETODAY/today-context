@@ -45,7 +45,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotatedBeanDefinition#getMetadata()
  * @see StandardAnnotationMetadata
- * @since 4.0 2022/3/8 21:01
+ * @since 1.0
  */
 public class AnnotatedGenericBeanDefinition extends GenericBeanDefinition implements AnnotatedBeanDefinition {
 

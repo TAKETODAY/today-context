@@ -29,7 +29,7 @@ import infra.context.annotation.Configuration;
  * would result in a ConflictingBeanDefinitionException.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public class Spr8808Tests {
 

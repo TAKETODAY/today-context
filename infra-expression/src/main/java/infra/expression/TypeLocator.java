@@ -29,7 +29,7 @@ import infra.expression.spel.support.StandardTypeLocator;
  * for an example implementation.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface TypeLocator {

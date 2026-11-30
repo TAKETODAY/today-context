@@ -38,7 +38,7 @@ import io.rsocket.Payload;
  * Access to strategies for use by RSocket requester and responder components.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface RSocketStrategies {
 

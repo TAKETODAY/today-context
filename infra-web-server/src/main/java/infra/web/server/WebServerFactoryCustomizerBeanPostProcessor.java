@@ -41,7 +41,7 @@ import infra.util.LambdaSafe;
  * @author Phillip Webb
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class WebServerFactoryCustomizerBeanPostProcessor
         implements InitializationBeanPostProcessor, BeanFactoryAware {

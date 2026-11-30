@@ -77,7 +77,49 @@ jdbc.template.query-timeout=10s
 如果提供唯一的 `infra.jdbc.support.SQLExceptionTranslator` Bean，自动配置将其设置到模板中。
 基于该模板创建的 `JdbcClient` 同样使用模板配置。
 
+[[data-sql-initialization]]
+== 初始化数据库
+
+SQL 脚本适合初始化测试或简单应用的数据库；Flyway 适合按版本演进数据库结构。同一个 schema 通常只使用一种机制管理建表和变更，避免启动时重复执行相同的 DDL。
+
+=== 使用 SQL 脚本
+
+添加 `cn.infra-tech:infra-starter-sql` 和所用数据库的 JDBC 驱动。使用自动配置时，需要有一个可选定的 `DataSource`。默认会从类路径查找 `schema.sql` 和 `data.sql`，先执行建表脚本，再执行数据脚本。也会尝试由 `sql.init.platform` 决定的 `schema-<platform>.sql` 和 `data-<platform>.sql`，默认平台为 `all`；这些默认位置允许脚本不存在。
+
+`sql.init.mode` 默认是 `embedded`，只初始化嵌入式数据库。要初始化外部数据库，显式设置 `always`；用 `never` 禁用自动脚本初始化。下面指定了必须存在的脚本，适合显式管理初始化的环境：
+
+[configprops,yaml]
+----
+sql:
+  init:
+    mode: always
+    schema-locations: classpath:db/schema.sql
+    data-locations: classpath:db/data.sql
+----
+
+在 `src/main/resources/db/schema.sql` 建表：
+
+[source,sql]
+----
+create table greeting (id integer primary key, message varchar(100) not null);
+----
+
+在 `src/main/resources/db/data.sql` 初始化数据：
+
+[source,sql]
+----
+insert into greeting (id, message) values (1, 'Hello World!');
+----
+
+初始化默认在脚本报错时停止。SQL 脚本没有版本记录，会在符合初始化条件的每次应用启动时执行。在保留数据的数据库中，需要确保重复执行安全，或者改用版本化迁移。仅供测试使用的脚本可以放在 `src/test/resources`，并在测试中指定位置。
+
+=== 使用 Flyway 迁移
+
+添加 `cn.infra-tech:infra-starter-flyway`、数据库 JDBC 驱动，以及所用数据库所需的 Flyway 模块（例如 PostgreSQL 使用 `org.flywaydb:flyway-database-postgresql`）。自动配置会在应用启动时执行迁移。默认查找 `classpath:db/migration`；例如将上面的建表语句存为 `src/main/resources/db/migration/V1__create_greeting.sql`，后续变更使用新的版本号。
+
+使用默认数据源时通常无需额外设置 Flyway 连接；如需单独连接，可配置 `flyway.url`、`flyway.user` 和 `flyway.password`。使用 Flyway 管理同一 schema 时，可以设置 `sql.init.mode=never`。迁移脚本的位置由 `flyway.locations` 指定，不随 `sql.init.schema-locations` 改变。
+
 == 对象持久化
 
-上游本页中的 Spring Data JPA、JPA Repository 方法名推导、jOOQ 和 R2DBC 自动配置不是这里已核实的 JDBC 能力。
-TODAY INFRA 自有持久化框架的配置、实体映射和查询 API 见 xref:ROOT:data-access/persistence.adoc[持久化]，不能把它描述为 Spring Data JPA 的包名替换版本。
+`infra-persistence` 在 JDBC 之上提供轻量级的实体持久化支持。通过注解将 Java 对象映射到关系表，再使用 `EntityManager` 写入数据、按条件查询或分页。
+依赖配置、实体映射和查询示例见 xref:ROOT:data-access/persistence.adoc[Infra Persistence]。

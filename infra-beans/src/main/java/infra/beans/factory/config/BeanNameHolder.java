@@ -31,7 +31,7 @@ import infra.util.StringUtils;
  * Holder for a bean with name and aliases.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/12 22:50
+ * @since 1.0
  */
 public class BeanNameHolder {
 

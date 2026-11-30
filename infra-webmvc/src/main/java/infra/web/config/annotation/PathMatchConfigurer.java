@@ -32,7 +32,7 @@ import infra.web.handler.method.HandlerTypePredicate;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/19 20:41
+ * @since 1.0
  */
 public class PathMatchConfigurer {
 

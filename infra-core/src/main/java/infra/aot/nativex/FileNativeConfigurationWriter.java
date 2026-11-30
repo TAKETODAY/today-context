@@ -35,7 +35,7 @@ import java.util.function.Consumer;
  * @author Sebastien Deleuze
  * @author Stephane Nicoll
  * @see <a href="https://www.graalvm.org/22.0/reference-manual/native-image/BuildConfiguration/">Native Image Build Configuration</a>
- * @since 4.0
+ * @since 1.0
  */
 public class FileNativeConfigurationWriter extends NativeConfigurationWriter {
 

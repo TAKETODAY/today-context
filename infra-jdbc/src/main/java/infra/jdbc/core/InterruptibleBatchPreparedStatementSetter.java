@@ -43,7 +43,7 @@ import infra.jdbc.core.support.AbstractInterruptibleBatchPreparedStatementSetter
  * @author Juergen Hoeller
  * @see JdbcTemplate#batchUpdate(String, BatchPreparedStatementSetter)
  * @see AbstractInterruptibleBatchPreparedStatementSetter
- * @since 4.0
+ * @since 1.0
  */
 public interface InterruptibleBatchPreparedStatementSetter extends BatchPreparedStatementSetter {
 

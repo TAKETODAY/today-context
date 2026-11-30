@@ -40,7 +40,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
  *
  * @author Sam Brannen
  * @see EnabledIfAndDirtiesContextTests
- * @since 4.04
+ * @since 1.0
  */
 class DisabledIfAndDirtiesContextTests {
 

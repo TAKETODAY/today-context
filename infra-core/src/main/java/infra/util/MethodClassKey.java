@@ -30,7 +30,7 @@ import java.util.Objects;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/9/11 18:11
- * @since 4.0
+ * @since 1.0
  */
 public final class MethodClassKey implements Comparable<MethodClassKey> {
 

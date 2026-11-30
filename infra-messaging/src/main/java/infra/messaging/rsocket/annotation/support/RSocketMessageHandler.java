@@ -86,7 +86,7 @@ import reactor.core.publisher.Mono;
  *
  * @author Rossen Stoyanchev
  * @author Olga Maciaszek-Sharma
- * @since 5.0
+ * @since 1.0
  */
 public class RSocketMessageHandler extends MessageMappingMessageHandler {
 
@@ -490,7 +490,6 @@ public class RSocketMessageHandler extends MessageMappingMessageHandler {
    * on the created {@code RSocketMessageHandler}
    * @return a configurer that may be passed into
    * {@link RSocketRequester.Builder#rsocketConnector}
-   * @since 5.0
    */
   public static SocketAcceptor responder(RSocketStrategies strategies, Object... candidateHandlers) {
     Assert.notEmpty(candidateHandlers, "No handlers");

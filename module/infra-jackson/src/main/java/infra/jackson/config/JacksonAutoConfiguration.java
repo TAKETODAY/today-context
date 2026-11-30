@@ -101,7 +101,7 @@ import tools.jackson.dataformat.xml.XmlMapper;
  * @author Phillip Webb
  * @author Eddú Meléndez
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration
 @ConditionalOnClass(JsonMapper.class)

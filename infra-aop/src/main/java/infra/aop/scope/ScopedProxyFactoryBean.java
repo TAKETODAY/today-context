@@ -53,7 +53,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see #setProxyTargetClass
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ScopedProxyFactoryBean extends ProxyConfig implements FactoryBean<Object>, BeanFactoryAware, AopInfrastructureBean {

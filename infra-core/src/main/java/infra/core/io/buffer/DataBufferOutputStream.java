@@ -28,7 +28,7 @@ import infra.util.Assert;
  *
  * @author Arjen Poutsma
  * @see DataBuffer#asOutputStream()
- * @since 4.0
+ * @since 1.0
  */
 final class DataBufferOutputStream extends OutputStream {
 

@@ -44,10 +44,10 @@
 | `rollback-for`
 | 否
 |
-| 触发回滚的 `Exception` 实例的逗号分隔列表。例如，`com.foo.MyBusinessException,ServletException`。
+| 触发回滚的异常类型的逗号分隔列表。例如，`com.foo.MyBusinessException,java.io.IOException`。
 
 | `no-rollback-for`
 | 否
 |
-| 不触发回滚的 `Exception` 实例的逗号分隔列表。例如，`com.foo.MyBusinessException,ServletException`。
+| 不触发回滚的异常类型的逗号分隔列表。例如，`com.foo.MyBusinessException,java.io.IOException`。
 |===

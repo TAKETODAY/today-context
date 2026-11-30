@@ -27,7 +27,7 @@ import infra.util.StringUtils;
  * {@link BeanOverrideProcessor} that provides support for {@link EasyMockBean @EasyMockBean}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class EasyMockBeanOverrideProcessor implements BeanOverrideProcessor {
 

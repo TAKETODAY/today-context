@@ -79,7 +79,7 @@ import infra.util.MultiValueMap;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://tools.ietf.org/html/rfc7578">RFC 7578</a>
- * @since 4.0 2021/11/5 23:00
+ * @since 1.0
  */
 public final class MultipartBodyBuilder {
 

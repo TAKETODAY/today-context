@@ -24,7 +24,7 @@ import java.lang.reflect.Field;
  * A hint that describes the need for reflection on a {@link Field}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public final class FieldHint extends MemberHint {
 

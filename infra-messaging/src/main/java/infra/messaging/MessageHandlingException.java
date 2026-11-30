@@ -20,7 +20,7 @@ package infra.messaging;
  * Exception that indicates an error occurred during message handling.
  *
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class MessageHandlingException extends MessagingException {

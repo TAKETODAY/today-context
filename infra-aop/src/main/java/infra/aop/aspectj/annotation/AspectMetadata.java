@@ -45,7 +45,7 @@ import infra.aop.support.ComposablePointcut;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AspectJExpressionPointcut
- * @since 4.0
+ * @since 1.0
  */
 public class AspectMetadata implements Serializable {
 

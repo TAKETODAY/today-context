@@ -28,7 +28,7 @@ import infra.core.NestedRuntimeException;
  * @author TODAY 2021/10/19 14:25
  * @see AnnotationUtils
  * @see AnnotationUtils#isSynthesizedAnnotation(java.lang.annotation.Annotation)
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotationConfigurationException extends NestedRuntimeException {
 

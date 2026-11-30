@@ -26,6 +26,7 @@ import java.security.cert.X509Certificate;
 import java.util.List;
 import java.util.function.Consumer;
 
+import infra.test.classpath.resources.WithPackageResources;
 import infra.util.function.ThrowingConsumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -40,6 +41,7 @@ import static org.mockito.Mockito.times;
  * @author Scott Frederick
  * @author Phillip Webb
  */
+@WithPackageResources({ "test-cert.pem", "test-key.pem" })
 class PemSslStoreBundleTests {
 
   private static final String CERTIFICATE = """
@@ -133,7 +135,7 @@ class PemSslStoreBundleTests {
   @Test
   void createWithDetailsWhenHasKeyStoreDetailsCertAndEncryptedKey() {
     PemSslStoreDetails keyStoreDetails = PemSslStoreDetails.forCertificate("classpath:test-cert.pem")
-            .withPrivateKey("classpath:ssl/pkcs8/key-rsa-encrypted.pem")
+            .withPrivateKey("classpath:infra/core/ssl/pkcs8/rsa-aes-256-cbc.key")
             .withPrivateKeyPassword("test");
     PemSslStoreDetails trustStoreDetails = null;
     PemSslStoreBundle bundle = new PemSslStoreBundle(keyStoreDetails, trustStoreDetails);

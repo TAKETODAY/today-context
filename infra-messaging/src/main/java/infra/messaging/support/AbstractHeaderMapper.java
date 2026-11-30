@@ -30,7 +30,7 @@ import infra.util.StringUtils;
  *
  * @param <T> type of the instance to and from which headers will be mapped
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractHeaderMapper<T> implements HeaderMapper<T> {
 

@@ -37,7 +37,7 @@ import org.openjdk.jcstress.infra.results.II_Result;
  * publishing {@code result} via the {@code NORMAL} terminal-state release write.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @JCStressTest
 @Description("成功完成后 getNow() 必须非 null（无可见性窗口）")

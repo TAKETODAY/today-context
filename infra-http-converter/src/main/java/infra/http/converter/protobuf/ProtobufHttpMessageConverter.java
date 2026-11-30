@@ -70,7 +70,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JsonFormat
  * @see ProtobufJsonFormatHttpMessageConverter
- * @since 4.0
+ * @since 1.0
  */
 public class ProtobufHttpMessageConverter extends AbstractHttpMessageConverter<MessageOrBuilder> {
 

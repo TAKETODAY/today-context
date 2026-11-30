@@ -30,7 +30,7 @@ import freemarker.template.Configuration;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FreeMarkerConfigurer
  * @see FreeMarkerView
- * @since 4.0
+ * @since 1.0
  */
 public interface FreeMarkerConfig {
 

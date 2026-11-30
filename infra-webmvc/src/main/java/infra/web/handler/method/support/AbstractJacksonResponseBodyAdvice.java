@@ -35,7 +35,7 @@ import infra.web.handler.method.ResponseBodyAdvice;
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/11 20:59
+ * @since 1.0
  */
 public abstract class AbstractJacksonResponseBodyAdvice implements ResponseBodyAdvice<Object> {
 

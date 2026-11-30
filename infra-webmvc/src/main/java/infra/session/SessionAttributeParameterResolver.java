@@ -31,7 +31,7 @@ import infra.web.handler.method.support.AbstractNamedValueResolvingStrategy;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SessionAttribute
  * @see Session#getAttribute(String)
- * @since 2019-09-27 22:42
+ * @since 1.0
  */
 public class SessionAttributeParameterResolver extends AbstractNamedValueResolvingStrategy {
 

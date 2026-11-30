@@ -51,7 +51,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Rossen Stoyanchev
  * @see <a href="https://www.ietf.org/rfc/rfc3986.txt">RFC 3986</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class UriUtils {
 

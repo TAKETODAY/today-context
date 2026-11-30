@@ -39,7 +39,7 @@ import infra.util.PropertyPlaceholderHandler;
  * @author Chris Beams
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractPropertyResolver implements ConfigurablePropertyResolver, PlaceholderResolver {
 
@@ -62,7 +62,6 @@ public abstract class AbstractPropertyResolver implements ConfigurablePropertyRe
    * in the root of the classpath.
    *
    * @see #getDefaultEscapeCharacter()
-   * @since 5.0
    */
   public static final String DEFAULT_PLACEHOLDER_ESCAPE_CHARACTER_PROPERTY_NAME =
           "infra.placeholder.escapeCharacter.default";
@@ -73,14 +72,12 @@ public abstract class AbstractPropertyResolver implements ConfigurablePropertyRe
    * value. Consequently, {@link #getDefaultEscapeCharacter()} prevents the use
    * of {@link Character#MIN_VALUE} as the actual escape character.
    *
-   * @since 5.0
    */
   static final Character UNDEFINED_ESCAPE_CHARACTER = Character.MIN_VALUE;
 
   /**
    * Cached value for the default escape character.
    *
-   * @since 5.0
    */
   static volatile @Nullable Character defaultEscapeCharacter = UNDEFINED_ESCAPE_CHARACTER;
 
@@ -363,7 +360,6 @@ public abstract class AbstractPropertyResolver implements ConfigurablePropertyRe
    * @see #DEFAULT_PLACEHOLDER_ESCAPE_CHARACTER_PROPERTY_NAME
    * @see PropertyPlaceholderHandler#ESCAPE_CHARACTER
    * @see InfraStrategies
-   * @since 5.0
    */
   @Nullable
   public static Character getDefaultEscapeCharacter() throws IllegalArgumentException {

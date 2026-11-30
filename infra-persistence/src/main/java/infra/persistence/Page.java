@@ -66,7 +66,7 @@ import infra.util.Assert;
  *
  * @param <T> the type of elements in the rows list
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class Page<T> {
 

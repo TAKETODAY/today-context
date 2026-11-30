@@ -44,7 +44,7 @@ import javax.xml.xpath.XPathFactory;
  * @author Andy Wilkinson
  * @author Mike Smithson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class PluginXmlParser {
 

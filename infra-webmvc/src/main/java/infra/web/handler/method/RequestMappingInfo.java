@@ -56,7 +56,7 @@ import infra.web.util.pattern.PathPatternParser;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/1 21:41
+ * @since 1.0
  */
 public final class RequestMappingInfo implements RequestCondition<RequestMappingInfo> {
 
@@ -193,7 +193,6 @@ public final class RequestMappingInfo implements RequestCondition<RequestMapping
    * Return the version condition of this {@link RequestMappingInfo},
    * or an instance without a version.
    *
-   * @since 5.0
    */
   public VersionRequestCondition getVersionCondition() {
     return this.versionCondition;
@@ -496,7 +495,6 @@ public final class RequestMappingInfo implements RequestCondition<RequestMapping
     /**
      * Set the API version condition.
      *
-     * @since 5.0
      */
     Builder version(String version);
 
@@ -830,7 +828,6 @@ public final class RequestMappingInfo implements RequestCondition<RequestMapping
      * Set the strategy for API versioning.
      *
      * @param apiVersionStrategy the strategy to use
-     * @since 5.0
      */
     public void setApiVersionStrategy(@Nullable ApiVersionStrategy apiVersionStrategy) {
       this.apiVersionStrategy = apiVersionStrategy;
@@ -839,7 +836,6 @@ public final class RequestMappingInfo implements RequestCondition<RequestMapping
     /**
      * Return the configured strategy for API versioning.
      *
-     * @since 5.0
      */
     @Nullable
     public ApiVersionStrategy getApiVersionStrategy() {

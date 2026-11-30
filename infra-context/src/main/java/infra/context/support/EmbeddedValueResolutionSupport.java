@@ -29,7 +29,7 @@ import infra.core.StringValueResolver;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 16:34
+ * @since 1.0
  */
 public class EmbeddedValueResolutionSupport implements EmbeddedValueResolverAware {
 

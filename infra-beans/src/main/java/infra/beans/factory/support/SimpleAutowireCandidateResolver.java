@@ -33,7 +33,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @author Mark Fisher
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/22 21:30
+ * @since 1.0
  */
 public class SimpleAutowireCandidateResolver implements AutowireCandidateResolver {
 
@@ -60,7 +60,6 @@ public class SimpleAutowireCandidateResolver implements AutowireCandidateResolve
    * @see BeanFactoryUtils#beansOfTypeIncludingAncestors(BeanFactory, Class)
    * @see infra.beans.factory.config.BeanDefinition#isAutowireCandidate()
    * @see AbstractBeanDefinition#isDefaultCandidate()
-   * @since 5.0
    */
   public static <T> Map<String, T> resolveAutowireCandidates(ConfigurableBeanFactory lbf, Class<T> type) {
     return resolveAutowireCandidates(lbf, type, true, true);
@@ -88,7 +87,6 @@ public class SimpleAutowireCandidateResolver implements AutowireCandidateResolve
    * @see BeanFactoryUtils#beansOfTypeIncludingAncestors(BeanFactory, Class, boolean, boolean)
    * @see infra.beans.factory.config.BeanDefinition#isAutowireCandidate()
    * @see AbstractBeanDefinition#isDefaultCandidate()
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public static <T> Map<String, T> resolveAutowireCandidates(ConfigurableBeanFactory lbf, Class<T> type,

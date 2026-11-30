@@ -26,7 +26,7 @@ import infra.test.web.support.AbstractHeaderAssertions;
  *
  * @author Rob Worsnop
  * @see RestTestClient.ResponseSpec#expectHeader()
- * @since 5.0
+ * @since 1.0
  */
 public class HeaderAssertions extends AbstractHeaderAssertions<ExchangeResult, RestTestClient.ResponseSpec> {
 

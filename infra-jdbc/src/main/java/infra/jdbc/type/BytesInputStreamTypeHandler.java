@@ -29,7 +29,7 @@ import java.sql.SQLException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2021/2/12 13:51
+ * @since 1.0
  */
 public class BytesInputStreamTypeHandler extends BasicTypeHandler<InputStream> {
 

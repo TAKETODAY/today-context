@@ -45,7 +45,7 @@ import infra.core.ArraySizeTrimmer;
  *
  * @param <E> element type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/4 19:53
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class SmartList<E> extends AbstractList<E> implements RandomAccess, ArraySizeTrimmer, Serializable {

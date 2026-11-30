@@ -26,7 +26,7 @@ import infra.messaging.MessageChannel;
  * ChannelInterceptors} and allows interception of message sending.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface InterceptableChannel {
 

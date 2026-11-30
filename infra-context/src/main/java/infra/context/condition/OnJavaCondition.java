@@ -34,7 +34,7 @@ import infra.core.type.AnnotatedTypeMetadata;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnJava
- * @since 4.0 2022/4/4 12:23
+ * @since 1.0
  */
 @Order(Ordered.HIGHEST_PRECEDENCE + 20)
 class OnJavaCondition extends InfraCondition {

@@ -55,7 +55,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 09.12.2003
+ * @since 1.0
  */
 @SuppressWarnings("resource")
 public class AutoProxyCreatorTests {

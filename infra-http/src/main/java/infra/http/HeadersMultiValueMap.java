@@ -20,7 +20,7 @@ import infra.util.MultiValueMap;
  * to the underlying {@code HttpHeaders} object.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/3/14 20:35
+ * @since 1.0
  */
 public final class HeadersMultiValueMap extends AbstractMap<String, List<String>> implements MultiValueMap<String, String> {
 

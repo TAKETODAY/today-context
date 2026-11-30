@@ -48,7 +48,7 @@ import infra.test.context.NestedTestConfiguration;
  * @author Sam Brannen
  * @see ApplicationEvents
  * @see ApplicationEventsTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

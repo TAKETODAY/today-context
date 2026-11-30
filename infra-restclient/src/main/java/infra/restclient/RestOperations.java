@@ -41,7 +41,7 @@ import infra.util.MultiValueMap;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RestTemplate
- * @since 4.0
+ * @since 1.0
  */
 public interface RestOperations {
 

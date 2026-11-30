@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Chris Beams
  * @author TODAY 2021/9/30 23:49
- * @since 4.0
+ * @since 1.0
  */
 public abstract class BeanFactoryUtils {
 

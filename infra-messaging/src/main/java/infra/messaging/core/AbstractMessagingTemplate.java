@@ -32,7 +32,7 @@ import infra.messaging.MessagingException;
  * @author Rossen Stoyanchev
  * @author Stephane Nicoll
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMessagingTemplate<D> extends AbstractMessageReceivingTemplate<D>
         implements MessageRequestReplyOperations<D> {

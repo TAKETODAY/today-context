@@ -35,7 +35,7 @@ import infra.util.ClassUtils;
  * with component classes (e.g., {@link Configuration @Configuration} classes).
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AnnotationConfigContextLoaderUtils {
 

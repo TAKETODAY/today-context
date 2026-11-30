@@ -30,7 +30,7 @@ import infra.core.testfixture.nullness.marked.unmarked.PackageUnmarkedJSpecifyPr
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/9/27 12:05
+ * @since 1.0
  */
 class NullnessTests {
 

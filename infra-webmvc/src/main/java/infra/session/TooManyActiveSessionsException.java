@@ -23,7 +23,7 @@ import java.io.Serial;
  * reached and the server is refusing to create any new sessions.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/28 22:35
+ * @since 1.0
  */
 public class TooManyActiveSessionsException extends IllegalStateException {
 

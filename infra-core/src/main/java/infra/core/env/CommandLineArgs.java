@@ -32,7 +32,7 @@ import java.util.Set;
  *
  * @author Chris Beams
  * @see SimpleCommandLineArgsParser
- * @since 4.0
+ * @since 1.0
  */
 final class CommandLineArgs {
 

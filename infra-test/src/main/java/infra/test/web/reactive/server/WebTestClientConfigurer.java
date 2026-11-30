@@ -31,7 +31,7 @@ import infra.test.web.mock.client.MockMvcHttpConnector;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MockServerConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public interface WebTestClientConfigurer {
 

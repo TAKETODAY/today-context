@@ -41,7 +41,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PatternResourceLoader
- * @since 2.1.7 2019-12-05 12:52
+ * @since 1.0
  */
 public interface ResourceLoader {
 

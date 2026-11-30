@@ -37,7 +37,7 @@ import reactor.core.publisher.Mono;
  * @see <a href="https://tools.ietf.org/html/rfc7578">RFC 7578 (multipart/form-data)</a>
  * @see <a href="https://tools.ietf.org/html/rfc2183">RFC 2183 (Content-Disposition)</a>
  * @see <a href="https://www.w3.org/TR/html5/forms.html#multipart-form-data">HTML5 (multipart forms)</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface Part {
 

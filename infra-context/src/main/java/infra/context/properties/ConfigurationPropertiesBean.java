@@ -63,7 +63,7 @@ import infra.validation.annotation.Validated;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #getAll(ApplicationContext)
  * @see #get(ApplicationContext, Object, String)
- * @since 4.0
+ * @since 1.0
  */
 public final class ConfigurationPropertiesBean {
 

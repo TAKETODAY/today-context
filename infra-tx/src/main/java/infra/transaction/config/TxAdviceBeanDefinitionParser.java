@@ -46,7 +46,7 @@ import infra.util.xml.DomUtils;
  * @author Juergen Hoeller
  * @author Adrian Colyer
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 class TxAdviceBeanDefinitionParser extends AbstractSingleBeanDefinitionParser {
 

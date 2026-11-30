@@ -40,7 +40,7 @@ import infra.core.annotation.AliasFor;
  * @see ReflectiveRuntimeHintsRegistrar
  * @see RegisterReflection @RegisterReflection
  * @see RegisterReflectionForBinding @RegisterReflectionForBinding
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

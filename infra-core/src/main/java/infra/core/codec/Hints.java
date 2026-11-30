@@ -34,7 +34,7 @@ import infra.util.ObjectUtils;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ResourceRegionEncoder#BOUNDARY_STRING_HINT
- * @since 4.0
+ * @since 1.0
  */
 public abstract class Hints {
 

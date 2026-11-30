@@ -131,7 +131,7 @@ import infra.web.util.UriBuilderFactory;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -187,14 +187,12 @@ public @interface HttpExchange {
    * case the method-level values override type-level values.
    * <p>By default, this is empty.
    *
-   * @since 5.0
    */
   String[] headers() default {};
 
   /**
    * The API version associated with the request.
    *
-   * @since 5.0
    */
   String version() default "";
 

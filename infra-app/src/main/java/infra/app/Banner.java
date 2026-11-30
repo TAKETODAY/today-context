@@ -31,7 +31,7 @@ import infra.core.env.Environment;
  * @author Michael Stummvoll
  * @author Jeremy Rickard
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/29 17:56
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Banner {

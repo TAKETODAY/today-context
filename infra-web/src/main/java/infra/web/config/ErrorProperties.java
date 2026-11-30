@@ -28,7 +28,7 @@ import infra.beans.factory.annotation.Value;
  * @author Vedran Pavic
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ErrorProperties {
 

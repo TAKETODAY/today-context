@@ -29,7 +29,7 @@ import infra.test.context.event.annotation.AfterTestMethod;
  *
  * @author Frank Scheffler
  * @see AfterTestMethod @AfterTestMethod
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AfterTestMethodEvent extends TestContextEvent {

@@ -25,7 +25,7 @@ import infra.web.socket.WebSocketHandler;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public interface WebSocketConfigurer {
 

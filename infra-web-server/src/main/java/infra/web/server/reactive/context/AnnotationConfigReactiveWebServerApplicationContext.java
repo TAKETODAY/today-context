@@ -60,7 +60,7 @@ import infra.util.ObjectUtils;
  * @see #scan(String...)
  * @see ReactiveWebServerApplicationContext
  * @see AnnotationConfigApplicationContext
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotationConfigReactiveWebServerApplicationContext
         extends ReactiveWebServerApplicationContext implements AnnotationConfigRegistry {

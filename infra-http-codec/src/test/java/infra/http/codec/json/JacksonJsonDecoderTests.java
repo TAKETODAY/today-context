@@ -60,7 +60,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  * Tests for {@link JacksonJsonDecoder}.
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 class JacksonJsonDecoderTests extends AbstractDecoderTests<JacksonJsonDecoder> {
 

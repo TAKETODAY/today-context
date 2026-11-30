@@ -23,7 +23,7 @@ package infra.beans.factory.parsing;
  * providing no-op implementations of all callback methods.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class EmptyReaderEventListener implements ReaderEventListener {
 

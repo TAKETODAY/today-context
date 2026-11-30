@@ -54,7 +54,7 @@ import infra.web.ServerHttpExchange;
  * @see Filter
  * @see FilterChain
  * @see DispatcherHandler
- * @since 5.0
+ * @since 1.0
  */
 public abstract class GenericFilterBean extends OrderedSupport implements Filter, BeanNameAware, EnvironmentAware,
         EnvironmentCapable, Ordered, InitializingBean, DisposableBean {

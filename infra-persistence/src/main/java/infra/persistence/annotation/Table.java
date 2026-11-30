@@ -41,7 +41,7 @@ import infra.core.annotation.AliasFor;
  * }</pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/16 21:05
+ * @since 1.0
  */
 @RegisterBeanMetadata
 @Documented

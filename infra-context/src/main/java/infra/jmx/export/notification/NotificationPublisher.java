@@ -45,7 +45,7 @@ import infra.jmx.export.MBeanExporter;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see NotificationPublisherAware
  * @see MBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface NotificationPublisher {

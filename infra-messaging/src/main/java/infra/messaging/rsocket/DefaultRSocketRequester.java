@@ -46,7 +46,7 @@ import reactor.core.publisher.Mono;
  * Default implementation of {@link RSocketRequester}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 final class DefaultRSocketRequester implements RSocketRequester {
 

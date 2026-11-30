@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD;
  * Integration tests for {@link ApplicationEvents} in conjunction with JUnit Jupiter.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Execution(SAME_THREAD)
 @JUnitConfig

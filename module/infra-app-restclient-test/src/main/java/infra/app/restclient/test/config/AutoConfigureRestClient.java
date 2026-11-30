@@ -35,7 +35,7 @@ import infra.restclient.RestTemplateBuilder;
  * {@link RestClient.Builder RestClient.Builder} and a {@link RestTemplateBuilder}.
  *
  * @author Andy Wilkinson
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

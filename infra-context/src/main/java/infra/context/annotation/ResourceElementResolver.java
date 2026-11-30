@@ -48,7 +48,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CommonAnnotationBeanPostProcessor
  * @see jakarta.annotation.Resource
- * @since 5.0
+ * @since 1.0
  */
 public abstract class ResourceElementResolver {
 

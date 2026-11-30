@@ -38,7 +38,7 @@ import org.xml.sax.ext.LexicalHandler;
  * @see #setDTDHandler(DTDHandler)
  * @see #setEntityResolver(EntityResolver)
  * @see #setErrorHandler(ErrorHandler)
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractXMLReader implements XMLReader {
 

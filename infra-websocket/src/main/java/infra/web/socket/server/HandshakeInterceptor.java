@@ -33,7 +33,7 @@ import infra.web.socket.WebSocketHandler;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.web.socket.server.support.WebSocketHttpRequestHandler
- * @since 4.0
+ * @since 1.0
  */
 public interface HandshakeInterceptor {
 

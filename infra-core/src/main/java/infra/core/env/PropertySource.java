@@ -49,7 +49,7 @@ import infra.util.ObjectUtils;
  * @see PropertyResolver
  * @see PropertySourcesPropertyResolver
  * @see PropertySources
- * @since 4.0
+ * @since 1.0
  */
 public abstract class PropertySource<T> {
 

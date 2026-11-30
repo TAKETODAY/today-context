@@ -32,7 +32,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @see #setJndiTemplate
  * @see #setJndiEnvironment
- * @since 4.0
+ * @since 1.0
  */
 public class JndiAccessor {
 

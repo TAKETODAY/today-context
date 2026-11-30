@@ -53,7 +53,7 @@ import infra.util.Assert;
  *
  * @author Juergen Hoeller
  * @see LobCreator
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractLobCreatingPreparedStatementCallback implements PreparedStatementCallback<Integer> {
 

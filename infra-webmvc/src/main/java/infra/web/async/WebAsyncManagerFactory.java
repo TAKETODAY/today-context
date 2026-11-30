@@ -36,7 +36,7 @@ import infra.web.util.TimeoutUtils;
  * task executor, default timeout, and processing interceptors.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/3 22:26
+ * @since 1.0
  */
 public class WebAsyncManagerFactory {
 

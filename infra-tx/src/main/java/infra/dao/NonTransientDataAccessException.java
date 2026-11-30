@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * @author Thomas Risberg
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.sql.SQLNonTransientException
- * @since 4.0
+ * @since 1.0
  */
 public abstract class NonTransientDataAccessException extends DataAccessException {
 

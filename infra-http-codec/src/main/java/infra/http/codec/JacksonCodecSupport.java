@@ -58,7 +58,7 @@ import tools.jackson.databind.ser.FilterProvider;
  * @param <T> the type of {@link ObjectMapper}
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public abstract class JacksonCodecSupport<T extends ObjectMapper> {
 

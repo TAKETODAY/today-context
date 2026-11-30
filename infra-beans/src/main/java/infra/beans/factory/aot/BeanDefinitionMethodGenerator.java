@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinitionMethodGeneratorFactory
- * @since 4.0
+ * @since 1.0
  */
 class BeanDefinitionMethodGenerator {
 

@@ -30,7 +30,7 @@ import infra.web.view.ModelAndView;
  * by exception handler methods. Error response interceptors run before resolution.
  *
  * @author Brian Clozel
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ErrorResponseViewResolver {

@@ -26,7 +26,7 @@ import java.util.List;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/9/30 22:38
- * @since 4.0
+ * @since 1.0
  */
 public interface AliasRegistry {
 

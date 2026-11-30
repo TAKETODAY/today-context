@@ -37,7 +37,7 @@ import ch.qos.logback.core.spi.ContextAwareBase;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see IfNestedWithinSecondPhaseElementSC
- * @since 4.0
+ * @since 1.0
  */
 class InfraProfileIfNestedWithinSecondPhaseElementSanityChecker extends ContextAwareBase implements SanityChecker {
 

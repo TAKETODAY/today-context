@@ -30,7 +30,7 @@ import javax.cache.annotation.CacheKeyInvocationContext;
  *
  * @param <A> the annotation type
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class DefaultCacheKeyInvocationContext<A extends Annotation> extends DefaultCacheInvocationContext<A>
         implements CacheKeyInvocationContext<A> {

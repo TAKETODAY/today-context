@@ -42,7 +42,7 @@ import java.sql.SQLException;
  * @see JdbcTemplate#query(PreparedStatementCreator, RowCallbackHandler)
  * @see JdbcTemplate#update(PreparedStatementCreator)
  * @see SqlProvider
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface PreparedStatementCreator {

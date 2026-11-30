@@ -49,7 +49,7 @@ import infra.web.handler.method.HandlerParameter;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MatrixVariable
- * @since 4.0 2022/1/23 22:22
+ * @since 1.0
  */
 public class MatrixVariableMethodArgumentResolver extends AbstractNamedValueResolvingStrategy {
 

@@ -25,7 +25,7 @@ import infra.beans.factory.DisposableBean;
 
 /**
  * @author Juergen Hoeller
- * @since 21.08.2003
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DerivedTestBean extends TestBean implements Serializable, BeanNameAware, DisposableBean {

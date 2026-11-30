@@ -27,7 +27,7 @@ import infra.web.handler.method.HandlerMethod;
  * and allows interceptors to short-circuit the request processing.
  *
  * @author TODAY 2021/8/8 14:57
- * @since 4.0
+ * @since 1.0
  */
 public abstract class InterceptorChain {
 

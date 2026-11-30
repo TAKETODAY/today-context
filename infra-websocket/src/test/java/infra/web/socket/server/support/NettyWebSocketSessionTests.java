@@ -57,7 +57,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/8/14 21:58
+ * @since 1.0
  */
 class NettyWebSocketSessionTests {
 

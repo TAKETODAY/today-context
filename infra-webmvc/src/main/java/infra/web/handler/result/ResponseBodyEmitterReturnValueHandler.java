@@ -52,7 +52,7 @@ import infra.web.handler.method.HandlerMethod;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/9 13:36
+ * @since 1.0
  */
 public class ResponseBodyEmitterReturnValueHandler implements SmartReturnValueHandler {
 

@@ -30,7 +30,7 @@ package infra.aop;
  * @author Rod Johnson
  * @author TODAY 2021/2/1 18:47
  * @see IntroductionInterceptor
- * @since 3.0
+ * @since 1.0
  */
 public interface IntroductionAdvisor extends Advisor, IntroductionInfo {
 

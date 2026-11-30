@@ -37,7 +37,7 @@ import infra.jdbc.datasource.init.ResourceDatabasePopulator;
  * @author Dave Syer
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 22:10
+ * @since 1.0
  */
 class InitializeDatabaseBeanDefinitionParser extends AbstractBeanDefinitionParser {
 

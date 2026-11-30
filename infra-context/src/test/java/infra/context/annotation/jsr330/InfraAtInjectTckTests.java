@@ -53,7 +53,7 @@ import static org.junit.jupiter.api.DynamicTest.dynamicTest;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @see org.atinject.tck.Tck
- * @since 3.0
+ * @since 1.0
  */
 class InfraAtInjectTckTests {
 

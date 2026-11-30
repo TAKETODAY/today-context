@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/10/5 13:38
+ * @since 1.0
  */
 class ExceptionTests {
 

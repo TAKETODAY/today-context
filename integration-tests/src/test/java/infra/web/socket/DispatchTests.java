@@ -48,7 +48,7 @@ import static org.assertj.core.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/12/16 14:23
+ * @since 1.0
  */
 @TestPropertySource(properties = "logging.level.web=info")
 @ActiveProfiles("dev")

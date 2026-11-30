@@ -109,7 +109,7 @@ import infra.util.StringUtils;
  * @author Rick Evans
  * @author Juergen Hoeller
  * @see Conventions#attributeNameToPropertyName(String)
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractSimpleBeanDefinitionParser extends AbstractSingleBeanDefinitionParser {
 

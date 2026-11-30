@@ -32,7 +32,7 @@ import javax.script.ScriptEngine;
  * Detected and used by {@link ScriptTemplateView}.
  *
  * @author Sebastien Deleuze
- * @since 4.0
+ * @since 1.0
  */
 public interface ScriptTemplateConfig {
 

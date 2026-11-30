@@ -42,7 +42,7 @@ import infra.core.ResolvableType;
  * @see BeanFactory#getBean(String, Object...)
  * @see BeanFactory#getBean(Class, Object...)
  * @see BeanFactory#getBeanProvider(ResolvableType)
- * @since 4.0 2022/3/7 12:44
+ * @since 1.0
  */
 public class LookupOverride extends MethodOverride {
 

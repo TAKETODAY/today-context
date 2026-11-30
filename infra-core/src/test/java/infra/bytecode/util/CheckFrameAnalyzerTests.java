@@ -59,7 +59,7 @@ import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/24 11:12
+ * @since 1.0
  */
 class CheckFrameAnalyzerTests extends AsmTest {
 

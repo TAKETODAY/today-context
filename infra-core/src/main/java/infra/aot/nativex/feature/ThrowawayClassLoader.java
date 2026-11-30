@@ -30,7 +30,7 @@ import java.net.URL;
  * initialization.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class ThrowawayClassLoader extends ClassLoader {
 

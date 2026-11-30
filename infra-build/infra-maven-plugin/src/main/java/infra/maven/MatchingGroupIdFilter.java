@@ -31,7 +31,7 @@ import org.apache.maven.shared.artifact.filter.collection.AbstractArtifactFeatur
  *
  * @author Mark Ingram
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class MatchingGroupIdFilter extends AbstractArtifactFeatureFilter {
 

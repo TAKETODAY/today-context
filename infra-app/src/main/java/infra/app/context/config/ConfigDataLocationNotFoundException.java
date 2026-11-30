@@ -28,7 +28,7 @@ import infra.util.Assert;
  * found.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class ConfigDataLocationNotFoundException extends ConfigDataNotFoundException {
 

@@ -34,7 +34,7 @@ import infra.lang.CheckReturnValue;
  *
  * @param <A> the actual type
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class ObjectContentAssert<A> extends AbstractObjectAssert<ObjectContentAssert<A>, A> {
 

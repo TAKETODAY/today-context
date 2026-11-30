@@ -56,7 +56,7 @@ import reactor.core.publisher.Mono;
  * @author Sam Brannen
  * @see EntityExchangeResult
  * @see FluxExchangeResult
- * @since 4.0
+ * @since 1.0
  */
 public class ExchangeResult {
 

@@ -30,7 +30,7 @@ import java.util.concurrent.Executor;
  *
  * @param <V> Value type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/2/26 15:57
+ * @since 1.0
  */
 public class Promise<V extends @Nullable Object> extends AbstractFuture<V> {
 

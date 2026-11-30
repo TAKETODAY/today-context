@@ -29,10 +29,12 @@ javadoc {
 generateAntoraYml {
   asciidocAttributes = project.provider({
     String versionString = project.version.toString()
+    String releaseType = DocumentationVersion.artifactReleaseType(versionString)
     return [
-        "infra-version"             : versionString,
-        "artifact-release-type"     : DocumentationVersion.artifactReleaseType(versionString),
-        "native-build-tools-version": project.property('nativeBuildToolsVersion')
+        "infra-version"               : versionString,
+        "artifact-release-type"       : releaseType,
+        "today-framework-docs-version": releaseType == 'snapshot' ? 'snapshot' : versionString,
+        "native-build-tools-version"  : project.property('nativeBuildToolsVersion')
     ]
   })
 }

@@ -38,7 +38,7 @@ import infra.jdbc.core.JdbcTemplate;
  * @see SingleConnectionDataSource#shouldClose
  * @see DataSourceUtils#releaseConnection
  * @see JdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public interface SmartDataSource extends DataSource {
 

@@ -53,7 +53,7 @@ import infra.web.annotation.RequestMapping;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.web.bind.WebDataBinder
- * @since 4.0 2022/4/8 22:49
+ * @since 1.0
  */
 @Documented
 @Target({ ElementType.METHOD })

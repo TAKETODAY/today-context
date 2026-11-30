@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 06.04.2004
+ * @since 1.0
  */
 public class ConcurrencyThrottleInterceptorTests {
 

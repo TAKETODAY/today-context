@@ -36,7 +36,7 @@ import infra.util.StreamUtils;
  * @author Marten Deinum
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/1 19:57
+ * @since 1.0
  */
 class JdkClientHttpResponse implements ClientHttpResponse {
 
@@ -46,9 +46,6 @@ class JdkClientHttpResponse implements ClientHttpResponse {
 
   private final InputStream body;
 
-  /**
-   * @since 5.0
-   */
   public JdkClientHttpResponse(HttpResponse<InputStream> response, HttpHeaders httpHeaders, @Nullable InputStream body) {
     this.response = response;
     this.headers = httpHeaders;

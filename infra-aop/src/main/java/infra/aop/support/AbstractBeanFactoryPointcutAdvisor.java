@@ -41,7 +41,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setAdviceBeanName
  * @see DefaultBeanFactoryPointcutAdvisor
- * @since 4.0 2021/12/10 21:20
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractBeanFactoryPointcutAdvisor extends AbstractPointcutAdvisor implements BeanFactoryAware {

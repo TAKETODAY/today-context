@@ -43,7 +43,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Module#getResourceAsStream
  * @see ClassPathResource
- * @since 4.0
+ * @since 1.0
  */
 public class ModuleResource extends AbstractResource {
 

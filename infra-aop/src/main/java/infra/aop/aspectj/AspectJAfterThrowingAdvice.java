@@ -31,7 +31,7 @@ import infra.aop.AfterAdvice;
  * Framework AOP advice wrapping an AspectJ after-throwing advice method.
  *
  * @author Rod Johnson
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AspectJAfterThrowingAdvice extends AbstractAspectJAdvice

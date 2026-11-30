@@ -34,7 +34,7 @@ import java.util.ArrayList;
  *
  * @author Arjen Poutsma
  * @see Node
- * @since 4.0
+ * @since 1.0
  */
 class DomContentHandler implements ContentHandler {
 

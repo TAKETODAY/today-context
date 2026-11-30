@@ -22,7 +22,7 @@ import infra.bytecode.ClassVisitor;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-09-02 17:20
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ClassGenerator {

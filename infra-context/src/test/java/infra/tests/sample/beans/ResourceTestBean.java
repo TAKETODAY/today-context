@@ -26,7 +26,7 @@ import infra.core.io.Resource;
 
 /**
  * @author Juergen Hoeller
- * @since 01.04.2004
+ * @since 1.0
  */
 public class ResourceTestBean {
 

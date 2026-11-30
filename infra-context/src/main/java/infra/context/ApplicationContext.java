@@ -61,14 +61,13 @@ import infra.core.io.ResourceLoader;
  * @see ConfigurableApplicationContext
  * @see BeanFactory
  * @see ResourceLoader
- * @since 2018-06-23 16:39:36
+ * @since 1.0
  */
 public interface ApplicationContext extends HierarchicalBeanFactory, MessageSource,
         ApplicationEventPublisher, PatternResourceLoader, EnvironmentCapable {
 
   /**
    * @see Environment
-   * @since 4.0
    */
   String APPLICATION_NAME = "app.name";
 
@@ -84,7 +83,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    * Get the bean factory associated with this context.
    *
    * @return the bean factory for this context
-   * @since 3.0
    */
   BeanFactory getBeanFactory();
 
@@ -93,7 +91,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    *
    * @throws IllegalArgumentException bean factory not a requiredType
    * @see #getBeanFactory()
-   * @since 4.0
    */
   <T> T unwrapFactory(Class<T> requiredType);
 
@@ -108,7 +105,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    * Get context's state
    *
    * @return context's state
-   * @since 2.1.5
    */
   State getState();
 
@@ -116,7 +112,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    * Return the unique id of this application context.
    *
    * @return the unique id of the context
-   * @since 4.0
    */
   String getId();
 
@@ -124,7 +119,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    * Return a name for the deployed application that this context belongs to.
    *
    * @return a name for the deployed application, or the empty String by default
-   * @since 4.0
    */
   String getApplicationName();
 
@@ -132,7 +126,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    * Return a friendly name for this context.
    *
    * @return a display name for this context (never {@code null})
-   * @since 4.0
    */
   String getDisplayName();
 
@@ -141,7 +134,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    * and this is the root of the context hierarchy.
    *
    * @return the parent context, or {@code null} if there is no parent
-   * @since 4.0
    */
   @Nullable
   ApplicationContext getParent();
@@ -174,7 +166,6 @@ public interface ApplicationContext extends HierarchicalBeanFactory, MessageSour
    * Return the ExpressionEvaluator of this context.
    *
    * @return the ExpressionEvaluator associated with this context
-   * @since 4.0
    */
   ExpressionEvaluator getExpressionEvaluator();
 

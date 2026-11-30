@@ -56,7 +56,7 @@ import infra.core.task.TaskExecutor;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationAsyncExecutionInterceptor
  * @see AsyncAnnotationAdvisor
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

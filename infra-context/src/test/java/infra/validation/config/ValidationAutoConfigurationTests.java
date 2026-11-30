@@ -57,7 +57,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/23 21:06
+ * @since 1.0
  */
 class ValidationAutoConfigurationTests {
 

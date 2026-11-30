@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Phillip Webb
  * @author Madhura Bhave
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ConfigDataException extends RuntimeException {
 

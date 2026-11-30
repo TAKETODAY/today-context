@@ -32,7 +32,7 @@ import reactor.core.publisher.Mono;
  * A HandlerMethodReturnValueHandler that wraps and delegates to others.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class HandlerMethodReturnValueHandlerComposite implements HandlerMethodReturnValueHandler {
 

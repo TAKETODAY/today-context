@@ -66,7 +66,7 @@ import infra.web.handler.method.support.ParameterResolvingRegistryFactory;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/11/30 22:33
+ * @since 1.0
  */
 public final class ControllerMethodResolver {
 

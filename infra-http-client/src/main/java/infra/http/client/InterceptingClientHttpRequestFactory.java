@@ -36,7 +36,7 @@ import infra.http.HttpRequest;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ClientHttpRequestFactory
  * @see ClientHttpRequestInterceptor
- * @since 4.0
+ * @since 1.0
  */
 public class InterceptingClientHttpRequestFactory extends ClientHttpRequestFactoryWrapper {
 
@@ -60,7 +60,6 @@ public class InterceptingClientHttpRequestFactory extends ClientHttpRequestFacto
    * Constructor variant with an additional predicate to decide whether to
    * buffer the response.
    *
-   * @since 5.0
    */
   public InterceptingClientHttpRequestFactory(ClientHttpRequestFactory requestFactory,
           @Nullable List<ClientHttpRequestInterceptor> interceptors,

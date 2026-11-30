@@ -49,7 +49,7 @@ import infra.util.ReflectionUtils;
  * <p>Primarily intended for use within the framework.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public abstract class BeanOverrideUtils {
 

@@ -39,7 +39,7 @@ import infra.lang.Unmodifiable;
  * @param <V> the value element type
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.7 2020-01-27 13:06
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes" })
 public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, List<V>> {
@@ -75,7 +75,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * @param v the value to check
    * @return {@code true} if the map contains the specified key and the
    * associated list contains the specified value, {@code false} otherwise
-   * @since 5.0
    */
   default boolean contains(K k, V v) {
     List<V> values = get(k);
@@ -112,7 +111,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * @param key they key
    * @param values the values to be added
    * @see ObjectUtils#isNotEmpty(Object[])
-   * @since 4.0
    */
   default void addAll(K key, V @Nullable [] values) {
     if (ObjectUtils.isNotEmpty(values)) {
@@ -129,7 +127,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * @param key they key
    * @param values the values to be added
    * @see CollectionUtils#isNotEmpty(Collection)
-   * @since 4.0
    */
   default void addAll(K key, @Nullable Collection<? extends V> values) {
     if (CollectionUtils.isNotEmpty(values)) {
@@ -145,7 +142,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    *
    * @param key they key
    * @param values the values to be added
-   * @since 4.0
    */
   default void addAll(K key, @Nullable Enumeration<? extends V> values) {
     if (values != null) {
@@ -173,7 +169,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * Add all the values of the given {@code MultiValueMap} to the current values.
    *
    * @param pair Entry
-   * @since 4.0
    */
   default void addAll(Entry<K, ? extends Collection<V>> pair) {
     addAll(pair.getKey(), pair.getValue());
@@ -206,7 +201,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * (A {@code null} return can also indicate that the map
    * previously associated {@code null} with {@code key}.)
    * @see #remove(Object)
-   * @since 5.0
    */
   @Nullable
   List<V> setOrRemove(K key, @Nullable V value);
@@ -222,7 +216,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * @param value the values
    * @see Map#put(Object, Object)
    * @see #remove(Object)
-   * @since 5.0
    */
   @Nullable
   List<V> setOrRemove(K key, V @Nullable [] value);
@@ -242,7 +235,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * previously associated {@code null} with {@code key}.)
    * @see Map#put(Object, Object)
    * @see #remove(Object)
-   * @since 5.0
    */
   @Nullable
   List<V> setOrRemove(K key, @Nullable Collection<V> value);
@@ -252,7 +244,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    *
    * @param key the key
    * @param value the value to set
-   * @since 5.0
    */
   @Nullable
   List<V> set(K key, @Nullable V value);
@@ -280,7 +271,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * the latter returns a copy.
    *
    * @return a single value representation of this map
-   * @since 5.0
    */
   default Map<K, V> asSingleValueMap() {
     return new MultiToSingleValueMapAdapter<>(this);
@@ -310,7 +300,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * @param function a function which produces a new array of the desired
    * type and the provided length
    * @return a map with array values
-   * @since 3.0
    */
   default Map<K, V[]> toArrayMap(IntFunction<V[]> function) {
     LinkedHashMap<K, V[]> singleValueMap = CollectionUtils.newLinkedHashMap(size());
@@ -325,7 +314,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * @param newMap the map to copy into
    * @param mappingFunction a function which produces a new array of the
    * desired type and the provided length
-   * @since 3.0
    */
   default void copyToArrayMap(Map<K, V[]> newMap, IntFunction<V[]> mappingFunction) {
     Assert.notNull(newMap, "newMap is required");
@@ -343,7 +331,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * Apply a read-only {@code MultiValueMap} wrapper around this {@code MultiValueMap}, if necessary.
    *
    * @return a read-only variant of the MultiValueMap, or the original map as-is
-   * @since 4.0
    */
   default MultiValueMap<K, V> asReadOnly() {
     return new UnmodifiableMultiValueMap<>(this);
@@ -354,7 +341,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * this map via {@link #asReadOnly()}.
    *
    * @return a writable variant of the MultiValueMap, or the original headers as-is
-   * @since 4.0
    */
   default MultiValueMap<K, V> asWritable() {
     return this;
@@ -373,7 +359,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    *
    * @param targetMap the original map
    * @return the adapted multi-value map (wrapping the original map)
-   * @since 4.0
    */
   static <K, V> MultiValueMapAdapter<K, V> forAdaptation(Map<K, List<V>> targetMap) {
     return new MultiValueMapAdapter<>(targetMap);
@@ -423,7 +408,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    * @param targetMap the original map
    * @param mappingFunction list mapping function
    * @return the adapted multi-value map (wrapping the original map)
-   * @since 4.0
    */
   static <K, V> MappingMultiValueMap<K, V> forAdaptation(Map<K, List<V>> targetMap, Function<K, List<V>> mappingFunction) {
     return new MappingMultiValueMap<>(targetMap, mappingFunction);
@@ -434,7 +418,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    *
    * @param targetMap the original map
    * @return the copied LinkedMultiValueMap
-   * @since 4.0
    */
   static <K, V> LinkedMultiValueMap<K, V> copyOf(Map<K, List<V>> targetMap) {
     return new LinkedMultiValueMap<>(targetMap);
@@ -445,7 +428,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    *
    * @param targetMap the original map
    * @return the copied multi-value map
-   * @since 5.0
    */
   static <K, V> MappingMultiValueMap<K, V> copyOf(Function<K, List<V>> mappingFunction, Map<K, List<V>> targetMap) {
     MappingMultiValueMap<K, V> map = forAdaptation(mappingFunction);
@@ -458,7 +440,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    *
    * @param targetMap the original map
    * @return the adapted multi-value map (wrapping the original map)
-   * @since 5.0
    */
   static <K, V> MappingMultiValueMap<K, V> copyOf(Map<K, List<V>> targetMap, Function<K, List<V>> mappingFunction, Map<K, List<V>> source) {
     MappingMultiValueMap<K, V> map = forAdaptation(targetMap, mappingFunction);
@@ -469,7 +450,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
   /**
    * Adapt a {@code LinkedHashMap<K, List<V>>} to an {@code MultiValueMap<K, V>}.
    *
-   * @since 4.0
    */
   static <K, V> LinkedMultiValueMap<K, V> forLinkedHashMap() {
     return new LinkedMultiValueMap<>();
@@ -480,7 +460,6 @@ public interface MultiValueMap<K, V extends @Nullable Object> extends Map<K, Lis
    *
    * @param expectedSize the expected number of elements (with a corresponding
    * capacity to be derived so that no resize/rehash operations are needed)
-   * @since 4.0
    */
   static <K, V> LinkedMultiValueMap<K, V> forLinkedHashMap(int expectedSize) {
     return new LinkedMultiValueMap<>(expectedSize);

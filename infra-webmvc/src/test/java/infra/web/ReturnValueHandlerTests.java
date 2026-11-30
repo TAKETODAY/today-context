@@ -23,15 +23,37 @@ import java.util.List;
 import infra.web.handler.result.SmartReturnValueHandler;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/10/6 15:00
+ * @since 1.0
  */
 class ReturnValueHandlerTests {
+
+  @Test
+  void smartHandlerDefaultFallsBackToReturnValueSupport() {
+    SmartReturnValueHandler handler = mock(SmartReturnValueHandler.class, CALLS_REAL_METHODS);
+    given(handler.supportsReturnValue("supported")).willReturn(true);
+
+    assertThat(ReturnValueHandler.select(List.of(handler), "handler", "supported")).isSameAs(handler);
+    assertThat(ReturnValueHandler.select(List.of(handler), "handler", "unsupported")).isNull();
+    assertThat(ReturnValueHandler.select(List.of(handler), "handler", ReturnValueHandler.NONE_RETURN_VALUE)).isNull();
+  }
+
+  @Test
+  void smartHandlerDefaultShortCircuitsWhenHandlerIsSupported() {
+    SmartReturnValueHandler handler = mock(SmartReturnValueHandler.class, CALLS_REAL_METHODS);
+    given(handler.supportsHandler("supported")).willReturn(true);
+
+    assertThat(ReturnValueHandler.select(List.of(handler), "supported", "value")).isSameAs(handler);
+    verify(handler, never()).supportsReturnValue("value");
+  }
 
   @Test
   void noneReturnValueConstantIsNotNull() {

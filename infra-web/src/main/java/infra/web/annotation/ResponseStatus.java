@@ -59,7 +59,7 @@ import infra.lang.Constant;
  * @author Arjen Poutsma
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-12-08 15:10
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -79,7 +79,6 @@ public @interface ResponseStatus {
    *
    * @see infra.web.ServerHttpExchange#setStatus(int)
    * @see infra.web.ServerHttpExchange#sendError(int)
-   * @since 3.0
    */
   @AliasFor("value")
   HttpStatus code() default HttpStatus.INTERNAL_SERVER_ERROR;
@@ -98,7 +97,6 @@ public @interface ResponseStatus {
    * by the MVC error handling path.
    *
    * @see infra.web.ServerHttpExchange#sendError(int, String)
-   * @since 3.0
    */
   String reason() default Constant.BLANK;
 

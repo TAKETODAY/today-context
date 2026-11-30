@@ -66,7 +66,7 @@ import static org.mockito.Mockito.verify;
  *
  * @author Frank Scheffler
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class EventPublishingTestExecutionListenerIntegrationTests {
 

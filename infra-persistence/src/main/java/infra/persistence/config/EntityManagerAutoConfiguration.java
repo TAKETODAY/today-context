@@ -44,7 +44,7 @@ import infra.util.UuidGenerator;
  * {@link SqlStatementLogger}, and {@link EntityMetadataFactory} when not already present.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/29 14:22
+ * @since 1.0
  */
 @EnableConfigurationProperties(PersistenceProperties.class)
 @DisableDIAutoConfiguration(after = RepositoryManagerAutoConfiguration.class)

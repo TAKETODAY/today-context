@@ -34,7 +34,7 @@ import infra.stereotype.Component;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DataSourceAutoConfiguration
- * @since 4.0 2022/2/23 18:07
+ * @since 1.0
  */
 @DisableDependencyInjection
 @DisableAllDependencyInjection

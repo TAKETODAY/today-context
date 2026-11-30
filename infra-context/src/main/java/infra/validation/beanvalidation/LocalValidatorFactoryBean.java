@@ -88,7 +88,7 @@ import jakarta.validation.bootstrap.ProviderSpecificBootstrap;
  * @see Validator
  * @see Validation#buildDefaultValidatorFactory()
  * @see ValidatorFactory#getValidator()
- * @since 4.0
+ * @since 1.0
  */
 public class LocalValidatorFactoryBean extends InfraValidatorAdapter
         implements ValidatorFactory, ApplicationContextAware, InitializingBean, DisposableBean {

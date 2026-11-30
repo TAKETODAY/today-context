@@ -29,14 +29,13 @@ import infra.messaging.tcp.TcpConnectionHandler;
  * library that is adapted to the {@code TcpConnectionHandler} contract.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface ConnectionHandlingStompSession extends StompSession, StompTcpConnectionHandler<byte[]> {
 
   /**
    * Return a future that will complete when the session is ready for use.
    *
-   * @since 5.0
    */
   CompletableFuture<StompSession> getSession();
 

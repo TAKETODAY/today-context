@@ -33,7 +33,7 @@ import infra.util.StringUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class TypePatternClassFilter implements ClassFilter {
 

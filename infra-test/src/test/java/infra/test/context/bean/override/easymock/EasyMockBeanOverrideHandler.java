@@ -33,7 +33,7 @@ import static infra.test.context.bean.override.BeanOverrideStrategy.REPLACE_OR_C
  * {@link BeanOverrideHandler} that provides support for {@link EasyMockBean @EasyMockBean}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 class EasyMockBeanOverrideHandler extends BeanOverrideHandler {
 

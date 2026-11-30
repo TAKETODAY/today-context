@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * Provides various failure scenario linked to the use of {@link Cacheable#sync()}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public class CacheSyncFailureTests {
 

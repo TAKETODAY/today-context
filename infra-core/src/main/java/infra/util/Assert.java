@@ -65,7 +65,7 @@ import infra.lang.Contract;
  * @author Rob Harrop
  * @author TODAY <br>
  * 2020-01-31 17:16
- * @since 2.1.7
+ * @since 1.0
  */
 public abstract class Assert {
 

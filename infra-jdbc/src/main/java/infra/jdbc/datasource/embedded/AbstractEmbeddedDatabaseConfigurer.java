@@ -33,7 +33,7 @@ import infra.logging.LoggerFactory;
  *
  * @author Oliver Gierke
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractEmbeddedDatabaseConfigurer implements EmbeddedDatabaseConfigurer {
 

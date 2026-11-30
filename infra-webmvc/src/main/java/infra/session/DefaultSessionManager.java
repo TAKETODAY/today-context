@@ -28,7 +28,7 @@ import infra.web.ServerHttpExchange;
  * {@link SessionRepository}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-09-27 19:58
+ * @since 1.0
  */
 public class DefaultSessionManager implements SessionManager {
 

@@ -22,7 +22,7 @@ import java.io.Serial;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2019-11-03 13:55
+ * @since 1.0
  */
 class Slf4jLogger extends Logger {
 

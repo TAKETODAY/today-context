@@ -50,7 +50,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AtomFeedHttpMessageConverter
  * @see RssChannelHttpMessageConverter
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractWireFeedHttpMessageConverter<T extends WireFeed> extends AbstractHttpMessageConverter<T> {
 

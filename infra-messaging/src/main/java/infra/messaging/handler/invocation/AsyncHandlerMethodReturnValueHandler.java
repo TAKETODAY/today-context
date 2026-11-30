@@ -31,7 +31,7 @@ import infra.core.MethodParameter;
  *
  * @author Rossen Stoyanchev
  * @see AbstractAsyncReturnValueHandler
- * @since 5.0
+ * @since 1.0
  */
 public interface AsyncHandlerMethodReturnValueHandler extends HandlerMethodReturnValueHandler {
 
@@ -62,7 +62,6 @@ public interface AsyncHandlerMethodReturnValueHandler extends HandlerMethodRetur
    * @param returnType the type of the return value
    * @return the resulting CompletableFuture, or {@code null} in which case
    * no further handling will be performed
-   * @since 5.0
    */
   @Nullable CompletableFuture<?> toCompletableFuture(Object returnValue, MethodParameter returnType);
 

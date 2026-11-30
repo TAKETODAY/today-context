@@ -29,7 +29,7 @@ import infra.context.annotation.ComponentScanBeanDefinitionParser;
  *
  * @author Mark Fisher
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class ContextNamespaceHandler extends NamespaceHandlerSupport {
 

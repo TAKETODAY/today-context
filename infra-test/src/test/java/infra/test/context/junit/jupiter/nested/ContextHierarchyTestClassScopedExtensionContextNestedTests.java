@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link ExtensionContextScope}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @InfraExtensionConfig(useTestClassScopedExtensionContext = true)

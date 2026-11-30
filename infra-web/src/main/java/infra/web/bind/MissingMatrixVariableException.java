@@ -28,7 +28,7 @@ import infra.core.MethodParameter;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MissingPathVariableException
- * @since 4.0 2022/1/23 22:30
+ * @since 1.0
  */
 public class MissingMatrixVariableException extends MissingRequestValueException {
 

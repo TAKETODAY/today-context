@@ -57,7 +57,7 @@ import infra.web.util.WebUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ExceptionHandlerMethodResolver
  * @see #setRenderUnhandledExceptionsAsProblemDetails(boolean)
- * @since 2.3.7 2019-06-22 19:17
+ * @since 1.0
  */
 public class ExceptionHandlerAnnotationExceptionHandler extends AbstractHandlerMethodExceptionHandler
         implements ApplicationContextAware, InitializingBean {
@@ -86,7 +86,6 @@ public class ExceptionHandlerAnnotationExceptionHandler extends AbstractHandlerM
    *
    * @param enabled whether to render unhandled exceptions as problem details
    * @see ProblemDetailExceptionHandler
-   * @since 5.0
    */
   public void setRenderUnhandledExceptionsAsProblemDetails(boolean enabled) {
     this.renderUnhandledExceptionsAsProblemDetails = enabled;
@@ -96,7 +95,6 @@ public class ExceptionHandlerAnnotationExceptionHandler extends AbstractHandlerM
    * Return whether unhandled exceptions are rendered as problem details.
    *
    * @see #setRenderUnhandledExceptionsAsProblemDetails(boolean)
-   * @since 5.0
    */
   public boolean isRenderUnhandledExceptionsAsProblemDetails() {
     return this.renderUnhandledExceptionsAsProblemDetails;
@@ -120,7 +118,6 @@ public class ExceptionHandlerAnnotationExceptionHandler extends AbstractHandlerM
    * <p>By default, a new {@link ContentNegotiationManager} is used.
    *
    * @param contentNegotiationManager the content negotiation manager
-   * @since 5.0
    */
   public void setContentNegotiationManager(ContentNegotiationManager contentNegotiationManager) {
     this.contentNegotiationManager = contentNegotiationManager;

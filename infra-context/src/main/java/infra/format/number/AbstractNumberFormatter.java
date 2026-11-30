@@ -32,7 +32,7 @@ import infra.format.Formatter;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Keith Donald
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractNumberFormatter implements Formatter<Number> {
 

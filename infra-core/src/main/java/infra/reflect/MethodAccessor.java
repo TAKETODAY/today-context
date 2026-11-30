@@ -24,7 +24,7 @@ import java.lang.reflect.Method;
  * Provides a unified way to handle method invocation with additional capabilities.
  *
  * @author TODAY
- * @since 2020/9/11 10:39
+ * @since 1.0
  */
 public interface MethodAccessor extends Invoker, Accessor {
 

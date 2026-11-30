@@ -33,7 +33,7 @@ import infra.http.codec.HttpMessageWriter;
  *
  * @author Brian Clozel
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public interface ExchangeStrategies {
 

@@ -27,7 +27,7 @@ import infra.lang.Constant;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2.1.6 2019-07-08 00:11
+ * @since 1.0
  */
 @FunctionalInterface
 public interface OutputStreamSource {

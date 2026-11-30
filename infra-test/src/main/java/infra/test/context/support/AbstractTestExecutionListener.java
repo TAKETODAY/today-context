@@ -29,7 +29,7 @@ import infra.test.context.TestExecutionListener;
  * @author Sam Brannen
  * @author Juergen Hoeller
  * @see #getOrder()
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTestExecutionListener implements TestExecutionListener, Ordered {
 

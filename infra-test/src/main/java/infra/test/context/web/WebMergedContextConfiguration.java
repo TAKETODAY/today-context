@@ -41,7 +41,7 @@ import infra.test.context.SmartContextLoader;
  * @see ActiveProfiles
  * @see ContextConfigurationAttributes
  * @see SmartContextLoader#loadContext(MergedContextConfiguration)
- * @since 4.0
+ * @since 1.0
  */
 public class WebMergedContextConfiguration extends MergedContextConfiguration {
 

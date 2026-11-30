@@ -38,7 +38,7 @@ import infra.context.event.EventPublicationInterceptor;
  * @see ApplicationEvent
  * @see ApplicationEventMulticaster
  * @see EventPublicationInterceptor
- * @since 2018-09-09 21:26
+ * @since 1.0
  */
 public interface ApplicationEventPublisher {
 

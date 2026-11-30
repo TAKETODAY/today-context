@@ -30,7 +30,7 @@ import infra.util.MultiValueMap;
  * based on the pattern for a given matched path.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/2 17:59
+ * @since 1.0
  */
 public class PathMatchInfo {
 

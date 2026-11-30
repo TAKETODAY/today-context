@@ -36,7 +36,7 @@ import infra.expression.spel.SpelMessage;
  * @author Andy Clement
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class BeanReference extends SpelNodeImpl {
 
@@ -54,7 +54,6 @@ public class BeanReference extends SpelNodeImpl {
    *
    * @return the name of the referenced bean, potentially prefixed with
    * {@code &} for a direct reference to a {@code FactoryBean}
-   * @since 5.0
    */
   public final String getName() {
     return this.beanName;

@@ -37,7 +37,7 @@ import infra.web.util.pattern.PathPattern;
  * @author Rossen Stoyanchev
  * @author Keith Donald
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/8/30 21:38
+ * @since 1.0
  */
 public class InterceptorRegistration implements Ordered {
 

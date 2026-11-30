@@ -35,7 +35,7 @@ package infra.transaction;
  * @see TransactionStatus
  * @see TransactionDefinition#PROPAGATION_NESTED
  * @see java.sql.Savepoint
- * @since 2018-11-16 21:25
+ * @since 1.0
  */
 public interface SavepointManager {
 

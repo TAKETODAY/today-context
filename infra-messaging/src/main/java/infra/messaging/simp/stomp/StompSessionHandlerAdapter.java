@@ -26,7 +26,7 @@ import java.lang.reflect.Type;
  * as the default Object type expected for STOMP ERROR frame payloads.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public abstract class StompSessionHandlerAdapter implements StompSessionHandler {
 

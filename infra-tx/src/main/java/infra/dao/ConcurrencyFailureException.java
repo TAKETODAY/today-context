@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * @see PessimisticLockingFailureException
  * @see CannotAcquireLockException
  * @see DeadlockLoserDataAccessException
- * @since 4.0
+ * @since 1.0
  */
 public class ConcurrencyFailureException extends TransientDataAccessException {
 

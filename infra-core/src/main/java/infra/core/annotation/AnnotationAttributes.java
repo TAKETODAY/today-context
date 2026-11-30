@@ -48,7 +48,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationUtils#getAnnotationAttributes
  * @see AnnotatedElementUtils
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class AnnotationAttributes extends LinkedHashMap<String, Object> {

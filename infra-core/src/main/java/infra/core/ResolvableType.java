@@ -88,7 +88,7 @@ import static infra.core.SerializableTypeWrapper.FieldTypeProvider;
  * @see #forType(Type)
  * @see #forInstance(Object)
  * @see ResolvableTypeProvider
- * @since 3.0
+ * @since 1.0
  */
 public class ResolvableType implements Serializable {
 
@@ -297,7 +297,6 @@ public class ResolvableType implements Serializable {
    * @param other the type to be checked against (as a {@code ResolvableType})
    * @return {@code true} if the specified other type can be assigned to this
    * {@code ResolvableType} as far as it is resolvable; {@code false} otherwise
-   * @since 5.0
    */
   public boolean isAssignableFromResolvedPart(ResolvableType other) {
     return isAssignableFrom(other, false, null, true);
@@ -596,7 +595,6 @@ public class ResolvableType implements Serializable {
    * the type contains unresolvable generics only, that is, no substitute
    * for any of its declared type variables.
    *
-   * @since 5.0
    */
   public boolean hasResolvableGenerics() {
     if (this == NONE) {
@@ -917,16 +915,10 @@ public class ResolvableType implements Serializable {
     return resolved != null;
   }
 
-  /**
-   * @since 4.0
-   */
   public boolean is(Class<?> clazz) {
     return resolved == clazz;
   }
 
-  /**
-   * @since 4.0
-   */
   public boolean isCollection() {
     return resolved != null && CollectionUtils.isCollection(resolved);
   }
@@ -934,7 +926,6 @@ public class ResolvableType implements Serializable {
   /**
    * Is this type a {@link Map} type?
    *
-   * @since 4.0
    */
   public boolean isMap() {
     return resolved != null && Map.class.isAssignableFrom(resolved);
@@ -1089,7 +1080,6 @@ public class ResolvableType implements Serializable {
    *
    * @param otherType the {@code ResolvableType} to match against
    * @return whether the declared type and type variables match
-   * @since 4.0
    */
   public boolean equalsType(ResolvableType otherType) {
     return Objects.equals(this.type, otherType.type)
@@ -1168,7 +1158,6 @@ public class ResolvableType implements Serializable {
    *
    * @param parameter the source parameter
    * @return a {@code ResolvableType} for the specified parameter
-   * @since 5.0
    */
   public static ResolvableType forParameter(Parameter parameter) {
     return forMethodParameter(MethodParameter.forParameter(parameter));
@@ -1240,7 +1229,6 @@ public class ResolvableType implements Serializable {
    * @param methodParameter the source method parameter (must not be {@code null})
    * @return a {@link ResolvableType} for the specified method parameter
    * @see #forMethodParameter(Method, int)
-   * @since 4.0
    */
   public static ResolvableType forMethodParameter(MethodParameter methodParameter) {
     return forMethodParameter(methodParameter, (Type) null);
@@ -1255,7 +1243,6 @@ public class ResolvableType implements Serializable {
    * @param implementationType the implementation type
    * @return a {@link ResolvableType} for the specified method parameter
    * @see #forMethodParameter(MethodParameter)
-   * @since 4.0
    */
   public static ResolvableType forMethodParameter(MethodParameter methodParameter, @Nullable ResolvableType implementationType) {
     Assert.notNull(methodParameter, "MethodParameter is required");
@@ -1275,7 +1262,6 @@ public class ResolvableType implements Serializable {
    * @param targetType the type to resolve (a part of the method parameter's type)
    * @return a {@link ResolvableType} for the specified method parameter
    * @see #forMethodParameter(Method, int)
-   * @since 4.0
    */
   public static ResolvableType forMethodParameter(MethodParameter methodParameter, @Nullable Type targetType) {
     Assert.notNull(methodParameter, "MethodParameter is required");
@@ -1292,7 +1278,6 @@ public class ResolvableType implements Serializable {
    * @param nestingLevel the nesting level to use
    * @return a {@link ResolvableType} for the specified method parameter
    * @see #forMethodParameter(Method, int)
-   * @since 4.0
    */
   public static ResolvableType forMethodParameter(
           MethodParameter methodParameter, @Nullable Type targetType, int nestingLevel) {
@@ -1557,7 +1542,6 @@ public class ResolvableType implements Serializable {
    *
    * @param typeVariable the type variable
    * @return a {@code ResolvableType} for the specified bounds
-   * @since 5.0
    */
   static ResolvableType forVariableBounds(TypeVariable<?> typeVariable) {
     return forType(resolveBounds(typeVariable.getBounds()));
@@ -1912,7 +1896,6 @@ public class ResolvableType implements Serializable {
      *
      * @param type the type to test against
      * @return {@code true} if these bounds are equal to the type
-     * @since 5.0
      */
     public boolean equalsType(ResolvableType type, @Nullable Map<Type, Type> matchedBefore) {
       for (ResolvableType bound : this.bounds) {

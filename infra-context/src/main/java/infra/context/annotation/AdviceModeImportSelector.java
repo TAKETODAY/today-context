@@ -34,7 +34,7 @@ import infra.util.Assert;
  *
  * @param <A> annotation containing {@linkplain #getAdviceModeAttributeName() AdviceMode attribute}
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AdviceModeImportSelector<A extends Annotation> implements ImportSelector {
 

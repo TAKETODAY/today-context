@@ -33,7 +33,7 @@ import java.sql.Connection;
  * @see TransactionAwareDataSourceProxy
  * @see LazyConnectionDataSourceProxy
  * @see DataSourceUtils#getTargetConnection(Connection)
- * @since 4.0
+ * @since 1.0
  */
 public interface ConnectionProxy extends Connection {
 

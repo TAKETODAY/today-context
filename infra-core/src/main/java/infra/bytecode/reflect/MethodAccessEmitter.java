@@ -46,7 +46,7 @@ import infra.util.StringUtils;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-11-08 15:08
+ * @since 1.0
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
 final class MethodAccessEmitter extends ClassEmitter {

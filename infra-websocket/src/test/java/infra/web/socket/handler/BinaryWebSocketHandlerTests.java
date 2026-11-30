@@ -31,7 +31,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/7/16 10:27
+ * @since 1.0
  */
 class BinaryWebSocketHandlerTests {
 

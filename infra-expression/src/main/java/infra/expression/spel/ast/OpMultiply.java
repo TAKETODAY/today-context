@@ -52,7 +52,7 @@ import infra.util.NumberUtils;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Giovanni Dall'Oglio Risso
- * @since 4.0
+ * @since 1.0
  */
 public class OpMultiply extends Operator {
 

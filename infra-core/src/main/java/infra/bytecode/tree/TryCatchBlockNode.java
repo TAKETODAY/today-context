@@ -116,7 +116,6 @@ public class TryCatchBlockNode {
     doAccept(methodVisitor, invisibleTypeAnnotations, false);
   }
 
-  // since 4.0
   private static void doAccept(
           MethodVisitor methodVisitor, @Nullable List<TypeAnnotationNode> typeAnnotations, final boolean visible) {
     if (typeAnnotations != null) {

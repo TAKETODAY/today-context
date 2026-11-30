@@ -51,7 +51,7 @@ package infra.core.env;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConfigurableEnvironment
  * @see SystemEnvironmentPropertySource
- * @since 4.0
+ * @since 1.0
  */
 public class StandardEnvironment extends AbstractEnvironment {
 

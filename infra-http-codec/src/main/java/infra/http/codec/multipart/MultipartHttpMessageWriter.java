@@ -71,7 +71,7 @@ import reactor.core.publisher.Mono;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see FormHttpMessageWriter
- * @since 4.0
+ * @since 1.0
  */
 public class MultipartHttpMessageWriter extends MultipartWriterSupport implements HttpMessageWriter<MultiValueMap<String, ?>> {
 
@@ -141,7 +141,6 @@ public class MultipartHttpMessageWriter extends MultipartWriterSupport implement
   /**
    * Return the configured part writers.
    *
-   * @since 4.0
    */
   public List<HttpMessageWriter<?>> getPartWriters() {
     return Collections.unmodifiableList(this.partWritersSupplier.get());

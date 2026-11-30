@@ -48,7 +48,7 @@ import infra.util.ReflectionUtils;
  * @see BeanWrapper
  * @see infra.validation.DirectFieldBindingResult
  * @see infra.validation.DataBinder#initDirectFieldAccess()
- * @since 4.0 2022/2/17 18:04
+ * @since 1.0
  */
 public class DirectFieldAccessor extends AbstractNestablePropertyAccessor {
 

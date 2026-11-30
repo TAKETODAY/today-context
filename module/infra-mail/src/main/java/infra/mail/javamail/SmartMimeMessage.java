@@ -38,7 +38,7 @@ import jakarta.mail.internet.MimeMessage;
  * @see JavaMailSenderImpl#createMimeMessage()
  * @see MimeMessageHelper#getDefaultEncoding(MimeMessage)
  * @see MimeMessageHelper#getDefaultFileTypeMap(MimeMessage)
- * @since 4.0
+ * @since 1.0
  */
 class SmartMimeMessage extends MimeMessage {
 

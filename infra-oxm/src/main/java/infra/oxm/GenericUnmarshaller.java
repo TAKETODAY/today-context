@@ -24,7 +24,7 @@ import java.lang.reflect.Type;
  * Subinterface of {@link Unmarshaller} that has support for generics.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public interface GenericUnmarshaller extends Unmarshaller {
 

@@ -48,7 +48,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/5/28 15:37
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 class ResponseBodyEmitterTests {

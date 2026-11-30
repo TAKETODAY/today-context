@@ -33,7 +33,7 @@ import infra.web.util.WebUtils;
  * current {@link ServerHttpExchange}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/1/30 17:41
+ * @since 1.0
  */
 public class SessionManagerDiscover {
 

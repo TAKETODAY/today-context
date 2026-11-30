@@ -47,7 +47,7 @@ import infra.messaging.simp.user.UserDestinationMessageHandler;
  * @see SendToMethodReturnValueHandler
  * @see UserDestinationMessageHandler
  * @see SimpMessageHeaderAccessor#getUser()
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
@@ -69,7 +69,6 @@ public @interface SendToUser {
    *
    * @see #value
    * @see SendToMethodReturnValueHandler
-   * @since 5.0
    */
   @AliasFor("value")
   String[] destinations() default {};

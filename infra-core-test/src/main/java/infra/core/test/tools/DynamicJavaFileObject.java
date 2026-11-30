@@ -27,7 +27,7 @@ import javax.tools.SimpleJavaFileObject;
  * Adapts a {@link SourceFile} instance to a {@link JavaFileObject}.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class DynamicJavaFileObject extends SimpleJavaFileObject {
 

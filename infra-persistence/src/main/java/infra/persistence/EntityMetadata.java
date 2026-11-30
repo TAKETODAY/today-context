@@ -58,7 +58,7 @@ import infra.persistence.sql.OrderSpec;
  * @see EntityProperty
  * @see RefEntityMetadata
  * @see EntityMetadataFactory
- * @since 4.0 2022/8/16 22:43
+ * @since 1.0
  */
 public class EntityMetadata {
 
@@ -139,7 +139,6 @@ public class EntityMetadata {
    * including meta-annotation overrides, or {@code null} when no generation
    * strategy is declared.
    *
-   * @since 5.0
    */
   public @Nullable IdGeneration getIdGeneration() {
     return idGeneration;
@@ -281,7 +280,6 @@ public class EntityMetadata {
    *
    * @return the referenced entity metadata, or {@code null} if none
    * @see RefEntityMetadata
-   * @since 5.0
    */
   public @Nullable EntityMetadata getRefMetadata() {
     return null;
@@ -319,7 +317,6 @@ public class EntityMetadata {
    *
    * @param column the mapped column name
    * @return the matching property, or {@code null} if the column is not mapped
-   * @since 5.0
    */
   public @Nullable EntityProperty findProperty(Identifier column) {
     return columnPropertyMap.get(column);
@@ -377,7 +374,6 @@ public class EntityMetadata {
    * @throws java.util.NoSuchElementException if the annotation is not present
    * @see #getAnnotation(Class)
    * @see #isPresent(Class)
-   * @since 5.0
    */
   public <A extends Annotation> A synthesizedAnnotation(Class<A> annType) {
     return getAnnotations().get(annType).synthesize();
@@ -400,7 +396,6 @@ public class EntityMetadata {
    * shared {@link OrderSpec#empty() empty} spec, which is cached as well.
    *
    * @return the resolved spec, never {@code null}
-   * @since 5.0
    */
   public OrderSpec getOrderSpec() {
     OrderSpec orderSpec = this.orderSpec;
@@ -532,7 +527,7 @@ public class EntityMetadata {
    * @param strategy the declared built-in strategy
    * @param generator the custom generator type, or IdGenerator.class if unspecified
    * @param generatorName the bean name, or an empty string if unspecified
-   * @since 5.0
+   * @since 1.0
    */
   public record IdGeneration(GenerationType strategy,
           Class<? extends IdGenerator> generator, String generatorName) {

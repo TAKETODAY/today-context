@@ -67,7 +67,7 @@ import infra.util.ReflectionUtils;
  * @see java.lang.reflect.Proxy
  * @see AdvisedSupport
  * @see ProxyFactory
- * @since 3.0 2021/2/1 22:42
+ * @since 1.0
  */
 final class JdkDynamicAopProxy implements AopProxy, InvocationHandler, Serializable {
 
@@ -320,7 +320,7 @@ final class JdkDynamicAopProxy implements AopProxy, InvocationHandler, Serializa
    * Holder for the complete proxied interfaces and derived metadata,
    * to be cached in {@link AdvisedSupport#proxyMetadataCache}.
    *
-   * @since 4.0
+   * @since 1.0
    */
   static final class ProxiedInterfacesCache {
 

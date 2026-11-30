@@ -30,7 +30,7 @@ import infra.core.io.Resource;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ConfigurationProperties("project.info")
 public class ProjectInfoProperties {

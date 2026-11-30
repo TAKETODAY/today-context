@@ -31,7 +31,7 @@ import java.util.stream.Stream;
  * An immutable collection of {@link ClassFile} instances.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public final class ClassFiles implements Iterable<ClassFile> {
 

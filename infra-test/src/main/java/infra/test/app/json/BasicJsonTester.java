@@ -45,7 +45,7 @@ import infra.util.Assert;
  *
  * @author Phillip Webb
  * @author Andy Wilkinson
- * @since 4.0
+ * @since 1.0
  */
 public class BasicJsonTester {
 
@@ -71,7 +71,6 @@ public class BasicJsonTester {
    *
    * @param resourceLoadClass the source class used to load resources
    * @param charset the charset used to load resources
-   * @since 4.0
    */
   public BasicJsonTester(Class<?> resourceLoadClass, Charset charset) {
     Assert.notNull(resourceLoadClass, "ResourceLoadClass is required");
@@ -95,7 +94,6 @@ public class BasicJsonTester {
    * @param resourceLoadClass the source class used when loading relative classpath
    * resources
    * @param charset the charset used when loading relative classpath resources
-   * @since 4.0
    */
   protected final void initialize(Class<?> resourceLoadClass, Charset charset) {
     if (this.loader == null) {

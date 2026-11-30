@@ -54,7 +54,7 @@ import infra.util.Assert;
  * @author Sebastien Deleuze
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class ResourcePatternHint implements ConditionalHint {
 

@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @param <T> the response body type
  * @author Rossen Stoyanchev
  * @see FluxExchangeResult
- * @since 4.0
+ * @since 1.0
  */
 public class EntityExchangeResult<T> extends ExchangeResult {
 

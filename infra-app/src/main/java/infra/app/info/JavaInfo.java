@@ -24,7 +24,7 @@ package infra.app.info;
  * @author Jonatan Ivanov
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class JavaInfo {
 
@@ -63,7 +63,7 @@ public class JavaInfo {
    * Information about the Java Vendor of the Java Runtime the application is running
    * in.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public static class JavaVendorInfo {
 

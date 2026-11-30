@@ -57,7 +57,7 @@ import static infra.util.LogFormatUtils.traceDebug;
  * </ul>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-09-28 10:31
+ * @since 1.0
  */
 public class InMemorySessionRepository implements SessionRepository {
 
@@ -111,7 +111,6 @@ public class InMemorySessionRepository implements SessionRepository {
    * <p>By default set to 10000.
    *
    * @param maxSessions the maximum number of sessions
-   * @since 4.0
    */
   public void setMaxSessions(int maxSessions) {
     this.maxSessions = maxSessions;
@@ -120,7 +119,6 @@ public class InMemorySessionRepository implements SessionRepository {
   /**
    * Return the maximum number of sessions that can be stored.
    *
-   * @since 4.0
    */
   public int getMaxSessions() {
     return this.maxSessions;
@@ -130,7 +128,6 @@ public class InMemorySessionRepository implements SessionRepository {
    * Set the duration of session idle timeout
    *
    * @param timeout the duration of session idle timeout
-   * @since 4.0
    */
   public void setSessionMaxIdleTime(@Nullable Duration timeout) {
     this.maxIdleTime = timeout == null ? Duration.ofMinutes(30) : timeout;
@@ -149,7 +146,6 @@ public class InMemorySessionRepository implements SessionRepository {
    *
    * @param notifyBindingListenerOnUnchangedValue {@code true} if the listener will be notified,
    * {@code false} if it will not
-   * @since 4.0
    */
   public void setNotifyBindingListenerOnUnchangedValue(boolean notifyBindingListenerOnUnchangedValue) {
     this.notifyBindingListenerOnUnchangedValue = notifyBindingListenerOnUnchangedValue;
@@ -167,7 +163,6 @@ public class InMemorySessionRepository implements SessionRepository {
    *
    * @param notifyAttributeListenerOnUnchangedValue {@code true} if the listener will be
    * notified, {@code false} if it will not
-   * @since 4.0
    */
   public void setNotifyAttributeListenerOnUnchangedValue(boolean notifyAttributeListenerOnUnchangedValue) {
     this.notifyAttributeListenerOnUnchangedValue = notifyAttributeListenerOnUnchangedValue;
@@ -182,7 +177,6 @@ public class InMemorySessionRepository implements SessionRepository {
    * <p>By default this is {@code Clock.system(ZoneId.of("GMT"))}.
    *
    * @param clock the clock to use
-   * @since 4.0
    */
   public void setClock(Clock clock) {
     Assert.notNull(clock, "Clock is required");
@@ -193,7 +187,6 @@ public class InMemorySessionRepository implements SessionRepository {
   /**
    * Return the configured clock for session lastAccessTime calculations.
    *
-   * @since 4.0
    */
   public Clock getClock() {
     return this.clock;
@@ -275,7 +268,6 @@ public class InMemorySessionRepository implements SessionRepository {
    * copying attributes and metadata from the provided session.
    *
    * @param update the session to save or update
-   * @since 5.0
    */
   @Override
   public synchronized void saveOrUpdate(Session update) {
@@ -308,7 +300,6 @@ public class InMemorySessionRepository implements SessionRepository {
    * {@link #retrieveSession retrieve}, no less than 60 seconds apart.
    * This method can be called to force a check at a specific time.
    *
-   * @since 4.0
    */
   public void removeExpiredSessions() {
     expiredSessionChecker.removeExpiredSessions(clock.instant());

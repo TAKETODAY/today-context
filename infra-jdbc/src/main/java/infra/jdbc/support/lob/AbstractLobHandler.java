@@ -34,7 +34,7 @@ import java.sql.SQLException;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ResultSet#findColumn
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractLobHandler implements LobHandler {
 

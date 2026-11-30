@@ -56,7 +56,7 @@ import infra.core.NamedThreadLocal;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LocaleContext
  * @see infra.core.task.TaskDecorator
- * @since 4.0
+ * @since 1.0
  */
 public final class LocaleContextHolder {
 

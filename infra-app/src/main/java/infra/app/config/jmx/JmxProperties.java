@@ -28,7 +28,7 @@ import infra.jmx.support.RegistrationPolicy;
  *
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/9 18:36
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "jmx")
 public class JmxProperties {

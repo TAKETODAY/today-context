@@ -51,7 +51,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author TODAY 2021/5/6 16:40
  * @see <a href="https://tools.ietf.org/html/rfc6455#section-9">WebSocket Protocol Extensions, RFC 6455 - Section 9</a>
- * @since 3.0.1
+ * @since 1.0
  */
 public class WebSocketExtension {
 

@@ -26,7 +26,7 @@ package infra.transaction;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/10 21:36
+ * @since 1.0
  */
 public interface TransactionExecution {
 

@@ -35,7 +35,7 @@ import infra.util.Assert;
  *
  * @param <V> Value type
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/3/26 22:10
+ * @since 1.0
  */
 public abstract class AbstractFuture<V extends @Nullable Object> extends Future<V> {
 

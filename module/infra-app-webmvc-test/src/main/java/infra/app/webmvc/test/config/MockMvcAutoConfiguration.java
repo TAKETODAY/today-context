@@ -38,7 +38,7 @@ import infra.web.config.WebMvcProperties;
  * @author Stephane Nicoll
  * @author Brian Clozel
  * @see AutoConfigureWebMvc
- * @since 5.0
+ * @since 1.0
  */
 @AutoConfiguration(after = WebMvcAutoConfiguration.class)
 @ConditionalOnWebApplication(type = Type.MVC)

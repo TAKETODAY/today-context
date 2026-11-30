@@ -37,7 +37,7 @@ import infra.web.util.TimeoutUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/9 10:56
+ * @since 1.0
  */
 public class AsyncSupportConfigurer {
 

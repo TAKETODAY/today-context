@@ -28,7 +28,7 @@ import lombok.ToString;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/11/5 20:51
+ * @since 1.0
  */
 @RestController
 class DemoController {

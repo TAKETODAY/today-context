@@ -25,7 +25,7 @@ import java.net.URISyntaxException;
  * Provides access to build output locations in a build system and IDE agnostic manner.
  *
  * @author Andy Wilkinson
- * @since 4.0
+ * @since 1.0
  */
 public class BuildOutput {
 

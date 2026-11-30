@@ -47,7 +47,7 @@ import infra.util.StringUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ForwardedHeaderUtils {
 
@@ -55,7 +55,6 @@ public abstract class ForwardedHeaderUtils {
    * Names of the headers that carry forwarded request information.
    * <p>These headers are removed before a request is exposed to the application.
    *
-   * @since 5.0
    */
   public static final List<String> FORWARDED_HEADER_NAMES = List.of(
           "Forwarded",
@@ -75,7 +74,6 @@ public abstract class ForwardedHeaderUtils {
    * @param localAddress for a default port for the parsed "by" value
    * @return a {@link ForwardedInfo} with the parse results
    * @see <a href="https://tools.ietf.org/html/rfc7239">RFC 7239</a>
-   * @since 5.0
    */
   public static ForwardedInfo parseStandardHeader(URI uri, HttpHeaders headers,
           @Nullable InetSocketAddress remoteAddress, @Nullable InetSocketAddress localAddress) {
@@ -259,7 +257,6 @@ public abstract class ForwardedHeaderUtils {
    * this argument is ignored currently and the byAddress is always {@code null}
    * @return a {@link ForwardedInfo} with the scheme, host, and port adapted
    * from the "X-Forwarded-*" headers, and the parsed "for" address
-   * @since 5.0
    */
   public static ForwardedInfo parseXForwardedHeaders(URI uri, HttpHeaders headers,
           @Nullable InetSocketAddress remoteAddress, @Nullable InetSocketAddress localAddress) {
@@ -323,7 +320,7 @@ public abstract class ForwardedHeaderUtils {
    * @param byAddress the address parsed from the "Forwarded" header "by",
    * representing the server, or {@code null} if not present;
    * always {@code null} when returned from {@link #parseXForwardedHeaders}
-   * @since 5.0
+   * @since 1.0
    */
   public record ForwardedInfo(UriComponentsBuilder uriComponentsBuilder,
           @Nullable InetSocketAddress forAddress, @Nullable InetSocketAddress byAddress) {

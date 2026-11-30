@@ -35,7 +35,7 @@ import infra.beans.factory.BeanFactory;
  * @author Juergen Hoeller
  * @see BeanFactory
  * @see LazySingletonAspectInstanceFactoryDecorator
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class PrototypeAspectInstanceFactory extends BeanFactoryAspectInstanceFactory implements Serializable {

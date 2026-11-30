@@ -32,7 +32,7 @@ import infra.util.DataUnit;
  * {@link DataSize}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.FIELD, ElementType.PARAMETER })
 @Retention(RetentionPolicy.RUNTIME)

@@ -55,7 +55,7 @@ import reactor.core.publisher.Mono;
  * @author Brian Clozel
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class EncoderHttpMessageWriter<T> implements HttpMessageWriter<T> {
   private static final Logger logger = HttpLogging.forLogName(EncoderHttpMessageWriter.class);

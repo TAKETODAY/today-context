@@ -55,7 +55,7 @@ import infra.core.annotation.AliasFor;
  * @see ConcurrencyLimitBeanPostProcessor
  * @see infra.aop.interceptor.ConcurrencyThrottleInterceptor
  * @see infra.core.task.SimpleAsyncTaskExecutor#setConcurrencyLimit
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
@@ -109,14 +109,13 @@ public @interface ConcurrencyLimit {
    * (which extends the common {@link java.util.concurrent.RejectedExecutionException})
    * on any further concurrent invocation attempts: {@link ThrottlePolicy#REJECT}.
    *
-   * @since 5.0
    */
   ThrottlePolicy policy() default ThrottlePolicy.BLOCK;
 
   /**
    * Policy to apply for throttling method invocations when the limit has been reached.
    *
-   * @since 5.0
+   * @since 1.0
    */
   enum ThrottlePolicy {
 

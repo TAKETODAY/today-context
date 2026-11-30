@@ -19,12 +19,23 @@
 package infra.beans.factory.xml.support;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Enumeration;
+
+import infra.beans.FatalBeanException;
 import infra.beans.factory.xml.DefaultNamespaceHandlerResolver;
 import infra.beans.factory.xml.NamespaceHandler;
 import infra.beans.factory.xml.UtilNamespaceHandler;
 
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.mockito.Answers.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
@@ -38,6 +49,51 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
  * @author Rick Evans
  */
 public class DefaultNamespaceHandlerResolverTests {
+
+  @Test
+  void reportsInvalidMappingClassesAndReturnsNullForUnmappedNamespaces(@TempDir Path directory) throws IOException {
+    Files.writeString(directory.resolve("handlers.properties"), """
+            missing=example.UnavailableHandler
+            wrong=java.lang.String
+            broken=example.BrokenHandler
+            """);
+    var linkageFailure = new NoClassDefFoundError("example/MissingDependency");
+    try (var loader = new URLClassLoader(new URL[] { directory.toUri().toURL() }, getClass().getClassLoader()) {
+      @Override
+      protected Class<?> findClass(String name) throws ClassNotFoundException {
+        if (name.equals("example.BrokenHandler")) {
+          throw linkageFailure;
+        }
+        return super.findClass(name);
+      }
+    }) {
+      var resolver = new DefaultNamespaceHandlerResolver(loader, "handlers.properties");
+
+      assertThat(resolver.resolve("unmapped")).isNull();
+      assertThat(resolver.toString()).contains("missing=example.UnavailableHandler");
+      assertThatExceptionOfType(FatalBeanException.class).isThrownBy(() -> resolver.resolve("missing"))
+              .withMessageContaining("Could not find NamespaceHandler class").withCauseInstanceOf(ClassNotFoundException.class);
+      assertThatExceptionOfType(FatalBeanException.class).isThrownBy(() -> resolver.resolve("wrong"))
+              .withMessageContaining("does not implement");
+      assertThatExceptionOfType(FatalBeanException.class).isThrownBy(() -> resolver.resolve("broken"))
+              .withMessageContaining("Unresolvable class definition").withCause(linkageFailure);
+    }
+  }
+
+  @Test
+  void preservesMappingResourceLookupFailures() {
+    var failure = new IOException("Cannot enumerate handler resources");
+    var loader = new ClassLoader(getClass().getClassLoader()) {
+      @Override
+      public Enumeration<URL> getResources(String name) throws IOException {
+        throw failure;
+      }
+    };
+    var resolver = new DefaultNamespaceHandlerResolver(loader, "handlers.properties");
+
+    assertThatIllegalStateException().isThrownBy(() -> resolver.resolve("sample"))
+            .withMessageContaining("handlers.properties").withCause(failure);
+  }
 
   @Test
   void namespaceHandlerInitializationIsNoOpByDefault() {

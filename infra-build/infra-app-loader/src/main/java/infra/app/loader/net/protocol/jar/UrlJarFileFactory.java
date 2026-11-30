@@ -39,7 +39,7 @@ import infra.app.loader.net.util.UrlDecoder;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see UrlJarFile
  * @see UrlNestedJarFile
- * @since 5.0
+ * @since 1.0
  */
 class UrlJarFileFactory {
 

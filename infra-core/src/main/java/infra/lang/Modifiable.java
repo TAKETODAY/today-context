@@ -26,7 +26,7 @@ import java.lang.annotation.RetentionPolicy;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Unmodifiable
- * @since 4.0 2024/4/16 10:30
+ * @since 1.0
  */
 @Documented
 @Retention(RetentionPolicy.CLASS)

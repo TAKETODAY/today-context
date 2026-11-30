@@ -26,7 +26,7 @@ import infra.web.config.WebMvcAutoConfiguration;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/4/27 22:29
+ * @since 1.0
  */
 public class NettyTestServer implements WebSocketTestServer {
 

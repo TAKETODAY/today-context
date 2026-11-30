@@ -2,6 +2,7 @@ description = "Infra Expression Language"
 
 dependencies {
   api project(":infra-core")
+  testImplementation(project(":infra-beans"))
 
   testImplementation(testFixtures(project(":infra-core")))
   testImplementation("tools.jackson.core:jackson-databind")

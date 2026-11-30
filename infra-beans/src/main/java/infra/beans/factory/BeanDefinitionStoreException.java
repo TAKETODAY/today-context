@@ -37,7 +37,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
    * Create a new BeanDefinitionStoreException.
    *
    * @param msg the detail message (used as exception message as-is)
-   * @since 4.0
    */
   public BeanDefinitionStoreException(String msg) {
     super(msg);
@@ -50,7 +49,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
    *
    * @param msg the detail message (used as exception message as-is)
    * @param cause the root cause (may be {@code null})
-   * @since 4.0
    */
   public BeanDefinitionStoreException(String msg, @Nullable Throwable cause) {
     super(msg, cause);
@@ -63,7 +61,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
    *
    * @param resourceDescription description of the resource that the bean definition came from
    * @param msg the detail message (used as exception message as-is)
-   * @since 4.0
    */
   public BeanDefinitionStoreException(@Nullable String resourceDescription, String msg) {
     super(msg);
@@ -77,7 +74,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
    * @param resourceDescription description of the resource that the bean definition came from
    * @param msg the detail message (used as exception message as-is)
    * @param cause the root cause (may be {@code null})
-   * @since 4.0
    */
   public BeanDefinitionStoreException(@Nullable String resourceDescription, String msg, @Nullable Throwable cause) {
     super(msg, cause);
@@ -92,7 +88,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
    * @param beanName the name of the bean
    * @param msg the detail message (appended to an introductory message that indicates
    * the resource and the name of the bean)
-   * @since 4.0
    */
   public BeanDefinitionStoreException(@Nullable String resourceDescription, String beanName, String msg) {
     this(resourceDescription, beanName, msg, null);
@@ -106,7 +101,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
    * @param msg the detail message (appended to an introductory message that indicates
    * the resource and the name of the bean)
    * @param cause the root cause (may be {@code null})
-   * @since 4.0
    */
   public BeanDefinitionStoreException(@Nullable String resourceDescription, @Nullable String beanName, @Nullable String msg, @Nullable Throwable cause) {
     super("Invalid bean definition with name '%s' defined in %s: %s".formatted(beanName, resourceDescription, msg),
@@ -122,7 +116,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
    * @param msg the detail message (appended to an introductory message that indicates
    * the resource and the name of the bean)
    * @param cause the root cause (may be {@code null})
-   * @since 4.0
    */
   public BeanDefinitionStoreException(@Nullable Throwable cause, @Nullable String beanName, String msg) {
     super(msg, cause);
@@ -133,7 +126,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
   /**
    * Return the description of the resource that the bean definition came from, if available.
    *
-   * @since 4.0
    */
   @Nullable
   public String getResourceDescription() {
@@ -143,7 +135,6 @@ public class BeanDefinitionStoreException extends FatalBeanException {
   /**
    * Return the name of the bean, if available.
    *
-   * @since 4.0
    */
   @Nullable
   public String getBeanName() {

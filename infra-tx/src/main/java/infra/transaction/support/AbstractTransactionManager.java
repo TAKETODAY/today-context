@@ -31,7 +31,7 @@ import infra.util.CollectionUtils;
  * for managing TransactionExecutionListeners
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/7/22 21:53
+ * @since 1.0
  */
 public abstract class AbstractTransactionManager implements ConfigurableTransactionManager {
 

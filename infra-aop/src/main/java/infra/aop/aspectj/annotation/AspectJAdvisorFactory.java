@@ -41,7 +41,7 @@ import infra.aop.framework.AopConfigException;
  * @author Juergen Hoeller
  * @see AspectMetadata
  * @see org.aspectj.lang.reflect.AjTypeSystem
- * @since 4.0
+ * @since 1.0
  */
 public interface AspectJAdvisorFactory {
 

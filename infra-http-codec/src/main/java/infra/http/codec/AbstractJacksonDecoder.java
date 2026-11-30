@@ -58,7 +58,7 @@ import tools.jackson.databind.util.TokenBuffer;
  *
  * @param <T> the type of {@link ObjectMapper}
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractJacksonDecoder<T extends ObjectMapper> extends JacksonCodecSupport<T> implements HttpMessageDecoder<Object> {
 

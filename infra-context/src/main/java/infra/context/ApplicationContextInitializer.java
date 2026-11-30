@@ -37,7 +37,7 @@ import infra.core.annotation.Order;
  *
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/5 10:29
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ApplicationContextInitializer {

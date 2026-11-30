@@ -69,7 +69,7 @@ import jakarta.mail.internet.MimeMessage;
  * @see #setPort
  * @see #setUsername
  * @see #setPassword
- * @since 4.0
+ * @since 1.0
  */
 public class JavaMailSenderImpl implements JavaMailSender {
 

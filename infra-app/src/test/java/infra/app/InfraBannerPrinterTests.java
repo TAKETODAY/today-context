@@ -32,6 +32,7 @@ import infra.core.io.Resource;
 import infra.core.io.ResourceLoader;
 import infra.logging.Logger;
 import infra.mock.env.MockEnvironment;
+import infra.test.classpath.resources.WithResource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
@@ -40,7 +41,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/3 22:16
+ * @since 1.0
  */
 class InfraBannerPrinterTests {
 
@@ -53,6 +54,7 @@ class InfraBannerPrinterTests {
   }
 
   @Test
+  @WithResource(name = "banner-utf8.txt", content = "😍 Infra App! 😍")
   void shouldUseUtf8() {
     ResourceLoader resourceLoader = new GenericApplicationContext();
     Resource resource = resourceLoader.getResource("classpath:/banner-utf8.txt");
@@ -66,6 +68,7 @@ class InfraBannerPrinterTests {
   }
 
   @Test
+  @WithResource(name = "banner-utf8.txt", content = "😍 Infra App! 😍")
   void configuredResourceTakesPrecedenceOverFallback() {
     MockEnvironment environment = new MockEnvironment().withProperty(Banner.BANNER_LOCATION, "classpath:/banner-utf8.txt");
     InfraBannerPrinter printer = new InfraBannerPrinter(new GenericApplicationContext(),

@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import java.beans.PropertyEditor;
 
 import infra.core.env.StandardEnvironment;
+import infra.test.classpath.resources.WithResource;
 import infra.util.PlaceholderResolutionException;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -30,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/18 11:21
+ * @since 1.0
  */
 class ResourceArrayPropertyEditorTests {
 
@@ -98,9 +99,12 @@ class ResourceArrayPropertyEditorTests {
   }
 
   @Test
+  @WithResource(name = "test-resources/resource1.txt")
+  @WithResource(name = "test-resources/resource2.txt")
+  @WithResource(name = "test-resources/resource3.text")
   void commaDelimitedResourcesWithMultipleResources() {
     PropertyEditor editor = new ResourceArrayPropertyEditor();
-    editor.setAsText("file:/test.txt, classpath:infra/core/io/test-resources/*.txt");
+    editor.setAsText("file:/test.txt, classpath:test-resources/*.txt");
     Resource[] resources = (Resource[]) editor.getValue();
     assertThat(resources).isNotNull();
     assertThat(resources[0]).isInstanceOfSatisfying(FileUrlResource.class,

@@ -30,6 +30,8 @@ import java.util.List;
 import infra.core.io.ClassPathResource;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
+import infra.test.classpath.resources.ResourcePath;
+import infra.test.classpath.resources.WithPackageResources;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
@@ -52,8 +54,9 @@ class PemContentTests {
   }
 
   @Test
+  @WithPackageResources("test-cert-chain.pem")
   void getCertificateReturnsCertificates() throws Exception {
-    PemContent content = PemContent.load(contentFromClasspath("ssl/test-cert-chain.pem"), new DefaultResourceLoader());
+    PemContent content = PemContent.load(contentFromClasspath("test-cert-chain.pem"), new DefaultResourceLoader());
     List<X509Certificate> certificates = content.getCertificates();
     assertThat(certificates).isNotNull();
     assertThat(certificates).hasSize(2);
@@ -185,13 +188,15 @@ class PemContentTests {
   }
 
   @Test
+  @WithPackageResources("test-cert.pem")
   void loadWithStringWhenClasspathLocationReturnsContent() throws IOException {
-    String actual = PemContent.load("classpath:ssl/test-cert.pem", new DefaultResourceLoader()).toString();
-    String expected = contentFromClasspath("ssl/test-cert.pem");
+    String actual = PemContent.load("classpath:test-cert.pem", new DefaultResourceLoader()).toString();
+    String expected = contentFromClasspath("test-cert.pem");
     assertThat(actual).isEqualTo(expected);
   }
 
   @Test
+  @WithPackageResources("test-cert.pem")
   void loadWithStringWhenFileLocationReturnsContent() throws IOException {
     String actual = PemContent.load("test-cert.pem", new DefaultResourceLoader()).toString();
     String expected = contentFromClasspath("test-cert.pem");
@@ -199,14 +204,15 @@ class PemContentTests {
   }
 
   @Test
-  void loadWithPathReturnsContent() throws IOException {
-    Path path = Path.of("src/test/resources/test-cert.pem");
+  @WithPackageResources("test-cert.pem")
+  void loadWithPathReturnsContent(@ResourcePath("test-cert.pem") Path path) throws IOException {
     String actual = PemContent.load(path).toString();
     String expected = contentFromClasspath("test-cert.pem");
     assertThat(actual).isEqualTo(expected);
   }
 
   @Test
+  @WithPackageResources("test-cert.pem")
   void loadWithResourceLoaderUsesResourceLoader() throws IOException {
     ResourceLoader resourceLoader = spy(new DefaultResourceLoader());
     PemContent.load("classpath:test-cert.pem", resourceLoader);

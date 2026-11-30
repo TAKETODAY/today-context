@@ -36,7 +36,7 @@ import io.netty.util.AttributeKey;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/8/29 17:29
+ * @since 1.0
  */
 class HandshakeChannel implements Channel, Runnable {
 

@@ -28,7 +28,7 @@ import java.util.function.Supplier;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SingletonSupplier
- * @since 4.0 2022/3/9 20:55
+ * @since 1.0
  */
 public abstract class SupplierUtils {
 
@@ -62,7 +62,6 @@ public abstract class SupplierUtils {
    *
    * @param <T> the type of results supplied by this supplier
    * @return an empty supplier
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public static <T> Supplier<@Nullable T> empty() {
@@ -75,7 +74,6 @@ public abstract class SupplierUtils {
    * @param value the value to be returned by the supplier
    * @param <T> the type of results supplied by this supplier
    * @return a supplier that always returns the given value
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public static <T extends @Nullable Object> Supplier<@Nullable T> always(T value) {

@@ -43,7 +43,7 @@ import jakarta.transaction.UserTransaction;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see jakarta.transaction.Transaction#registerSynchronization
  * @see infra.transaction.support.TransactionSynchronization
- * @since 4.0
+ * @since 1.0
  */
 public class JtaSynchronizationAdapter implements Synchronization {
 

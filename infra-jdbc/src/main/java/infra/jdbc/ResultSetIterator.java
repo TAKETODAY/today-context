@@ -40,7 +40,7 @@ import infra.jdbc.support.JdbcUtils;
  *
  * @param <T> the type of elements returned by this iterator
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ResultSetIterator<T extends @Nullable Object> implements Iterator<T>, Spliterator<T>, AutoCloseable {
 
@@ -178,7 +178,6 @@ public abstract class ResultSetIterator<T extends @Nullable Object> implements I
    *     while (hasNext())
    *         action.accept(next());
    * }</pre>
-   * @since 4.0
    */
   @Override
   public void forEachRemaining(Consumer<? super T> action) {
@@ -207,7 +206,6 @@ public abstract class ResultSetIterator<T extends @Nullable Object> implements I
    * @apiNote This method must be used within a try-with-resources statement or similar
    * control structure to ensure that the stream's open connection is closed
    * promptly after the stream's operations have completed.
-   * @since 4.0
    */
   public Stream<T> stream() {
     return StreamSupport.stream(this, false)
@@ -223,7 +221,6 @@ public abstract class ResultSetIterator<T extends @Nullable Object> implements I
    * @apiNote This method must be used within a try-with-resources statement or similar
    * control structure to ensure that the stream's open connection is closed
    * promptly after the stream's operations have completed.
-   * @since 4.0
    */
   public Stream<T> parallelStream() {
     return StreamSupport.stream(this, true)
@@ -260,7 +257,6 @@ public abstract class ResultSetIterator<T extends @Nullable Object> implements I
    *
    * @return an {@link ResultSetIterable} instance that provides access to the
    * elements of the result set encapsulated by this iterator
-   * @since 4.0
    */
   public ResultSetIterable<T> asIterable() {
     return new ResultSetIterable<>() {
@@ -306,7 +302,6 @@ public abstract class ResultSetIterator<T extends @Nullable Object> implements I
    *
    * @param consumer the action to be performed for each element in the result set
    * @throws NullPointerException if the specified consumer is null
-   * @since 4.0
    */
   public void consume(Consumer<T> consumer) {
     forEachRemaining(consumer);

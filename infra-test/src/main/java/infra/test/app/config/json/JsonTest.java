@@ -66,7 +66,7 @@ import infra.test.context.junit.jupiter.InfraExtension;
  * @author Artsiom Yudovin
  * @see AutoConfigureJson
  * @see AutoConfigureJsonTesters
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

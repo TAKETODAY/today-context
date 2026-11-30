@@ -50,7 +50,7 @@ import infra.util.MimeType;
  * @author Arjen Poutsma
  * @see Marshaller
  * @see Unmarshaller
- * @since 5.0
+ * @since 1.0
  */
 public class MarshallingMessageConverter extends AbstractMessageConverter {
 

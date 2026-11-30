@@ -22,7 +22,7 @@ import infra.beans.testfixture.beans.TestBean;
 
 /**
  * @author Juergen Hoeller
- * @since 07.03.2006
+ * @since 1.0
  */
 public class FieldAccessBean {
 

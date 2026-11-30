@@ -29,7 +29,7 @@ import infra.web.socket.handler.TextWebSocketHandler;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/6 11:19
+ * @since 1.0
  */
 @Configuration(proxyBeanMethods = false)
 public class WebSocketConfig implements WebSocketConfigurer {

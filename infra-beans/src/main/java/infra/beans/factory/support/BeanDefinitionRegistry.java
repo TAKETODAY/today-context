@@ -43,7 +43,7 @@ import infra.core.AliasRegistry;
  * @see AbstractBeanDefinition
  * @see RootBeanDefinition
  * @see ChildBeanDefinition
- * @since 2018-07-08 19:56:53
+ * @since 1.0
  */
 public interface BeanDefinitionRegistry extends AliasRegistry {
 
@@ -59,7 +59,6 @@ public interface BeanDefinitionRegistry extends AliasRegistry {
    * @see GenericBeanDefinition
    * @see RootBeanDefinition
    * @see ChildBeanDefinition
-   * @since 1.2
    */
   void registerBeanDefinition(String beanName, BeanDefinition beanDefinition)
           throws BeanDefinitionStoreException;
@@ -103,7 +102,6 @@ public interface BeanDefinitionRegistry extends AliasRegistry {
    * @param beanName The name of the bean to look for
    * @param type Bean type
    * @return If exist a bean with given name and type
-   * @since 2.1.7
    */
   default boolean containsBeanDefinition(String beanName, Class<?> type) {
     return containsBeanDefinition(beanName) && containsBeanDefinition(type);
@@ -147,7 +145,6 @@ public interface BeanDefinitionRegistry extends AliasRegistry {
    *
    * @param beanName the name to check
    * @return whether the given bean name is already in use
-   * @since 4.0
    */
   boolean isBeanNameInUse(String beanName);
 
@@ -155,7 +152,6 @@ public interface BeanDefinitionRegistry extends AliasRegistry {
    * Return whether it should be allowed to override bean definitions by registering
    * a different definition with the same name, automatically replacing the former.
    *
-   * @since 4.0
    */
   boolean isAllowBeanDefinitionOverriding();
 
@@ -167,7 +163,6 @@ public interface BeanDefinitionRegistry extends AliasRegistry {
    *
    * @param beanName the name to check
    * @return whether the definition for the given bean name is overridable
-   * @since 4.0
    */
   default boolean isBeanDefinitionOverridable(String beanName) {
     return isAllowBeanDefinitionOverriding();

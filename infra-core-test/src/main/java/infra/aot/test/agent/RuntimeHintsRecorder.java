@@ -34,7 +34,7 @@ import infra.util.Assert;
  *
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  * @deprecated in favor of the {@code -XX:MissingRegistrationReportingMode=Warn} and
  * {@code -XX:MissingRegistrationReportingMode=Exit} JVM flags with GraalVM.
  */

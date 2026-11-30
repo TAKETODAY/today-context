@@ -51,7 +51,7 @@ import infra.util.function.SingletonSupplier;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Async
  * @see AnnotationAsyncExecutionInterceptor
- * @since 4.0
+ * @since 1.0
  */
 public class AsyncAnnotationAdvisor extends AbstractPointcutAdvisor implements BeanFactoryAware {
 

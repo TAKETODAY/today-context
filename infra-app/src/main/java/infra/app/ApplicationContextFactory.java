@@ -34,7 +34,7 @@ import infra.core.env.Environment;
  * context.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/15 14:56
+ * @since 1.0
  */
 public interface ApplicationContextFactory {
 
@@ -61,7 +61,6 @@ public interface ApplicationContextFactory {
    *
    * @param applicationType the web application type or {@code null}
    * @return the expected application context type or {@code null} to use the default
-   * @since 5.0
    */
   default @Nullable Class<? extends ConfigurableEnvironment> getEnvironmentType(@Nullable ApplicationType applicationType) {
     return null;
@@ -75,7 +74,6 @@ public interface ApplicationContextFactory {
    *
    * @param applicationType the web application type or {@code null}
    * @return an environment instance or {@code null} to use the default
-   * @since 5.0
    */
   default @Nullable ConfigurableEnvironment createEnvironment(@Nullable ApplicationType applicationType) {
     return null;

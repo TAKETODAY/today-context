@@ -45,7 +45,7 @@ import infra.util.MimeType;
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
  * @author Juergen Hoeller
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMessageConverter implements SmartMessageConverter {
 
@@ -69,7 +69,6 @@ public abstract class AbstractMessageConverter implements SmartMessageConverter 
   /**
    * Constructor with multiple MIME types.
    *
-   * @since 5.0
    */
   protected AbstractMessageConverter(MimeType... supportedMimeTypes) {
     this(Arrays.asList(supportedMimeTypes));
@@ -92,7 +91,6 @@ public abstract class AbstractMessageConverter implements SmartMessageConverter 
   /**
    * Allows subclasses to add more supported mime types.
    *
-   * @since 5.0
    */
   protected void addSupportedMimeTypes(MimeType... supportedMimeTypes) {
     this.supportedMimeTypes.addAll(Arrays.asList(supportedMimeTypes));
@@ -279,7 +277,6 @@ public abstract class AbstractMessageConverter implements SmartMessageConverter 
    * for example, the associated {@code MethodParameter} (may be {@code null})
    * @return the result of the conversion, or {@code null} if the converter cannot
    * perform the conversion
-   * @since 5.0
    */
   protected @Nullable Object convertFromInternal(
           Message<?> message, Class<?> targetClass, @Nullable Object conversionHint) {
@@ -296,7 +293,6 @@ public abstract class AbstractMessageConverter implements SmartMessageConverter 
    * for example, the associated {@code MethodParameter} (may be {@code null})
    * @return the resulting payload for the message, or {@code null} if the converter
    * cannot perform the conversion
-   * @since 5.0
    */
   protected @Nullable Object convertToInternal(
           Object payload, @Nullable MessageHeaders headers, @Nullable Object conversionHint) {

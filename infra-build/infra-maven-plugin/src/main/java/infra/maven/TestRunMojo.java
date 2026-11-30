@@ -44,7 +44,7 @@ import infra.app.loader.tools.RunProcess;
  * @author Stephane Nicoll
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Mojo(name = "test-run", requiresProject = true, defaultPhase = LifecyclePhase.VALIDATE,
       requiresDependencyResolution = ResolutionScope.TEST)

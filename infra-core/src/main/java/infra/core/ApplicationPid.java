@@ -37,7 +37,7 @@ import infra.util.ObjectUtils;
  * An application process ID.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 11:15
+ * @since 1.0
  */
 public class ApplicationPid {
 
@@ -70,7 +70,6 @@ public class ApplicationPid {
    * Return if the application PID is available.
    *
    * @return {@code true} if the PID is available
-   * @since 5.0
    */
   public boolean isAvailable() {
     return this.pid != null;

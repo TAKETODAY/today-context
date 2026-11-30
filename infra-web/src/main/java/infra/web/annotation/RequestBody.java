@@ -39,7 +39,7 @@ import infra.core.annotation.AliasFor;
  * @see RequestHeader
  * @see ResponseBody
  * @see infra.web.handler.method.RequestMappingHandlerAdapter
- * @since 2018-07-01 14:06:43
+ * @since 1.0
  */
 @Documented
 @RequestParam
@@ -53,7 +53,6 @@ public @interface RequestBody {
    * there is no body content. Switch this to {@code false} if you prefer
    * {@code null} to be passed when the body content is {@code null}.
    *
-   * @since 3.0
    */
   @AliasFor(annotation = RequestParam.class, attribute = "required")
   boolean required() default true;

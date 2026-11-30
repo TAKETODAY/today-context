@@ -88,7 +88,6 @@ public abstract class AbstractDataFieldMaxValueIncrementer implements DataFieldM
    *
    * @return the DataSource (never {@code null})
    * @throws IllegalStateException in case of no DataSource set
-   * @since 5.0
    */
   protected DataSource obtainDataSource() {
     DataSource dataSource = getDataSource();

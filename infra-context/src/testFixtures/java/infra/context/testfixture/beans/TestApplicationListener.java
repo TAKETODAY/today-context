@@ -25,7 +25,7 @@ import infra.context.ApplicationListener;
  * Listener that maintains a global count of events.
  *
  * @author Rod Johnson
- * @since January 21, 2001
+ * @since 1.0
  */
 public class TestApplicationListener implements ApplicationListener<ApplicationEvent> {
 

@@ -75,7 +75,7 @@ import static infra.web.socket.handler.ExceptionWebSocketHandler.tryCloseWithErr
  * forwarding an inbound message to an outbound write or keeping it afterwards.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/5/24 21:03
+ * @since 1.0
  */
 public class NettyWebSocketSession extends WebSocketSession {
 

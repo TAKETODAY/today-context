@@ -37,7 +37,7 @@ import infra.web.util.pattern.PathPatternParser;
  * Handler matching metadata
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 14:16
+ * @since 1.0
  */
 public class HandlerMatchingMetadata {
 
@@ -212,7 +212,6 @@ public class HandlerMatchingMetadata {
    *
    * @param accessor the current request
    * @param metadata the matching metadata, or {@code null} to clear it
-   * @since 5.0
    */
   public static void set(AttributeAccessor accessor, @Nullable HandlerMatchingMetadata metadata) {
     accessor.setAttribute(REQUEST_ATTRIBUTE, metadata);
@@ -223,7 +222,6 @@ public class HandlerMatchingMetadata {
    *
    * @param accessor the current accessor
    * @return the matching metadata, or {@code null} if not set
-   * @since 5.0
    */
   public static @Nullable HandlerMatchingMetadata find(AttributeAccessor accessor) {
     return (HandlerMatchingMetadata) accessor.getAttribute(REQUEST_ATTRIBUTE);
@@ -234,7 +232,6 @@ public class HandlerMatchingMetadata {
    *
    * @param request the current request
    * @return whether matching metadata is set
-   * @since 5.0
    */
   public static boolean has(ServerHttpExchange request) {
     return find(request) != null;
@@ -246,7 +243,6 @@ public class HandlerMatchingMetadata {
    * @param request the current request
    * @return the existing matching metadata
    * @throws IllegalStateException if no matching metadata is set
-   * @since 5.0
    */
   public static HandlerMatchingMetadata obtain(ServerHttpExchange request) {
     HandlerMatchingMetadata metadata = find(request);

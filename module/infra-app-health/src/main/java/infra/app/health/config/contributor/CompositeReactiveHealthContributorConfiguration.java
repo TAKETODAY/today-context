@@ -34,7 +34,7 @@ import infra.app.health.contributor.ReactiveHealthIndicator;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public abstract class CompositeReactiveHealthContributorConfiguration<I extends ReactiveHealthIndicator, B>
         extends AbstractCompositeHealthContributorConfiguration<ReactiveHealthContributor, I, B> {

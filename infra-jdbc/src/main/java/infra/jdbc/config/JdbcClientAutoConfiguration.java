@@ -31,7 +31,7 @@ import infra.stereotype.Component;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/13 15:26
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(after = JdbcTemplateAutoConfiguration.class)
 @ConditionalOnSingleCandidate(NamedParameterJdbcTemplate.class)

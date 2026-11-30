@@ -60,7 +60,7 @@ import infra.logging.LoggerFactory;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/8 14:59
+ * @since 1.0
  */
 final class PostProcessorRegistrationDelegate {
 

@@ -54,7 +54,7 @@ import infra.beans.factory.config.ConfigurableBeanFactory;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinition#isLazyInit
- * @since 4.0 2021/12/13 22:22
+ * @since 1.0
  */
 public class LazyInitTargetSourceCreator extends AbstractBeanFactoryTargetSourceCreator {
 

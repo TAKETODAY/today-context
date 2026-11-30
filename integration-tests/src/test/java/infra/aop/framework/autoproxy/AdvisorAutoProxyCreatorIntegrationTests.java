@@ -157,7 +157,7 @@ class AdvisorAutoProxyCreatorIntegrationTests {
     CallCountingTransactionManager txMan = (CallCountingTransactionManager) bf.getBean(TXMANAGER_BEAN_NAME);
 
     assertThat(txMan.commits).isEqualTo(0);
-    // Should NOT roll back on ServletException
+    // Should not roll back on MockException.
     try {
       rb.echoException(new MockException());
     }
@@ -301,7 +301,7 @@ class Rollback {
   /**
    * @infra.transaction.interceptor.RuleBasedTransaction (timeout = - 1)
    * @infra.transaction.interceptor.RollbackRule (" java.lang.Exception ")
-   * @infra.transaction.interceptor.NoRollbackRule (" ServletException ")
+   * @infra.transaction.interceptor.NoRollbackRule (" MockException ")
    */
   public void echoException(Exception ex) throws Exception {
     if (ex != null) {

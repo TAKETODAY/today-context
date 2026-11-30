@@ -27,7 +27,7 @@ import groovy.text.markup.MarkupTemplateEngine;
  *
  * @author Brian Clozel
  * @see GroovyMarkupConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public interface GroovyMarkupConfig {
 

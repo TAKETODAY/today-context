@@ -29,7 +29,7 @@ import infra.util.Assert;
  * @author Rod Johnson
  * @author Sam Brannen
  * @author TODAY 2021/2/3 23:45
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class RootClassFilter implements ClassFilter, Serializable {

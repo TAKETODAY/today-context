@@ -51,7 +51,7 @@ import infra.util.ObjectUtils;
  * @see PriorityOrdered
  * @see java.util.List#sort(java.util.Comparator)
  * @see java.util.Arrays#sort(Object[], java.util.Comparator)
- * @since 4.0 2021/9/12 11:32
+ * @since 1.0
  */
 public class OrderComparator implements Comparator<Object> {
 
@@ -97,7 +97,6 @@ public class OrderComparator implements Comparator<Object> {
    *
    * @param obj the object to check
    * @return the order value, or {@code Ordered.LOWEST_PRECEDENCE} as fallback
-   * @since 5.0
    */
   public int getOrder(@Nullable Object obj, @Nullable OrderSourceProvider sourceProvider) {
     Integer order = null;
@@ -117,7 +116,6 @@ public class OrderComparator implements Comparator<Object> {
         }
       }
     }
-    // @since 4.0
     else if (obj instanceof OrderSourceProvider provider) {
       Object orderSource = provider.getOrderSource(obj);
       order = findOrder(orderSource);

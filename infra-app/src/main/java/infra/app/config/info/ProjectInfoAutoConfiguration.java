@@ -50,7 +50,7 @@ import infra.stereotype.Component;
  * @author Stephane Nicoll
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration
 @EnableConfigurationProperties(ProjectInfoProperties.class)

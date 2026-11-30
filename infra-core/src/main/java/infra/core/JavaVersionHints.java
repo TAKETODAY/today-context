@@ -23,7 +23,7 @@ import infra.aot.hint.RuntimeHintsRegistrar;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/4/5 22:20
+ * @since 1.0
  */
 class JavaVersionHints implements RuntimeHintsRegistrar {
 

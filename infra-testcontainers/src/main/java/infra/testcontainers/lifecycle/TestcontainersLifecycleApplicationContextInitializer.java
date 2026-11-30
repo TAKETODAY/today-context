@@ -33,7 +33,7 @@ import infra.context.ConfigurableApplicationContext;
  * startable containers}.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public class TestcontainersLifecycleApplicationContextInitializer implements ApplicationContextInitializer {
 

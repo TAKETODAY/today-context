@@ -44,7 +44,7 @@ import infra.test.context.junit.jupiter.web.JUnitWebConfig;
  * @see InfraExtension
  * @see ContextConfiguration
  * @see JUnitWebConfig
- * @since 4.0
+ * @since 1.0
  */
 @Inherited
 @Documented

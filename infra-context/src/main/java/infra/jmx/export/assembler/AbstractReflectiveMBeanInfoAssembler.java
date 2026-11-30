@@ -64,7 +64,7 @@ import infra.jmx.support.JmxUtils;
  * @see #includeWriteAttribute
  * @see #populateAttributeDescriptor
  * @see #populateOperationDescriptor
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractReflectiveMBeanInfoAssembler extends AbstractMBeanInfoAssembler {
 

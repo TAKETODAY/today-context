@@ -31,7 +31,7 @@ import java.lang.annotation.Repeatable;
  * {@code @Sql} declarations.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Sql("schema.sql")
 @Sql("data-add-catbert.sql")

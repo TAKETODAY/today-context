@@ -25,7 +25,7 @@ import infra.messaging.support.MessageBuilder;
  * @author Mark Fisher
  * @author Arjen Poutsma
  * @see MessageBuilder
- * @since 5.0
+ * @since 1.0
  */
 public interface Message<T> {
 

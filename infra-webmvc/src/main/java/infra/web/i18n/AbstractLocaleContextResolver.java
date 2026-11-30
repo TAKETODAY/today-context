@@ -38,7 +38,7 @@ import infra.web.ServerHttpExchange;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setDefaultLocale
  * @see #setDefaultTimeZone
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractLocaleContextResolver
         extends AbstractLocaleResolver implements LocaleContextResolver {

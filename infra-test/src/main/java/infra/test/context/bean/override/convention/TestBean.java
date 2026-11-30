@@ -134,7 +134,7 @@ import infra.test.context.bean.override.BeanOverride;
  * @author Sam Brannen
  * @see infra.test.context.bean.override.mockito.MockitoBean @MockitoBean
  * @see infra.test.context.bean.override.mockito.MockitoSpyBean @MockitoSpyBean
- * @since 5.0
+ * @since 1.0
  */
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
@@ -191,7 +191,6 @@ public @interface TestBean {
    *
    * @see infra.test.context.ContextHierarchy @ContextHierarchy
    * @see infra.test.context.ContextConfiguration#name() @ContextConfiguration(name=...)
-   * @since 5.0
    */
   String contextName() default "";
 

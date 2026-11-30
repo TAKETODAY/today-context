@@ -96,7 +96,7 @@ import infra.util.StringUtils;
  * @see #instantiateUsingFactoryMethod
  * @see #resolveConstructorOrFactoryMethod
  * @see AbstractAutowireCapableBeanFactory
- * @since 4.0 2022/1/6 21:16
+ * @since 1.0
  */
 final class ConstructorResolver {
 

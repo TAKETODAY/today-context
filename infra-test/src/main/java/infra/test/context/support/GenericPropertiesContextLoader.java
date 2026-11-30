@@ -32,7 +32,7 @@ import infra.util.ObjectUtils;
  *
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/2 10:53
+ * @since 1.0
  */
 public class GenericPropertiesContextLoader extends AbstractGenericContextLoader {
 

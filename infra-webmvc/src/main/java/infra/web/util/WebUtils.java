@@ -62,7 +62,7 @@ import infra.web.multipart.Part;
  * @author Sebastien Deleuze
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class WebUtils {
 
@@ -81,20 +81,21 @@ public abstract class WebUtils {
   public static final String SESSION_MUTEX_ATTRIBUTE = WebUtils.class.getName() + ".MUTEX";
 
   /**
-   * Return the native context of the given type, checking the supplied exchange
-   * first and then unwrapping {@link AbstractDelegatingServerHttpExchange} instances.
-   * Only the delegate chain is inspected; the outermost matching context wins.
+   * Find the first exchange that is an instance of the specified type.
+   * <p>Check the supplied exchange first, then follow
+   * {@link AbstractDelegatingServerHttpExchange#delegate()} from each wrapper
+   * until a match is found or the chain ends. The type may be an interface
+   * implemented by an exchange.
    *
-   * @param exchange the exchange to introspect
-   * @param requiredType the desired type, or {@code null} for no match
-   * @param <T> the type of the native context
-   * @return the matching context, or {@code null} if the type is {@code null}
-   * or no matching context is available
-   * @see #nativeContext(ServerHttpExchange, Class)
-   * @since 5.0
+   * @param exchange the exchange at which to start the search
+   * @param requiredType the type to match, or {@code null} to skip the search
+   * @param <T> the type to match
+   * @return the first matching exchange, or {@code null} if no match is found
+   * or {@code requiredType} is {@code null}
+   * @see #requireExchange(ServerHttpExchange, Class)
    */
   @SuppressWarnings("unchecked")
-  public static <T> @Nullable T getNativeContext(ServerHttpExchange exchange, @Nullable Class<T> requiredType) {
+  public static <T> @Nullable T findExchange(ServerHttpExchange exchange, @Nullable Class<T> requiredType) {
     if (requiredType != null) {
       while (true) {
         if (requiredType.isInstance(exchange)) {
@@ -112,19 +113,18 @@ public abstract class WebUtils {
   }
 
   /**
-   * Return the native context of the given type, throwing an exception if none
-   * is available. The outermost matching context in the delegate chain wins.
+   * Return the first exchange that is an instance of the specified type,
+   * using the same search order as {@link #findExchange(ServerHttpExchange, Class)}.
    *
-   * @param exchange the exchange to introspect
-   * @param type the desired type of native context
-   * @param <T> the type of the native context
-   * @return the matching native context (never {@code null})
-   * @throws IllegalStateException if no matching context is available
-   * @see #getNativeContext(ServerHttpExchange, Class)
-   * @since 5.0
+   * @param exchange the exchange at which to start the search
+   * @param type the type to match (must not be {@code null})
+   * @param <T> the type to match
+   * @return the first matching exchange (never {@code null})
+   * @throws IllegalStateException if no matching exchange is found
+   * @see #findExchange(ServerHttpExchange, Class)
    */
-  public static <T> T nativeContext(ServerHttpExchange exchange, Class<T> type) {
-    T nativeContext = getNativeContext(exchange, type);
+  public static <T> T requireExchange(ServerHttpExchange exchange, Class<T> type) {
+    T nativeContext = findExchange(exchange, type);
     if (nativeContext == null) {
       throw new IllegalStateException("No native context of type " + type.getName() + " is available");
     }

@@ -216,7 +216,7 @@ import static java.util.concurrent.TimeUnit.NANOSECONDS;
  *
  * @param <V> the result type returned by this Future's {@code get} method
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class Future<V extends @Nullable Object> implements java.util.concurrent.Future<V> {
 
@@ -326,7 +326,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @return true if the operation has failed and was not cancelled,
    * false otherwise.
    * @see AbstractFuture#tryFailure(Throwable)
-   * @since 5.0
    */
   public boolean isFailure() {
     return isFailed() && !isCancelled();
@@ -403,7 +402,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @param callback the success callback
    * @return this future object.
-   * @since 5.0
    */
   public final Future<V> onSuccess(ThrowingRunnable callback) {
     Assert.notNull(callback, "successCallback is required");
@@ -442,7 +440,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param failureCallback the error handler for relevant errors
    * @param <E> type of the error to handle
    * @return this {@link Future}
-   * @since 5.0
    */
   public final <E extends Throwable> Future<V> onFailure(Class<E> exceptionType, ThrowingConsumer<E> failureCallback) {
     return onFailure(exceptionType::isInstance, failureCallback);
@@ -458,7 +455,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param predicate the matcher for exceptions to handle
    * @param failureCallback the error handler for relevant error
    * @return this {@link Future}
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public final <E extends Throwable> Future<V> onFailure(Predicate<Throwable> predicate, ThrowingConsumer<E> failureCallback) {
@@ -477,7 +473,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param callback the cancelled callback
    * @return this future object.
    * @see #isCancelled()
-   * @since 5.0
    */
   public final Future<V> onCancelled(ThrowingRunnable callback) {
     Assert.notNull(callback, "cancelledCallback is required");
@@ -494,7 +489,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param callback the cancelled callback
    * @return this future object.
    * @see #isCancelled()
-   * @since 5.0
    */
   public final Future<V> onCancelled(FailureCallback callback) {
     Assert.notNull(callback, "cancelledCallback is required");
@@ -512,7 +506,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @return this future object
    * @see #isFailed()
    * @see #isCancelled()
-   * @since 5.0
    */
   public final Future<V> onFailed(FailureCallback failedCallback) {
     return onCompleted(FutureListener.forFailed(failedCallback));
@@ -527,7 +520,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @return this future object.
    * @see #isCancelled()
    * @see #isDone()
-   * @since 5.0
    */
   public final Future<V> onFinally(ThrowingRunnable callback) {
     Assert.notNull(callback, "finallyCallback is required");
@@ -726,7 +718,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @param valueIfAbsent the value to return if the result is {@code null}
    * @return the result value, or {@code valueIfAbsent} if it is {@code null}
-   * @since 5.0
    */
   @Contract("null -> null")
   public @Nullable V getNow(@Nullable V valueIfAbsent) {
@@ -823,7 +814,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * otherwise {@code false}.
    * @see #cancel(String, boolean)
    * @see #cancel(Throwable)
-   * @since 5.0
    */
   public boolean cancel(@Nullable String reason) {
     return cancel(reason, false);
@@ -845,7 +835,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * otherwise {@code false}.
    * @see #cancel(Throwable, boolean)
    * @see #cancel(String)
-   * @since 5.0
    */
   public boolean cancel(@Nullable Throwable cause) {
     return cancel(cause, false);
@@ -877,7 +866,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * otherwise {@code false}.
    * @see #cancel(String)
    * @see #cancel(Throwable, boolean)
-   * @since 5.0
    */
   public boolean cancel(@Nullable String reason, boolean mayInterruptIfRunning) {
     return cancel(reason == null ? null : createCancellation(reason), mayInterruptIfRunning);
@@ -901,7 +889,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * otherwise {@code false}.
    * @see #cancel(Throwable)
    * @see #cancel(String, boolean)
-   * @since 5.0
    */
   public abstract boolean cancel(@Nullable Throwable cause, boolean mayInterruptIfRunning);
 
@@ -917,7 +904,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param reason the cancellation reason; never {@code null} (the
    * {@code null} shorthand is handled before this method is invoked)
    * @return the cancellation exception to store as the cancellation cause
-   * @since 5.0
    */
   protected CancellationException createCancellation(String reason) {
     return new CancellationException(reason);
@@ -953,7 +939,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @return A new future instance that will complete with the mapped
    * result of this future.
-   * @since 5.0
    */
   public final Future<Void> mapNull() {
     return map(v -> null);
@@ -969,7 +954,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @return A new future instance that will complete with the mapped
    * result of this future.
-   * @since 5.0
    */
   public final Future<Void> mapNull(ThrowingConsumer<V> consumer) {
     return map(v -> {
@@ -989,7 +973,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param cancelledValue cancelled value
    * @return A new future instance that will complete with the mapped
    * result of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfCancelled(V cancelledValue) {
     return Futures.switchIfCancelled(this, () -> cancelledValue);
@@ -1005,7 +988,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @return A new future instance that will complete with the mapped
    * result of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfCancelled(ThrowingSupplier<V> cancelledMapper) {
     Assert.notNull(cancelledMapper, "cancelledMapper is required");
@@ -1023,7 +1005,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param cancelledFuture cancelled value
    * @return A new future instance that will complete with the mapped
    * result of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfCancelled(Future<V> cancelledFuture) {
     Assert.notNull(cancelledFuture, "cancelled Future is required");
@@ -1041,7 +1022,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param cancelledFuture cancelled value
    * @return A new future instance that will complete with the mapped
    * result of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfCancelled(Supplier<Future<V>> cancelledFuture) {
     Assert.notNull(cancelledFuture, "cancelled Future Supplier is required");
@@ -1059,7 +1039,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param defaultValue default value
    * @return A new future instance that will complete with the default value
    * of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfEmpty(V defaultValue) {
     return map(value -> {
@@ -1081,7 +1060,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param defaultValue default value supplier
    * @return A new future instance that will complete with the default value
    * supplier of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfEmpty(ThrowingSupplier<V> defaultValue) {
     Assert.notNull(defaultValue, "defaultValue Supplier is required");
@@ -1104,7 +1082,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param defaultValue default value
    * @return A new future instance that will complete with the default value Future
    * of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfEmpty(Future<V> defaultValue) {
     Assert.notNull(defaultValue, "defaultValue Future is required");
@@ -1128,7 +1105,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param defaultValue default value
    * @return A new future instance that will complete with the default value Future
    * supplier of this future.
-   * @since 5.0
    */
   public final Future<V> switchIfEmpty(Supplier<Future<V>> defaultValue) {
     Assert.notNull(defaultValue, "defaultValue Supplier is required");
@@ -1205,7 +1181,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param <R> The result type of the mapper function, and of the returned future.
    * @return A new future instance that will complete with the mapped result
    * of this future.
-   * @since 5.0
    */
   public final <R extends @Nullable Object> Future<R> flatMap(ThrowingSupplier<Future<R>> futureSupplier) {
     Assert.notNull(futureSupplier, "futureSupplier is required");
@@ -1239,7 +1214,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @param executor the {@link Executor} used for downstream notifications
    * @return a future that completes like this future but notifies on {@code executor}
-   * @since 5.0
    */
   public final Future<V> publishOn(Executor executor) {
     Assert.notNull(executor, "executor is required");
@@ -1349,7 +1323,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @param mapper the error transforming {@link Function}
    * @return a {@link Future} that transforms source errors to other errors
-   * @since 5.0
    */
   public final Future<V> onErrorMap(Function<Throwable, Throwable> mapper) {
     return onErrorResume(e -> Future.failed(mapper.apply(e), executor()));
@@ -1363,7 +1336,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param mapper the error transforming {@link Function}
    * @param <E> the error type
    * @return a {@link Future} that transforms some source errors to other errors
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public final <E extends Throwable> Future<V> onErrorMap(Class<E> type, Function<E, Throwable> mapper) {
@@ -1377,7 +1349,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param predicate the error predicate
    * @param mapper the error transforming {@link Function}
    * @return a {@link Future} that transforms some source errors to other errors
-   * @since 5.0
    */
   public final Future<V> onErrorMap(Predicate<Throwable> predicate, Function<Throwable, Throwable> mapper) {
     return onErrorResume(predicate, e -> Future.failed(mapper.apply(e), executor()));
@@ -1391,7 +1362,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param fallback the function to choose the fallback to an alternative {@link Future}
    * @param <E> the error type
    * @return a {@link Future} falling back upon source onError
-   * @since 5.0
    */
   @SuppressWarnings("unchecked")
   public final <E extends Throwable> Future<V> onErrorResume(Class<E> type, Function<E, Future<V>> fallback) {
@@ -1405,7 +1375,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param predicate the error predicate to match
    * @param fallback the function to choose the fallback to an alternative {@link Future}
    * @return a {@link Future} falling back upon source onError
-   * @since 5.0
    */
   public final Future<V> onErrorResume(Predicate<Throwable> predicate, Function<Throwable, Future<V>> fallback) {
     Assert.notNull(predicate, "predicate is required");
@@ -1418,7 +1387,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @param fallback the function to choose the fallback to an alternative {@link Future}
    * @return a {@link Future} falling back upon source onError
-   * @since 5.0
    */
   public final Future<V> onErrorResume(Function<Throwable, Future<V>> fallback) {
     return Futures.onErrorResume(this, fallback);
@@ -1430,7 +1398,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @return a new {@link Future} falling back on completion when an onError occurs
    * @see #onErrorReturn(Object)
-   * @since 5.0
    */
   public final Future<V> onErrorComplete() {
     return onErrorReturn((Predicate<Throwable>) null, null);
@@ -1443,7 +1410,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @return a new {@link Future} falling back on completion when a matching error occurs
    * @see #onErrorReturn(Class, Object)
-   * @since 5.0
    */
   public final Future<V> onErrorComplete(Class<? extends Throwable> type) {
     Assert.notNull(type, "type is required");
@@ -1457,7 +1423,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @return a new {@link Future} falling back on completion when a matching error occurs
    * @see #onErrorReturn(Predicate, Object)
-   * @since 5.0
    */
   public final Future<V> onErrorComplete(Predicate<Throwable> predicate) {
     Assert.notNull(predicate, "predicate is required");
@@ -1470,7 +1435,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param fallbackValue the value to emit if an error occurs
    * @return a new falling back {@link Future}
    * @see #onErrorComplete()
-   * @since 5.0
    */
   public final Future<V> onErrorReturn(@Nullable V fallbackValue) {
     return onErrorReturn((Predicate<Throwable>) null, fallbackValue);
@@ -1484,7 +1448,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param fallbackValue the value to emit if an error occurs that matches the type
    * @return a new falling back {@link Future}
    * @see #onErrorComplete(Class)
-   * @since 5.0
    */
   public final Future<V> onErrorReturn(Class<? extends Throwable> type, @Nullable V fallbackValue) {
     Assert.notNull(type, "type is required");
@@ -1499,7 +1462,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param fallbackValue the value to emit if an error occurs that matches the predicate
    * @return a new {@link Future}
    * @see #onErrorComplete(Predicate)
-   * @since 5.0
    */
   public final Future<V> onErrorReturn(@Nullable Predicate<Throwable> predicate, @Nullable V fallbackValue) {
     return errorHandling(param -> {
@@ -1534,7 +1496,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param that Another value
    * @param <U> Result type of {@code that}
    * @return A new Future that returns both Future results.
-   * @since 5.0
    */
   public final <U extends @Nullable Object> Future<Pair<V, U>> zip(U that) {
     return map(first -> Pair.of(first, that));
@@ -1561,7 +1522,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * result contains that failure or a tuple of both successful Future results.
    *
    * @return A new Future that returns both Future results.
-   * @since 5.0
    */
   public final <A extends @Nullable Object, B extends @Nullable Object> Future<Triple<V, A, B>> zip(A thatA, B thatB) {
     return map(first -> Triple.of(first, thatA, thatB));
@@ -1600,7 +1560,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @return a timeout future
    * @see TimeoutException
    * @see Scheduler
-   * @since 5.0
    */
   public final Future<V> timeout(Duration duration) {
     return timeout(duration, scheduler(executor()));
@@ -1618,7 +1577,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param scheduled The executor service to enforce the timeout.
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public final Future<V> timeout(Duration duration, ScheduledExecutorService scheduled) {
     Scheduler scheduler = createScheduler(executor(), scheduled);
@@ -1641,7 +1599,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @return a timeout future
    * @see TimeoutException
    * @see Scheduler
-   * @since 5.0
    */
   public final Future<V> timeout(Duration duration, Scheduler scheduler) {
     Assert.notNull(duration, "Duration is required");
@@ -1661,7 +1618,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param unit the time unit of the time parameter
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public final Future<V> timeout(long timeout, TimeUnit unit) {
     return timeout(timeout, unit, scheduler(executor()));
@@ -1680,7 +1636,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param scheduled The executor service to enforce the timeout.
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public final Future<V> timeout(long timeout, TimeUnit unit, ScheduledExecutorService scheduled) {
     Scheduler scheduler = createScheduler(executor(), scheduled);
@@ -1699,7 +1654,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param unit the time unit of the time parameter
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public final Future<V> timeout(long timeout, TimeUnit unit, Scheduler scheduler) {
     Assert.notNull(unit, "TimeUnit is required");
@@ -1722,7 +1676,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param timeoutListener the listener used to complete the returned promise on timeout
    * @return a timeout future
    * @see #timeout(Duration, Scheduler, FutureListener)
-   * @since 5.0
    */
   public final Future<V> timeout(Duration duration, FutureListener<Promise<V>> timeoutListener) {
     return timeout(duration, scheduler(executor()), timeoutListener);
@@ -1745,7 +1698,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param timeoutListener the listener used to complete the returned promise on timeout
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public final Future<V> timeout(Duration duration, ScheduledExecutorService scheduled, FutureListener<Promise<V>> timeoutListener) {
     Scheduler scheduler = createScheduler(executor(), scheduled);
@@ -1775,7 +1727,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param timeoutListener the listener used to complete the returned promise on timeout
    * @return a timeout future
    * @see TimeoutException
-   * @since 5.0
    */
   public final Future<V> timeout(Duration duration, Scheduler scheduler, FutureListener<Promise<V>> timeoutListener) {
     Assert.notNull(duration, "Duration is required");
@@ -1842,7 +1793,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @see #syncUninterruptibly()
    * @see CompletableFuture#join()
    * @see ExceptionUtils#sneakyThrow(Throwable)
-   * @since 5.0
    */
   public final V join() {
     syncUninterruptibly();
@@ -1868,7 +1818,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @throws TimeoutException if the wait timed out
    * @see #join(Duration, boolean)
    * @see ExceptionUtils#sneakyThrow(Throwable)
-   * @since 5.0
    */
   public final V join(Duration timeout) throws TimeoutException {
     return join(timeout, false);
@@ -1894,7 +1843,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @throws TimeoutException if the wait timed out
    * @see #join(Duration)
    * @see ExceptionUtils#sneakyThrow(Throwable)
-   * @since 5.0
    */
   public final V join(Duration timeout, boolean cancelOnTimeout) throws TimeoutException {
     if (!isDone()) {
@@ -1926,7 +1874,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    *
    * @return The result.
    * @see ExceptionUtils#sneakyThrow(Throwable)
-   * @since 5.0
    */
   public final Optional<V> block() {
     return Optional.ofNullable(join());
@@ -1943,7 +1890,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @return The result.
    * @throws TimeoutException timeout
    * @see ExceptionUtils#sneakyThrow(Throwable)
-   * @since 5.0
    */
   public final Optional<V> block(Duration timeout) throws TimeoutException {
     return block(timeout, false);
@@ -1960,7 +1906,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param cancelOnTimeout invoke {@link #cancel()} when timeout
    * @return The result.
    * @throws TimeoutException timeout
-   * @since 5.0
    */
   public final Optional<V> block(Duration timeout, boolean cancelOnTimeout) throws TimeoutException {
     return Optional.ofNullable(join(timeout, cancelOnTimeout));
@@ -2023,9 +1968,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
     }
   }
 
-  /**
-   * @since 5.0
-   */
   private static Scheduler createScheduler(Executor executor, ScheduledExecutorService scheduledService) {
     Assert.notNull(scheduledService, "ScheduledExecutorService is required");
     return new Scheduler() {
@@ -2042,9 +1984,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
     };
   }
 
-  /**
-   * @since 5.0
-   */
   private static Scheduler scheduler(Executor executor) {
     return executor instanceof Scheduler ? (Scheduler) executor : new Scheduler() {
 
@@ -2069,7 +2008,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * from {@link Future#get()}.
    *
    * @see Future#get()
-   * @since 5.0
    */
   @SuppressWarnings({ "unchecked" })
   public static <V extends @Nullable Object> Future<V> ok() {
@@ -2107,7 +2045,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * @param executor the {@link Executor} which is used to notify
    * the Future once it is complete.
    * @see Future#get()
-   * @since 5.0
    */
   public static <V extends @Nullable Object> Future<V> forExecutor(@Nullable Executor executor) {
     return new CompleteFuture<>(executor, null, null);
@@ -2413,7 +2350,6 @@ public abstract class Future<V extends @Nullable Object> implements java.util.co
    * <p>If any input fails, the returned future fails immediately.
    *
    * @param futures a stream of {@link Future}
-   * @since 5.0
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public static FutureCombiner combine(Stream /*<Future<?>>*/ futures) {

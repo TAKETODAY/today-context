@@ -50,7 +50,7 @@ import infra.transaction.SavepointManager;
  * @see #rollbackToSavepoint
  * @see #releaseSavepoint
  * @see SimpleTransactionStatus
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultTransactionStatus extends AbstractTransactionStatus {
 

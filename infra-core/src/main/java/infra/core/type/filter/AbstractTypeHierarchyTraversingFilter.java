@@ -38,7 +38,7 @@ import infra.logging.LoggerFactory;
  *
  * @author Ramnivas Laddad
  * @author Mark Fisher
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTypeHierarchyTraversingFilter implements TypeFilter {
 

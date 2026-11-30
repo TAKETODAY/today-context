@@ -41,7 +41,7 @@ import infra.util.ClassUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/3/8 22:19
- * @since 3.0
+ * @since 1.0
  */
 public class IntroductionInfoSupport implements IntroductionInfo, Serializable {
   @Serial

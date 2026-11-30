@@ -42,7 +42,7 @@ import infra.beans.aot.RegisterBeanMetadata;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.persistence.RefEntityMetadata#findIdProperty()
- * @since 4.0 2024/4/11 13:36
+ * @since 1.0
  */
 @RegisterBeanMetadata
 @Documented

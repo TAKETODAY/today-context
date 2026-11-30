@@ -47,7 +47,7 @@ import infra.logging.Logger;
  * @author Juergen Hoeller
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractHttpMessageConverter<T> implements HttpMessageConverter<T> {
 
@@ -90,7 +90,6 @@ public abstract class AbstractHttpMessageConverter<T> implements HttpMessageConv
   /**
    * Set the list of {@link MediaType} objects supported by this converter.
    *
-   * @since 5.0
    */
   public void setSupportedMediaTypes(MediaType @Nullable ... supportedMediaTypes) {
     if (supportedMediaTypes == null) {
@@ -238,7 +237,6 @@ public abstract class AbstractHttpMessageConverter<T> implements HttpMessageConv
    * content type was not provided, set if necessary the default character set, calls
    * {@link #getContentLength}, and sets the corresponding headers.
    *
-   * @since 5.0
    */
   public void addDefaultHeaders(HttpOutputMessage message, T t, @Nullable MediaType contentType) throws IOException {
     String contentTypeString = message.getContentTypeAsString();

@@ -47,7 +47,7 @@ import java.util.TreeSet;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see java.util.Properties
- * @since 3.0 2021/1/29 15:19
+ * @since 1.0
  */
 class SortedProperties extends Properties {
 

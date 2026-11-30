@@ -24,7 +24,7 @@ import infra.messaging.Message;
  *
  * @param <P> the type of payload for in and outbound messages
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface TcpConnectionHandler<P> {
 

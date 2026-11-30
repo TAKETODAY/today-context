@@ -49,7 +49,7 @@ import infra.core.type.filter.TypeFilter;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 23:45
+ * @since 1.0
  */
 public class TypeExcludeFilter implements TypeFilter, BeanFactoryAware {
 

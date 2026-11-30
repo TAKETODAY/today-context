@@ -35,7 +35,7 @@ import static infra.core.annotation.MergedAnnotations.SearchStrategy.TYPE_HIERAR
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TestContextRuntimeHints
- * @since 4.0
+ * @since 1.0
  */
 class StandardTestRuntimeHints implements TestRuntimeHintsRegistrar {
 

@@ -33,7 +33,7 @@ package infra.dao;
  * @see CannotAcquireLockException
  * @see DeadlockLoserDataAccessException
  * @see OptimisticLockingFailureException
- * @since 4.0
+ * @since 1.0
  */
 public class PessimisticLockingFailureException extends ConcurrencyFailureException {
 

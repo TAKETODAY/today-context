@@ -28,7 +28,7 @@ import infra.aop.support.DelegatingIntroductionInterceptor;
  * useful interceptor in its own right.
  *
  * @author Rod Johnson
- * @since 10.07.2003
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class LockMixin extends DelegatingIntroductionInterceptor implements Lockable {

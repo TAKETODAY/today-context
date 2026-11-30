@@ -28,7 +28,7 @@ import infra.util.Assert;
  * Extension of {@link CronField} that wraps an array of cron fields.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 final class CompositeCronField extends CronField {
 

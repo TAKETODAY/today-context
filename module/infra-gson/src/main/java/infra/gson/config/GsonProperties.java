@@ -31,7 +31,7 @@ import infra.context.properties.ConfigurationProperties;
  *
  * @author Ivan Golovko
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "gson")
 public class GsonProperties {

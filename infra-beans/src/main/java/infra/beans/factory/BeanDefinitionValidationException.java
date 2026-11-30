@@ -24,7 +24,7 @@ import infra.beans.FatalBeanException;
  * Exception thrown when the validation of a bean definition failed.
  *
  * @author TODAY 2021/9/29 10:42
- * @since 4.0
+ * @since 1.0
  */
 public class BeanDefinitionValidationException extends FatalBeanException {
 

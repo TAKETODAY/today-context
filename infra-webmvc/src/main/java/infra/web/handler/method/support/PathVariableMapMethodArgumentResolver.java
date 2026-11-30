@@ -36,7 +36,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  * {@link Map} contains all URI template name/value pairs.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/3 17:52
+ * @since 1.0
  */
 public class PathVariableMapMethodArgumentResolver implements ParameterResolvingStrategy {
 

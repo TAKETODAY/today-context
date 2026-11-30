@@ -72,7 +72,7 @@ import infra.core.type.filter.TypeFilter;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Configuration
  * @see ClassPathBeanDefinitionScanner
- * @since 2019-11-13 23:52
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.TYPE)

@@ -49,7 +49,7 @@ import jakarta.xml.bind.annotation.XmlType;
  * @author David Harrigan
  * @author Biju Kunjummen
  * @see #scanPackages()
- * @since 4.0
+ * @since 1.0
  */
 class ClassPathJaxb2TypeScanner {
 

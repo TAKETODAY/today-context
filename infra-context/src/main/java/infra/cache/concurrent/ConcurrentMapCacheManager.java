@@ -53,7 +53,7 @@ import infra.core.serializer.support.SerializationDelegate;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConcurrentMapCache
- * @since 4.0
+ * @since 1.0
  */
 public class ConcurrentMapCacheManager implements CacheManager, BeanClassLoaderAware {
 
@@ -139,7 +139,6 @@ public class ConcurrentMapCacheManager implements CacheManager, BeanClassLoaderA
    * <p>Note: A change of the store-by-value setting will reset all existing caches,
    * if any, to reconfigure them with the new store-by-value requirement.
    *
-   * @since 4.0
    */
   public void setStoreByValue(boolean storeByValue) {
     if (storeByValue != this.storeByValue) {
@@ -154,7 +153,6 @@ public class ConcurrentMapCacheManager implements CacheManager, BeanClassLoaderA
    * a reference for all its caches. If store by value is enabled, any
    * cache entry must be serializable.
    *
-   * @since 4.0
    */
   public boolean isStoreByValue() {
     return this.storeByValue;
@@ -194,7 +192,6 @@ public class ConcurrentMapCacheManager implements CacheManager, BeanClassLoaderA
    * Reset this cache manager's caches, removing them completely for on-demand
    * re-creation in 'dynamic' mode, or simply clearing their entries otherwise.
    *
-   * @since 5.0
    */
   public void resetCaches() {
     this.cacheMap.values().forEach(Cache::clear);
@@ -207,7 +204,6 @@ public class ConcurrentMapCacheManager implements CacheManager, BeanClassLoaderA
    * Remove the specified cache from this cache manager.
    *
    * @param name the name of the cache
-   * @since 5.0
    */
   public void removeCache(String name) {
     this.cacheMap.remove(name);

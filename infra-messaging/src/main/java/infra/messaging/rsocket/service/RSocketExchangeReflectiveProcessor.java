@@ -35,7 +35,7 @@ import infra.core.MethodParameter;
  * @author Sebastien Deleuze
  * @author Olga Maciaszek-Sharma
  * @see infra.web.service.annotation.HttpExchangeReflectiveProcessor
- * @since 5.0
+ * @since 1.0
  */
 class RSocketExchangeReflectiveProcessor implements ReflectiveProcessor {
 

@@ -62,7 +62,7 @@ import infra.web.util.pattern.PathPatternParser;
  * @see #setDefaultHandler
  * @see #setInterceptors
  * @see HandlerInterceptor
- * @since 2019-12-24 15:02
+ * @since 1.0
  */
 public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
         implements HandlerMapping, Ordered, EmbeddedValueResolverAware, BeanNameAware {
@@ -85,9 +85,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
 
   private @Nullable String beanName;
 
-  /**
-   * @since 4.0
-   */
   protected @Nullable StringValueResolver embeddedValueResolver;
 
   private @Nullable CorsConfigurationSource corsConfigurationSource;
@@ -111,7 +108,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * Set the interceptors to apply for all handlers mapped by this handler registry.
    *
    * @param interceptors array of handler interceptors
-   * @since 4.0
    */
   public void setInterceptors(Object... interceptors) {
     CollectionUtils.addAll(this.interceptors, interceptors);
@@ -126,7 +122,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * {@link #setCorsConfigurationSource(CorsConfigurationSource)}.
    *
    * @see #setCorsProcessor(CorsProcessor)
-   * @since 4.0
    */
   public void setCorsConfigurations(Map<String, CorsConfiguration> corsConfigurations) {
     if (CollectionUtils.isEmpty(corsConfigurations)) {
@@ -147,7 +142,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * <p>This is mutually exclusive with {@link #setCorsConfigurations(Map)}.
    *
    * @see #setCorsProcessor(CorsProcessor)
-   * @since 4.0
    */
   public void setCorsConfigurationSource(CorsConfigurationSource source) {
     Assert.notNull(source, "CorsConfigurationSource is required");
@@ -159,7 +153,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * {@link CorsConfiguration} for a request.
    * <p>By default {@link DefaultCorsProcessor} is used.
    *
-   * @since 4.0
    */
   public void setCorsProcessor(CorsProcessor corsProcessor) {
     Assert.notNull(corsProcessor, "CorsProcessor is required");
@@ -169,7 +162,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
   /**
    * Return the configured {@link CorsProcessor}.
    *
-   * @since 4.0
    */
   public CorsProcessor getCorsProcessor() {
     return this.corsProcessor;
@@ -179,7 +171,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * Configure a strategy to manage API versioning.
    *
    * @param strategy the strategy to use
-   * @since 5.0
    */
   public void setApiVersionStrategy(@Nullable ApiVersionStrategy strategy) {
     this.apiVersionStrategy = strategy;
@@ -188,7 +179,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
   /**
    * Return the configured {@link ApiVersionStrategy} strategy.
    *
-   * @since 5.0
    */
   public @Nullable ApiVersionStrategy getApiVersionStrategy() {
     return this.apiVersionStrategy;
@@ -218,15 +208,11 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
     return this.beanName != null ? "'" + this.beanName + "'" : getClass().getName();
   }
 
-  /**
-   * @since 4.0
-   */
   @Override
   public void setEmbeddedValueResolver(StringValueResolver resolver) {
     this.embeddedValueResolver = resolver;
   }
 
-  /** @since 3.0.3 */
   protected @Nullable String resolveEmbeddedVariables(String expression) {
     if (embeddedValueResolver != null) {
       return embeddedValueResolver.resolveStringValue(expression);
@@ -238,7 +224,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * Return the {@link #setCorsConfigurationSource(CorsConfigurationSource)
    * configured} {@code CorsConfigurationSource}, if any.
    *
-   * @since 4.0
    */
   public @Nullable CorsConfigurationSource getCorsConfigurationSource() {
     return this.corsConfigurationSource;
@@ -264,7 +249,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
   /**
    * Return the {@link PathPatternParser}
    *
-   * @since 4.0
    */
   public PathPatternParser getPatternParser() {
     return this.patternParser;
@@ -288,7 +272,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * Initializes the interceptors.
    *
    * @see #extendInterceptors(java.util.List)
-   * @since 4.0
    */
   @Override
   protected void initApplicationContext() throws BeansException {
@@ -303,7 +286,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    *
    * @param interceptors the configured interceptor List (never {@code null}), allowing
    * to add further interceptors before as well as after the existing interceptors
-   * @since 4.0
    */
   protected void extendInterceptors(List<HandlerInterceptor> interceptors) {
   }
@@ -317,7 +299,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * ancestors. Subclasses can override and refine this policy.
    *
    * @param mappedInterceptors an empty list to add to
-   * @since 4.0
    */
   protected void detectMappedInterceptors(List<HandlerInterceptor> mappedInterceptors) {
     mappedInterceptors.addAll(BeanFactoryUtils.beansOfTypeIncludingAncestors(
@@ -409,7 +390,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    *
    * @param handler the resolved handler instance (never {@code null})
    * @return the HandlerExecutionChain (never {@code null})
-   * @since 4.0
    */
   protected HandlerExecutionChain getHandlerExecutionChain(Object handler, @Nullable HandlerInterceptor firstInterceptor) {
     ArrayList<HandlerInterceptor> interceptors = null;
@@ -448,7 +428,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
   /**
    * Return {@code true} if there is a {@link CorsConfigurationSource} for this handler.
    *
-   * @since 4.0
    */
   protected boolean hasCorsConfigurationSource(Object handler) {
     handler = HandlerWrapper.unwrapIfNecessary(handler);
@@ -461,7 +440,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * @param handler the handler to check (never {@code null}).
    * @param request the current request.
    * @return the CORS configuration for the handler, or {@code null} if none
-   * @since 4.0
    */
   protected @Nullable CorsConfiguration getCorsConfiguration(Object handler, ServerHttpExchange request) {
     handler = HandlerWrapper.unwrapIfNecessary(handler);
@@ -482,7 +460,6 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * @param request the current request
    * @param handler the handler
    * @param config the applicable CORS configuration (possibly {@code null})
-   * @since 4.0
    */
   protected HandlerExecutionChain getCorsHandlerExecutionChain(ServerHttpExchange request, Object handler, @Nullable CorsConfiguration config) {
     if (request.isPreFlightRequest()) {

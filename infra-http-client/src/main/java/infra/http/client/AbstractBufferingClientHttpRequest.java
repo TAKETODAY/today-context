@@ -31,7 +31,7 @@ import infra.util.FastByteArrayOutputStream;
  *
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractBufferingClientHttpRequest extends AbstractClientHttpRequest {
 
@@ -71,7 +71,6 @@ public abstract class AbstractBufferingClientHttpRequest extends AbstractClientH
    * @param bufferResponse whether to buffer the response
    * @return the resulting response
    * @throws IOException in case of I/O errors from execution
-   * @since 5.0
    */
   protected ClientHttpResponse executeWithRequest(ClientHttpRequest request, byte[] bufferedOutput, boolean bufferResponse)
           throws IOException //

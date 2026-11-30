@@ -101,7 +101,7 @@ import infra.util.Assert;
  * various ORM or data mapping frameworks.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/8/16 22:29
+ * @since 1.0
  */
 public interface PropertyFilter {
 

@@ -28,7 +28,7 @@ import infra.util.Assert;
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class PropertySourceOrigin implements Origin, OriginProvider {
 
@@ -55,7 +55,6 @@ public class PropertySourceOrigin implements Origin, OriginProvider {
    * @param propertySource the property source
    * @param propertyName the name from the property source
    * @param origin the actual origin for the source if known
-   * @since 5.0
    */
   public PropertySourceOrigin(PropertySource<?> propertySource, String propertyName, @Nullable Origin origin) {
     Assert.notNull(propertySource, "'propertySource' is required");
@@ -88,7 +87,6 @@ public class PropertySourceOrigin implements Origin, OriginProvider {
    * Return the actual origin for the source if known.
    *
    * @return the actual source origin
-   * @since 5.0
    */
   @Nullable
   @Override

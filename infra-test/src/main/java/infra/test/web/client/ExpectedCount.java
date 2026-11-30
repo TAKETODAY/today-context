@@ -38,7 +38,7 @@ import infra.util.Assert;
  * </pre>
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public final class ExpectedCount {
 
@@ -119,7 +119,6 @@ public final class ExpectedCount {
   /**
    * No calls expected at all, i.e. min=0 and max=0.
    *
-   * @since 4.0
    */
   public static ExpectedCount never() {
     return new ExpectedCount(0, 0);

@@ -26,7 +26,7 @@ import infra.core.annotation.AnnotatedElementUtils;
  * Collection of utility methods for working with Framework's core testing annotations.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TestAnnotationUtils {
 

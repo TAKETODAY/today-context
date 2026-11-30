@@ -34,7 +34,7 @@ import infra.test.context.MergedContextConfiguration;
  * Unit tests for {@link BootstrapTestUtils} involving {@link ApplicationContextInitializer}s.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("unchecked")
 class BootstrapTestUtilsContextInitializerTests extends AbstractContextConfigurationUtilsTests {

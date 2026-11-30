@@ -31,7 +31,7 @@ import infra.util.Assert;
  * @author Injae Kim
  * @author Rossen Stoyanchev
  * @see StompEncoder
- * @since 5.0
+ * @since 1.0
  */
 public class SplittingStompEncoder {
 

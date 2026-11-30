@@ -37,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
  *
  * @author Thomas Risberg
  * @author Sam Brannen
- * @since July 18, 2004
+ * @since 1.0
  */
 class KeyHolderTests {
 

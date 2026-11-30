@@ -49,7 +49,7 @@ import infra.util.ClassUtils;
  * manner. It is recommended to reuse ParameterNameDiscoverer instances as far as possible.
  *
  * @author TODAY 2021/9/10 22:34
- * @since 4.0
+ * @since 1.0
  */
 public class LocalVariableTableParameterNameDiscoverer extends ParameterNameDiscoverer
         implements Function<Class<?>, Map<Executable, String[]>> {

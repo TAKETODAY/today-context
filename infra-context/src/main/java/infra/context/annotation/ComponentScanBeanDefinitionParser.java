@@ -52,7 +52,7 @@ import infra.util.StringUtils;
  * @author Ramnivas Laddad
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/7 18:04
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class ComponentScanBeanDefinitionParser implements BeanDefinitionParser {

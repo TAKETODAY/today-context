@@ -40,7 +40,7 @@ import infra.messaging.support.MessageHeaderAccessor;
  * processed. This decorator is intended to be applied per session.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class OrderedMessageChannelDecorator implements MessageChannel {
 
@@ -160,7 +160,6 @@ public class OrderedMessageChannelDecorator implements MessageChannel {
    * Whether the channel has been {@link #configureInterceptor configured}
    * with an interceptor for sequential handling.
    *
-   * @since 5.0
    */
   public static boolean supportsOrderedMessages(MessageChannel channel) {
     return (channel instanceof ExecutorSubscribableChannel ch &&

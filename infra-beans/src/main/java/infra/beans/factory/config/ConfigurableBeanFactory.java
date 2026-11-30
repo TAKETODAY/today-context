@@ -55,7 +55,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Juergen Hoeller
  * @see BeanFactory
- * @since 2018-11-14 19:40
+ * @since 1.0
  */
 public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, SingletonBeanRegistry, AutowireCapableBeanFactory {
 
@@ -69,7 +69,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @see #containsBeanDefinition
    * @see #getBeanNamesForType(Class)
    * @see #getBeanNamesForAnnotation
-   * @since 4.0
    */
   Iterator<String> getBeanNamesIterator();
 
@@ -97,7 +96,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Note: This may have left the factory with some beans already initialized!
    * @see #prepareSingletonBootstrap()
    * @see #destroySingletons()
-   * @since 2.1.2
    */
   void preInstantiateSingletons();
 
@@ -105,7 +103,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Remove a {@link BeanPostProcessor}
    *
    * @param beanPostProcessor bean post processor instance
-   * @since 2.1.2
    */
   void removeBeanPostProcessor(BeanPostProcessor beanPostProcessor);
 
@@ -114,7 +111,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param name scope name
    * @param scope The backing Scope implementation
-   * @since 2.1.7
    */
   void registerScope(String name, Scope scope);
 
@@ -147,7 +143,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * instead of propagated to the caller of this method.
    *
    * @param beanName the name of the scoped bean
-   * @since 2.1.7
    */
   void destroyScopedBean(String beanName);
 
@@ -160,7 +155,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @throws IllegalStateException if this factory is already associated with
    * a parent BeanFactory
    * @see #getParentBeanFactory()
-   * @since 4.0
    */
   void setParentBeanFactory(BeanFactory parentBeanFactory) throws IllegalStateException;
 
@@ -180,7 +174,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @param autowiredValue the corresponding autowired value. This may also be an
    * implementation of the {@link java.util.function.Supplier} interface,
    * which allows for lazy resolution of the actual target value.
-   * @since 4.0
    */
   void registerResolvableDependency(Class<?> dependencyType, @Nullable Object autowiredValue);
 
@@ -190,7 +183,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * <p>Any exception that arises during destruction should be caught
    * and logged instead of propagated to the caller of this method.
    *
-   * @since 4.0
    */
   void destroySingletons();
 
@@ -198,14 +190,12 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Specify a 4.0 ConversionService to use for converting property values
    *
    * @param conversionService conversionService
-   * @since 4.0
    */
   void setConversionService(@Nullable ConversionService conversionService);
 
   /**
    * Return the associated ConversionService, if any.
    *
-   * @since 4.0
    */
   @Nullable
   ConversionService getConversionService();
@@ -216,14 +206,12 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * An ApplicationContext will typically set a standard expression strategy
    * here, supporting "#{...}" expressions in a Unified EL compatible style.
    *
-   * @since 4.0
    */
   void setBeanExpressionResolver(@Nullable BeanExpressionResolver resolver);
 
   /**
    * Return the resolution strategy for expressions in bean definition values.
    *
-   * @since 4.0
    */
   @Nullable
   BeanExpressionResolver getBeanExpressionResolver();
@@ -238,7 +226,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param beanClassLoader the class loader to use,
    * or {@code null} to suggest the default class loader
-   * @since 4.0
    */
   void setBeanClassLoader(@Nullable ClassLoader beanClassLoader);
 
@@ -247,7 +234,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * (only {@code null} if even the system ClassLoader isn't accessible).
    *
    * @see ClassUtils#forName(String, ClassLoader)
-   * @since 4.0
    */
   @Nullable
   ClassLoader getBeanClassLoader();
@@ -260,7 +246,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * classes are loaded as lazily as possible. The temporary loader is
    * then removed once the BeanFactory completes its bootstrap phase.
    *
-   * @since 4.0
    */
   void setTempClassLoader(@Nullable ClassLoader tempClassLoader);
 
@@ -268,7 +253,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Return the temporary ClassLoader to use for type matching purposes,
    * if any.
    *
-   * @since 4.0
    */
   @Nullable
   ClassLoader getTempClassLoader();
@@ -281,7 +265,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * such as BeanDefinition objects and bean name aliases.
    *
    * @param otherFactory the other BeanFactory to copy from
-   * @since 4.0
    */
   void copyConfigurationFrom(ConfigurableBeanFactory otherFactory);
 
@@ -289,7 +272,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Add a String resolver for embedded values such as annotation attributes.
    *
    * @param valueResolver the String resolver to apply to embedded values
-   * @since 4.0
    */
   void addEmbeddedValueResolver(StringValueResolver valueResolver);
 
@@ -297,7 +279,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Determine whether an embedded value resolver has been registered with this
    * bean factory, to be applied through {@link #resolveEmbeddedValue(String)}.
    *
-   * @since 4.0
    */
   boolean hasEmbeddedValueResolver();
 
@@ -306,7 +287,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param value the value to resolve
    * @return the resolved value (may be the original value as-is)
-   * @since 4.0
    */
   @Nullable
   String resolveEmbeddedValue(@Nullable String value);
@@ -321,14 +301,12 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * will always be applied after programmatically registered ones.
    *
    * @param beanPostProcessor the post-processor to register
-   * @since 2.1.2
    */
   void addBeanPostProcessor(BeanPostProcessor beanPostProcessor);
 
   /**
    * Return the current number of registered BeanPostProcessors, if any.
    *
-   * @since 4.0
    */
   int getBeanPostProcessorCount();
 
@@ -339,7 +317,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @return whether the bean is a FactoryBean
    * ({@code false} means the bean exists but is not a FactoryBean)
    * @throws NoSuchBeanDefinitionException if there is no bean with the given name
-   * @since 4.0
    */
   boolean isFactoryBean(String name) throws NoSuchBeanDefinitionException;
 
@@ -349,7 +326,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param beanName the name of the bean
    * @param inCreation whether the bean is currently in creation
-   * @since 4.0
    */
   void setCurrentlyInCreation(String beanName, boolean inCreation);
 
@@ -358,7 +334,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param beanName the name of the bean
    * @return whether the bean is currently in creation
-   * @since 4.0
    */
   boolean isCurrentlyInCreation(String beanName);
 
@@ -368,7 +343,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param beanName the name of the bean
    * @param dependentBeanName the name of the dependent bean
-   * @since 4.0
    */
   void registerDependentBean(String beanName, String dependentBeanName);
 
@@ -377,7 +351,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param beanName the name of the bean
    * @return the array of dependent bean names, or an empty array if none
-   * @since 4.0
    */
   String[] getDependentBeans(String beanName);
 
@@ -387,7 +360,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @param beanName the name of the bean
    * @return the array of names of beans which the bean depends on,
    * or an empty array if none
-   * @since 4.0
    */
   String[] getDependenciesForBean(String beanName);
 
@@ -401,7 +373,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @param beanName the canonical name of the target bean
    * @param alias the alias to be registered for the bean
    * @throws BeanDefinitionStoreException if the alias is already in use
-   * @since 4.0
    */
   void registerAlias(String beanName, String alias) throws BeanDefinitionStoreException;
 
@@ -412,7 +383,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * in target bean names and even in alias names.
    *
    * @param valueResolver the StringValueResolver to apply
-   * @since 4.0
    */
   void resolveAliases(StringValueResolver valueResolver);
 
@@ -421,7 +391,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * will not be modified or post-processed any further.
    * <p>This allows the factory to aggressively cache bean definition metadata.
    *
-   * @since 4.0
    */
   void freezeConfiguration();
 
@@ -430,7 +399,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * i.e. are not supposed to be modified or post-processed any further.
    *
    * @return {@code true} if the factory's configuration is considered frozen
-   * @since 4.0
    */
   boolean isConfigurationFrozen();
 
@@ -442,7 +410,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @see #setBootstrapExecutor
    * @see #preInstantiateSingletons()
-   * @since 5.0
    */
   default void prepareSingletonBootstrap() {
   }
@@ -455,7 +422,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * for beans which have already been created at this point will be kept around.
    *
    * @see #getBeanDefinition
-   * @since 4.0
    */
   void clearMetadataCache();
 
@@ -464,7 +430,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * for example, String. Default is none.
    *
    * @param type the dependency type to ignore
-   * @since 4.0
    */
   void ignoreDependencyType(Class<?> type);
 
@@ -479,7 +444,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @param ifc the dependency interface to ignore
    * @see BeanFactoryAware
    * @see infra.context.ApplicationContextAware
-   * @since 4.0
    */
   void ignoreDependencyInterface(Class<?> ifc);
 
@@ -495,7 +459,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param registrar the PropertyEditorRegistrar to register
    * @see PropertyEditorRegistrar#overridesDefaultEditors()
-   * @since 4.0
    */
   void addPropertyEditorRegistrar(PropertyEditorRegistrar registrar);
 
@@ -509,7 +472,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @param requiredType type of the property
    * @param propertyEditorClass the {@link PropertyEditor} class to register
-   * @since 4.0
    */
   void registerCustomEditor(Class<?> requiredType, Class<? extends PropertyEditor> propertyEditorClass);
 
@@ -518,7 +480,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * that have been registered with this BeanFactory.
    *
    * @param registry the PropertyEditorRegistry to initialize
-   * @since 4.0
    */
   void copyRegisteredEditorsTo(PropertyEditorRegistry registry);
 
@@ -530,7 +491,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    *
    * @see #addPropertyEditorRegistrar
    * @see #registerCustomEditor
-   * @since 4.0
    */
   void setTypeConverter(@Nullable TypeConverter typeConverter);
 
@@ -540,7 +500,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * <p>If the default PropertyEditor mechanism is active, the returned
    * TypeConverter will be aware of all custom editors that have been registered.
    *
-   * @since 4.0
    */
   TypeConverter getTypeConverter();
 
@@ -552,7 +511,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * @param beanName the name of the bean to retrieve the merged definition for
    * @return a (potentially merged) BeanDefinition for the given bean
    * @throws NoSuchBeanDefinitionException if there is no bean definition with the given name
-   * @since 4.0
    */
   BeanDefinition getMergedBeanDefinition(String beanName) throws NoSuchBeanDefinitionException;
 
@@ -563,7 +521,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * and in particular bean classes. If this flag is off, any creation of a bean
    * instance will re-query the bean class loader for newly resolved classes.
    *
-   * @since 4.0
    */
   void setCacheBeanMetadata(boolean cacheBeanMetadata);
 
@@ -571,7 +528,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Return whether to cache bean metadata such as given bean definitions
    * (in merged fashion) and resolved bean classes.
    *
-   * @since 4.0
    */
   boolean isCacheBeanMetadata();
 
@@ -580,7 +536,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * for background bootstrapping.
    *
    * @see AbstractBeanDefinition#setBackgroundInit
-   * @since 4.0
    */
   void setBootstrapExecutor(@Nullable Executor executor);
 
@@ -588,7 +543,6 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * Return the {@link Executor} (possibly a {@link TaskExecutor})
    * for background bootstrapping, if any.
    *
-   * @since 4.0
    */
   @Nullable
   Executor getBootstrapExecutor();
@@ -598,14 +552,12 @@ public interface ConfigurableBeanFactory extends HierarchicalBeanFactory, Single
    * <p>This allows the application context to record metrics during application startup.
    *
    * @param applicationStartup the new application startup
-   * @since 5.0
    */
   void setApplicationStartup(ApplicationStartup applicationStartup);
 
   /**
    * Return the {@code ApplicationStartup} for this bean factory.
    *
-   * @since 5.0
    */
   ApplicationStartup getApplicationStartup();
 

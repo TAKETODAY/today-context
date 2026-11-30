@@ -24,7 +24,7 @@ package infra.format;
  *
  * @param <T> the type of object this Formatter formats
  * @author Keith Donald
- * @since 4.0
+ * @since 1.0
  */
 public interface Formatter<T> extends Printer<T>, Parser<T> {
 

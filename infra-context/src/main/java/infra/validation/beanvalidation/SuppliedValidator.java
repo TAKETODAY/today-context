@@ -36,7 +36,7 @@ import jakarta.validation.metadata.BeanDescriptor;
  * provided dynamically or initialized on demand, such as in modular or plugin-based architectures.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/9/23 21:03
+ * @since 1.0
  */
 public class SuppliedValidator implements Validator {
 

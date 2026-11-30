@@ -24,7 +24,7 @@ package infra.core.annotation.subpackage;
  * which therefore cannot be overridden by subclasses in different packages.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class PackagePrivateMethodOverridingSubclass extends PackagePrivateMethodSuperclass {
   @Override

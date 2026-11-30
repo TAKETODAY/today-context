@@ -29,7 +29,7 @@ import infra.core.env.EnvironmentCapable;
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnvironmentCapable
- * @since 2018-11-14 21:06
+ * @since 1.0
  */
 public interface EnvironmentAware extends Aware {
 

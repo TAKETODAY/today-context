@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Sam Brannen
  * @see InfraExtension
  * @see ParameterizedTest
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(classes = TestConfig.class, loader = AnnotationConfigContextLoader.class)
 class InfraExtensionParameterizedTests {

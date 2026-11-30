@@ -46,7 +46,7 @@ import infra.util.StringUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AnnotationTypeMappings
- * @since 4.0
+ * @since 1.0
  */
 final class AnnotationTypeMapping {
 

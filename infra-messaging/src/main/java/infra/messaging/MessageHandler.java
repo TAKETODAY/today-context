@@ -22,7 +22,7 @@ package infra.messaging;
  * @author Mark Fisher
  * @author Iwein Fuld
  * @see ReactiveMessageHandler
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MessageHandler {

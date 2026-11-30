@@ -45,7 +45,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EntityListenerGroup
  * @see infra.persistence.event.EntityEventRegistry
- * @since 5.0
+ * @since 1.0
  */
 public class EventListenerGroup<T extends Listener> implements Iterable<T> {
 

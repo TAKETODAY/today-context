@@ -37,7 +37,7 @@ import infra.core.annotation.AliasFor;
  * @author TODAY
  * @see RequestMapping
  * @see SessionAttribute
- * @since 2019-02-16 11:34
+ * @since 1.0
  */
 @Documented
 @RequestParam

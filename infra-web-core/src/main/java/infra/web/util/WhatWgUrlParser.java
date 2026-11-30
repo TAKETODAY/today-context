@@ -59,7 +59,7 @@ import infra.logging.LoggerFactory;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://url.spec.whatwg.org/#url-parsing">URL parsing</a>
- * @since 4.0
+ * @since 1.0
  */
 final class WhatWgUrlParser {
 

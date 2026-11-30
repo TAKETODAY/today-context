@@ -71,7 +71,7 @@ import static org.mockito.Mockito.spy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/2 15:33
+ * @since 1.0
  */
 @ExtendWith(MockitoExtension.class)
 class RestTemplateBuilderTests {

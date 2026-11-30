@@ -31,7 +31,7 @@ import infra.messaging.handler.annotation.DestinationVariable;
  * Collection or an array, as multiple route variables.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class DestinationVariableArgumentResolver implements RSocketServiceArgumentResolver {
 

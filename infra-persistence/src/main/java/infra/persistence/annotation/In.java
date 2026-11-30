@@ -43,7 +43,7 @@ import infra.lang.Constant;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Column
  * @see Between
- * @since 5.0
+ * @since 1.0
  */
 @Column
 @Reflective

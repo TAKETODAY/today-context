@@ -48,7 +48,7 @@ import infra.util.StringUtils;
  * @see #setJndiEnvironment
  * @see #setResourceRef
  * @see #lookup()
- * @since 4.0
+ * @since 1.0
  */
 public abstract class JndiObjectLocator extends JndiLocatorSupport implements InitializingBean {
 

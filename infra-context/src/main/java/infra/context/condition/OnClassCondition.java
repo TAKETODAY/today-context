@@ -41,7 +41,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnClass
  * @see ConditionalOnMissingClass
- * @since 4.0 2022/1/16 16:09
+ * @since 1.0
  */
 final class OnClassCondition extends FilteringInfraCondition implements Condition, Ordered {
 

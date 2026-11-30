@@ -34,7 +34,7 @@ import infra.web.multipart.Part;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 16:37
+ * @since 1.0
  */
 public class StringPartEditor extends PropertyEditorSupport {
 

@@ -33,7 +33,7 @@ import java.sql.SQLException;
  * result needs to be applied to a nested or wrapped property.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/6 16:43
+ * @since 1.0
  */
 public interface WrappedTypeHandler<T extends @Nullable Object> extends TypeHandler<T> {
 

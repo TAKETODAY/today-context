@@ -52,7 +52,7 @@ import infra.util.ReflectionUtils;
  * @author TODAY 2021/3/8 22:21
  * @see #suppressInterface
  * @see DelegatingIntroductionInterceptor
- * @since 3.0
+ * @since 1.0
  */
 public class DelegatePerTargetObjectIntroductionInterceptor extends IntroductionInfoSupport implements IntroductionInterceptor {
 

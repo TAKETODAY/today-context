@@ -22,7 +22,7 @@ package infra.core.test.tools;
  * Assertion methods for {@code ResourceFile} instances.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceFileAssert extends DynamicFileAssert<ResourceFileAssert, ResourceFile> {
 

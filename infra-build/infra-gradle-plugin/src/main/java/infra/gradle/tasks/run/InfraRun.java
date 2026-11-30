@@ -34,7 +34,7 @@ import java.util.Set;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @DisableCachingByDefault(because = "Application should always run")
 public abstract class InfraRun extends JavaExec {

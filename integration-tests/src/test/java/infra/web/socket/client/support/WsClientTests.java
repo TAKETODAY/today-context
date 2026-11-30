@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.fail;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/5/2 22:55
+ * @since 1.0
  */
 class WsClientTests {
 

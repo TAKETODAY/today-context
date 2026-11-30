@@ -29,7 +29,7 @@ import java.util.Map;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.restclient.RestTemplate#setUriTemplateHandler(UriTemplateHandler)
- * @since 4.0
+ * @since 1.0
  */
 public interface UriTemplateHandler {
 

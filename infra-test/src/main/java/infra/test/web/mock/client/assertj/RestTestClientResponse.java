@@ -38,7 +38,7 @@ import infra.test.web.mock.client.RestTestClient;
  * }</pre>
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface RestTestClientResponse extends AssertProvider<RestTestClientResponseAssert> {
 

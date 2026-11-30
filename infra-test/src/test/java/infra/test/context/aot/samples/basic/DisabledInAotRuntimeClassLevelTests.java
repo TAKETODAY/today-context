@@ -47,7 +47,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DisabledInAotRuntimeMethodLevelTests
  * @see DisabledInAotProcessingTests
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestPropertySource(properties = "disabledInAotMode = class-level")

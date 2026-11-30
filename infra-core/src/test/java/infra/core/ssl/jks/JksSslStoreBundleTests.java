@@ -26,6 +26,7 @@ import java.util.function.Consumer;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
 import infra.core.testfixture.ssl.MockPkcs11Security;
+import infra.test.classpath.resources.WithPackageResources;
 import infra.util.function.ThrowingConsumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -41,6 +42,7 @@ import static org.mockito.Mockito.spy;
  * @author Phillip Webb
  */
 @MockPkcs11Security
+@WithPackageResources("test.jks")
 class JksSslStoreBundleTests {
 
   @Test

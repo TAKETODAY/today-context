@@ -50,7 +50,7 @@ import infra.web.ServerHttpExchange;
  * </pre>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-10-03 10:56
+ * @since 1.0
  */
 public class CookieSessionIdResolver implements SessionIdResolver {
 

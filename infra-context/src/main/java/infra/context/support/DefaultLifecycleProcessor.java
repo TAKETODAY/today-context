@@ -77,7 +77,7 @@ import infra.util.concurrent.Future;
  * @author Juergen Hoeller
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultLifecycleProcessor implements LifecycleProcessor, BeanFactoryAware {
 
@@ -156,7 +156,6 @@ public class DefaultLifecycleProcessor implements LifecycleProcessor, BeanFactor
    * (in milliseconds)
    * @see SmartLifecycle#getPhase()
    * @see infra.beans.factory.config.ConfigurableBeanFactory#getBootstrapExecutor()
-   * @since 5.0
    */
   public void setConcurrentStartupForPhases(Map<Integer, Long> phasesWithTimeouts) {
     this.concurrentStartupForPhases.putAll(phasesWithTimeouts);
@@ -176,7 +175,6 @@ public class DefaultLifecycleProcessor implements LifecycleProcessor, BeanFactor
    * @param timeout the corresponding timeout value (in milliseconds)
    * @see SmartLifecycle#getPhase()
    * @see infra.beans.factory.config.ConfigurableBeanFactory#getBootstrapExecutor()
-   * @since 5.0
    */
   public void setConcurrentStartupForPhase(int phase, long timeout) {
     this.concurrentStartupForPhases.put(phase, timeout);
@@ -193,7 +191,6 @@ public class DefaultLifecycleProcessor implements LifecycleProcessor, BeanFactor
    * (in milliseconds)
    * @see SmartLifecycle#getPhase()
    * @see #setTimeoutPerShutdownPhase
-   * @since 5.0
    */
   public void setTimeoutsForShutdownPhases(Map<Integer, Long> phasesWithTimeouts) {
     this.timeoutsForShutdownPhases.putAll(phasesWithTimeouts);
@@ -209,7 +206,6 @@ public class DefaultLifecycleProcessor implements LifecycleProcessor, BeanFactor
    * @param timeout the corresponding timeout value (in milliseconds)
    * @see SmartLifecycle#getPhase()
    * @see #setTimeoutPerShutdownPhase
-   * @since 5.0
    */
   public void setTimeoutForShutdownPhase(int phase, long timeout) {
     this.timeoutsForShutdownPhases.put(phase, timeout);

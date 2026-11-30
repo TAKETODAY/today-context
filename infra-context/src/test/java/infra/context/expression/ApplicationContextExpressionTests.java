@@ -64,7 +64,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 /**
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 3.0
+ * @since 1.0
  */
 class ApplicationContextExpressionTests {
 

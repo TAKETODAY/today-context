@@ -29,7 +29,7 @@ import infra.expression.spel.support.StandardTypeComparator;
  * @author Andy Clement
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Comparable
- * @since 4.0
+ * @since 1.0
  */
 public interface TypeComparator {
 

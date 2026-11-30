@@ -57,7 +57,7 @@ import infra.beans.factory.config.BeanDefinitionHolder;
  * @author Rob Harrop
  * @see NamespaceHandler
  * @see BeanDefinitionParser
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanDefinitionDecorator {
 

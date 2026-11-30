@@ -35,7 +35,7 @@ import infra.aot.hint.annotation.Reflective;
  *
  * @author Costin Leau
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

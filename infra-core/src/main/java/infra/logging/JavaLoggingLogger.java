@@ -27,7 +27,7 @@ import java.util.stream.Stream;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2019-11-03 14:45
+ * @since 1.0
  */
 final class JavaLoggingLogger extends infra.logging.Logger {
 

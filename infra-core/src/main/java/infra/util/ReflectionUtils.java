@@ -46,7 +46,7 @@ import infra.lang.Contract;
  * reflection exceptions.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2.1.7 2020-08-13 18:45
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 public abstract class ReflectionUtils {
@@ -90,7 +90,6 @@ public abstract class ReflectionUtils {
   /**
    * Cache for equivalent methods on an interface implemented by the declaring class.
    *
-   * @since 4.0
    */
   private static final ConcurrentReferenceHashMap<Method, Method>
           interfaceMethodCache = new ConcurrentReferenceHashMap<>(256);
@@ -99,7 +98,6 @@ public abstract class ReflectionUtils {
    * Cache for equivalent methods on a public interface implemented by the declaring class.
    * <p>A {@code null} value signals that no public interface method was found for the key.
    *
-   * @since 5.0
    */
   private static final ConcurrentReferenceHashMap<Method, Method> publicInterfaceMethodCache
           = new ConcurrentReferenceHashMap<>(256);
@@ -109,7 +107,6 @@ public abstract class ReflectionUtils {
    * of the method's declaring class.
    * <p>A {@code null} value signals that no publicly accessible method was found for the key.
    *
-   * @since 5.0
    */
   private static final ConcurrentReferenceHashMap<Method, Method> publiclyAccessibleMethodCache
           = new ConcurrentReferenceHashMap<>(256);
@@ -221,7 +218,6 @@ public abstract class ReflectionUtils {
    * @param paramTypes the parameter types of the method
    * @return whether the class has a corresponding method
    * @see Class#getMethod
-   * @since 4.0
    */
   public static boolean hasMethod(Class<?> clazz, String methodName, Class<?>... paramTypes) {
     return (getMethodIfAvailable(clazz, methodName, paramTypes) != null);
@@ -241,7 +237,6 @@ public abstract class ReflectionUtils {
    * @return the method (never {@code null})
    * @throws IllegalStateException if the method has not been found
    * @see Class#getMethod
-   * @since 4.0
    */
   public static Method getMethod(Class<?> clazz, String methodName, Class<?> @Nullable ... paramTypes) {
     Assert.notNull(clazz, "Class is required");
@@ -281,7 +276,6 @@ public abstract class ReflectionUtils {
    * (may be {@code null} to indicate any signature)
    * @return the method, or {@code null} if not found
    * @see Class#getMethod
-   * @since 4.0
    */
   @Nullable
   public static Method getMethodIfAvailable(Class<?> clazz, String methodName, Class<?> @Nullable ... paramTypes) {
@@ -306,7 +300,6 @@ public abstract class ReflectionUtils {
    * @param clazz the clazz to check
    * @param methodName the name of the method
    * @return the number of methods with the given name
-   * @since 4.0
    */
   public static int getMethodCountForName(Class<?> clazz, String methodName) {
     Assert.notNull(clazz, "Class is required");
@@ -360,9 +353,6 @@ public abstract class ReflectionUtils {
     }
   }
 
-  /**
-   * @since 4.0
-   */
   private static Set<Method> findMethodCandidatesByName(Class<?> clazz, String methodName) {
     HashSet<Method> candidates = new HashSet<>(1);
     Method[] methods = clazz.getMethods();
@@ -380,7 +370,6 @@ public abstract class ReflectionUtils {
    * @param clazz the clazz to analyze
    * @param method the method to look for
    * @return whether the class has a corresponding method
-   * @since 3.0
    */
   public static boolean hasMethod(Class<?> clazz, Method method) {
     Assert.notNull(clazz, "Class is required");
@@ -410,7 +399,6 @@ public abstract class ReflectionUtils {
    * (may be {@code null} or may not even implement the method)
    * @return the specific target method, or the original method if the
    * {@code targetClass} does not implement it
-   * @since 3.0
    */
   public static Method getMostSpecificMethod(Method method, @Nullable Class<?> targetClass) {
     if (targetClass != null && targetClass != method.getDeclaringClass()
@@ -448,7 +436,6 @@ public abstract class ReflectionUtils {
    * @return the corresponding interface method, or the original method if none found
    * @see #getPubliclyAccessibleMethodIfPossible(Method, Class)
    * @see #getMostSpecificMethod
-   * @since 4.0
    */
   public static Method getInterfaceMethodIfPossible(Method method, @Nullable Class<?> targetClass) {
     return getInterfaceMethodIfPossible(method, targetClass, false);
@@ -524,7 +511,6 @@ public abstract class ReflectionUtils {
    * @return the corresponding publicly accessible method, or the original method if none found
    * @see #getInterfaceMethodIfPossible(Method, Class)
    * @see #getMostSpecificMethod(Method, Class)
-   * @since 5.0
    */
   @SuppressWarnings("NullAway")
   public static Method getPubliclyAccessibleMethodIfPossible(Method method, @Nullable Class<?> targetClass) {
@@ -645,7 +631,6 @@ public abstract class ReflectionUtils {
    *
    * @throws IllegalArgumentException if given class is not a FunctionalInterface
    * @see FunctionalInterface
-   * @since 4.0
    */
   @SuppressWarnings("NullAway")
   public static Method findFunctionalInterfaceMethod(Class clazz) {
@@ -1037,7 +1022,6 @@ public abstract class ReflectionUtils {
    * @return the {@code Method} array
    * @see StringUtils#toStringArray(Collection)
    * @see ClassUtils#toClassArray(Collection)
-   * @since 4.0
    */
   public static Method[] toMethodArray(Collection<Method> collection) {
     return CollectionUtils.isEmpty(collection)
@@ -1095,7 +1079,6 @@ public abstract class ReflectionUtils {
    * @param clazz the class to introspect
    * @param name the name of the field (with upper/lower case to be ignored)
    * @return the corresponding Field object, or {@code null} if not found
-   * @since 4.0
    */
   @Nullable
   public static Field findFieldIgnoreCase(Class<?> clazz, String name) {
@@ -1319,7 +1302,6 @@ public abstract class ReflectionUtils {
    * @param parameterTypes the parameter types of the desired constructor
    * @return the constructor reference
    * @throws NoSuchMethodException if no such constructor exists
-   * @since 4.0
    */
   public static <T> Constructor<T> accessibleConstructor(Class<T> type, Class<?>... parameterTypes) throws NoSuchMethodException {
     Constructor<T> ctor = type.getDeclaredConstructor(parameterTypes);
@@ -1347,7 +1329,6 @@ public abstract class ReflectionUtils {
    * @param paramTypes the parameter types of the method
    * @return whether the class has a corresponding constructor
    * @see Class#getDeclaredConstructor
-   * @since 4.0
    */
   public static boolean hasConstructor(Class<?> clazz, Class<?>... paramTypes) {
     return getConstructorIfAvailable(clazz, paramTypes) != null;
@@ -1362,7 +1343,6 @@ public abstract class ReflectionUtils {
    * @param paramTypes the parameter types of the method
    * @return the constructor, or {@code null} if not found
    * @see Class#getDeclaredConstructor
-   * @since 4.0
    */
   public static <T> @Nullable Constructor<T> getConstructorIfAvailable(Class<T> clazz, Class<?>... paramTypes) {
     Assert.notNull(clazz, "Class is required");
@@ -1383,7 +1363,6 @@ public abstract class ReflectionUtils {
    * @return the constructor reference
    * @throws IllegalStateException if no suitable constructor is found
    * @see Class#getDeclaredConstructor
-   * @since 4.0
    */
   public static <T> Constructor<T> getConstructor(Class<T> type, Class<?> @Nullable ... parameterTypes) {
     Assert.notNull(type, "Class is required");
@@ -1430,7 +1409,6 @@ public abstract class ReflectionUtils {
    * could not be resolved to a unique method with minimal parameters
    * @see Class#getMethods
    * @see #findDeclaredMethodWithMinimalParameters
-   * @since 4.0
    */
   @Nullable
   public static Method findMethodWithMinimalParameters(Class<?> clazz, String methodName)
@@ -1455,7 +1433,6 @@ public abstract class ReflectionUtils {
    * @throws IllegalArgumentException if methods of the given name were found but
    * could not be resolved to a unique method with minimal parameters
    * @see Class#getDeclaredMethods
-   * @since 4.0
    */
   @Nullable
   public static Method findDeclaredMethodWithMinimalParameters(Class<?> clazz, String methodName)
@@ -1477,7 +1454,6 @@ public abstract class ReflectionUtils {
    * @return the Method object, or {@code null} if not found
    * @throws IllegalArgumentException if methods of the given name were found but
    * could not be resolved to a unique method with minimal parameters
-   * @since 4.0
    */
   @Nullable
   public static Method findMethodWithMinimalParameters(Method[] methods, String methodName)
@@ -1518,7 +1494,6 @@ public abstract class ReflectionUtils {
   /**
    * find getter method
    *
-   * @since 3.0.2
    */
   @Nullable
   public static Method getReadMethod(Field field) {
@@ -1531,7 +1506,6 @@ public abstract class ReflectionUtils {
   /**
    * find getter method
    *
-   * @since 3.0.2
    */
   @Nullable
   public static Method getReadMethod(Class<?> declaredClass, @Nullable Class<?> type, String name) {
@@ -1579,7 +1553,6 @@ public abstract class ReflectionUtils {
   /**
    * find setter method
    *
-   * @since 3.0.2
    */
   @Nullable
   public static Method getWriteMethod(Class<?> declaredClass, @Nullable Class<?> type, String name) {
@@ -1665,7 +1638,6 @@ public abstract class ReflectionUtils {
    * Get {@link Parameter} index
    *
    * @param parameter {@link Parameter}
-   * @since 3.0
    */
   public static int getParameterIndex(Parameter parameter) {
     Executable executable = parameter.getDeclaringExecutable();
@@ -1692,7 +1664,6 @@ public abstract class ReflectionUtils {
    *
    * @param executable {@link Method} or {@link Constructor}
    * @throws IllegalArgumentException parameter index is illegal
-   * @since 3.0
    */
   public static Parameter getParameter(Executable executable, int parameterIndex) {
     Assert.notNull(executable, "Executable is required");
@@ -1711,30 +1682,20 @@ public abstract class ReflectionUtils {
    * @param beanClassName bean class name string
    * @return the instance of target class
    * @throws ClassNotFoundException If the class was not found
-   * @since 4.0
    */
   public static <T> T newInstance(String beanClassName) throws ClassNotFoundException {
     return newInstance(ClassUtils.resolveClassName(beanClassName, null));
   }
 
-  /**
-   * @since 4.0
-   */
   public static <T> T newInstance(Class<T> type) {
     return newInstance(type, null);
   }
 
-  /**
-   * @since 4.0
-   */
   @SuppressWarnings("NullAway")
   public static <T> T newInstance(Class<T> type, Class @Nullable [] parameterTypes, @Nullable Object @Nullable ... args) {
     return invokeConstructor(getConstructor(type, parameterTypes), args);
   }
 
-  /**
-   * @since 4.0
-   */
   @Nullable
   public static ProtectionDomain getProtectionDomain(@Nullable Class<?> source) {
     if (source == null) {
@@ -1778,7 +1739,6 @@ public abstract class ReflectionUtils {
      * @param next the next {@code MethodFilter}
      * @return a composite {@code MethodFilter}
      * @throws IllegalArgumentException if the MethodFilter argument is {@code null}
-     * @since 4.0
      */
     default MethodFilter and(MethodFilter next) {
       Assert.notNull(next, "Next MethodFilter is required");
@@ -1821,7 +1781,6 @@ public abstract class ReflectionUtils {
      * @param next the next {@code FieldFilter}
      * @return a composite {@code FieldFilter}
      * @throws IllegalArgumentException if the FieldFilter argument is {@code null}
-     * @since 4.0
      */
     default FieldFilter and(FieldFilter next) {
       Assert.notNull(next, "Next FieldFilter is required");

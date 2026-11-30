@@ -45,7 +45,7 @@ import static org.mockito.Mockito.mock;
  * the chunked framing and trailing fields pass through the server codec.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 class TrailerServerTests {
 

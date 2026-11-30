@@ -79,6 +79,8 @@ dependencies {
   testImplementation(testFixtures(project(":infra-beans")))
   testImplementation(testFixtures(project(":infra-core")))
   testImplementation(testFixtures(project(":infra-context")))
+  testImplementation(testFixtures(project(":infra-test")))
+  testImplementation(testFixtures(project(":infra-web")))
 
   testImplementation(project(":infra-core-test"))
   testImplementation(project(":infra-test-support"))

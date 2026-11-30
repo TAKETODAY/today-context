@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * Unit tests for the {@link ReaderEditor} class.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class ReaderEditorTests {
 

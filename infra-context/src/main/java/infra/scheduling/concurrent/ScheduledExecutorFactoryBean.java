@@ -72,7 +72,7 @@ import infra.util.ObjectUtils;
  * @see ScheduledExecutorTask
  * @see ScheduledExecutorService
  * @see ScheduledThreadPoolExecutor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ScheduledExecutorFactoryBean extends ExecutorConfigurationSupport implements FactoryBean<ScheduledExecutorService> {

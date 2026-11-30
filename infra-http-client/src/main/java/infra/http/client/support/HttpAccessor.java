@@ -53,7 +53,7 @@ import infra.logging.LoggerFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ClientHttpRequestFactory
  * @see infra.restclient.RestTemplate
- * @since 4.0
+ * @since 1.0
  */
 public abstract class HttpAccessor {
 
@@ -123,7 +123,6 @@ public abstract class HttpAccessor {
    * it is sent, and making it possible to read the response body repeatedly.
    *
    * @param predicate to determine whether to buffer for the given request
-   * @since 5.0
    */
   public void setBufferingPredicate(@Nullable Predicate<HttpRequest> predicate) {
     this.bufferingPredicate = predicate;
@@ -133,7 +132,6 @@ public abstract class HttpAccessor {
    * Return the {@link #setBufferingPredicate(Predicate) configured} predicate
    * to determine whether to buffer request and response content.
    *
-   * @since 5.0
    */
   @Nullable
   public Predicate<HttpRequest> getBufferingPredicate() {

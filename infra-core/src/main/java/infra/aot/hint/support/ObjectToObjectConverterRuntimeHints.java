@@ -39,7 +39,7 @@ import infra.aot.hint.TypeReference;
  * Some dynamic hints registered by {@link BindingReflectionHintsRegistrar}.
  *
  * @author Sebastien Deleuze
- * @since 4.0
+ * @since 1.0
  */
 class ObjectToObjectConverterRuntimeHints implements RuntimeHintsRegistrar {
 

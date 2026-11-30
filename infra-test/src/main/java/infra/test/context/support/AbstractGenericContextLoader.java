@@ -65,7 +65,7 @@ import infra.test.context.aot.AotContextLoader;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #loadContext(MergedContextConfiguration)
  * @see #loadContext(String...)
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractGenericContextLoader extends AbstractContextLoader implements AotContextLoader {
 

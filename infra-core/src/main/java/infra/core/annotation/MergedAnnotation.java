@@ -58,7 +58,7 @@ import infra.lang.Constant;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see MergedAnnotations
  * @see MergedAnnotationPredicates
- * @since 4.0
+ * @since 1.0
  */
 public interface MergedAnnotation<A extends Annotation> {
 
@@ -545,7 +545,6 @@ public interface MergedAnnotation<A extends Annotation> {
    * @param type the attribute type. Must be compatible with the underlying
    * attribute type or {@code Object.class}.
    * @return a value or {@code defaultValue} if there is no matching attribute
-   * @since 5.0
    */
   default <T> T getValue(String attributeName, Class<T> type, T defaultValue) {
     return Objects.requireNonNullElse(getValue(attributeName, type), defaultValue);

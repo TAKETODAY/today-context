@@ -34,7 +34,7 @@ import java.security.NoSuchAlgorithmException;
  * @author Juergen Hoeller
  * @author Craig Andrews
  * @author TODAY 2021/8/21 01:27
- * @since 4.0
+ * @since 1.0
  */
 public abstract class DigestUtils {
 

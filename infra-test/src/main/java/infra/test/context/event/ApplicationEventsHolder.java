@@ -45,7 +45,7 @@ import infra.test.context.junit.jupiter.InfraExtension;
  * @see ApplicationEvents
  * @see RecordApplicationEvents
  * @see ApplicationEventsTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ApplicationEventsHolder {
 

@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see InvocationsRecorderClassTransformer
- * @since 4.0
+ * @since 1.0
  */
 public final class RuntimeHintsAgent {
 

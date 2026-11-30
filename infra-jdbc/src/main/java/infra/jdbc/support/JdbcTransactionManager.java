@@ -54,7 +54,7 @@ import infra.jdbc.datasource.DataSourceTransactionManager;
  * @see DataSourceTransactionManager
  * @see #JdbcTransactionManager(DataSource)
  * @see #setExceptionTranslator
- * @since 4.0
+ * @since 1.0
  */
 public class JdbcTransactionManager extends DataSourceTransactionManager implements InitializingBean {
 

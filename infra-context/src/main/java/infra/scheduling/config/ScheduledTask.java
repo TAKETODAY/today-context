@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit;
  * @see ScheduledTaskRegistrar#scheduleCronTask(CronTask)
  * @see ScheduledTaskRegistrar#scheduleFixedRateTask(FixedRateTask)
  * @see ScheduledTaskRegistrar#scheduleFixedDelayTask(FixedDelayTask)
- * @since 4.0
+ * @since 1.0
  */
 public final class ScheduledTask {
 
@@ -82,7 +82,6 @@ public final class ScheduledTask {
    * Return the next scheduled execution of the task, or {@code null}
    * if the task has been cancelled or no new execution is scheduled.
    *
-   * @since 5.0
    */
   @Nullable
   public Instant nextExecution() {

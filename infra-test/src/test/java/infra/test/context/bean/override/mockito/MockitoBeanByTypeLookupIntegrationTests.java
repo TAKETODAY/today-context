@@ -46,7 +46,7 @@ import static org.mockito.Mockito.when;
  *
  * @author Simon Baslé
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 public class MockitoBeanByTypeLookupIntegrationTests {

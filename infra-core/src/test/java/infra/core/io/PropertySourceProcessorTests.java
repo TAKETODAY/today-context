@@ -32,6 +32,7 @@ import java.util.List;
 import infra.core.env.CompositePropertySource;
 import infra.core.env.PropertySource;
 import infra.core.env.StandardEnvironment;
+import infra.test.classpath.resources.WithResource;
 import infra.util.ClassUtils;
 import infra.util.PlaceholderResolutionException;
 
@@ -42,7 +43,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/12 00:34
+ * @since 1.0
  */
 class PropertySourceProcessorTests {
 
@@ -69,12 +70,18 @@ class PropertySourceProcessorTests {
   }
 
   @Test
+  @WithResource(name = "wildcard-properties/first.properties", content = "first.key=first-value")
+  @WithResource(name = "wildcard-properties/second.properties", content = "second.key=second-value")
+  @WithResource(name = "wildcard-properties/ignored.txt", content = "ignored.key=ignored-value")
   void processPropertySourceWithWildcardLocation() throws Exception {
     PropertySourceDescriptor descriptor = new PropertySourceDescriptor(
-            List.of("classpath*:infra/core/io/*.properties"),
+            List.of("classpath*:wildcard-properties/*.properties"),
             false, null, DefaultPropertySourceFactory.class, null);
     processor.processPropertySource(descriptor);
-    assertThat(environment.getPropertySources()).hasSize(8);
+    assertThat(environment.getPropertySources()).hasSize(4);
+    assertThat(environment.getProperty("first.key")).isEqualTo("first-value");
+    assertThat(environment.getProperty("second.key")).isEqualTo("second-value");
+    assertThat(environment.getProperty("ignored.key")).isNull();
   }
 
   @Test

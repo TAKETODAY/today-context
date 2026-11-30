@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/10 15:29
+ * @since 1.0
  */
 @WithResource(name = "web/custom-resource.txt")
 class WebResourcesRuntimeHintsTests {

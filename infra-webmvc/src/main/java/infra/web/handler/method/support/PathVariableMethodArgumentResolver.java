@@ -48,7 +48,7 @@ import infra.web.util.UriComponentsBuilder;
  * type conversion, assuming a suitable {@link Converter} has been registered.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/3 16:32
+ * @since 1.0
  */
 public class PathVariableMethodArgumentResolver extends AbstractNamedValueResolvingStrategy
         implements UriComponentsContributor {

@@ -54,7 +54,7 @@ import infra.util.StringUtils;
  * @author Robert Thornton
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class DefaultLogbackConfiguration {
 

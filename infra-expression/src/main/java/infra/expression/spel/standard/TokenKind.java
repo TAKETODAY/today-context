@@ -22,7 +22,7 @@ package infra.expression.spel.standard;
  * Token Kinds.
  *
  * @author Andy Clement
- * @since 4.0
+ * @since 1.0
  */
 enum TokenKind {
 

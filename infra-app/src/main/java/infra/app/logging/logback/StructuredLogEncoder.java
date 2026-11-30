@@ -44,7 +44,7 @@ import infra.util.Instantiator.AvailableParameters;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see StructuredLogFormatter
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class StructuredLogEncoder extends EncoderBase<ILoggingEvent> {

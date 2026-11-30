@@ -58,7 +58,7 @@ import static infra.util.FeatureDetector.isPresent;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class HttpServiceProxyFactory {
 
@@ -156,21 +156,12 @@ public final class HttpServiceProxyFactory {
 
     private @Nullable StringValueResolver embeddedValueResolver;
 
-    /**
-     * @since 5.0
-     */
     private @Nullable ReactiveAdapterRegistry reactiveAdapterRegistry;
 
-    /**
-     * @since 5.0
-     */
     private @Nullable HttpServiceArgumentResolver fallbackArgumentResolver;
 
     private @Nullable RequestExecutionFactory<?> requestExecutionFactory;
 
-    /**
-     * @since 5.0
-     */
     private boolean addFallbackArgumentResolver;
 
     private final List<HttpServiceArgumentResolver> customArgumentResolvers = new ArrayList<>();
@@ -221,7 +212,6 @@ public final class HttpServiceProxyFactory {
      * Register a default fallback argument resolver, invoked behind of default resolvers.
      *
      * @return this same builder instance
-     * @since 5.0
      */
     public Builder useDefaultFallbackArgumentResolver() {
       this.addFallbackArgumentResolver = true;
@@ -232,7 +222,6 @@ public final class HttpServiceProxyFactory {
      * Register a custom fallback argument resolver, invoked behind of default resolvers.
      *
      * @return this same builder instance
-     * @since 5.0
      */
     public Builder fallbackArgumentResolver(@Nullable HttpServiceArgumentResolver fallbackArgumentResolver) {
       this.fallbackArgumentResolver = fallbackArgumentResolver;
@@ -257,7 +246,6 @@ public final class HttpServiceProxyFactory {
      *
      * @param processor the processor to add
      * @return this same builder instance
-     * @since 5.0
      */
     public Builder httpRequestValuesProcessor(HttpRequestValues.Processor processor) {
       this.requestValuesProcessors.add(processor);
@@ -294,7 +282,6 @@ public final class HttpServiceProxyFactory {
      *
      * @param customizer the customizer to add
      * @return this same builder instance
-     * @since 5.0
      */
     public Builder proxyFactoryCustomizer(ProxyFactoryCustomizer customizer) {
       this.proxyFactoryCustomizers.add(customizer);
@@ -407,7 +394,7 @@ public final class HttpServiceProxyFactory {
    * Callback mechanism to customize the {@link ProxyFactory} used to create the
    * proxy for each HTTP service interface &mdash; for example, to add AOP interceptors.
    *
-   * @since 5.0
+   * @since 1.0
    */
   public interface ProxyFactoryCustomizer {
 

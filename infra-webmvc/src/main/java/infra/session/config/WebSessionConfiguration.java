@@ -54,7 +54,7 @@ import infra.web.context.support.SessionScope;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/30 22:54
+ * @since 1.0
  */
 @DisableAllDependencyInjection
 @Configuration(proxyBeanMethods = false)
@@ -67,7 +67,6 @@ final class WebSessionConfiguration implements MergedBeanDefinitionPostProcessor
    * @param beanDefinition the merged bean definition for the bean
    * @param bean the actual type of the managed bean instance
    * @param beanName the name of the bean
-   * @since 4.0
    */
   @Override
   public synchronized void postProcessMergedBeanDefinition(RootBeanDefinition beanDefinition, Class<?> bean, String beanName) {
@@ -95,9 +94,6 @@ final class WebSessionConfiguration implements MergedBeanDefinitionPostProcessor
     return new SessionEventDispatcher();
   }
 
-  /**
-   * @since 4.0
-   */
   @Component
   @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
   static SessionAttributeParameterResolver webSessionAttributeMethodArgumentResolver(
@@ -105,9 +101,6 @@ final class WebSessionConfiguration implements MergedBeanDefinitionPostProcessor
     return new SessionAttributeParameterResolver(sessionManager, beanFactory);
   }
 
-  /**
-   * @since 4.0
-   */
   @Component
   @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
   static SessionMethodArgumentResolver webSessionMethodArgumentResolver(SessionManager sessionManager) {
@@ -120,7 +113,6 @@ final class WebSessionConfiguration implements MergedBeanDefinitionPostProcessor
    * Enable session persistent when there is a 'sessionPersister' bean
    * or {@link SessionProperties#isPersistent()} is enabled
    *
-   * @since 3.0
    */
   @Component
   @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
@@ -145,9 +137,6 @@ final class WebSessionConfiguration implements MergedBeanDefinitionPostProcessor
     return repository;
   }
 
-  /**
-   * @since 4.0
-   */
   @Component
   @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
   @ConditionalOnMissingBean(SessionIdGenerator.class)
@@ -160,7 +149,6 @@ final class WebSessionConfiguration implements MergedBeanDefinitionPostProcessor
   /**
    * default {@link SessionIdResolver} bean
    *
-   * @since 3.0
    */
   @Component
   @Role(BeanDefinition.ROLE_INFRASTRUCTURE)

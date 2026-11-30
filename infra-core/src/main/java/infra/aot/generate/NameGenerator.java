@@ -39,7 +39,7 @@ import infra.util.StringUtils;
  *
  * @author Phillip Webb
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public final class NameGenerator {
 

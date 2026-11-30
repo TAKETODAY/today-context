@@ -37,7 +37,7 @@ import infra.util.Assert;
  * @see TransactionalApplicationListener
  * @see TransactionalEventListener
  * @see TransactionalApplicationListenerMethodAdapter
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionalApplicationListenerAdapter<E extends ApplicationEvent>
         implements TransactionalApplicationListener<E>, Ordered {

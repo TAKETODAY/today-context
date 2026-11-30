@@ -10,7 +10,7 @@ import infra.context.properties.ConfigurationProperties;
  * Properties for configuring repository behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/28 21:55
+ * @since 1.0
  */
 @ConfigurationProperties("repository")
 public class RepositoryProperties {

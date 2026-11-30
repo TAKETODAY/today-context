@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  * A comparison of two JSON strings as returned from a {@link JsonComparator}.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public final class JsonComparison {
 

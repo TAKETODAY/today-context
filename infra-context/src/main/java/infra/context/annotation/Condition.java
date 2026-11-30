@@ -32,7 +32,7 @@ import infra.core.type.MethodMetadata;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Conditional
- * @since 2018-11-10 13:44
+ * @since 1.0
  */
 @FunctionalInterface
 public interface Condition {
@@ -45,7 +45,6 @@ public interface Condition {
    * * or {@link MethodMetadata method} being checked
    * @return Return {@code false} to indicate that the bean should not be
    * * registered
-   * @since 4.0
    */
   boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata);
 

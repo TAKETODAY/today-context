@@ -42,7 +42,7 @@ import infra.core.conversion.ConditionalGenericConverter;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @see ObjectToObjectConverter
- * @since 3.0
+ * @since 1.0
  */
 final class FallbackObjectToStringConverter implements ConditionalGenericConverter {
 

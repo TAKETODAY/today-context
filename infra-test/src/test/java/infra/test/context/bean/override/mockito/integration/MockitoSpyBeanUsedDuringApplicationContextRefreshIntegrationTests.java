@@ -38,7 +38,7 @@ import static org.mockito.BDDMockito.then;
  *
  * @author Sam Brannen
  * @see MockitoBeanUsedDuringApplicationContextRefreshIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoSpyBeanUsedDuringApplicationContextRefreshIntegrationTests {

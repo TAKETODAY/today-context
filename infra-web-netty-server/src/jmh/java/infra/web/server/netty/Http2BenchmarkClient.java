@@ -44,7 +44,7 @@ import io.netty.handler.codec.http2.Http2StreamChannelBootstrap;
  * sources so the JMH source set can compile on its own.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 final class Http2BenchmarkClient implements AutoCloseable {
 

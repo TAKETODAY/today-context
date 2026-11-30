@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 17:39
+ * @since 1.0
  */
 public class InvalidPropertyException extends FatalBeanException {
 

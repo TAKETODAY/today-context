@@ -52,7 +52,7 @@ import infra.util.StringUtils;
  * @see SimpleReflectiveMBeanInfoAssembler
  * @see MethodExclusionMBeanInfoAssembler
  * @see MBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 public class MethodNameBasedMBeanInfoAssembler extends AbstractConfigurableMBeanInfoAssembler {
 

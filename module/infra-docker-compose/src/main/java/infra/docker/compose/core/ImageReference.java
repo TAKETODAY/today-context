@@ -30,7 +30,7 @@ import infra.util.ObjectUtils;
  *
  * @author Phillip Webb
  * @author Scott Frederick
- * @since 5.0
+ * @since 1.0
  */
 public final class ImageReference {
 

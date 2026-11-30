@@ -44,7 +44,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @author Raja Kolli
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/16 23:14
+ * @since 1.0
  */
 public class ApplicationHome {
 
@@ -181,7 +181,6 @@ public class ApplicationHome {
    * be determined.
    *
    * @return the underlying source path or {@code null}
-   * @since 5.0
    */
   public @Nullable Path getSourcePath() {
     return this.source != null ? this.source.toPath() : null;
@@ -191,7 +190,6 @@ public class ApplicationHome {
    * Returns the path of the application home directory.
    *
    * @return the home path (never {@code null})
-   * @since 5.0
    */
   public Path getPath() {
     return this.dir.toPath();

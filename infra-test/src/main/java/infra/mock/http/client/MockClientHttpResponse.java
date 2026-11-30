@@ -31,7 +31,7 @@ import infra.mock.http.MockHttpInputMessage;
  * Mock implementation of {@link ClientHttpResponse}.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public class MockClientHttpResponse extends MockHttpInputMessage implements ClientHttpResponse {
 

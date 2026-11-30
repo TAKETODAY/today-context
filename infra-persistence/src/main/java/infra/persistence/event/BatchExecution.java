@@ -45,7 +45,7 @@ import infra.persistence.EntityProperty;
  * @see BatchExecutionListener
  * @see EntityMetadata
  * @see EntityProperty
- * @since 4.0 2024/2/20 23:25
+ * @since 1.0
  */
 public abstract class BatchExecution {
 
@@ -80,7 +80,6 @@ public abstract class BatchExecution {
    * Return whether this context represents a batch insert operation.
    *
    * @return {@code true} if the operation is {@link BatchOperation#INSERT}
-   * @since 5.0
    */
   public final boolean isInsert() {
     return getOperation() == BatchOperation.INSERT;
@@ -90,7 +89,6 @@ public abstract class BatchExecution {
    * Return whether this context represents a batch update operation.
    *
    * @return {@code true} if the operation is {@link BatchOperation#UPDATE}
-   * @since 5.0
    */
   public final boolean isUpdate() {
     return getOperation() == BatchOperation.UPDATE;
@@ -100,7 +98,6 @@ public abstract class BatchExecution {
    * Return whether this context represents a batch delete operation.
    *
    * @return {@code true} if the operation is {@link BatchOperation#DELETE}
-   * @since 5.0
    */
   public final boolean isDelete() {
     return getOperation() == BatchOperation.DELETE;
@@ -109,7 +106,6 @@ public abstract class BatchExecution {
   /**
    * The SQL statement used for the batch save or update operation.
    *
-   * @since 5.0
    */
   public String getStatement() {
     return statement;
@@ -118,7 +114,6 @@ public abstract class BatchExecution {
   /**
    * Whether auto-generated IDs are handled for this batch.
    *
-   * @since 5.0
    */
   public boolean isAutoGenerateId() {
     return autoGenerateId;
@@ -127,7 +122,6 @@ public abstract class BatchExecution {
   /**
    * The mutable list of entities collected for batch saving or updating.
    *
-   * @since 5.0
    */
   public List<Object> getEntities() {
     return Collections.unmodifiableList(entities);
@@ -137,7 +131,6 @@ public abstract class BatchExecution {
    * The immutable selected property list, in SQL parameter order, shared by
    * every entity in this batch.
    *
-   * @since 5.0
    */
   public List<EntityProperty> getProperties() {
     return properties;
@@ -146,7 +139,6 @@ public abstract class BatchExecution {
   /**
    * The metadata describing the entities saved or updated by this batch.
    *
-   * @since 5.0
    */
   public EntityMetadata getEntityMetadata() {
     return entityMetadata;
@@ -171,7 +163,6 @@ public abstract class BatchExecution {
    * Return the type of persistence operation performed by this batch.
    *
    * @return the batch operation type
-   * @since 5.0
    */
   public abstract BatchOperation getOperation();
 

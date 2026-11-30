@@ -25,7 +25,7 @@ import infra.web.WebConfigurationException;
  *
  * @author TODAY 2021/9/9 22:36
  * @see ParameterResolvingStrategy
- * @since 4.0
+ * @since 1.0
  */
 public class ParameterResolverNotFoundException extends WebConfigurationException {
 

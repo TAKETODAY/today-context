@@ -27,7 +27,7 @@ import infra.util.StringUtils;
  * Convert a String to a {@link TimeZone}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class StringToTimeZoneConverter implements Converter<String, TimeZone> {
 

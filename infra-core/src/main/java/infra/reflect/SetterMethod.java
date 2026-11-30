@@ -27,7 +27,7 @@ import infra.util.ReflectionUtils;
  * Fast invocation of bean's setter method {@link java.lang.reflect.Method Method}
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2020-08-14 00:29
+ * @since 1.0
  */
 public interface SetterMethod {
 
@@ -44,7 +44,6 @@ public interface SetterMethod {
    * Returns the write method for this property.
    *
    * @return the write method, or {@code null} if this property is read-only
-   * @since 3.0
    */
   @Nullable
   default Method getWriteMethod() {

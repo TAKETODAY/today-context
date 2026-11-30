@@ -29,7 +29,7 @@ import infra.util.Assert;
  * @param exception the original close failure
  * @param operationFailure the existing operation failure, if available
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public record ResourceCloseFailure(ResourceType resourceType, @Nullable String sql,
         Throwable exception, @Nullable Throwable operationFailure) {

@@ -37,7 +37,7 @@ import infra.util.ReflectionUtils;
  * @author Simon Baslé
  * @author Stephane Nicoll
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 final class TestBeanOverrideHandler extends BeanOverrideHandler {
 

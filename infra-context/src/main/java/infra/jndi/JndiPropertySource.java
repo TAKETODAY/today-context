@@ -46,7 +46,7 @@ import infra.logging.LoggerFactory;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JndiLocatorDelegate
  * @see infra.context.ApplicationContextInitializer
- * @since 4.0
+ * @since 1.0
  */
 public class JndiPropertySource extends PropertySource<JndiLocatorDelegate> {
   private static final Logger log = LoggerFactory.getLogger(JndiPropertySource.class);

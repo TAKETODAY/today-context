@@ -51,7 +51,7 @@ import tools.jackson.databind.cfg.JsonNodeFeature;
  * @author Johannes Edmeier
  * @author Eddú Meléndez
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "jackson")
 public class JacksonProperties {

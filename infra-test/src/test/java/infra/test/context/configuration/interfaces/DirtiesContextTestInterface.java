@@ -22,7 +22,7 @@ import infra.test.annotation.DirtiesContext;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @DirtiesContext
 interface DirtiesContextTestInterface {

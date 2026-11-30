@@ -44,7 +44,7 @@ import infra.context.support.SimpleThreadScope;
  * @see SimpleThreadScope
  * @see ConfigurableBeanFactory#registerScope
  * @see CustomScopeConfigurer
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleTransactionScope implements Scope {
 

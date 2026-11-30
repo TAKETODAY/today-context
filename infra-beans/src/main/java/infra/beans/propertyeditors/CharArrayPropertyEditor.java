@@ -28,7 +28,7 @@ import java.beans.PropertyEditorSupport;
  *
  * @author Juergen Hoeller
  * @see String#toCharArray()
- * @since 4.0
+ * @since 1.0
  */
 public class CharArrayPropertyEditor extends PropertyEditorSupport {
 

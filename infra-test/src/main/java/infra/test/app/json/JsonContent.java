@@ -33,7 +33,7 @@ import infra.util.Assert;
  * @param <T> the source type that created the content
  * @author Phillip Webb
  * @author Diego Berrueta
- * @since 4.0
+ * @since 1.0
  */
 public final class JsonContent<T> implements AssertProvider<JsonContentAssert> {
 

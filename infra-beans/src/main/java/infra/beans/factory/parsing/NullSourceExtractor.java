@@ -30,7 +30,7 @@ import infra.core.io.Resource;
  * held in memory during normal (non-tooled) runtime usage.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 public class NullSourceExtractor implements SourceExtractor {
 

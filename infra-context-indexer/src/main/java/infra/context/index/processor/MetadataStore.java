@@ -30,7 +30,7 @@ import javax.tools.StandardLocation;
  * Store {@link CandidateComponentsMetadata} on the filesystem.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 class MetadataStore {
 

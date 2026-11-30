@@ -38,7 +38,7 @@ import infra.transaction.TransactionStatus;
  *
  * @author Sam Brannen
  * @see TransactionalTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 public final class TestTransaction {
 

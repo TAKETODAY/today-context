@@ -32,7 +32,7 @@ import java.lang.reflect.Method;
  *
  * @author Stephane Nicoll
  * @author TODAY
- * @since 3.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface AsyncUncaughtExceptionHandler {

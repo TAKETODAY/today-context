@@ -48,7 +48,7 @@ import infra.context.ResourceLoaderAware;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see infra.context.BootstrapContext
- * @since 4.0 2022/3/5 23:23
+ * @since 1.0
  */
 @FunctionalInterface
 public interface AutoConfigurationImportListener extends EventListener {

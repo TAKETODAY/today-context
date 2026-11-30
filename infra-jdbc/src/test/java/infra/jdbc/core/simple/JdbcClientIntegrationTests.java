@@ -47,7 +47,7 @@ import static infra.jdbc.datasource.embedded.EmbeddedDatabaseType.H2;
  * @author Juergen Hoeller
  * @author Jiri Krokviak
  * @author Yanming Zhou
- * @since 6.1
+ * @since 1.0
  * @see JdbcClientIndexedParameterTests
  * @see JdbcClientNamedParameterTests
  */

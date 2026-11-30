@@ -32,7 +32,7 @@ import infra.http.HttpStatusCode;
  * @author Arjen Poutsma
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultResponseErrorHandler
- * @since 4.0
+ * @since 1.0
  */
 public class HttpClientErrorException extends HttpStatusCodeException {
 
@@ -212,7 +212,7 @@ public class HttpClientErrorException extends HttpStatusCodeException {
   /**
    * {@link HttpClientErrorException} for status HTTP 412 Precondition Failed.
    *
-   * @since 5.0
+   * @since 1.0
    */
   @SuppressWarnings("serial")
   public static final class PreconditionFailed extends HttpClientErrorException {

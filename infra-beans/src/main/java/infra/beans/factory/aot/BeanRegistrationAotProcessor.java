@@ -50,7 +50,7 @@ import infra.core.AttributeAccessor;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see BeanRegistrationAotContribution
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BeanRegistrationAotProcessor {
@@ -61,7 +61,6 @@ public interface BeanRegistrationAotProcessor {
    * {@link BeanDefinition} to signal
    * that its registration should not be processed.
    *
-   * @since 5.0
    */
   String IGNORE_REGISTRATION_ATTRIBUTE = "aotProcessingIgnoreRegistration";
 

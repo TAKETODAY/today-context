@@ -35,7 +35,7 @@ import infra.util.CollectionUtils;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/12 16:15
+ * @since 1.0
  */
 public class WebSocketHttpHeaders extends DefaultHttpHeaders {
 

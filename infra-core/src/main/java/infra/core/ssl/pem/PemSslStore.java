@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PemSslStoreDetails
  * @see PemContent
- * @since 4.0
+ * @since 1.0
  */
 public interface PemSslStore {
 
@@ -128,7 +128,6 @@ public interface PemSslStore {
    * @param details the PEM store details
    * @param resourceLoader the resource loader used to load content
    * @return a loaded {@link PemSslStore} or {@code null}.
-   * @since 5.0
    */
   @Nullable
   static PemSslStore load(@Nullable PemSslStoreDetails details, ResourceLoader resourceLoader) {

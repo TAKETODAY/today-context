@@ -78,7 +78,7 @@ import infra.util.concurrent.Future;
  * @see ThreadPoolExecutor
  * @see ThreadPoolExecutorFactoryBean
  * @see ConcurrentTaskExecutor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ThreadPoolTaskExecutor extends ExecutorConfigurationSupport implements AsyncTaskExecutor, SchedulingTaskExecutor {

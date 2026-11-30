@@ -39,7 +39,7 @@ import jakarta.mail.internet.MimeMessage;
  * @author Stephane Nicoll
  * @author Eddú Meléndez
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration
 @ConditionalOnClass({ MimeMessage.class, MimeType.class, MailSender.class })

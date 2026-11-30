@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * present in the context (i.e., no transaction manager).
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

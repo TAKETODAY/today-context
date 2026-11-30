@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @author Chris Beams
- * @since 07.01.2005
+ * @since 1.0
  */
 public class LazyInitTargetSourceTests {
 

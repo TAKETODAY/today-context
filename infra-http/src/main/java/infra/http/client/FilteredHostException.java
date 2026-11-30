@@ -22,7 +22,7 @@ package infra.http.client;
  * Exception thrown when a host was not used due to an {@link InetAddressFilter}.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public class FilteredHostException extends RuntimeException {
 

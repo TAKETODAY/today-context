@@ -27,7 +27,7 @@ import infra.util.ClassUtils;
  * A {@link ConditionalConverter} base implementation for enum-based converters.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractConditionalEnumConverter implements ConditionalConverter {
 

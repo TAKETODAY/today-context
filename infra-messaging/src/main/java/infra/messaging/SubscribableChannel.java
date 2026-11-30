@@ -21,7 +21,7 @@ package infra.messaging;
  * them to handle messages sent through this channel.
  *
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 public interface SubscribableChannel extends MessageChannel {
 

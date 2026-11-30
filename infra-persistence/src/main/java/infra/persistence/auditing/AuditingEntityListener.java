@@ -53,7 +53,7 @@ import infra.util.Assert;
  * not restored when an operation fails or its transaction rolls back.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/10/05
+ * @since 1.0
  */
 public class AuditingEntityListener implements PersistEventListener<Object>, UpdateEventListener<Object> {
 

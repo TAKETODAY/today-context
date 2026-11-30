@@ -61,7 +61,7 @@ import infra.web.bind.MethodParameterResolvingException;
  * @see HandlerParameter
  * @see ParameterResolvingRegistry
  * @see MethodParameterResolvingException
- * @since 3.0
+ * @since 1.0
  */
 public interface ParameterResolvingStrategy {
 

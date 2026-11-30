@@ -48,7 +48,7 @@ import infra.util.function.ThrowingConsumer;
  * @see Resource
  * @see InputStreamResource
  * @see ByteArrayResource
- * @since 2.1.6 2019-07-08 00:12
+ * @since 1.0
  */
 @FunctionalInterface
 public interface InputStreamSource extends ThrowingConsumer<OutputStream> {
@@ -191,7 +191,6 @@ public interface InputStreamSource extends ThrowingConsumer<OutputStream> {
    * @return the number of bytes transferred
    * @throws IOException if an I/O error occurs when reading or writing
    * @throws NullPointerException if {@code out} is {@code null}
-   * @since 4.0
    */
   default long transferTo(OutputStream out) throws IOException {
     try (InputStream in = getInputStream()) {

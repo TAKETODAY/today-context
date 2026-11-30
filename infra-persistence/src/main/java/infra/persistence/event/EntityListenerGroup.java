@@ -48,7 +48,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EventListenerGroup
  * @see EntityEventListener
- * @since 5.0
+ * @since 1.0
  */
 public class EntityListenerGroup<T extends EntityEventListener<?>> extends EventListenerGroup<T> {
 

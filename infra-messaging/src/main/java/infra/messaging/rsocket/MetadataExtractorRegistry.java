@@ -32,7 +32,7 @@ import infra.util.MimeType;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @see MetadataExtractor
- * @since 5.0
+ * @since 1.0
  */
 public interface MetadataExtractorRegistry {
 

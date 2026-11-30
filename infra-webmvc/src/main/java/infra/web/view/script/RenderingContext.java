@@ -29,7 +29,7 @@ import infra.context.ApplicationContext;
  * scripting side.
  *
  * @author Sebastien Deleuze
- * @since 4.0
+ * @since 1.0
  */
 public class RenderingContext {
 

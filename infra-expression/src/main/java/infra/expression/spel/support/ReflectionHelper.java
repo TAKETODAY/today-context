@@ -49,7 +49,7 @@ import infra.util.ReflectiveMethodInvoker;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ReflectionHelper {
 
@@ -368,7 +368,6 @@ public abstract class ReflectionHelper {
    * ({@code null} if not varargs)
    * @return {@code true} if some kind of conversion occurred on an argument
    * @throws EvaluationException if a problem occurs during conversion
-   * @since 5.0
    */
   @SuppressWarnings("NullAway")
   public static boolean convertAllMethodHandleArguments(TypeConverter converter, @Nullable Object[] arguments,

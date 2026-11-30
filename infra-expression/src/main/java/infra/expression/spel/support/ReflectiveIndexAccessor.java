@@ -106,7 +106,7 @@ import infra.util.ReflectionUtils;
  * @see CompilableIndexAccessor
  * @see StandardEvaluationContext
  * @see SimpleEvaluationContext
- * @since 5.0
+ * @since 1.0
  */
 public class ReflectiveIndexAccessor implements CompilableIndexAccessor {
 

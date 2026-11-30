@@ -39,7 +39,7 @@ import reactor.core.publisher.Mono;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractClientHttpRequest extends DefaultAttributeAccessor implements ClientHttpRequest {
 
@@ -171,7 +171,6 @@ public abstract class AbstractClientHttpRequest extends DefaultAttributeAccessor
    * This method is called once only.
    *
    * @see #hasAttributes()
-   * @since 5.0
    */
   protected void applyAttributes() {
   }

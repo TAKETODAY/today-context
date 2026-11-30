@@ -29,7 +29,7 @@ import infra.core.style.ToStringBuilder;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ParameterResolvingStrategy
- * @since 3.0 2019-07-07 23:24
+ * @since 1.0
  */
 public class ParameterResolvingRegistry implements ArraySizeTrimmer {
 
@@ -54,7 +54,6 @@ public class ParameterResolvingRegistry implements ArraySizeTrimmer {
    * <p>Strategies in this collection are consulted before default strategies.
    *
    * @return the collection of customized strategies
-   * @since 4.0
    */
   public ParameterResolvingStrategies getCustomizedStrategies() {
     return customizedStrategies;
@@ -137,7 +136,6 @@ public class ParameterResolvingRegistry implements ArraySizeTrimmer {
    * {@code null} strategy is ignored.
    *
    * @param strategies the parameter resolving strategies to add
-   * @since 4.0
    */
   public void addCustomizedStrategies(ParameterResolvingStrategy @Nullable ... strategies) {
     customizedStrategies.add(strategies);
@@ -150,7 +148,6 @@ public class ParameterResolvingRegistry implements ArraySizeTrimmer {
    * {@code null} strategy is ignored.
    *
    * @param strategies the parameter resolving strategies to add
-   * @since 4.0
    */
   public void addDefaultStrategies(ParameterResolvingStrategy @Nullable ... strategies) {
     defaultStrategies.add(strategies);
@@ -160,7 +157,6 @@ public class ParameterResolvingRegistry implements ArraySizeTrimmer {
    * Trim the internal storage of both strategy collections to their current
    * sizes.
    *
-   * @since 4.0
    */
   @Override
   public void trimToSize() {

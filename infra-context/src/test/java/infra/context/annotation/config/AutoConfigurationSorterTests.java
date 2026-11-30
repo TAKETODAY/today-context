@@ -45,7 +45,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/1 12:16
+ * @since 1.0
  */
 class AutoConfigurationSorterTests {
 

@@ -24,7 +24,7 @@ import java.util.Objects;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SmartResourceConsumer
- * @since 4.0 2021/12/18 18:17
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ResourceConsumer {

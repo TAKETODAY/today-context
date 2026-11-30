@@ -205,7 +205,7 @@ import infra.scheduling.config.ScheduledTaskRegistrar;
  * @see ScheduledTaskRegistrar
  * @see Trigger
  * @see ScheduledAnnotationBeanPostProcessor
- * @since 4.0
+ * @since 1.0
  */
 @Documented
 @Target(ElementType.TYPE)

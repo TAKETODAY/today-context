@@ -28,7 +28,7 @@ import infra.web.context.StandardWebEnvironment;
  * Specialization of {@link ConfigurableEnvironment} for netty web application contexts.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/4 23:38
+ * @since 1.0
  */
 class ApplicationWebEnvironment extends StandardWebEnvironment {
 

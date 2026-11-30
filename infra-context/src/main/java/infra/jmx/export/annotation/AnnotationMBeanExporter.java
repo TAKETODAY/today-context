@@ -33,7 +33,7 @@ import infra.jmx.export.naming.MetadataNamingStrategy;
  * {@link #AUTODETECT_ALL} mode by default.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class AnnotationMBeanExporter extends MBeanExporter {
 

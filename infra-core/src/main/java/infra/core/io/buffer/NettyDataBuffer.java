@@ -40,7 +40,7 @@ import io.netty.buffer.Unpooled;
  * @author Arjen Poutsma
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class NettyDataBuffer extends DataBuffer {
 
@@ -79,7 +79,6 @@ public class NettyDataBuffer extends DataBuffer {
    *
    * @param dataBuffer the {@code DataBuffer} to return a {@code ByteBuf} for
    * @return the netty {@code ByteBuf}
-   * @since 5.0
    */
   public static ByteBuf toByteBuf(DataBuffer dataBuffer) {
     if (dataBuffer instanceof NettyDataBuffer nettyDataBuffer) {

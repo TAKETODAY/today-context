@@ -96,7 +96,7 @@ import infra.util.StringUtils;
  * @see #getAdvicesAndAdvisorsForBean
  * @see BeanNameAutoProxyCreator
  * @see DefaultAdvisorAutoProxyCreator
- * @since 3.0 2021/2/1 21:31
+ * @since 1.0
  */
 public abstract class AbstractAutoProxyCreator extends ProxyProcessorSupport implements AopInfrastructureBean,
         ProxyCreator, BeanFactoryAware, InitializationBeanPostProcessor, SmartInstantiationAwareBeanPostProcessor {
@@ -331,7 +331,6 @@ public abstract class AbstractAutoProxyCreator extends ProxyProcessorSupport imp
    * @param beanClass the bean class
    * @param beanName the bean name
    * @return the cache key for the given class and name
-   * @since 4.0
    */
   protected Object getCacheKey(Class<?> beanClass, @Nullable String beanName) {
     if (StringUtils.isNotEmpty(beanName)) {

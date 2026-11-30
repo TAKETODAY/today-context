@@ -28,7 +28,7 @@ import infra.util.StringUtils;
  *
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class ContextCacheUtils {
 
@@ -75,7 +75,6 @@ public abstract class ContextCacheUtils {
    * @return the configured or default {@code PauseMode}
    * @see ContextCache#CONTEXT_CACHE_PAUSE_PROPERTY_NAME
    * @see PauseMode#from(String)
-   * @since 5.0
    */
   public static PauseMode retrievePauseMode() {
     String value = InfraStrategies.getProperty(ContextCache.CONTEXT_CACHE_PAUSE_PROPERTY_NAME);

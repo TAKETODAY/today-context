@@ -25,7 +25,7 @@ import infra.context.ConfigurableApplicationContext;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/29 17:25
+ * @since 1.0
  */
 public class ApplicationShutdownHookInstance implements AssertProvider<ApplicationShutdownHookInstance.Assert> {
 

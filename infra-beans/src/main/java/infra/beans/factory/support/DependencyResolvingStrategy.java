@@ -30,7 +30,7 @@ import infra.core.style.ToStringBuilder;
  * {@link DependencyDescriptor} within a given resolution {@link Context}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface DependencyResolvingStrategy {

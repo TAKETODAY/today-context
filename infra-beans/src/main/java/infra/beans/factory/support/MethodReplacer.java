@@ -29,7 +29,7 @@ import java.lang.reflect.Method;
  *
  * @author Rod Johnson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/6 22:39
+ * @since 1.0
  */
 public interface MethodReplacer {
 

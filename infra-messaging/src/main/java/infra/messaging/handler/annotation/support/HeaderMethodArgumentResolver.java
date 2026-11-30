@@ -40,7 +40,7 @@ import infra.messaging.support.NativeMessageHeaderAccessor;
  * @author Rossen Stoyanchev
  * @see HeadersMethodArgumentResolver
  * @see NativeMessageHeaderAccessor
- * @since 5.0
+ * @since 1.0
  */
 public class HeaderMethodArgumentResolver extends AbstractNamedValueMethodArgumentResolver {
 

@@ -30,7 +30,7 @@ import infra.util.Assert;
  * A {@link TypeReference} based on fully qualified name.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 final class SimpleTypeReference extends AbstractTypeReference {
 

@@ -36,7 +36,7 @@ import infra.util.function.ThrowingConsumer;
  *
  * @author Stephane Nicoll
  * @see GeneratedResources
- * @since 5.0
+ * @since 1.0
  */
 public final class GeneratedResource {
 

@@ -22,7 +22,7 @@ import java.util.Set;
  * Represents a session of connected user.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface SimpSession {
 

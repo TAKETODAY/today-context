@@ -25,7 +25,7 @@ import infra.beans.factory.SmartInitializingSingleton;
  * of tasks to the {@link #afterSingletonsInstantiated()} callback
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class ContextLifecycleScheduledTaskRegistrar
         extends ScheduledTaskRegistrar implements SmartInitializingSingleton {

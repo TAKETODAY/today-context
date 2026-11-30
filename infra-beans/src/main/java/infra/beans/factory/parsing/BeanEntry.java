@@ -22,7 +22,7 @@ package infra.beans.factory.parsing;
  * {@link ParseState} entry representing a bean definition.
  *
  * @author Rob Harrop
- * @since 4.0
+ * @since 1.0
  */
 public class BeanEntry implements ParseState.Entry {
 

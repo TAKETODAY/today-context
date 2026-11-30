@@ -41,7 +41,7 @@ import infra.util.ConcurrencyThrottleSupport;
  * @author Juergen Hoeller
  * @author TODAY 2021/9/11 17:20
  * @see #setConcurrencyLimit
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ConcurrencyThrottleInterceptor extends ConcurrencyThrottleSupport implements MethodInterceptor, Serializable {
@@ -58,7 +58,6 @@ public class ConcurrencyThrottleInterceptor extends ConcurrencyThrottleSupport i
    * Create a {@code ConcurrencyThrottleInterceptor}
    * with the given concurrency limit.
    *
-   * @since 5.0
    */
   public ConcurrencyThrottleInterceptor(int concurrencyLimit) {
     setConcurrencyLimit(concurrencyLimit);

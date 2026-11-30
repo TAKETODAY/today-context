@@ -30,7 +30,7 @@ import java.util.concurrent.ThreadFactory;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SimpleAsyncTaskExecutor#setVirtualThreads(boolean)
- * @since 4.0
+ * @since 1.0
  */
 public class VirtualThreadTaskExecutor implements AsyncTaskExecutor {
 

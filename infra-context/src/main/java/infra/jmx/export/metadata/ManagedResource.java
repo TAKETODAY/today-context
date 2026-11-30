@@ -33,7 +33,7 @@ import infra.jmx.export.naming.MetadataNamingStrategy;
  * @see MetadataMBeanInfoAssembler
  * @see MetadataNamingStrategy
  * @see MBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 public class ManagedResource extends AbstractJmxAttribute {
 

@@ -43,7 +43,7 @@ package infra.util.backoff;
  *
  * @author Stephane Nicoll
  * @see BackOffExecution
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface BackOff {

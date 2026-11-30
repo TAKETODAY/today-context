@@ -33,7 +33,7 @@ import infra.web.handler.ReturnValueHandlerManager;
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see WebMvcConfigurer#configureProblemDetails(ProblemDetailsConfigurer)
- * @since 5.0
+ * @since 1.0
  */
 public class ProblemDetailsConfigurer {
 
@@ -43,9 +43,8 @@ public class ProblemDetailsConfigurer {
 
   /**
    * Whether to render exceptions that are not handled by any
-   * {@code @ExceptionHandler} method as problem details, instead of only
-   * setting the response status and leaving the response body to the
-   * Servlet container.
+   * {@code @ExceptionHandler} method as problem details, instead of relying
+   * on the default error response handling.
    * <p>By default, this is set to {@code false}.
    *
    * @param renderUnhandledExceptions whether to render unhandled exceptions

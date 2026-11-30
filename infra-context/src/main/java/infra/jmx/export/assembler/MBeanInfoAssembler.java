@@ -33,7 +33,7 @@ import infra.jmx.export.MBeanExporter;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @see MBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 public interface MBeanInfoAssembler {
 

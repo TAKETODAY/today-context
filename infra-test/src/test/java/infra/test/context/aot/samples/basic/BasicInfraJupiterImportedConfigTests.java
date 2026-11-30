@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * annotated with {@link Import @Import} to register an additional bean.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @JUnitConfig(BasicTestConfiguration.class)
 @Import(BasicInfraJupiterImportedConfigTests.ImportedConfig.class)

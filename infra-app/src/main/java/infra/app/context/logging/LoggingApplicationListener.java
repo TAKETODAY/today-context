@@ -95,7 +95,7 @@ import static infra.context.properties.source.ConfigurationPropertyName.of;
  * @author HaiTao Zhang
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LoggingSystem#get(ClassLoader)
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class LoggingApplicationListener implements GenericApplicationListener {

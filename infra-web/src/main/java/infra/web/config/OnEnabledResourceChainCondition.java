@@ -38,7 +38,7 @@ import infra.util.ClassUtils;
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnEnabledResourceChain
- * @since 4.0 2022/2/18 23:03
+ * @since 1.0
  */
 class OnEnabledResourceChainCondition extends InfraCondition {
 

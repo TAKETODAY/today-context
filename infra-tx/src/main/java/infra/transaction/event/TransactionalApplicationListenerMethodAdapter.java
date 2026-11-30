@@ -47,7 +47,7 @@ import infra.logging.LoggerFactory;
  * @see TransactionalEventListener
  * @see TransactionalApplicationListener
  * @see TransactionalApplicationListenerAdapter
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionalApplicationListenerMethodAdapter extends ApplicationListenerMethodAdapter
         implements TransactionalApplicationListener<ApplicationEvent> {

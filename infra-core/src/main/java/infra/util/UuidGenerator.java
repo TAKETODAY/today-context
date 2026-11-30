@@ -25,7 +25,7 @@ import java.util.UUID;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0 2021/9/11 17:49
+ * @since 1.0
  */
 @FunctionalInterface
 public interface UuidGenerator {

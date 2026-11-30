@@ -35,7 +35,7 @@ import static org.mockito.Mockito.mock;
  * @author Moritz Halbritter
  * @author Sam Brannen
  * @see InfraMockResolverIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 class InfraMockResolverTests {
 

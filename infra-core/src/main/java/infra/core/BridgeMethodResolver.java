@@ -50,7 +50,7 @@ import infra.util.ReflectionUtils;
  * @author Juergen Hoeller
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/9/6 21:51
+ * @since 1.0
  */
 public abstract class BridgeMethodResolver {
 

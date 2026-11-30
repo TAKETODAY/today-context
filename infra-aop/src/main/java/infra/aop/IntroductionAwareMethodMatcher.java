@@ -27,7 +27,7 @@ import java.lang.reflect.Method;
  *
  * @author Adrian Colyer
  * @author TODAY 2021/2/1 18:30
- * @since 3.0
+ * @since 1.0
  */
 public interface IntroductionAwareMethodMatcher extends MethodMatcher {
 

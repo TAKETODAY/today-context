@@ -22,7 +22,7 @@ import infra.jdbc.datasource.embedded.EmbeddedDatabaseType;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class HsqlDatabasePopulatorTests extends AbstractDatabasePopulatorTests {
 

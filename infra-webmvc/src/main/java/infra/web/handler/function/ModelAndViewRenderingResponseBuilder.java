@@ -37,7 +37,7 @@ import infra.web.view.ModelAndView;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/28 22:24
+ * @since 1.0
  */
 final class ModelAndViewRenderingResponseBuilder implements RenderingResponse.ViewBuilder {
 

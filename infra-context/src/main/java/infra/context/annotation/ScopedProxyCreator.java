@@ -29,7 +29,7 @@ import infra.beans.factory.support.BeanDefinitionRegistry;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ScopedProxyUtils#createScopedProxy
- * @since 4.0 2022/3/7 21:30
+ * @since 1.0
  */
 final class ScopedProxyCreator {
 

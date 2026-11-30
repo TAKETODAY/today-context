@@ -43,7 +43,7 @@ import infra.gradle.tasks.bundling.InfraWar;
  * @author Andy Wilkinson
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class WarPluginAction implements PluginApplicationAction {
 

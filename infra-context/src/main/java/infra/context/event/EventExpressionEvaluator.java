@@ -35,7 +35,7 @@ import infra.expression.spel.support.StandardEvaluationContext;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see CachedExpressionEvaluator
- * @since 4.0
+ * @since 1.0
  */
 class EventExpressionEvaluator extends CachedExpressionEvaluator {
 

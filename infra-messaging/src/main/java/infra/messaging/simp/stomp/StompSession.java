@@ -27,7 +27,7 @@ import infra.messaging.converter.MessageConverter;
  * create subscriptions and receive messages on those subscriptions.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface StompSession {
 
@@ -106,7 +106,6 @@ public interface StompSession {
    * @param messageId the id of the message
    * @param consumed whether the message was consumed or not
    * @return a Receiptable for tracking receipts
-   * @since 5.0
    */
   Receiptable acknowledge(String messageId, boolean consumed);
 
@@ -117,7 +116,6 @@ public interface StompSession {
    * @param headers the headers for the ACK or NACK message frame
    * @param consumed whether the message was consumed or not
    * @return a Receiptable for tracking receipts
-   * @since 5.0
    */
   Receiptable acknowledge(StompHeaders headers, boolean consumed);
 
@@ -130,7 +128,6 @@ public interface StompSession {
    * Variant of {@link #disconnect()} with headers.
    *
    * @param headers the headers for the disconnect message frame
-   * @since 5.0
    */
   void disconnect(StompHeaders headers);
 
@@ -161,7 +158,6 @@ public interface StompSession {
      *
      * @param task the consumer to invoke
      * @throws java.lang.IllegalArgumentException if the receiptId is {@code null}
-     * @since 5.0
      */
     void addReceiptTask(Consumer<StompHeaders> task);
 
@@ -188,7 +184,6 @@ public interface StompSession {
     /**
      * Return the headers used on the SUBSCRIBE frame.
      *
-     * @since 5.0
      */
     StompHeaders getSubscriptionHeaders();
 
@@ -205,7 +200,6 @@ public interface StompSession {
      * <p>As of 7.0, this method returns {@link Receiptable}.
      *
      * @param headers the custom headers, if any
-     * @since 5.0
      */
     Receiptable unsubscribe(@Nullable StompHeaders headers);
   }

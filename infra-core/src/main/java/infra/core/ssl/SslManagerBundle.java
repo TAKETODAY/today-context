@@ -42,7 +42,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see SslStoreBundle
  * @see SslBundle#getManagers()
- * @since 4.0
+ * @since 1.0
  */
 public interface SslManagerBundle {
 
@@ -141,7 +141,6 @@ public interface SslManagerBundle {
    *
    * @param trustManagerFactory the trust manager factory
    * @return a new {@link SslManagerBundle} instance
-   * @since 5.0
    */
   static SslManagerBundle from(TrustManagerFactory trustManagerFactory) {
     Assert.notNull(trustManagerFactory, "'trustManagerFactory' is required");
@@ -155,7 +154,6 @@ public interface SslManagerBundle {
    *
    * @param trustManagers the trust managers to use
    * @return a new {@link SslManagerBundle} instance
-   * @since 5.0
    */
   static SslManagerBundle from(TrustManager... trustManagers) {
     Assert.notNull(trustManagers, "'trustManagers' is required");

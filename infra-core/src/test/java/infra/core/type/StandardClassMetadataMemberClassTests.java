@@ -21,7 +21,7 @@ package infra.core.type;
 /**
  * @author Chris Beams
  * @see AbstractClassMetadataMemberClassTests
- * @since 4.0
+ * @since 1.0
  */
 class StandardClassMetadataMemberClassTests extends AbstractClassMetadataMemberClassTests {
 

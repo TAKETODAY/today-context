@@ -29,7 +29,7 @@ import infra.http.service.invoker.HttpServiceProxyFactory;
  * @param <CB> the type of client builder, i.e. {@code RestClient} or {@code WebClient} builder.
  * @author Rossen Stoyanchev
  * @author Olga Maciaszek-Sharma
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface HttpServiceGroupConfigurer<CB> extends Ordered {

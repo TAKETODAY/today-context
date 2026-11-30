@@ -171,7 +171,7 @@ import infra.core.io.ResourcePropertySource;
  * @see infra.core.env.PropertySource
  * @see ConfigurableEnvironment#getPropertySources()
  * @see infra.core.env.PropertySources
- * @since 4.0 2021/10/28 17:24
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

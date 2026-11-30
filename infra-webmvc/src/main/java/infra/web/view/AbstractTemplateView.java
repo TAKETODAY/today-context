@@ -39,7 +39,7 @@ import infra.web.ServerHttpExchange;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see AbstractTemplateViewResolver
  * @see infra.web.view.freemarker.FreeMarkerView
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTemplateView extends AbstractUrlBasedView {
 

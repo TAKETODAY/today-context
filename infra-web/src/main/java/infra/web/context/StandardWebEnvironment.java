@@ -26,7 +26,7 @@ import infra.core.env.StandardEnvironment;
  * initialize an instance by default.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class StandardWebEnvironment extends StandardEnvironment implements ConfigurableWebEnvironment {
 

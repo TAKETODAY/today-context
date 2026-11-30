@@ -27,7 +27,7 @@ import infra.test.context.TestContextBootstrapper;
  * <p>Uses {@link DelegatingSmartContextLoader} as the default {@link ContextLoader}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultTestContextBootstrapper extends AbstractTestContextBootstrapper {
 

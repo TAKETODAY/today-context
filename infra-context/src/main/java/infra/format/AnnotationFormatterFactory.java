@@ -30,7 +30,7 @@ import java.util.Set;
  *
  * @param <A> the annotation type that should trigger formatting
  * @author Keith Donald
- * @since 4.0
+ * @since 1.0
  */
 public interface AnnotationFormatterFactory<A extends Annotation> {
 

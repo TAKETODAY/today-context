@@ -45,7 +45,7 @@ import infra.util.UuidV7Generator;
  * generator when available.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class IdGeneratorResolver implements DisposableBean {
 

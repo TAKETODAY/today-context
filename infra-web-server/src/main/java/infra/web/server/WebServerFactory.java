@@ -26,7 +26,7 @@ package infra.web.server;
  * @see WebServer
  * @see GenericWebServerFactory
  * @see infra.web.server.reactive.ReactiveWebServerFactory
- * @since 4.0
+ * @since 1.0
  */
 public interface WebServerFactory {
 

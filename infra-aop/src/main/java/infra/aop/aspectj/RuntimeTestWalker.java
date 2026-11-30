@@ -57,7 +57,7 @@ import infra.util.ReflectionUtils;
  *
  * @author Adrian Colyer
  * @author Ramnivas Laddad
- * @since 4.0
+ * @since 1.0
  */
 class RuntimeTestWalker {
 

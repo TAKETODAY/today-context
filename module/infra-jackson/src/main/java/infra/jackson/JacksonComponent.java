@@ -59,7 +59,7 @@ import tools.jackson.databind.ValueSerializer;
  * @author Paul Aly
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JacksonComponentModule
- * @since 4.0
+ * @since 1.0
  */
 @Component
 @Documented

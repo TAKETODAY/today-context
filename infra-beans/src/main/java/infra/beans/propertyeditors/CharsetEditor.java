@@ -32,7 +32,7 @@ import infra.util.StringUtils;
  *
  * @author Arjen Poutsma
  * @see Charset
- * @since 4.0
+ * @since 1.0
  */
 public class CharsetEditor extends PropertyEditorSupport {
 

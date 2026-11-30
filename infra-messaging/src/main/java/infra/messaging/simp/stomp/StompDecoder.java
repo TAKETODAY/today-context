@@ -45,7 +45,7 @@ import infra.util.StreamUtils;
  *
  * @author Andy Wilkinson
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class StompDecoder {
 

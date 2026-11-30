@@ -43,7 +43,7 @@ import infra.util.Assert;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://gafter.blogspot.nl/2006/12/super-type-tokens.html">Neal Gafter on Super Type Tokens</a>
- * @since 3.0 2021/1/6 22:11
+ * @since 1.0
  */
 public abstract class ParameterizedTypeReference<T extends @Nullable Object> {
 

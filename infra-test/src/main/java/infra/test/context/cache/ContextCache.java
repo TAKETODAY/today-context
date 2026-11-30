@@ -57,7 +57,7 @@ import infra.test.context.MergedContextConfiguration;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ContextCacheUtils#retrieveMaxCacheSize()
- * @since 4.0
+ * @since 1.0
  */
 public interface ContextCache {
 
@@ -103,7 +103,6 @@ public interface ContextCache {
    * @see PauseMode
    * @see infra.context.ConfigurableApplicationContext#pause()
    * @see #unregisterContextUsage(MergedContextConfiguration, Class)
-   * @since 5.0
    */
   String CONTEXT_CACHE_PAUSE_PROPERTY_NAME = "infra.test.context.cache.pause";
 
@@ -153,7 +152,6 @@ public interface ContextCache {
    * @return the {@code ApplicationContext}; never {@code null}
    * @see #get(MergedContextConfiguration)
    * @see #put(MergedContextConfiguration, ApplicationContext)
-   * @since 5.0
    */
   ApplicationContext put(MergedContextConfiguration key, LoadFunction loadFunction);
 
@@ -219,7 +217,6 @@ public interface ContextCache {
    * @param testClass the test class that is using the application context(s)
    * @see #unregisterContextUsage(MergedContextConfiguration, Class)
    * @see #getContextUsageCount()
-   * @since 5.0
    */
   default void registerContextUsage(MergedContextConfiguration key, Class<?> testClass) {
     /* no-op */
@@ -243,7 +240,6 @@ public interface ContextCache {
    * @param testClass the test class that is no longer using the application context(s)
    * @see #registerContextUsage(MergedContextConfiguration, Class)
    * @see #getContextUsageCount()
-   * @since 5.0
    */
   default void unregisterContextUsage(MergedContextConfiguration key, Class<?> testClass) {
   }
@@ -259,7 +255,6 @@ public interface ContextCache {
    *
    * @see #registerContextUsage(MergedContextConfiguration, Class)
    * @see #unregisterContextUsage(MergedContextConfiguration, Class)
-   * @since 5.0
    */
   default int getContextUsageCount() {
     return 0;
@@ -331,7 +326,7 @@ public interface ContextCache {
   /**
    * Represents a function that loads an {@link ApplicationContext}.
    *
-   * @since 5.0
+   * @since 1.0
    */
   @FunctionalInterface
   interface LoadFunction {
@@ -359,7 +354,7 @@ public interface ContextCache {
    * @see #ON_CONTEXT_SWITCH
    * @see #NEVER
    * @see ContextCache#CONTEXT_CACHE_PAUSE_PROPERTY_NAME
-   * @since 5.0
+   * @since 1.0
    */
   enum PauseMode {
 

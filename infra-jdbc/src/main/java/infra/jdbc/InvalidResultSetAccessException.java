@@ -36,7 +36,7 @@ import infra.jdbc.support.rowset.SqlRowSet;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BadSqlGrammarException
  * @see SqlRowSet
- * @since 4.0
+ * @since 1.0
  */
 public class InvalidResultSetAccessException extends InvalidDataAccessResourceUsageException {
 

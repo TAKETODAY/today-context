@@ -29,7 +29,7 @@ import infra.web.ServerHttpExchange;
  * RequestScope beans just available in current {@link ServerHttpExchange}
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/19 21:40
+ * @since 1.0
  */
 public class RequestScope extends AbstractWebScope {
 

@@ -55,7 +55,7 @@ import infra.util.StringUtils;
  * @see Resource
  * @see PatternResourceLoader
  * @see PathMatchingPatternResourceLoader
- * @since 4.0 2022/2/17 17:50
+ * @since 1.0
  */
 public class ResourceArrayPropertyEditor extends PropertyEditorSupport {
 

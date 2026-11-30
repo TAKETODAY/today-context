@@ -77,7 +77,7 @@ import infra.beans.factory.xml.NamespaceHandler;
  * @see CompositeComponentDefinition
  * @see BeanComponentDefinition
  * @see ReaderEventListener#componentRegistered(ComponentDefinition)
- * @since 4.0
+ * @since 1.0
  */
 public interface ComponentDefinition extends BeanMetadataElement {
 

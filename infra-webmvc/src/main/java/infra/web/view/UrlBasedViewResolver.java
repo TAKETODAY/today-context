@@ -87,7 +87,7 @@ import infra.web.util.WebUtils;
  * @see #REDIRECT_URL_PREFIX
  * @see AbstractUrlBasedView
  * @see infra.web.view.freemarker.FreeMarkerView
- * @since 4.0
+ * @since 1.0
  */
 public class UrlBasedViewResolver extends AbstractCachingViewResolver implements Ordered {
 
@@ -430,7 +430,6 @@ public class UrlBasedViewResolver extends AbstractCachingViewResolver implements
    *
    * @param exposeMessages whether to expose the message accessor
    * @see AbstractView#setExposeMessages
-   * @since 5.0
    */
   public void setExposeMessages(boolean exposeMessages) {
     this.exposeMessages = exposeMessages;
@@ -441,7 +440,6 @@ public class UrlBasedViewResolver extends AbstractCachingViewResolver implements
    * Does not apply to redirect or forward shortcuts.
    *
    * @param exposeBindings whether to expose bindings
-   * @since 5.0
    */
   public void setExposeBindings(boolean exposeBindings) {
     this.exposeBindings = exposeBindings;

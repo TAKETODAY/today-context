@@ -38,7 +38,7 @@ import infra.util.function.ThrowingSupplier;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PemSslStore#load(PemSslStoreDetails)
- * @since 4.0
+ * @since 1.0
  */
 final class LoadedPemSslStore implements PemSslStore {
 

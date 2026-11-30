@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MarshallingFailureException
  * @see UnmarshallingFailureException
- * @since 4.0
+ * @since 1.0
  */
 public abstract class MarshallingException extends XmlMappingException {
 

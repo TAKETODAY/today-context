@@ -36,7 +36,7 @@ import infra.util.Assert;
  * @author Phillip Webb
  * @author Stephane Nicoll
  * @see GeneratedClasses
- * @since 4.0
+ * @since 1.0
  */
 public final class GeneratedClass {
 

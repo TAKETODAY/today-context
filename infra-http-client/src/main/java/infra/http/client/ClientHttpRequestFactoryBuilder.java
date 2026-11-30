@@ -39,7 +39,7 @@ import infra.util.LambdaSafe;
  * @param <T> the {@link ClientHttpRequestFactory} type
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ClientHttpRequestFactoryBuilder<T extends ClientHttpRequestFactory> {

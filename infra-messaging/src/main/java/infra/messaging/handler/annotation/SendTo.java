@@ -37,7 +37,7 @@ import infra.messaging.Message;
  *
  * @author Rossen Stoyanchev
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

@@ -79,7 +79,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @see AnnotationUtilsTests
  * @see MultipleComposedAnnotationsOnSingleAnnotatedElementTests
  * @see ComposedRepeatableAnnotationsTests
- * @since 4.0
+ * @since 1.0
  */
 class AnnotatedElementUtilsTests {
 

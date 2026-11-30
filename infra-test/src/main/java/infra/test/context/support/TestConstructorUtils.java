@@ -43,7 +43,7 @@ import infra.util.ClassUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TestConstructor
- * @since 4.0
+ * @since 1.0
  */
 public abstract class TestConstructorUtils {
 

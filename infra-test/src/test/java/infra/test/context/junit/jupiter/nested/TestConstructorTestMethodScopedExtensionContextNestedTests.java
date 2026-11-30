@@ -41,7 +41,7 @@ import static infra.test.context.TestConstructor.AutowireMode.ANNOTATED;
  * {@link ExtensionContextScope#TEST_METHOD}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 @TestConstructor(autowireMode = ALL)

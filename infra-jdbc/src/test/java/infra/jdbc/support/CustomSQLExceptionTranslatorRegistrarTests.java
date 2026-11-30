@@ -19,15 +19,21 @@
 package infra.jdbc.support;
 
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
 
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.sql.SQLException;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
 import infra.context.support.ClassPathXmlApplicationContext;
 import infra.dao.DataAccessException;
 import infra.dao.TransientDataAccessResourceException;
 import infra.jdbc.BadSqlGrammarException;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
 
 /**
  * Tests for custom {@link SQLExceptionTranslator}.
@@ -35,6 +41,44 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Thomas Risberg
  */
 public class CustomSQLExceptionTranslatorRegistrarTests {
+
+  @Test
+  void replacesTheTranslatorForTheSameDatabaseWithDebugLoggingEnabled() throws Exception {
+    Class<?> registryType = CustomSQLExceptionTranslatorRegistry.class;
+    String database = "example";
+    var first = mock(SQLExceptionTranslator.class);
+    var replacement = mock(SQLExceptionTranslator.class);
+    Logger logger = (Logger) LoggerFactory.getLogger(registryType);
+    Level previous = logger.getLevel();
+    URL location = registryType.getProtectionDomain().getCodeSource().getLocation();
+
+    // The registry caches its logger at class initialization.
+    try (var loader = new URLClassLoader(new URL[] { location }, getClass().getClassLoader()) {
+      @Override
+      protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+        if (name.equals(registryType.getName())) {
+          Class<?> loaded = findLoadedClass(name);
+          return loaded != null ? loaded : findClass(name);
+        }
+        return super.loadClass(name, resolve);
+      }
+    }) {
+      logger.setLevel(Level.DEBUG);
+      Class<?> isolated = loader.loadClass(registryType.getName());
+      Object registry = isolated.getMethod("getInstance").invoke(null);
+      var find = isolated.getMethod("findTranslatorForDatabase", String.class);
+      var register = isolated.getMethod("registerTranslator", String.class, SQLExceptionTranslator.class);
+
+      assertThat(find.invoke(registry, database)).isNull();
+      register.invoke(registry, database, first);
+      assertThat(find.invoke(registry, database)).isSameAs(first);
+      register.invoke(registry, database, replacement);
+      assertThat(find.invoke(registry, database)).isSameAs(replacement);
+    }
+    finally {
+      logger.setLevel(previous);
+    }
+  }
 
   @Test
   @SuppressWarnings("resource")

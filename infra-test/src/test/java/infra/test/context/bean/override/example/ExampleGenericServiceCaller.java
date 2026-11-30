@@ -22,7 +22,7 @@ package infra.test.context.bean.override.example;
  *
  * @author Sam Brannen
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 public record ExampleGenericServiceCaller(ExampleGenericService<Integer> integerService,
         ExampleGenericService<String> stringService) {

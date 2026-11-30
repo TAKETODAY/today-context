@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  *
  * @author Rob Harrop
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class ClassArrayEditor extends PropertyEditorSupport {
 

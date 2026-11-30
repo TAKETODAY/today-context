@@ -89,7 +89,7 @@ import infra.util.ReflectionUtils;
  * @see TestExecutionListeners
  * @see ContextConfiguration
  * @see ContextHierarchy
- * @since 4.0
+ * @since 1.0
  */
 public class TestContextManager {
 

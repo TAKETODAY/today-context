@@ -28,7 +28,7 @@ import java.nio.file.Path;
  * that already exist elsewhere
  * @author Andy Wilkinson
  * * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * * @since 5.0 2025/3/9 12:45
+ * @since 1.0
  */
 record Resource(Path path, boolean additional) {
 

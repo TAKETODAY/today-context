@@ -39,7 +39,7 @@ import infra.http.MediaType;
  * @param <T> the converted object type
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public interface SmartHttpMessageConverter<T> extends HttpMessageConverter<T> {
 

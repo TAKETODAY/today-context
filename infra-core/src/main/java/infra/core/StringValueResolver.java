@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/9/30 22:44
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface StringValueResolver {

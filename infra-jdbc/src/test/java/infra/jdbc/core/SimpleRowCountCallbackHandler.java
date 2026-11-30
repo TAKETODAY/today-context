@@ -26,7 +26,7 @@ import java.sql.SQLException;
  * Does not call any JDBC methods on the given ResultSet.
  *
  * @author Juergen Hoeller
- * @since 2.0
+ * @since 1.0
  */
 public class SimpleRowCountCallbackHandler implements RowCallbackHandler {
 

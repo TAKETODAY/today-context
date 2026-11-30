@@ -53,7 +53,7 @@ import infra.util.StringUtils;
  * @author Phillip Webb
  * @see DatabasePopulator
  * @see ScriptUtils
- * @since 4.0
+ * @since 1.0
  */
 public class ResourceDatabasePopulator implements DatabasePopulator {
 

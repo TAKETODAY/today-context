@@ -28,7 +28,7 @@ import infra.messaging.MessageChannel;
  * to the message actually being sent and exposed to concurrent access.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class ImmutableMessageChannelInterceptor implements ChannelInterceptor {
 

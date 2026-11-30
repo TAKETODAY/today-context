@@ -31,7 +31,7 @@ import static org.mockito.Mockito.when;
  *
  * @author Andy Wilkinson
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig(initializers = MockitoBeanManuallyRegisteredSingletonTests.SingletonRegistrar.class)
 class MockitoBeanManuallyRegisteredSingletonTests {

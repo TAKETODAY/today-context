@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * Handles a DeferredResult value when set.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0 2024/4/30 21:29
+ * @since 1.0
  */
 public interface DeferredResultHandler {
 

@@ -114,7 +114,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/6/20 12:45
+ * @since 1.0
  */
 @Execution(ExecutionMode.SAME_THREAD)
 class StandardBeanFactoryTests {

@@ -33,7 +33,7 @@ import infra.http.reactive.server.ServerHttpResponse;
  * @param <T> the type of elements in the output stream
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface HttpMessageDecoder<T> extends Decoder<T> {
 

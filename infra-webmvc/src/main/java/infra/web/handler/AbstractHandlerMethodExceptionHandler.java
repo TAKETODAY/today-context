@@ -31,7 +31,7 @@ import infra.web.handler.method.HandlerMethod;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 21:53
+ * @since 1.0
  */
 public abstract class AbstractHandlerMethodExceptionHandler extends AbstractHandlerExceptionHandler {
 

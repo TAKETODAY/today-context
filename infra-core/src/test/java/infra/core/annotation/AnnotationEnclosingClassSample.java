@@ -25,7 +25,7 @@ import java.lang.annotation.RetentionPolicy;
  * Example class used to test {@link AnnotationsScanner} with enclosing classes.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 @AnnotationEnclosingClassSample.EnclosedOne
 public class AnnotationEnclosingClassSample {

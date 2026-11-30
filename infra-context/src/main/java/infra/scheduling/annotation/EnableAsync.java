@@ -165,7 +165,7 @@ import infra.core.task.TaskExecutor;
  * @see Async
  * @see AsyncConfigurer
  * @see AsyncConfigurationSelector
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

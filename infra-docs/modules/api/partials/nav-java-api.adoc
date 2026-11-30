@@ -1,4 +1,1 @@
-* Java APIs
-// ** xref:api:java/index.html[Java API Docs]
-// ** xref:gradle-plugin:api/java/index.html[Gradle Plugin]
-// ** xref:maven-plugin:api/java/index.html[Maven Plugin]
+* link:{api-documentation}/index.html[Java APIs]

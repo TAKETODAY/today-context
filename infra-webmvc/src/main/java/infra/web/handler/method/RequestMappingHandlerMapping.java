@@ -69,7 +69,7 @@ import static infra.core.annotation.AnnotationUtils.loadAnnotationType;
  * @author Rossen Stoyanchev
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/4/1 22:38
+ * @since 1.0
  */
 public class RequestMappingHandlerMapping extends RequestMappingInfoHandlerMapping {
 

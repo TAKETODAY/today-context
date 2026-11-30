@@ -79,7 +79,7 @@ import infra.util.xml.XmlValidationModeDetector;
  * @see BeanDefinitionRegistry
  * @see StandardBeanFactory
  * @see infra.context.support.GenericApplicationContext
- * @since 4.0 2022/3/6 22:04
+ * @since 1.0
  */
 public class XmlBeanDefinitionReader extends AbstractBeanDefinitionReader {
 

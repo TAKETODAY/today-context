@@ -41,7 +41,7 @@ import java.util.jar.Manifest;
  * @author Andy Wilkinson
  * @author Madhura Bhave
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class ExplodedArchive implements Archive {
 

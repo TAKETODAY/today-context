@@ -45,7 +45,7 @@ import infra.persistence.support.DefaultEntityManager;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see QueryStatement
  * @see QueryCondition
- * @since 4.0 2024/4/10 13:54
+ * @since 1.0
  */
 public interface EntityQueryFactory {
 

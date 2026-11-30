@@ -34,7 +34,7 @@ import java.lang.reflect.Method;
  * @see TransactionInterceptor#setTransactionAttributeSource
  * @see TransactionProxyFactoryBean#setTransactionAttributeSource
  * @see infra.transaction.annotation.AnnotationTransactionAttributeSource
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionAttributeSource {
 

@@ -46,7 +46,7 @@ import reactor.core.publisher.Mono;
  * @see #publishEvent(Function)
  * @see #publishEvent(Object)
  * @see ApplicationEventPublisher
- * @since 4.0
+ * @since 1.0
  */
 public class TransactionalEventPublisher {
 

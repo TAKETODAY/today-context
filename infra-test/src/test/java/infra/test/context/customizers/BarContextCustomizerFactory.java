@@ -26,7 +26,7 @@ import infra.test.context.ContextCustomizerFactory;
 
 /**
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class BarContextCustomizerFactory implements ContextCustomizerFactory {
 

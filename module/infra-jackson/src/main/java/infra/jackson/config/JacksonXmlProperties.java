@@ -30,7 +30,7 @@ import tools.jackson.dataformat.xml.XmlWriteFeature;
  *
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @ConfigurationProperties("jackson.xml")
 public class JacksonXmlProperties {

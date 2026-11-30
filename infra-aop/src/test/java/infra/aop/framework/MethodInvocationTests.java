@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * @author Rod Johnson
  * @author Chris Beams
- * @since 14.03.2003
+ * @since 1.0
  */
 class MethodInvocationTests {
 

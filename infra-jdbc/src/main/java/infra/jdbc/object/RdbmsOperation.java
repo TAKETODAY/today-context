@@ -62,7 +62,7 @@ import infra.util.Assert;
  * @see SqlUpdate
  * @see StoredProcedure
  * @see JdbcTemplate
- * @since 4.0
+ * @since 1.0
  */
 public abstract class RdbmsOperation implements InitializingBean {
 

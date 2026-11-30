@@ -71,7 +71,7 @@ import infra.util.StringUtils;
  *
  * @author Rick Evans
  * @author Juergen Hoeller
- * @since 2.0
+ * @since 1.0
  */
 public class ResourceBundleEditor extends PropertyEditorSupport {
 

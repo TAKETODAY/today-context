@@ -105,7 +105,7 @@ import static infra.lang.Constant.DEFAULT_CHARSET;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ServerHttpExchange
- * @since 2.3.7 2019-06-22 15:48
+ * @since 1.0
  */
 public abstract class AbstractServerHttpExchange extends DefaultAttributeAccessor implements ServerHttpExchange {
 
@@ -177,7 +177,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * Request lifecycle has been completed. See {@link #completeRequest(Throwable)}.
    *
-   * @since 5.0
    */
   static final int COMPLETED = 1 << 9;
 
@@ -191,7 +190,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
 
   protected final DispatcherHandler dispatcherHandler;
 
-  /** @since 4.0 */
   protected final ApplicationContext applicationContext;
 
   protected HttpCookie @Nullable [] cookies;
@@ -250,7 +248,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * Return the ApplicationContext that this request runs in.
    *
-   * @since 4.0
    */
   @Override
   public ApplicationContext getApplicationContext() {
@@ -261,7 +258,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * Get start handling this request time millis
    *
    * @return start handling this request time millis
-   * @since 4.0
    */
   public abstract long getRequestTimeMillis();
 
@@ -269,7 +265,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * Get this request processing time millis
    *
    * @return this request processing time millis
-   * @since 4.0
    */
   @Override
   public long getRequestProcessingTime() {
@@ -287,7 +282,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * to that of the actual TCP/IP connection.
    *
    * @return an integer specifying the port number
-   * @since 5.0
    */
   @Override
   public int getRemotePort() {
@@ -369,7 +363,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
     return host;
   }
 
-  // @since 4.0
   @Override
   public URI getURI() {
     if (this.uri == null) {
@@ -526,7 +519,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @param name Cookie name
    * @return a {@link HttpCookie} object the client sent with this request. This
    * method returns <code>null</code> if no target cookie were sent.
-   * @since 2.3.7
    */
   @Override
   public @Nullable HttpCookie getCookie(String name) {
@@ -608,7 +600,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * values as map values.
    *
    * @return a {@link MultiValueMap} containing the request parameters, never {@code null}
-   * @since 5.0
    */
   protected abstract MultiValueMap<String, String> readParameters();
 
@@ -736,7 +727,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @return the cached or newly created {@code MultipartRequest} instance
    * @throws MultipartException if parsing fails
    * @see #isMultipart()
-   * @since 4.0
    */
   @Override
   public MultipartRequest asMultipartRequest() {
@@ -785,7 +775,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * that it has completed and the request was dispatched for further
    * processing of the concurrent result.
    *
-   * @since 4.0
    */
   @Override
   public boolean isConcurrentHandlingStarted() {
@@ -877,7 +866,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * Whether this request has already completed its lifecycle.
    *
-   * @since 5.0
    */
   @Override
   public boolean isRequestCompleted() {
@@ -897,7 +885,7 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
 
     requestCompletedTimeMillis = System.currentTimeMillis();
     if (multipartRequest != null) {
-      // @since 3.0 cleanup MultipartFiles
+      // cleanup MultipartFiles
       multipartRequest.cleanup();
     }
 
@@ -953,7 +941,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * original failure when one exists. An adapter that defers completion must
    * preserve that failure handling and arrange for callbacks to fire once.
    *
-   * @since 5.0
    */
   protected void onRequestCompleted() {
     fireCallbacks(Lifecycle.COMPLETED);
@@ -969,7 +956,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @param phase lifecycle phase
    * @param name the name of the callback
    * @param callback the callback to execute
-   * @since 5.0
    */
   @Override
   public void registerCallback(Lifecycle phase, String name, Runnable callback) {
@@ -988,7 +974,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    *
    * @param phase lifecycle phase
    * @param name the name of the callback to remove
-   * @since 5.0
    */
   @Override
   public void removeCallback(Lifecycle phase, String name) {
@@ -1006,7 +991,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * Fire and clear all lifecycle callbacks for the given phase.
    *
    * @param phase lifecycle phase
-   * @since 5.0
    */
   protected final void fireCallbacks(Lifecycle phase) {
     if (lifecycleCallbacks == null) {
@@ -1027,7 +1011,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * one by checking {code OPTIONS} method with {@code Origin} and
    * {@code Access-Control-Request-Method} headers presence.
    *
-   * @since 4.0
    */
   @Override
   public boolean isPreFlightRequest() {
@@ -1050,7 +1033,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * Returns {@code true} if the request is a valid CORS one by checking
    * {@code Origin}header presence and ensuring that origins are different.
    *
-   * @since 4.0
    */
   @Override
   public boolean isCorsRequest() {
@@ -1074,7 +1056,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * the media type is unknown or unparseable
    * @throws InvalidMediaTypeException if the media type value cannot be parsed
    * @see HttpHeaders#getContentType()
-   * @since 5.0
    */
   @Override
   public @Nullable MediaType getContentType() {
@@ -1165,7 +1146,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * header, without applying a default locale.
    *
    * @return the preferred locale, or {@code null} if none is available
-   * @since 4.0
    */
   @Override
   public @Nullable Locale getPreferredLocale() {
@@ -1175,7 +1155,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
     return locale;
   }
 
-  // @since 4.0
   protected @Nullable Locale readLocale() {
     for (Locale.LanguageRange range : requestHeaders().getAcceptLanguage()) {
       if (range.getWeight() > 0 && !range.getRange().contains("*")) {
@@ -1206,7 +1185,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * Update the {@code NOT_MODIFIED} state bit.
    *
    * @param notModified whether the resource has not been modified
-   * @since 5.0
    */
   protected final void markNotModified(boolean notModified) {
     updateState(notModified ? NOT_MODIFIED : 0, notModified ? 0 : NOT_MODIFIED);
@@ -1248,7 +1226,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @return whether the request qualifies as not modified,
    * allowing to abort request processing and relying on the response
    * telling the client that the content has not been modified
-   * @since 4.0
    */
   @Override
   public boolean checkNotModified(long lastModifiedTimestamp) {
@@ -1284,7 +1261,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * for the underlying resource. This parameter will be padded
    * with quotes (") if necessary.
    * @return true if the request does not require further processing.
-   * @since 4.0
    */
   @Override
   public boolean checkNotModified(String etag) {
@@ -1325,7 +1301,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * milliseconds that the application determined for the underlying
    * resource
    * @return true if the request does not require further processing.
-   * @since 4.0
    */
   @Override
   public boolean checkNotModified(@Nullable String eTag, long lastModifiedTimestamp) {
@@ -1547,8 +1522,7 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * Forward the request to a new path, re-dispatching through the handler
    * pipeline without involving filters.
-   * <p>Similar to Servlet's {@code RequestDispatcher.forward()}.
-   * The response buffer is cleared and the request path is updated before
+   * <p>The response buffer is cleared and the request path is updated before
    * re-dispatching.
    * <p>This is a convenience that delegates to
    * {@link DispatcherHandler#forward(AbstractServerHttpExchange, String)}.
@@ -1557,7 +1531,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @throws Exception if forwarding fails
    * @throws IllegalStateException if the response has already been committed
    * @see DispatcherHandler#forward(AbstractServerHttpExchange, String)
-   * @since 5.0
    */
   @Override
   public void forward(String path) throws Exception {
@@ -1734,7 +1707,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @return the charset used by the response writer, never {@code null}
    * @see #createWriter()
    * @see #setContentType(String)
-   * @since 5.0
    */
   protected Charset resolveResponseCharset() {
     String contentType = getResponseContentType();
@@ -1828,7 +1800,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @param name the header name
    * @return <code>true</code> if the named response header
    * has already been set; <code>false</code> otherwise
-   * @since 4.0
    */
   @Override
   public boolean containsResponseHeader(String name) {
@@ -1874,7 +1845,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * {@inheritDoc}
    *
-   * @since 5.0
    */
   @Override
   public void setTrailerFields(Trailer... trailers) {
@@ -1919,7 +1889,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * allows an otherwise valid no-content or upgraded response to complete
    * normally without evaluating its trailer suppliers.
    *
-   * @since 5.0
    */
   protected final void validateTrailerFieldsBeforeCommit() {
     if (responseTrailers != null) {
@@ -1939,7 +1908,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * choose a framing that can carry trailers.
    *
    * @return the declared field names, or {@code null}
-   * @since 5.0
    */
   protected final @Nullable Set<String> getTrailerFieldNames() {
     ResponseTrailerFields trailers = this.responseTrailers;
@@ -1951,7 +1919,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * response state. Adapters use this on paths that must not emit trailers even
    * though they do not perform a full {@link #reset()}.
    *
-   * @since 5.0
    */
   protected final void clearTrailerFields() {
     this.responseTrailers = null;
@@ -1969,7 +1936,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * the suppliers were already evaluated, or every supplier returned
    * {@code null}
    * @throws IllegalStateException if a supplier produces an invalid value
-   * @since 5.0
    */
   protected final @Nullable HttpHeaders evaluateTrailerFields() {
     validateTrailerFieldsBeforeCommit();
@@ -2005,7 +1971,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * create a new response http-header
    *
-   * @since 3.0
    */
   protected HttpHeaders createResponseHeaders() {
     return new DefaultHttpHeaders();
@@ -2053,7 +2018,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @see #onCommitting
    * @see #onCommitted
    * @see #flush
-   * @since 4.0
    */
   protected void writeHeaders() {
   }
@@ -2068,7 +2032,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    *
    * @see #onCommitted
    * @see #flush
-   * @since 5.0
    */
   protected final void onCommitting() {
     fireCallbacks(Lifecycle.COMMITTING);
@@ -2086,7 +2049,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * @see #onCommitting
    * @see #flush
    * @see #isCommitted
-   * @since 5.0
    */
   protected final void onCommitted() {
     fireCallbacks(Lifecycle.COMMITTED);
@@ -2124,7 +2086,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * {@code null} if {@code create} is {@code false} and the request has no valid session
    * @see #getSession()
    * @see SessionManager
-   * @since 5.0
    */
   @Override
   public @Nullable Session getSession(boolean create) {
@@ -2188,7 +2149,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    *
    * @return {@code true} if this call acquired the commit
    * @see #finishCommit(boolean)
-   * @since 5.0
    */
   protected final boolean tryBeginCommit() {
     return trySetState(COMMITTING, COMMITTING | COMMITTED);
@@ -2201,7 +2161,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * still be turned into an error response.
    *
    * @param headWritten whether the response head was written
-   * @since 5.0
    */
   protected final void finishCommit(boolean headWritten) {
     if (headWritten) {
@@ -2215,7 +2174,6 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
   /**
    * Whether response headers are currently being committed.
    *
-   * @since 5.0
    */
   protected final boolean isCommitting() {
     return isStateSet(COMMITTING);
@@ -2313,7 +2271,7 @@ public abstract class AbstractServerHttpExchange extends DefaultAttributeAccesso
    * {@code evaluated} flag makes the suppliers run at most once per
    * registration, regardless of how many completion paths reach them.
    *
-   * @since 5.0
+   * @since 1.0
    */
   private static final class ResponseTrailerFields {
 

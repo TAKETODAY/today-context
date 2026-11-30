@@ -31,7 +31,7 @@ import infra.core.env.PropertySource;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultPropertySourceFactory
- * @since 4.0 2021/10/28 17:34
+ * @since 1.0
  */
 public interface PropertySourceFactory {
 

@@ -37,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Guillaume Poirier
  * @author Juergen Hoeller
  * @author Chris Beams
- * @since 08.03.2004
+ * @since 1.0
  */
 class ConcurrentBeanWrapperTests {
 

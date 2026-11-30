@@ -108,29 +108,27 @@ import infra.util.function.ThrowingSupplier;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanDefinition
  * @see BeanDefinitionRegistry
- * @since 4.0 2021/10/1 23:06
+ * @since 1.0
  */
 public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFactory implements AutowireCapableBeanFactory {
 
-  /** Whether to automatically try to resolve circular references between beans. @since 4.0 */
+  /** Whether to automatically try to resolve circular references between beans. */
   private boolean allowCircularReferences = true;
 
   /**
    * Whether to resort to injecting a raw bean instance in case of circular reference,
    * even if the injected bean eventually got wrapped.
    *
-   * @since 4.0
    */
   private boolean allowRawInjectionDespiteWrapping = false;
 
-  /** Cache of unfinished FactoryBean instances: FactoryBean name to its instance. @since 4.0 */
+  /** Cache of unfinished FactoryBean instances: FactoryBean name to its instance. */
   private final ConcurrentHashMap<String, BeanWrapper> factoryBeanInstanceCache = new ConcurrentHashMap<>();
 
   /**
    * Dependency types to ignore on dependency check and autowire, as Set of
    * Class objects: for example, String. Default is none.
    *
-   * @since 4.0
    */
   private final HashSet<Class<?>> ignoredDependencyTypes = new HashSet<>();
 
@@ -138,11 +136,10 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * Dependency interfaces to ignore on dependency check and autowire, as Set of
    * Class objects. By default, only the BeanFactory interface is ignored.
    *
-   * @since 4.0
    */
   private final HashSet<Class<?>> ignoredDependencyInterfaces = new HashSet<>();
 
-  /** Resolver strategy for method parameter names. @since 4.0 */
+  /** Resolver strategy for method parameter names. */
   private @Nullable ParameterNameDiscoverer parameterNameDiscoverer = ParameterNameDiscoverer.getSharedInstance();
 
   /** Strategy for creating bean instances. */
@@ -770,7 +767,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * @param instanceSupplier the configured supplier
    * @param beanName the corresponding bean name
    * @return a BeanWrapper for the new instance
-   * @since 4.0
    */
   protected BeanWrapper obtainFromSupplier(RootBeanDefinition merged, Supplier<?> instanceSupplier, String beanName) {
     Object instance = obtainInstanceFromSupplier(instanceSupplier, beanName, merged);
@@ -824,7 +820,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * {@link Supplier} callback.
    *
    * @see #obtainFromSupplier
-   * @since 4.0
    */
   @Nullable
   @Override
@@ -849,7 +844,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * or {@code null} if none (implying the use of constructor argument values from bean merged)
    * @return a BeanWrapper for the new instance
    * @see #getBean(String, Object[])
-   * @since 4.0
    */
   protected BeanWrapper instantiateUsingFactoryMethod(String beanName, RootBeanDefinition mbd, @Nullable Object @Nullable [] explicitArgs) {
     return new ConstructorResolver(this).instantiateUsingFactoryMethod(beanName, mbd, explicitArgs);
@@ -869,7 +863,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * @param explicitArgs argument values passed in programmatically via the getBean method,
    * or {@code null} if none (implying the use of constructor argument values from bean merged)
    * @return a BeanWrapper for the new instance
-   * @since 4.0
    */
   protected BeanWrapper autowireConstructor(String beanName, RootBeanDefinition mbd,
           Constructor<?> @Nullable [] ctors, @Nullable Object @Nullable [] explicitArgs) {
@@ -1328,7 +1321,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * @return the filtered PropertyDescriptors
    * @see #isExcludedFromDependencyCheck
    * @see #filterBeanPropertiesForDependencyCheck(BeanWrapper)
-   * @since 4.0
    */
   protected BeanProperty[] filterBeanPropertiesForDependencyCheck(BeanWrapper bw, boolean cache) {
     BeanProperty[] filtered = filteredBeanPropertiesCache.get(bw.getWrappedClass());
@@ -1905,7 +1897,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * Set the instantiation strategy to use for creating bean instances.
    * Default is CglibSubclassingInstantiationStrategy.
    *
-   * @since 4.0
    */
   public void setInstantiationStrategy(InstantiationStrategy instantiationStrategy) {
     this.instantiationStrategy = instantiationStrategy;
@@ -1914,7 +1905,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
   /**
    * Return the instantiation strategy to use for creating bean instances.
    *
-   * @since 4.0
    */
   public InstantiationStrategy getInstantiationStrategy() {
     return this.instantiationStrategy;
@@ -1925,7 +1915,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * names if needed (e.g. for constructor names).
    * <p>Default is a {@link DefaultParameterNameDiscoverer}.
    *
-   * @since 4.0
    */
   public void setParameterNameDiscoverer(@Nullable ParameterNameDiscoverer parameterNameDiscoverer) {
     this.parameterNameDiscoverer = parameterNameDiscoverer;
@@ -1935,7 +1924,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * Return the ParameterNameDiscoverer to use for resolving method parameter
    * names if needed.
    *
-   * @since 4.0
    */
   @Nullable
   protected ParameterNameDiscoverer getParameterNameDiscoverer() {
@@ -1955,7 +1943,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * between your beans. Refactor your application logic to have the two beans
    * involved delegate to a third bean that encapsulates their common logic.
    *
-   * @since 4.0
    */
   public void setAllowCircularReferences(boolean allowCircularReferences) {
     this.allowCircularReferences = allowCircularReferences;
@@ -1965,7 +1952,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * Return whether to allow circular references between beans.
    *
    * @see #setAllowCircularReferences
-   * @since 4.0
    */
   public boolean isAllowCircularReferences() {
     return this.allowCircularReferences;
@@ -1984,7 +1970,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * between your beans, in particular with auto-proxying involved.
    *
    * @see #setAllowCircularReferences
-   * @since 4.0
    */
   public void setAllowRawInjectionDespiteWrapping(boolean allowRawInjectionDespiteWrapping) {
     this.allowRawInjectionDespiteWrapping = allowRawInjectionDespiteWrapping;
@@ -1994,7 +1979,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * Return whether to allow the raw injection of a bean instance.
    *
    * @see #setAllowRawInjectionDespiteWrapping
-   * @since 4.0
    */
   public boolean isAllowRawInjectionDespiteWrapping() {
     return this.allowRawInjectionDespiteWrapping;
@@ -2004,7 +1988,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    * Ignore the given dependency type for autowiring:
    * for example, String. Default is none.
    *
-   * @since 4.0
    */
   @Override
   public void ignoreDependencyType(Class<?> type) {
@@ -2021,7 +2004,6 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
    *
    * @see BeanFactoryAware
    * @see infra.context.ApplicationContextAware
-   * @since 4.0
    */
   @Override
   public void ignoreDependencyInterface(Class<?> ifc) {

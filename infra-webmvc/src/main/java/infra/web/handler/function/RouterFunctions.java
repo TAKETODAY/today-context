@@ -47,7 +47,7 @@ import infra.web.util.pattern.PathPatternParser;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 public abstract class RouterFunctions {
 

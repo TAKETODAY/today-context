@@ -32,7 +32,7 @@ import infra.transaction.PlatformTransactionManager;
  * table already created.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 @Configuration
 public class PopulatedSchemaDatabaseConfig {

@@ -30,7 +30,7 @@ import infra.instrument.classloading.LoadTimeWeaver;
  * @author Juergen Hoeller
  * @author Chris Beams
  * @see infra.context.ConfigurableApplicationContext#LOAD_TIME_WEAVER_BEAN_NAME
- * @since 4.0
+ * @since 1.0
  */
 public interface LoadTimeWeaverAware extends Aware {
 

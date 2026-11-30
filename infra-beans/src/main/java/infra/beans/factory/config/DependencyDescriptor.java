@@ -49,7 +49,7 @@ import infra.util.ObjectUtils;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/22 21:32
+ * @since 1.0
  */
 public class DependencyDescriptor extends InjectionPoint implements Serializable {
 

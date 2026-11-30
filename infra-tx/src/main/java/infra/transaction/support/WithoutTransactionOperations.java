@@ -31,7 +31,7 @@ import infra.util.ExceptionUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see TransactionOperations#withoutTransaction()
- * @since 4.0
+ * @since 1.0
  */
 final class WithoutTransactionOperations implements TransactionOperations {
 

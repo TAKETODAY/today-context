@@ -33,7 +33,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/7 21:50
+ * @since 1.0
  */
 class ExceptionWebSocketHandlerTests {
 

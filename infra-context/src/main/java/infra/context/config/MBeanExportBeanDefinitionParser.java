@@ -39,7 +39,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Mark Fisher
  * @see AnnotationMBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 class MBeanExportBeanDefinitionParser extends AbstractBeanDefinitionParser {
 

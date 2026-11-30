@@ -24,7 +24,7 @@ import java.security.ProtectionDomain;
  * define class strategy
  *
  * @author TODAY 2021/11/10 16:29
- * @since 4.0
+ * @since 1.0
  */
 public interface DefineClassStrategy {
 

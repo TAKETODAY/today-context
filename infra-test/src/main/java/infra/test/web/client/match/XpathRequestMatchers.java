@@ -41,7 +41,7 @@ import infra.test.web.client.RequestMatcher;
  *
  * @author Rossen Stoyanchev
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class XpathRequestMatchers {
 

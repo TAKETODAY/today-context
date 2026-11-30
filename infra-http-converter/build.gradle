@@ -25,6 +25,9 @@ dependencies {
   annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
 
   testImplementation project(":infra-test")
+  testImplementation project(":infra-webmvc-mock")
+  testImplementation testFixtures(project(":infra-test"))
+  testImplementation("org.apache.commons:commons-fileupload2-core")
   testImplementation project(":infra-web-reactive")
   testImplementation testFixtures(project(":infra-http"))
   testImplementation testFixtures(project(":infra-core"))

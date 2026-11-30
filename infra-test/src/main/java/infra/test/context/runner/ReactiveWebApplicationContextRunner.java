@@ -34,7 +34,7 @@ import infra.web.reactive.context.ConfigurableReactiveWebApplicationContext;
  * @author Stephane Nicoll
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class ReactiveWebApplicationContextRunner extends
         AbstractApplicationContextRunner<ReactiveWebApplicationContextRunner, ConfigurableReactiveWebApplicationContext, AssertableReactiveWebApplicationContext> {

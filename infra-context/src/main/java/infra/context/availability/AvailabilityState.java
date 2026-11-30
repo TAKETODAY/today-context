@@ -26,7 +26,7 @@ package infra.context.availability;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LivenessState
  * @see ReadinessState
- * @since 4.0
+ * @since 1.0
  */
 public interface AvailabilityState {
 

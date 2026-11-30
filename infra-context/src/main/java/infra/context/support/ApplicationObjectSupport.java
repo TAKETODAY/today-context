@@ -47,7 +47,7 @@ import infra.logging.LoggerFactory;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-12-21 15:45
+ * @since 1.0
  */
 public abstract class ApplicationObjectSupport implements ApplicationContextAware {
 
@@ -58,7 +58,6 @@ public abstract class ApplicationObjectSupport implements ApplicationContextAwar
   /**
    * MessageSourceAccessor for easy message access.
    *
-   * @since 4.0
    */
   protected @Nullable MessageSourceAccessor messageSourceAccessor;
 
@@ -148,7 +147,6 @@ public abstract class ApplicationObjectSupport implements ApplicationContextAwar
    *
    * @throws IllegalArgumentException not a requiredType
    * @see ApplicationContext#getBeanFactory()
-   * @since 4.0
    */
   public <T> T unwrapFactory(Class<T> requiredType) {
     return applicationContext().unwrapFactory(requiredType);
@@ -158,7 +156,6 @@ public abstract class ApplicationObjectSupport implements ApplicationContextAwar
    * unwrap this ApplicationContext to {@code requiredType}
    *
    * @throws IllegalArgumentException not a requiredType
-   * @since 4.0
    */
   public <T> T unwrapContext(Class<T> requiredType) {
     return applicationContext().unwrap(requiredType);
@@ -169,7 +166,6 @@ public abstract class ApplicationObjectSupport implements ApplicationContextAwar
    * used by this object, for easy message access.
    *
    * @throws IllegalStateException if not running in an ApplicationContext
-   * @since 4.0
    */
   protected final @Nullable MessageSourceAccessor getMessageSourceAccessor() throws IllegalStateException {
     MessageSourceAccessor accessor = this.messageSourceAccessor;
@@ -198,7 +194,6 @@ public abstract class ApplicationObjectSupport implements ApplicationContextAwar
    *
    * @see #getApplicationContext
    * @see #getMessageSourceAccessor
-   * @since 4.0
    */
   protected boolean isContextRequired() {
     return false;
@@ -210,7 +205,6 @@ public abstract class ApplicationObjectSupport implements ApplicationContextAwar
    * Can be overridden in subclasses.
    *
    * @see #setApplicationContext
-   * @since 4.0
    */
   protected Class<?> requiredContextClass() {
     return ApplicationContext.class;

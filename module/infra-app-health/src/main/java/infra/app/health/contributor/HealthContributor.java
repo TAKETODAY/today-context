@@ -26,7 +26,7 @@ package infra.app.health.contributor;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see HealthIndicator
  * @see CompositeHealthContributor
- * @since 5.0
+ * @since 1.0
  */
 public sealed interface HealthContributor permits HealthIndicator, CompositeHealthContributor {
 

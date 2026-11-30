@@ -46,7 +46,7 @@ import infra.util.FileSystemUtils;
  * @see FileNativeConfigurationWriter
  * @see ContextAotProcessor
  * @see infra.test.context.aot.TestAotProcessor
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractAotProcessor<T> {
 

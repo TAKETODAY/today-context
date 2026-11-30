@@ -78,8 +78,21 @@ class ConfigurationPropertyNameTests {
     for (char c : invalid.toCharArray()) {
       assertThatExceptionOfType(InvalidConfigurationPropertyNameException.class)
               .isThrownBy(() -> ConfigurationPropertyName.of("foo" + c))
-              .satisfies((ex) -> assertThat(ex.getMessage()).contains("is not valid"));
+              .satisfies(ex -> {
+                assertThat(ex).hasMessageContaining("is not valid");
+                assertThat(ex.getName()).isEqualTo("foo" + c);
+                assertThat(ex.getInvalidCharacters()).containsExactly(c);
+              });
     }
+  }
+
+  @Test
+  void invalidCharacterCheckOnlyRejectsNonEmptyLists() {
+    InvalidConfigurationPropertyNameException.throwIfHasInvalidChars("foo", List.of());
+
+    assertThatExceptionOfType(InvalidConfigurationPropertyNameException.class)
+            .isThrownBy(() -> InvalidConfigurationPropertyNameException.throwIfHasInvalidChars("foo@", List.of('@')))
+            .satisfies(ex -> assertThat(ex.getInvalidCharacters()).containsExactly('@'));
   }
 
   @Test

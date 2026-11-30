@@ -45,7 +45,7 @@ import infra.messaging.support.NativeMessageHeaderAccessor;
  * sessionId} header has been set accordingly.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface SimpMessageSendingOperations extends MessageSendingOperations<String> {
 

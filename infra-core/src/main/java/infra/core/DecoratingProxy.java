@@ -37,7 +37,7 @@ import infra.core.annotation.OrderUtils;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/3/9 17:59
- * @since 3.0
+ * @since 1.0
  */
 public interface DecoratingProxy {
 

@@ -120,7 +120,7 @@ import static io.netty.handler.codec.http.HttpMethod.HEAD;
  * </ul>
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-07-04 21:24
+ * @since 1.0
  */
 public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange {
 
@@ -128,7 +128,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * System property to configure the nio file chunk size when ssl is enabled.
    * <p>Can also be configured via the {@link InfraStrategies} mechanism.
    *
-   * @since 5.0
    */
   private static final int nioFileChunkSize = InfraStrategies.getInt("infra.web.ssl.nio-file-chunked-size", 4096);
 
@@ -140,7 +139,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * <p>This flag controls whether the decoding should happen according to HTML rules, which decodes the '+' to a
    * space. The default is {@code true}.
    *
-   * @since 5.0
    */
   private static final boolean htmlQueryDecoding = InfraStrategies.getFlag("infra.web.htmlQueryDecoding", true);
 
@@ -148,7 +146,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * Maximum number of query parameters allowed, to mitigate HashDOS.
    * 1024 by default.
    *
-   * @since 5.0
    */
   private static final int maxQueryParams = InfraStrategies.getInt("infra.web.maxQueryParams", 1024);
 
@@ -156,7 +153,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * {@code false} by default. If set to {@code true}, instead of allowing query parameters to be separated by
    * semicolons, treat the semicolon as a normal character in a query value.
    *
-   * @since 5.0
    */
   private static final boolean semicolonAsNormalChar = InfraStrategies.getFlag("infra.web.semicolonAsNormalChar", false);
 
@@ -164,7 +160,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * For Chunk file written
    *
    * @see ChunkedWriteHandler
-   * @since 5.0
    */
   private static final String CHUNKED_WRITER_NAME = "chunkedWriter";
 
@@ -263,7 +258,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * so {@link Http2ServerHttpExchange} overrides this method to return {@code false};
    * files are then always sent through a {@link ChunkedWriteHandler}.
    *
-   * @since 5.0
    */
   protected boolean supportsFileRegion() {
     return true;
@@ -866,7 +860,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * handler's responsibility.
    *
    * @param message the message to write and flush
-   * @since 5.0
    */
   protected final void writeAndFlush(Object message) {
     try {
@@ -939,7 +932,6 @@ public abstract class NettyServerHttpExchange extends AbstractServerHttpExchange
    * Set response status
    *
    * @param status http status
-   * @since 5.0
    */
   public void setStatus(HttpResponseStatus status) {
     this.status = status;

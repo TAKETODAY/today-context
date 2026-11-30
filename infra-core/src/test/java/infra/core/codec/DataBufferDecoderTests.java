@@ -21,15 +21,20 @@ package infra.core.codec;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import infra.core.ResolvableType;
 import infra.core.io.buffer.DataBuffer;
 import infra.core.testfixture.codec.AbstractDecoderTests;
+import infra.logging.Logger;
 import infra.util.MimeType;
 import reactor.core.publisher.Flux;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author Sebastien Deleuze
@@ -82,6 +87,22 @@ class DataBufferDecoderTests extends AbstractDecoderTests<DataBufferDecoder> {
     testDecodeToMonoAll(input, DataBuffer.class, step -> step
             .consumeNextWith(expectDataBuffer(expected))
             .verifyComplete());
+  }
+
+  @Test
+  void passesThroughTheBufferAndLogsItsReadableSizeWithTheHintPrefix() {
+    Logger logger = mock(Logger.class);
+    given(logger.isDebugEnabled()).willReturn(true);
+    this.decoder.setLogger(logger);
+    DataBuffer input = this.bufferFactory.wrap(this.fooBytes);
+    try {
+      assertThat(this.decoder.decode(input, ResolvableType.forClass(DataBuffer.class), null,
+              Map.of(Hints.LOG_PREFIX_HINT, "request: "))).isSameAs(input);
+      then(logger).should().debug("{}Read {} bytes", "request: ", 3);
+    }
+    finally {
+      input.release();
+    }
   }
 
   private Consumer<DataBuffer> expectDataBuffer(byte[] expected) {

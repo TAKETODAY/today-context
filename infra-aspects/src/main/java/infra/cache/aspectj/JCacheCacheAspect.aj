@@ -47,7 +47,7 @@ import infra.util.ExceptionUtils;
  *
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @RequiredTypes({ "infra.cache.jcache.interceptor.JCacheAspectSupport", "javax.cache.annotation.CacheResult" })
 public aspect JCacheCacheAspect extends JCacheAspectSupport {

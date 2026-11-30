@@ -48,7 +48,7 @@ import infra.lang.Constant;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #resize
  * @see ResizableByteArrayOutputStream
- * @since 4.0 2021/8/21 01:18
+ * @since 1.0
  */
 public class FastByteArrayOutputStream extends OutputStream {
 

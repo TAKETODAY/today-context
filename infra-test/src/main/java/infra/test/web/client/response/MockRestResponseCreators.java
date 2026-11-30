@@ -37,7 +37,7 @@ import infra.test.web.client.ResponseCreator;
  * favorite. To navigate, open the Preferences and type "favorites".
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public abstract class MockRestResponseCreators {
 

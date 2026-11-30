@@ -127,7 +127,7 @@ import infra.instrument.classloading.LoadTimeWeaver;
  * @see LoadTimeWeaver
  * @see DefaultContextLoadTimeWeaver
  * @see org.aspectj.weaver.loadtime.ClassPreProcessorAgentAdapter
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

@@ -69,7 +69,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 /**
  * @author Juergen Hoeller
  * @author Stephane Nicoll
- * @since 09.10.2004
+ * @since 1.0
  */
 public class JavaMailSenderTests {
 

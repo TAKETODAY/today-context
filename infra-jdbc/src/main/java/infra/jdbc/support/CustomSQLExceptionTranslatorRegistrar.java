@@ -27,7 +27,7 @@ import infra.beans.factory.InitializingBean;
  * Registry for custom {@link SQLExceptionTranslator} instances for specific databases.
  *
  * @author Thomas Risberg
- * @since 4.0
+ * @since 1.0
  */
 public class CustomSQLExceptionTranslatorRegistrar implements InitializingBean {
 

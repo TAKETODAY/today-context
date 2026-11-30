@@ -22,7 +22,7 @@ import infra.web.annotation.RestController;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/3 16:22
+ * @since 1.0
  */
 @RestController
 @RequestMapping("/queries")

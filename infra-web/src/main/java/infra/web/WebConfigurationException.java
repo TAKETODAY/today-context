@@ -37,7 +37,7 @@ import infra.http.ProblemDetail;
  * override {@link #getStatusCode()} to provide a more specific status code.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0 2021/4/26 22:20
+ * @since 1.0
  */
 public class WebConfigurationException extends NestedRuntimeException implements ErrorResponse {
 

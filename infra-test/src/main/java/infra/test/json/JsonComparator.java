@@ -27,7 +27,7 @@ import infra.test.json.JsonComparison.Result;
  *
  * @author Phillip Webb
  * @see JsonAssert
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface JsonComparator {

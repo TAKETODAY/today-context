@@ -58,7 +58,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  * @author Rossen Stoyanchev
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/19 21:26
+ * @since 1.0
  */
 public abstract class AbstractNamedValueResolvingStrategy implements ParameterResolvingStrategy {
 

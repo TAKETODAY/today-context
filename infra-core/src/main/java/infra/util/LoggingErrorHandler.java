@@ -30,7 +30,7 @@ import infra.logging.LoggerFactory;
  * useful when suppression of errors is the intended behavior.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/12/2 16:34
+ * @since 1.0
  */
 class LoggingErrorHandler implements ErrorHandler, Serializable {
 

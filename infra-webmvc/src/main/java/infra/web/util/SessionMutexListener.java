@@ -43,7 +43,7 @@ import infra.session.SessionListener;
  * @see WebUtils#SESSION_MUTEX_ATTRIBUTE
  * @see WebUtils#getSessionMutex(Session)
  * @see infra.web.handler.mvc.AbstractController#setSynchronizeOnSession
- * @since 4.0 2022/4/9 09:58
+ * @since 1.0
  */
 public class SessionMutexListener implements SessionListener {
 

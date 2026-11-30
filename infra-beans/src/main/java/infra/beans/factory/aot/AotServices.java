@@ -44,7 +44,7 @@ import infra.util.ObjectUtils;
  * @param <T> the service type
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class AotServices<T> implements Iterable<T> {
 

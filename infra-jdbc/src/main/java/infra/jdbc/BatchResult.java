@@ -27,7 +27,7 @@ import java.sql.PreparedStatement;
  * {@link AbstractKeyResult} API, such as {@link #getFirstKey()} and {@link #getKeys()}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/1/17 11:25
+ * @since 1.0
  */
 public class BatchResult extends AbstractKeyResult<Object> {
 

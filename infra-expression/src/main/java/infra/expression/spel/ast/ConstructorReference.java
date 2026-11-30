@@ -63,7 +63,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class ConstructorReference extends SpelNodeImpl {
 

@@ -47,7 +47,7 @@ import reactor.core.publisher.Mono;
  * @param <T> the element type
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractDataBufferDecoder<T> extends AbstractDecoder<T> {
 

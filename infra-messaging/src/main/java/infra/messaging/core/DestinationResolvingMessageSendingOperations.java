@@ -32,7 +32,7 @@ import infra.messaging.converter.MessageConverter;
  * @author Mark Fisher
  * @author Rossen Stoyanchev
  * @see DestinationResolver
- * @since 5.0
+ * @since 1.0
  */
 public interface DestinationResolvingMessageSendingOperations<D> extends MessageSendingOperations<D> {
 

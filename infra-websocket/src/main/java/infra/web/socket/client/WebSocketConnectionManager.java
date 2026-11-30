@@ -41,7 +41,7 @@ import infra.web.socket.handler.LoggingWebSocketHandler;
  * @author Rossen Stoyanchev
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/11/12 15:58
+ * @since 1.0
  */
 public class WebSocketConnectionManager extends ConnectionManagerSupport implements FutureListener<Future<WebSocketSession>> {
 

@@ -56,7 +56,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Rob Harrop
  * @author Erik Wiersma
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultBeanDefinitionDocumentReader implements BeanDefinitionDocumentReader {
   private static final Logger log = LoggerFactory.getLogger(DefaultBeanDefinitionDocumentReader.class);

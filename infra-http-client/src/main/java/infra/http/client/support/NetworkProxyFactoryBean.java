@@ -34,7 +34,7 @@ import infra.util.Assert;
  * @author Arjen Poutsma
  * @see FactoryBean
  * @see Proxy
- * @since 4.0
+ * @since 1.0
  */
 public class NetworkProxyFactoryBean implements FactoryBean<Proxy>, InitializingBean {
 

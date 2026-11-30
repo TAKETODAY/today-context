@@ -47,7 +47,7 @@ import infra.web.handler.method.HandlerParameter;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-07-13 11:11
+ * @since 1.0
  */
 public class RequestHeaderMethodArgumentResolver extends AbstractNamedValueResolvingStrategy {
 

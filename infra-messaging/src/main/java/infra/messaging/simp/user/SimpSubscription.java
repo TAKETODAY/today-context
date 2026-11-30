@@ -20,7 +20,7 @@ package infra.messaging.simp.user;
  * Represents a subscription within a user session.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface SimpSubscription {
 

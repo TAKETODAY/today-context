@@ -34,7 +34,7 @@ import infra.util.Assert;
  * @param <T> the handler type
  * @author Rossen Stoyanchev
  * @author TODAY 2021/11/12 17:28
- * @since 4.0
+ * @since 1.0
  */
 public class BeanCreatingHandlerProvider<T> implements BeanFactoryAware {
 

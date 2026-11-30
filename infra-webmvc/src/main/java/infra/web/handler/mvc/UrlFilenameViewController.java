@@ -48,7 +48,7 @@ import infra.web.view.UrlBasedViewResolver;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setPrefix
  * @see #setSuffix
- * @since 4.0 2022/2/8 17:06
+ * @since 1.0
  */
 public class UrlFilenameViewController extends AbstractUrlViewController {
 

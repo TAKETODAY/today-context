@@ -30,7 +30,7 @@ import infra.util.StringUtils;
  *
  * @author Phillip Webb
  * @see UUID#fromString
- * @since 4.0
+ * @since 1.0
  */
 final class StringToUUIDConverter implements Converter<String, UUID> {
 

@@ -67,7 +67,7 @@ import infra.util.ObjectUtils;
  * @see #getPropertyType
  * @see BeanWrapper
  * @see PropertyEditorRegistrySupport
- * @since 4.0 2022/2/17 17:42
+ * @since 1.0
  */
 public abstract class AbstractNestablePropertyAccessor extends AbstractPropertyAccessor {
 
@@ -822,7 +822,6 @@ public abstract class AbstractNestablePropertyAccessor extends AbstractPropertyA
    * @return the accessor for the target bean, paired with the final segment
    * @throws InvalidPropertyPathException if the path is malformed or its nesting
    * depth exceeds {@link #getMaxNestedPathDepth()}
-   * @since 5.0
    */
   protected ResolvedProperty resolvePropertyPath(String propertyPath) {
     PropertyPath.Options options = PropertyPath.Options.withMaxNestedPathDepth(getMaxNestedPathDepth());
@@ -1016,7 +1015,6 @@ public abstract class AbstractNestablePropertyAccessor extends AbstractPropertyA
      *
      * @param value the original value to write
      * @return whether the fallback successfully wrote the value
-     * @since 5.0
      */
     public boolean setValueFallbackIfPossible(@Nullable Object value) {
       return false;
@@ -1026,7 +1024,7 @@ public abstract class AbstractNestablePropertyAccessor extends AbstractPropertyA
   /**
    * The accessor that owns the final property and its parsed segment.
    *
-   * @since 5.0
+   * @since 1.0
    */
   protected static class ResolvedProperty {
 

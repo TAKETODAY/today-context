@@ -38,7 +38,7 @@ import infra.persistence.sql.LogicalOperator;
  * @see Connector
  * @see GroupOR
  * @see Group
- * @since 5.0 2025/5/9 17:34
+ * @since 1.0
  */
 @Reflective
 @Connector(LogicalOperator.OR)

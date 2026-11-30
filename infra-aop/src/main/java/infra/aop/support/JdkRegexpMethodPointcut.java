@@ -38,7 +38,7 @@ import java.util.regex.PatternSyntaxException;
  * @author Dmitriy Kopylenko
  * @author Rob Harrop
  * @author TODAY 2021/2/4 12:20
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class JdkRegexpMethodPointcut extends AbstractRegexpMethodPointcut {

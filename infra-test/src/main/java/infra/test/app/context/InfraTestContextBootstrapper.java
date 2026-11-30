@@ -81,7 +81,7 @@ import infra.util.StringUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraTest
  * @see infra.test.context.TestConfiguration
- * @since 4.0
+ * @since 1.0
  */
 public class InfraTestContextBootstrapper extends DefaultTestContextBootstrapper {
 

@@ -58,7 +58,7 @@ import reactor.util.context.Context;
  * @author Arjen Poutsma
  * @author Seonghun Lee
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 final class PartGenerator extends BaseSubscriber<MultipartParser.Token> {
 

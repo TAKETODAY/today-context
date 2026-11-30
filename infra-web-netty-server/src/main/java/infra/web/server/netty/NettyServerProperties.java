@@ -33,7 +33,7 @@ import io.netty.util.ResourceLeakDetector;
  * Netty server properties.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/1/13 00:03
+ * @since 1.0
  */
 @ConfigurationProperties(prefix = "server.netty", ignoreUnknownFields = true)
 public class NettyServerProperties {
@@ -61,14 +61,12 @@ public class NettyServerProperties {
   /**
    * The worker thread pool name
    *
-   * @since 5.0
    */
   public @Nullable String workerPoolName;
 
   /**
    * The acceptor thread pool name
    *
-   * @since 5.0
    */
   public @Nullable String acceptorPoolName;
 
@@ -177,7 +175,6 @@ public class NettyServerProperties {
    * before backpressure is applied to the data source. A larger queue can
    * help smooth out bursts of data but will consume more memory.
    *
-   * @since 5.0
    */
   public int dataReceivedQueueCapacity = 256;
 
@@ -191,7 +188,6 @@ public class NettyServerProperties {
    * <p>
    * Defaults to {@code true}, meaning the channel will automatically read data.
    *
-   * @since 5.0
    */
   public boolean autoRead = true;
 
@@ -203,7 +199,6 @@ public class NettyServerProperties {
    * properly released, which could lead to memory leaks.
    * Default is {@link ResourceLeakDetector.Level#DISABLED}.
    *
-   * @since 5.0
    */
   public ResourceLeakDetector.@Nullable Level leakDetection = ResourceLeakDetector.Level.DISABLED;
 
@@ -213,7 +208,6 @@ public class NettyServerProperties {
    * This setting specifies the maximum time to wait for establishing a connection
    * before timing out. If not set, there will be no connection timeout.
    *
-   * @since 5.0
    */
   public @Nullable Duration connectionTimeout;
 
@@ -222,7 +216,6 @@ public class NettyServerProperties {
    * <p>
    * Defaults to {@code true}, meaning automatic PING frame acknowledgment is enabled.
    *
-   * @since 5.0
    */
   public boolean autoAckPingFrame = true;
 
@@ -231,14 +224,12 @@ public class NettyServerProperties {
    * <p>
    * Defaults to {@code true}, meaning automatic SETTINGS frame acknowledgment is enabled.
    *
-   * @since 5.0
    */
   public boolean autoAckSettingsFrame = true;
 
   /**
    * Sets the graceful shutdown timeout for the HTTP/2 connection.
    *
-   * @since 5.0
    */
   public Duration http2GracefulShutdownTimeout = Duration.ofSeconds(30);
 
@@ -248,7 +239,6 @@ public class NettyServerProperties {
    * These settings are used when no {@code applicationTaskExecutor} bean is
    * available and virtual threads are not enabled.
    *
-   * @since 5.0
    */
   @NestedConfigurationProperty
   public final HttpRequestExecutor httpRequestExecutor = new HttpRequestExecutor();

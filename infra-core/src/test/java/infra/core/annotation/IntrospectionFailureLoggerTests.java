@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/20 21:30
+ * @since 1.0
  */
 class IntrospectionFailureLoggerTests {
 

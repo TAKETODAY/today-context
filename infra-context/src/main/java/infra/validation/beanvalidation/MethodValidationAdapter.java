@@ -70,7 +70,7 @@ import jakarta.validation.metadata.ConstraintDescriptor;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/15 22:23
+ * @since 1.0
  */
 public class MethodValidationAdapter implements MethodValidator {
 
@@ -186,7 +186,6 @@ public class MethodValidationAdapter implements MethodValidator {
   /**
    * Return the {@link InfraValidatorAdapter} configured for use.
    *
-   * @since 5.0
    */
   public InfraValidatorAdapter getValidatorAdapter() {
     return validatorAdapter;

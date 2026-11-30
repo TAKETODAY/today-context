@@ -46,7 +46,7 @@ import infra.util.function.SingletonSupplier;
  * @author Stephane Nicoll
  * @author Juergen Hoeller
  * @see CacheInterceptor
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class JCacheInterceptor extends JCacheAspectSupport implements MethodInterceptor, Serializable {

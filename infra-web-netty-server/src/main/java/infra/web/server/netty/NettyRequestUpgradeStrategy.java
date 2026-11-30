@@ -50,7 +50,7 @@ import io.netty.handler.codec.http.websocketx.WebSocketServerHandshakerFactory;
  * Netty RequestUpgradeStrategy
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/22 21:43
+ * @since 1.0
  */
 public class NettyRequestUpgradeStrategy implements RequestUpgradeStrategy {
 
@@ -73,7 +73,6 @@ public class NettyRequestUpgradeStrategy implements RequestUpgradeStrategy {
    * Constructor specifying the websocket frames decoder options.
    *
    * @param decoderConfig Frames decoder options.
-   * @since 5.0
    */
   public NettyRequestUpgradeStrategy(WebSocketDecoderConfig decoderConfig) {
     Assert.notNull(decoderConfig, "WebSocketDecoderConfig is required");
@@ -94,7 +93,7 @@ public class NettyRequestUpgradeStrategy implements RequestUpgradeStrategy {
   public @Nullable WebSocketSession upgrade(ServerHttpExchange context, @Nullable String selectedProtocol, List<WebSocketExtension> selectedExtensions,
           WebSocketHandler wsHandler, Map<String, Object> attributes) throws HandshakeFailureException //
   {
-    var nettyContext = WebUtils.getNativeContext(context, Http1ServerHttpExchange.class);
+    var nettyContext = WebUtils.findExchange(context, Http1ServerHttpExchange.class);
     if (nettyContext == null) {
       throw new IllegalStateException("WebSocket upgrade requires an HTTP/1.x Netty request context");
     }

@@ -33,7 +33,7 @@ import infra.util.CustomizableThreadCreator;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #setThreadNamePrefix
  * @see #setThreadPriority
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class CustomizableThreadFactory extends CustomizableThreadCreator implements ThreadFactory {

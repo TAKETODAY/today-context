@@ -24,7 +24,7 @@ package infra.restclient;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RestTemplateBuilder
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface RestTemplateCustomizer {

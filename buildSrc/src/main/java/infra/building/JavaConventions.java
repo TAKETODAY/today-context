@@ -43,7 +43,7 @@ import infra.building.optional.OptionalDependenciesPlugin;
  * @author Sam Brannen
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class JavaConventions {
 

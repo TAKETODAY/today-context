@@ -40,7 +40,7 @@ import infra.core.io.ResourceLoader;
  * @author Scott Frederick
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 class SslPropertiesBundleRegistrar implements SslBundleRegistrar, DisposableBean {

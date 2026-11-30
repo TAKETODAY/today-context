@@ -29,7 +29,7 @@ import infra.core.NamedThreadLocal;
  * @author Juergen Hoeller
  * @author Ramnivas Laddad
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/9 11:44
+ * @since 1.0
  */
 public final class ProxyCreationContext {
 

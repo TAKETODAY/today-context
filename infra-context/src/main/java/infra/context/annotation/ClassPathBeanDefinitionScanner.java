@@ -72,7 +72,7 @@ import infra.util.PatternMatchUtils;
  * @see Repository
  * @see Service
  * @see Controller
- * @since 4.0 2021/12/9 22:42
+ * @since 1.0
  */
 public class ClassPathBeanDefinitionScanner extends ClassPathScanningCandidateComponentProvider {
 

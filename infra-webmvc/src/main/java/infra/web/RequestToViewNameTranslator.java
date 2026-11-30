@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/3 21:44
+ * @since 1.0
  */
 public interface RequestToViewNameTranslator {
 

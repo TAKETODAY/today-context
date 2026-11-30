@@ -113,7 +113,7 @@ import jakarta.transaction.UserTransaction;
  * @see #setUserTransaction
  * @see #setTransactionManagerName
  * @see #setTransactionManager
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class JtaTransactionManager extends AbstractPlatformTransactionManager
@@ -464,7 +464,6 @@ public class JtaTransactionManager extends AbstractPlatformTransactionManager
    * {@code ExtendedXAResource} SPI, operating in a read-only mode with eventual rollback.
    *
    * @param enforceReadOnly whether to enforce read-only access
-   * @since 5.0
    */
   public void setEnforceReadOnly(boolean enforceReadOnly) {
     this.enforceReadOnly = enforceReadOnly;

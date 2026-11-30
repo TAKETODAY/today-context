@@ -37,7 +37,7 @@ import infra.persistence.platform.Platform;
  * @see ComparisonRestriction
  * @see NullnessRestriction
  * @see PlainRestriction
- * @since 4.0
+ * @since 1.0
  */
 public interface Restriction {
 
@@ -53,7 +53,6 @@ public interface Restriction {
    *
    * @param platform the database platform whose SQL rendering rules apply
    * @param sqlBuffer the buffer to which the rendered restriction is appended
-   * @since 5.0
    */
   void render(Platform platform, StringBuilder sqlBuffer);
 

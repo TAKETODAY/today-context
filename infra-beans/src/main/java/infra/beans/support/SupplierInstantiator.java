@@ -24,7 +24,7 @@ import java.util.function.Supplier;
  * Supplier
  *
  * @author TODAY 2021/5/28 22:16
- * @since 3.0.2
+ * @since 1.0
  */
 @SuppressWarnings("rawtypes")
 final class SupplierInstantiator extends BeanInstantiator {

@@ -24,7 +24,7 @@ import infra.context.ApplicationListener;
 
 /**
  * @author Juergen Hoeller
- * @since 06.10.2004
+ * @since 1.0
  */
 public class FactoryBeanAndApplicationListener implements FactoryBean<String>, ApplicationListener<ApplicationEvent> {
 

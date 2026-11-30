@@ -35,7 +35,7 @@ import javax.tools.SimpleJavaFileObject;
  *
  * @author Phillip Webb
  * @author Scott Frederick
- * @since 4.0
+ * @since 1.0
  */
 class DynamicResourceFileObject extends SimpleJavaFileObject {
 

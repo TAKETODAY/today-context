@@ -56,7 +56,7 @@ import infra.util.StringUtils;
  * @author TODAY 2019-05-14 22:50
  * @see java.io.File
  * @see java.nio.file.Files
- * @since 2.1.6
+ * @since 1.0
  */
 public class FileSystemResource extends AbstractResource implements WritableResource {
 
@@ -140,7 +140,6 @@ public class FileSystemResource extends AbstractResource implements WritableReso
    * @param fileSystem the FileSystem to locate the path within
    * @param path a file path
    * @see #FileSystemResource(File)
-   * @since 4.0
    */
   public FileSystemResource(FileSystem fileSystem, String path) {
     Assert.notNull(path, "Path is required");
@@ -157,9 +156,6 @@ public class FileSystemResource extends AbstractResource implements WritableReso
     return path;
   }
 
-  /**
-   * @since 4.0
-   */
   @Override
   public Path getFilePath() {
     return filePath;

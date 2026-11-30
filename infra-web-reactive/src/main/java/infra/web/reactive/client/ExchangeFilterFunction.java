@@ -29,7 +29,7 @@ import reactor.core.publisher.Mono;
  * {@code Publisher} returned by the {@code WebClient}.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ExchangeFilterFunction {

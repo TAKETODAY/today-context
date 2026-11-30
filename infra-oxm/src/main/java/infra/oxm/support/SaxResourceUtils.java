@@ -30,7 +30,7 @@ import infra.core.io.Resource;
  *
  * @author Arjen Poutsma
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public abstract class SaxResourceUtils {
 

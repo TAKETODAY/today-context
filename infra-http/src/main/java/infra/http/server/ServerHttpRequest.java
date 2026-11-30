@@ -32,7 +32,7 @@ import infra.http.HttpRequest;
  * @author Arjen Poutsma
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 public interface ServerHttpRequest extends HttpRequest, HttpInputMessage {
 

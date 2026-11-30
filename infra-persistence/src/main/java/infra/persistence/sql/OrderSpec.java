@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * {@link #plain} for a single fragment, or {@link #builder()} to assemble a mix.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/3/31 12:39
+ * @since 1.0
  */
 public final class OrderSpec {
 
@@ -93,7 +93,6 @@ public final class OrderSpec {
    *
    * @param column the column name to order by
    * @return the immutable spec
-   * @since 5.0
    */
   public static OrderSpec asc(String column) {
     return new OrderSpec(List.of(new Item(Identifier.parse(column), Order.ASC)));
@@ -104,7 +103,6 @@ public final class OrderSpec {
    *
    * @param column the column name to order by
    * @return the immutable spec
-   * @since 5.0
    */
   public static OrderSpec desc(String column) {
     return new OrderSpec(List.of(new Item(Identifier.parse(column), Order.DESC)));
@@ -119,7 +117,6 @@ public final class OrderSpec {
    *
    * @param clause the raw SQL ORDER BY fragment
    * @return the immutable spec
-   * @since 5.0
    */
   public static OrderSpec plain(CharSequence clause) {
     return StringUtils.hasText(clause)
@@ -131,7 +128,6 @@ public final class OrderSpec {
    * Return a new builder for incrementally assembling an ORDER BY spec.
    *
    * @return a fresh builder
-   * @since 5.0
    */
   public static Builder builder() {
     return new Builder();
@@ -142,7 +138,6 @@ public final class OrderSpec {
    * ORDER BY spec.
    *
    * @return a builder pre-populated from this spec
-   * @since 5.0
    */
   public Builder mutate() {
     Builder builder = new Builder();
@@ -156,7 +151,6 @@ public final class OrderSpec {
    * Whether this spec contributes no ordering.
    *
    * @return {@code true} when there are no parts
-   * @since 5.0
    */
   public boolean isEmpty() {
     return parts.isEmpty();
@@ -166,7 +160,6 @@ public final class OrderSpec {
    * Return the ordered sort keys and raw fragments in this specification.
    *
    * @return an immutable list of parts
-   * @since 5.0
    */
   public List<Part> parts() {
     return parts;
@@ -176,7 +169,6 @@ public final class OrderSpec {
    * Whether this spec contains at least one raw SQL {@link Fragment}.
    *
    * @return {@code true} if any part is a raw fragment
-   * @since 5.0
    */
   public boolean containsRaw() {
     for (Part part : parts) {
@@ -193,7 +185,6 @@ public final class OrderSpec {
    *
    * @param platform the database platform whose quoting rules apply
    * @return the rendered clause; empty when {@link #isEmpty()}
-   * @since 5.0
    */
   public String toClause(Platform platform) {
     StringBuilder builder = new StringBuilder(parts.size() * 12);
@@ -207,7 +198,6 @@ public final class OrderSpec {
    *
    * @param builder the buffer to append to
    * @param platform the database platform whose quoting rules apply
-   * @since 5.0
    */
   public void appendTo(StringBuilder builder, Platform platform) {
     Iterator<Part> iterator = parts.iterator();

@@ -60,7 +60,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Ramnivas Laddad
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractAspectJAdvice implements Advice, AspectJPrecedenceInformation, Serializable {

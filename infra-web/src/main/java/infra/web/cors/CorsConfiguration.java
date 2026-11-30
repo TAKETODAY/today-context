@@ -51,7 +51,7 @@ import infra.util.StringUtils;
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see <a href="https://www.w3.org/TR/cors/">CORS spec</a>
- * @since 2.3.7 2019-12-08 16:39
+ * @since 1.0
  */
 public class CorsConfiguration {
 
@@ -64,11 +64,8 @@ public class CorsConfiguration {
 
   private static final List<String> DEFAULT_PERMIT_METHODS = List.of("GET", "HEAD", "POST");
 
-  /** @since 3.0 */
   private static final OriginPattern ALL_PATTERN = new OriginPattern("*");
-  /** @since 3.0 */
   private static final List<OriginPattern> ALL_PATTERN_LIST = Collections.singletonList(ALL_PATTERN);
-  /** @since 3.0 */
   private static final List<String> ALL_LIST = Collections.singletonList(ALL);
 
   private @Nullable Long maxAge;
@@ -83,7 +80,6 @@ public class CorsConfiguration {
 
   private @Nullable List<HttpMethod> resolvedMethods = DEFAULT_METHODS;
 
-  /** @since 3.0 */
   private @Nullable List<OriginPattern> allowedOriginPatterns;
 
   private @Nullable Boolean allowCredentials;
@@ -206,7 +202,6 @@ public class CorsConfiguration {
    * with {@link #setAllowCredentials} set to {@code true}.
    * <p>By default this is not set.
    *
-   * @since 3.0
    */
   public CorsConfiguration setAllowedOriginPatterns(@Nullable List<String> allowedOriginPatterns) {
     if (allowedOriginPatterns == null) {
@@ -224,7 +219,6 @@ public class CorsConfiguration {
   /**
    * Return the configured origins patterns to allow, or {@code null} if none.
    *
-   * @since 3.0
    */
   public @Nullable List<String> getAllowedOriginPatterns() {
     if (this.allowedOriginPatterns == null) {
@@ -238,7 +232,6 @@ public class CorsConfiguration {
   /**
    * Variant of {@link #setAllowedOriginPatterns} for adding one origin at a time.
    *
-   * @since 3.0
    */
   @SuppressWarnings("NullAway")
   public void addAllowedOriginPattern(@Nullable String originPattern) {
@@ -479,7 +472,6 @@ public class CorsConfiguration {
    * <p>By default this is not set (i.e. private network access is not supported).
    *
    * @see <a href="https://wicg.github.io/private-network-access/">Private network access specifications</a>
-   * @since 5.0
    */
   public void setAllowPrivateNetwork(@Nullable Boolean allowPrivateNetwork) {
     this.allowPrivateNetwork = allowPrivateNetwork;
@@ -489,7 +481,6 @@ public class CorsConfiguration {
    * Return the configured {@code allowPrivateNetwork} flag, or {@code null} if none.
    *
    * @see #setAllowPrivateNetwork(Boolean)
-   * @since 5.0
    */
   public @Nullable Boolean getAllowPrivateNetwork() {
     return this.allowPrivateNetwork;
@@ -691,7 +682,6 @@ public class CorsConfiguration {
    * cannot be set to {@code "*"}.
    *
    * @throws IllegalArgumentException if the validation fails
-   * @since 3.0
    */
   public void validateAllowCredentials() {
     if (this.allowCredentials == Boolean.TRUE
@@ -711,7 +701,6 @@ public class CorsConfiguration {
    * value {@code "*"} since this is insecure.
    *
    * @throws IllegalArgumentException if the validation fails
-   * @since 5.0
    */
   public void validateAllowPrivateNetwork() {
     if (this.allowPrivateNetwork == Boolean.TRUE &&

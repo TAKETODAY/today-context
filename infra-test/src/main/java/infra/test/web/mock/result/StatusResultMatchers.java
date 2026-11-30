@@ -39,7 +39,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 public class StatusResultMatchers {
 
@@ -395,7 +395,6 @@ public class StatusResultMatchers {
   /**
    * Assert the response status code is {@code HttpStatus.PAYLOAD_TOO_LARGE} (413).
    *
-   * @since 4.0
    */
   public ResultMatcher isPayloadTooLarge() {
     return matcher(HttpStatus.PAYLOAD_TOO_LARGE);
@@ -415,7 +414,6 @@ public class StatusResultMatchers {
   /**
    * Assert the response status code is {@code HttpStatus.REQUEST_URI_TOO_LONG} (414).
    *
-   * @since 4.0
    */
   public ResultMatcher isUriTooLong() {
     return matcher(HttpStatus.URI_TOO_LONG);

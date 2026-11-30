@@ -33,7 +33,7 @@ import infra.beans.factory.parsing.CompositeComponentDefinition;
  * @author Juergen Hoeller
  * @see #getNestedComponents()
  * @see PointcutComponentDefinition
- * @since 4.0
+ * @since 1.0
  */
 public class AspectComponentDefinition extends CompositeComponentDefinition {
 

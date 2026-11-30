@@ -24,7 +24,7 @@ import java.util.Set;
  * The base interface that all cache operations must implement.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public interface BasicOperation {
 

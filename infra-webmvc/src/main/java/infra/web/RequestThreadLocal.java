@@ -27,7 +27,7 @@ import infra.util.InfraStrategies;
  * Provides mechanisms to get, set, and remove the current request context.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/4/1 19:28
+ * @since 1.0
  */
 public abstract class RequestThreadLocal {
 

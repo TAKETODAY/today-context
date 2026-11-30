@@ -31,7 +31,7 @@ import infra.beans.factory.DisposableBean;
  * @author Juergen Hoeller
  * @author TODAY <br>
  * 2019-12-10 00:05
- * @since 2.1.7
+ * @since 1.0
  */
 public interface DestructionAwareBeanPostProcessor extends BeanPostProcessor {
 

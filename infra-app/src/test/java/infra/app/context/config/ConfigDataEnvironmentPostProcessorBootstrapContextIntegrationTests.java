@@ -26,6 +26,7 @@ import infra.app.ApplicationType;
 import infra.app.BootstrapRegistry;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.Configuration;
+import infra.test.classpath.resources.WithResource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -46,6 +47,14 @@ class ConfigDataEnvironmentPostProcessorBootstrapContextIntegrationTests {
   }
 
   @Test
+  @WithResource(name = "application-bootstrap-registry-integration-tests.properties", content = """
+      app.config.import=testbootstrap:test
+      infra.profiles.active=test
+      myprop=igotbound
+      #---
+      app.config.activate.on-profile=test
+      myprofileprop=igotprofilebound
+      """)
   void bootstrapsApplicationContext() {
     String args = "--app.config.import=classpath:application-bootstrap-registry-integration-tests.properties";
     ConfigurableApplicationContext context = application.run(args);

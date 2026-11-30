@@ -72,7 +72,7 @@ import infra.util.UuidGenerator;
  * @author Juergen Hoeller
  * @see MessageBuilder
  * @see MessageHeaderAccessor
- * @since 5.0
+ * @since 1.0
  */
 public class MessageHeaders implements Map<String, Object>, Serializable {
 

@@ -38,7 +38,7 @@ import static org.mockito.BDDMockito.given;
  * @author Sam Brannen
  * @see MockitoResetTestExecutionListenerWithoutMockitoAnnotationsIntegrationTests
  * @see MockitoResetTestExecutionListenerWithMockitoBeanIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 // The MockVerificationExtension MUST be registered before the InfraExtension.
 @ExtendWith(MockResetStrategiesIntegrationTests.MockVerificationExtension.class)

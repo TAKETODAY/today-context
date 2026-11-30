@@ -32,7 +32,7 @@ import infra.core.Ordered;
  * {@link Container} beans.
  *
  * @author Phillip Webb
- * @since 5.0
+ * @since 1.0
  */
 @AutoConfiguration
 @AutoConfigureOrder(Ordered.HIGHEST_PRECEDENCE)

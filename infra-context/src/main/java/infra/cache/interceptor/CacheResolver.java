@@ -28,7 +28,7 @@ import infra.cache.Cache;
  * <p>Implementations must be thread-safe.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface CacheResolver {

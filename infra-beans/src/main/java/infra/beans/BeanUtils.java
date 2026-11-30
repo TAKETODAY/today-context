@@ -62,7 +62,7 @@ import infra.util.StringUtils;
  * @author Sam Brannen
  * @author Sebastien Deleuze
  * @author TODAY 2021/8/22 21:51
- * @since 4.0
+ * @since 1.0
  */
 public abstract class BeanUtils {
 
@@ -94,7 +94,6 @@ public abstract class BeanUtils {
    * @throws BeanInstantiationException if the bean cannot be instantiated due to reflective operation errors
    * @throws IllegalStateException if no suitable constructor is found in the given class
    * @see #getResolvableConstructor(Class)
-   * @since 2.1.2
    */
   public static <T> T newInstance(Class<T> type) {
     Assert.notNull(type, "type is required");
@@ -114,7 +113,6 @@ public abstract class BeanUtils {
    * @param beanClassName bean class name string
    * @return the instance of target class
    * @see #getResolvableConstructor(Class)
-   * @since 2.1.2
    */
   public static <T> T newInstance(String beanClassName, @Nullable ClassLoader classLoader) {
     return newInstance(ClassUtils.resolveClassName(beanClassName, classLoader));
@@ -128,7 +126,6 @@ public abstract class BeanUtils {
    * @return bean class 's instance
    * @throws BeanInstantiationException if any reflective operation exception occurred
    * @see #getResolvableConstructor(Class)
-   * @since 4.0
    */
   @SuppressWarnings({ "NullAway" })
   public static <T> T newInstance(Class<T> beanClass, DependencyInjector injector, @Nullable Object... providedArgs) {
@@ -139,7 +136,6 @@ public abstract class BeanUtils {
 
   /**
    * @throws BeanInstantiationException cannot instantiate a bean
-   * @since 4.0
    */
   @SuppressWarnings({ "unchecked", "NullAway" })
   public static <T> T newInstance(BeanInstantiator constructor, @Nullable Object @Nullable [] parameter) {
@@ -209,7 +205,6 @@ public abstract class BeanUtils {
    * @param type the class to resolve the constructor for
    * @return the resolvable constructor
    * @throws IllegalStateException if no suitable constructor is found
-   * @since 2.1.7
    */
   public static <T> Constructor<T> getResolvableConstructor(Class<T> type) {
     final Constructor<T> ret = findResolvableConstructor(type);
@@ -228,7 +223,6 @@ public abstract class BeanUtils {
    *
    * @param type the class to resolve the constructor for
    * @return the resolvable constructor, or {@code null} if none found
-   * @since 2.1.7
    */
   @SuppressWarnings("unchecked")
   public static <T> @Nullable Constructor<T> findResolvableConstructor(Class<T> type) {
@@ -273,7 +267,6 @@ public abstract class BeanUtils {
    * @param <T> the target type
    * @param ctors the array of constructors to choose from
    * @return the selected constructor, or {@code null} if no suitable constructor is found
-   * @since 4.0
    */
   @Nullable
   @SuppressWarnings("unchecked")
@@ -325,7 +318,6 @@ public abstract class BeanUtils {
    * @throws IllegalStateException if the parameter names are not resolvable
    * @see ConstructorProperties
    * @see DefaultParameterNameDiscoverer
-   * @since 4.0
    */
   public static String[] getParameterNames(Constructor<?> ctor) {
     ConstructorProperties cp = ctor.getAnnotation(ConstructorProperties.class);
@@ -350,7 +342,6 @@ public abstract class BeanUtils {
    * @param type the type to check
    * @return whether the given type represents a "simple" property
    * @see #isSimpleValueType(Class)
-   * @since 4.0
    */
   public static boolean isSimpleProperty(Class<?> type) {
     Assert.notNull(type, "'type' is required");
@@ -372,7 +363,6 @@ public abstract class BeanUtils {
    * @return whether the given type represents a "simple" value type
    * @see #isSimpleProperty(Class)
    * @see ClassUtils#isSimpleValueType(Class)
-   * @since 4.0
    */
   public static boolean isSimpleValueType(Class<?> type) {
     return ClassUtils.isSimpleValueType(type);
@@ -385,7 +375,6 @@ public abstract class BeanUtils {
    * @param propertyName the name of the bean property
    * @param beanClasses the classes to check against
    * @return the property type, or {@code Object.class} as fallback
-   * @since 4.0
    */
   public static Class<?> findPropertyType(String propertyName, Class<?> @Nullable ... beanClasses) {
     if (beanClasses != null) {
@@ -405,7 +394,6 @@ public abstract class BeanUtils {
    *
    * @param pd the PropertyDescriptor for the property
    * @return {@code true} if writable and unique, {@code false} otherwise
-   * @since 4.0
    */
   public static boolean hasUniqueWriteMethod(PropertyDescriptor pd) {
     if (pd instanceof GenericTypeAwarePropertyDescriptor gpd) {
@@ -422,7 +410,6 @@ public abstract class BeanUtils {
    * @param clazz the Class to retrieve the PropertyDescriptors for
    * @return an array of {@code PropertyDescriptors} for the given class
    * @throws BeansException if PropertyDescriptor look fails
-   * @since 4.0
    */
   public static PropertyDescriptor[] getPropertyDescriptors(Class<?> clazz) throws BeansException {
     return CachedIntrospectionResults.forClass(clazz).getPropertyDescriptors();
@@ -435,7 +422,6 @@ public abstract class BeanUtils {
    * @param propertyName the name of the property
    * @return the corresponding PropertyDescriptor, or {@code null} if none
    * @throws BeansException if PropertyDescriptor lookup fails
-   * @since 4.0
    */
   @Nullable
   public static PropertyDescriptor getPropertyDescriptor(Class<?> clazz, String propertyName) throws BeansException {
@@ -451,7 +437,6 @@ public abstract class BeanUtils {
    * introspecting its declaring class
    * @return the corresponding PropertyDescriptor, or {@code null} if none
    * @throws BeansException if PropertyDescriptor lookup fails
-   * @since 4.0
    */
   @Nullable
   public static PropertyDescriptor findPropertyForMethod(Method method) throws BeansException {
@@ -467,7 +452,6 @@ public abstract class BeanUtils {
    * @param clazz the (most specific) class to introspect for descriptors
    * @return the corresponding PropertyDescriptor, or {@code null} if none
    * @throws BeansException if PropertyDescriptor lookup fails
-   * @since 4.0
    */
   @Nullable
   public static PropertyDescriptor findPropertyForMethod(Method method, Class<?> clazz) throws BeansException {
@@ -490,7 +474,6 @@ public abstract class BeanUtils {
    *
    * @param targetType the type to find an editor for
    * @return the corresponding editor, or {@code null} if none found
-   * @since 4.0
    */
   @Nullable
   public static PropertyEditor findEditorByConvention(@Nullable Class<?> targetType) {
@@ -551,7 +534,6 @@ public abstract class BeanUtils {
    * @return the resolved Method
    * @see #findMethod
    * @see ReflectionUtils#findMethodWithMinimalParameters
-   * @since 4.0
    */
   @Nullable
   public static Method resolveSignature(String signature, Class<?> clazz) {
@@ -603,7 +585,6 @@ public abstract class BeanUtils {
    * @return the Method object, or {@code null} if not found
    * @see Class#getMethod
    * @see #findDeclaredMethod
-   * @since 4.0
    */
   @Nullable
   public static Method findMethod(Class<?> clazz, String methodName, Class<?>... paramTypes) {
@@ -626,7 +607,6 @@ public abstract class BeanUtils {
    * @param paramTypes the parameter types of the method to find
    * @return the Method object, or {@code null} if not found
    * @see Class#getDeclaredMethod
-   * @since 4.0
    */
   @Nullable
   public static Method findDeclaredMethod(Class<?> clazz, String methodName, Class<?>... paramTypes) {
@@ -653,7 +633,6 @@ public abstract class BeanUtils {
    * @param target the target bean
    * @throws BeansException if the copying failed
    * @see BeanWrapper
-   * @since 4.0
    */
   public static void copyProperties(Object source, Object target) throws BeansException {
     copyProperties(source, target, null, null);
@@ -673,7 +652,6 @@ public abstract class BeanUtils {
    * @param editable the class (or interface) to restrict property setting to
    * @throws BeansException if the copying failed
    * @see BeanWrapper
-   * @since 4.0
    */
   public static void copyProperties(
           Object source, Object target, Class<?> editable) throws BeansException {
@@ -694,7 +672,6 @@ public abstract class BeanUtils {
    * @param ignoreProperties array of property names to ignore
    * @throws BeansException if the copying failed
    * @see BeanWrapper
-   * @since 4.0
    */
   public static void copyProperties(
           Object source, Object target, String... ignoreProperties) throws BeansException {
@@ -715,7 +692,6 @@ public abstract class BeanUtils {
    * @param ignoreProperties array of property names to ignore
    * @throws BeansException if the copying failed
    * @see BeanWrapper
-   * @since 4.0
    */
   private static void copyProperties(Object source, Object target,
           @Nullable Class<?> editable, String @Nullable [] ignoreProperties) throws BeansException {

@@ -34,7 +34,7 @@ import infra.cache.Cache;
  *
  * @author Costin Leau
  * @author TODAY
- * @since 2019-11-03 19:45
+ * @since 1.0
  */
 public class SimpleCacheManager extends AbstractCacheManager {
 

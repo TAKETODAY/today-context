@@ -37,7 +37,7 @@ import infra.core.SmartClassLoader;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractAdvisingBeanPostProcessor extends ProxyProcessorSupport
         implements InitializationBeanPostProcessor, SmartInstantiationAwareBeanPostProcessor {

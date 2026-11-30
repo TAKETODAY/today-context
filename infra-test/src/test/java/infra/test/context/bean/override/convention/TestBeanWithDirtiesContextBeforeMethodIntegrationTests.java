@@ -37,7 +37,7 @@ import static org.mockito.Mockito.mock;
  * {@link DirtiesContext @DirtiesContext} and {@link MethodMode#BEFORE_METHOD}.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class TestBeanWithDirtiesContextBeforeMethodIntegrationTests {

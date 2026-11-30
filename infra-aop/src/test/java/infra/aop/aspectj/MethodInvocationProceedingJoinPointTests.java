@@ -53,7 +53,7 @@ import static org.mockito.Mockito.verify;
  * @author Rod Johnson
  * @author Chris Beams
  * @author Ramnivas Laddad
- * @since 2.0
+ * @since 1.0
  */
 public class MethodInvocationProceedingJoinPointTests {
 

@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@link ClassMetadata#getMemberClassNames()}.
  *
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractClassMetadataMemberClassTests {
 

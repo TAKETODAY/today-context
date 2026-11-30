@@ -32,7 +32,7 @@ import infra.messaging.MessageChannel;
  * the configured {@link BeanFactory}.
  *
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 public class BeanFactoryMessageChannelDestinationResolver
         implements DestinationResolver<MessageChannel>, BeanFactoryAware {

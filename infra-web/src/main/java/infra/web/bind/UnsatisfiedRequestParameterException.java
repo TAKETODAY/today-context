@@ -37,7 +37,7 @@ import infra.web.annotation.RequestMapping;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RequestMapping#params()
- * @since 4.0 2022/3/2 16:23
+ * @since 1.0
  */
 public class UnsatisfiedRequestParameterException extends RequestBindingException {
 

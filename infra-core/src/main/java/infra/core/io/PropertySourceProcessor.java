@@ -47,7 +47,7 @@ import infra.util.ReflectionUtils;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PropertySourceDescriptor
- * @since 4.0
+ * @since 1.0
  */
 public class PropertySourceProcessor {
 
@@ -102,9 +102,6 @@ public class PropertySourceProcessor {
     }
   }
 
-  /**
-   * @since 5.0
-   */
   protected PropertySourceFactory getDefaultPropertySourceFactory() {
     return new DefaultPropertySourceFactory();
   }

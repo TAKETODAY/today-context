@@ -31,7 +31,7 @@ import javax.sql.DataSource;
  *
  * @author Thomas Risberg
  * @see HsqlMaxValueIncrementer
- * @since 4.0
+ * @since 1.0
  */
 public class HsqlSequenceMaxValueIncrementer extends AbstractSequenceMaxValueIncrementer {
 

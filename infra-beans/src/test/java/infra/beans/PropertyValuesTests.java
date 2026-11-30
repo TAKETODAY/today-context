@@ -20,13 +20,16 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+
+import infra.beans.factory.support.ManagedList;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/12/1 14:54
+ * @since 1.0
  */
 class PropertyValuesTests {
 
@@ -128,6 +131,51 @@ class PropertyValuesTests {
     fn = changes.getPropertyValue("foo");
     assertThat(fn != null).as("change in foo").isTrue();
     assertThat(fn.equals("bar")).as("new value is bar").isTrue();
+  }
+
+  @Test
+  void replacesAndRemovesPropertyValuesAcrossInputForms() {
+    var values = new PropertyValues();
+    assertThat(values.size()).isZero();
+    assertThat(values.asMap()).isEmpty();
+    assertThat(values.spliterator().estimateSize()).isZero();
+    values.set(new PropertyValue("name", "first"));
+    values.set(new PropertyValue("name", "second"));
+    values.add(Map.of("enabled", true));
+    assertThat(values.asMap()).containsExactlyInAnyOrderEntriesOf(Map.of("name", "second", "enabled", true));
+    assertThat(values.spliterator().estimateSize()).isEqualTo(2);
+    values.remove("missing");
+    values.remove("name");
+    values.remove(new PropertyValue("enabled", true));
+    assertThat(values.size()).isZero();
+
+    values.set(List.of(new PropertyValue("name", "list")));
+    values.set(new PropertyValues(Map.of("name", "copy")));
+    assertThat(values.getPropertyValue("name")).isEqualTo("copy");
+    values.set(Map.of("one", 1));
+    assertThat(values.asMap()).containsOnlyKeys("one");
+    values.set(Map.of());
+    assertThat(values).hasToString("PropertyValues: length=0");
+    values.add("one", 1);
+    assertThat(values.toString()).contains("length=1", "one");
+    values.clear();
+    assertThat(values.isEmpty()).isTrue();
+  }
+
+  @Test
+  void mergesEnabledChildListsAndTracksPropertiesProcessedElsewhere() {
+    var values = new PropertyValues(Map.of("items", List.of("parent")));
+    var child = new ManagedList<String>();
+    child.add("child");
+    child.setMergeEnabled(true);
+    values.add("items", child);
+    assertThat(values.getPropertyValue("items")).isEqualTo(List.of("parent", "child"));
+
+    values.registerProcessedProperty("injected");
+    assertThat(values.contains("injected")).isTrue();
+    assertThat(values.get("injected")).isNull();
+    values.clearProcessedProperty("injected");
+    assertThat(values.contains("injected")).isFalse();
   }
 
   @Test

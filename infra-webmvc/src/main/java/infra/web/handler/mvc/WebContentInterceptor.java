@@ -59,7 +59,7 @@ import infra.web.util.pattern.PathPatternParser;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see PathMatcher
  * @see AntPathMatcher
- * @since 4.0 2022/2/8 15:46
+ * @since 1.0
  */
 public class WebContentInterceptor extends WebContentGenerator implements HandlerInterceptor {
 

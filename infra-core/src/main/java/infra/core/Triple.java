@@ -35,7 +35,7 @@ import infra.util.ObjectUtils;
  * @param <B> type of the second value.
  * @param <C> type of the third value.
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/8/24 14:52
+ * @since 1.0
  */
 public final class Triple<A extends @Nullable Object, B extends @Nullable Object, C extends @Nullable Object> implements Serializable {
 

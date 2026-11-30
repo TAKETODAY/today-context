@@ -114,7 +114,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @see TaskScheduler
  * @see ScheduledTaskRegistrar
  * @see AsyncAnnotationBeanPostProcessor
- * @since 4.0
+ * @since 1.0
  */
 public class ScheduledAnnotationBeanPostProcessor implements ScheduledTaskHolder, Ordered,
         DestructionAwareBeanPostProcessor, InitializationBeanPostProcessor, BeanNameAware,

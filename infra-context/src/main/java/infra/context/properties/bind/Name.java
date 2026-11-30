@@ -35,7 +35,7 @@ import java.lang.annotation.Target;
  * @author Phillip Webb
  * @author Lasse Wulff
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.FIELD, ElementType.PARAMETER })

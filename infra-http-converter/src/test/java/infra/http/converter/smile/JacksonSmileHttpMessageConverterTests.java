@@ -34,12 +34,19 @@ import static org.assertj.core.api.Assertions.within;
  * Jackson 3.x Smile converter tests.
  *
  * @author Sebastien Deleuze
- * @since 5.0
+ * @since 1.0
  */
 class JacksonSmileHttpMessageConverterTests {
 
   private final JacksonSmileHttpMessageConverter converter = new JacksonSmileHttpMessageConverter();
   private final SmileMapper mapper = SmileMapper.builder().build();
+
+  @Test
+  void customMapperAndBuilderPreserveSmileSupport() {
+    assertThat(new JacksonSmileHttpMessageConverter(mapper).getMapper()).isSameAs(mapper);
+    assertThat(new JacksonSmileHttpMessageConverter(SmileMapper.builder()).canWrite(MyBean.class,
+            new MediaType("application", "x-jackson-smile"))).isTrue();
+  }
 
   @Test
   void canRead() {

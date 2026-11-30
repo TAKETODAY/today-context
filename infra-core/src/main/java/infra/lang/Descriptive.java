@@ -31,7 +31,7 @@ package infra.lang;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Enumerable
- * @since 4.0 2022/8/1 17:18
+ * @since 1.0
  */
 public interface Descriptive {
 

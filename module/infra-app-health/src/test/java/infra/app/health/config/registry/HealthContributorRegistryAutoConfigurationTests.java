@@ -69,6 +69,17 @@ class HealthContributorRegistryAutoConfigurationTests {
   }
 
   @Test
+  void runUsesTheConfiguredNameGeneratorForBothRegistries() {
+    this.contextRunner.withBean(HealthContributorNameGenerator.class, () -> beanName -> "custom-" + beanName)
+            .run(context -> {
+              assertThat(context.getBean(HealthContributorRegistry.class).stream().map(HealthContributors.Entry::name))
+                      .contains("custom-simpleHealthIndicator", "custom-additionalHealthIndicator");
+              assertThat(context.getBean(ReactiveHealthContributorRegistry.class).stream().map(ReactiveHealthContributors.Entry::name))
+                      .containsExactly("custom-reactiveHealthIndicator");
+            });
+  }
+
+  @Test
   void runWhenNoReactorCreatesHealthContributorRegistryContainingHealthBeans() {
     ClassLoader classLoader = new FilteredClassLoader(Mono.class, Flux.class);
     this.contextRunner.withClassLoader(classLoader).run((context) -> {

@@ -42,7 +42,7 @@ import infra.messaging.support.MessageHeaderAccessor;
  * @author Mark Fisher
  * @author Rossen Stoyanchev
  * @author Gary Russell
- * @since 5.0
+ * @since 1.0
  */
 public class GenericMessagingTemplate extends AbstractDestinationResolvingMessagingTemplate<MessageChannel>
         implements BeanFactoryAware {
@@ -109,7 +109,6 @@ public class GenericMessagingTemplate extends AbstractDestinationResolvingMessag
    * Default {@value #DEFAULT_SEND_TIMEOUT_HEADER}.
    * <p>The header is removed before sending the message to avoid propagation.
    *
-   * @since 5.0
    */
   public void setSendTimeoutHeader(String sendTimeoutHeader) {
     Assert.notNull(sendTimeoutHeader, "'sendTimeoutHeader' cannot be null");
@@ -119,7 +118,6 @@ public class GenericMessagingTemplate extends AbstractDestinationResolvingMessag
   /**
    * Return the configured send-timeout header.
    *
-   * @since 5.0
    */
   public String getSendTimeoutHeader() {
     return this.sendTimeoutHeader;
@@ -130,7 +128,6 @@ public class GenericMessagingTemplate extends AbstractDestinationResolvingMessag
    * Default {@value #DEFAULT_RECEIVE_TIMEOUT_HEADER}.
    * The header is removed before sending the message to avoid propagation.
    *
-   * @since 5.0
    */
   public void setReceiveTimeoutHeader(String receiveTimeoutHeader) {
     Assert.notNull(receiveTimeoutHeader, "'receiveTimeoutHeader' cannot be null");
@@ -140,7 +137,6 @@ public class GenericMessagingTemplate extends AbstractDestinationResolvingMessag
   /**
    * Return the configured receive-timeout header.
    *
-   * @since 5.0
    */
   public String getReceiveTimeoutHeader() {
     return this.receiveTimeoutHeader;

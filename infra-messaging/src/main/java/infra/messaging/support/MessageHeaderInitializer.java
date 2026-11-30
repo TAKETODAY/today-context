@@ -20,7 +20,7 @@ package infra.messaging.support;
  * Callback interface for initializing a {@link MessageHeaderAccessor}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface MessageHeaderInitializer {
 

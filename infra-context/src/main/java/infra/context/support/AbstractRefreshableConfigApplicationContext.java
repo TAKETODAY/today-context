@@ -36,7 +36,7 @@ import infra.util.StringUtils;
  * @see #setConfigLocation
  * @see #setConfigLocations
  * @see #getDefaultConfigLocations
- * @since 4.0 2022/2/20 17:39
+ * @since 1.0
  */
 public abstract class AbstractRefreshableConfigApplicationContext extends AbstractRefreshableApplicationContext
         implements BeanNameAware, InitializingBean {

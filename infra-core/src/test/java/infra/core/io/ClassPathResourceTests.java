@@ -39,9 +39,19 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/7/26 23:30
+ * @since 1.0
  */
 class ClassPathResourceTests {
+
+  @Test
+  void filePathResolverOnlyReturnsUnprefixedClasspathLocations() {
+    var resolver = new ClassPathResourceFilePathResolver();
+    var resource = new ClassPathResource("sample.txt");
+
+    assertThat(resolver.resolveFilePath("sample.txt", resource)).isEqualTo("sample.txt");
+    assertThat(resolver.resolveFilePath("classpath:sample.txt", resource)).isNull();
+    assertThat(resolver.resolveFilePath("sample.txt", new DescriptiveResource("sample"))).isNull();
+  }
 
   private static final String PACKAGE_PATH = "infra/core/io";
   private static final String NONEXISTENT_RESOURCE_NAME = "nonexistent.xml";

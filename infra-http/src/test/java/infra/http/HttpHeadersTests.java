@@ -50,14 +50,15 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import static org.assertj.core.api.Assertions.entry;
 
 /**
+ * Unit tests for {@link HttpHeaders}.
+ *
  * @author TODAY 2021/4/15 13:04
  * @author Arjen Poutsma
  * @author Sebastien Deleuze
  * @author Brian Clozel
  * @author Juergen Hoeller
  * @author Sam Brannen
- * @since 3.0
- * Unit tests for {@link HttpHeaders}.
+ * @since 1.0
  */
 public class HttpHeadersTests {
 

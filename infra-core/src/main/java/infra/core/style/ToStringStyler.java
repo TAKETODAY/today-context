@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * should provide the workflow.
  *
  * @author Keith Donald
- * @since 4.0
+ * @since 1.0
  */
 public interface ToStringStyler {
 

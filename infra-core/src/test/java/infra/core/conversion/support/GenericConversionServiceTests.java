@@ -34,6 +34,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import infra.core.TypeDescriptor;
@@ -42,6 +43,7 @@ import infra.core.conversion.ConversionFailedException;
 import infra.core.conversion.Converter;
 import infra.core.conversion.ConverterFactory;
 import infra.core.conversion.ConverterNotFoundException;
+import infra.core.conversion.ConversionService;
 import infra.core.conversion.GenericConverter;
 import infra.core.io.DescriptiveResource;
 import infra.core.io.Resource;
@@ -68,6 +70,44 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 class GenericConversionServiceTests {
 
   private final GenericConversionService conversionService = new GenericConversionService();
+
+  @Test
+  void convertsMissingAndEmptyValuesToEmptyOptionals() throws NoSuchFieldException {
+    var service = new DefaultConversionService();
+    var converter = new ObjectToOptionalConverter(service);
+    var rawOptional = TypeDescriptor.valueOf(Optional.class);
+    var string = TypeDescriptor.valueOf(String.class);
+    var optionalList = new TypeDescriptor(OptionalTargets.class.getDeclaredField("values"));
+    var existing = Optional.of("present");
+
+    assertThat(converter.matches(string, rawOptional)).isTrue();
+    assertThat(converter.convert(null, string, rawOptional)).isEqualTo(Optional.empty());
+    assertThat(converter.convert(existing, rawOptional, rawOptional)).isSameAs(existing);
+    assertThat(converter.convert("present", string, rawOptional)).isEqualTo(existing);
+    assertThat(service.convert(List.of(), TypeDescriptor.collection(List.class, string), optionalList))
+            .isEqualTo(Optional.empty());
+    assertThat(service.convert(List.of("a"), TypeDescriptor.collection(List.class, string), optionalList))
+            .isEqualTo(Optional.of(List.of("a")));
+  }
+
+  private static class OptionalTargets {
+
+    Optional<List<String>> values;
+  }
+
+  @Test
+  void converterLookupOverloadsResolveTheSameRegisteredConverter() {
+    this.conversionService.addConverterFactory(new StringToNumberConverterFactory());
+    ConversionService service = this.conversionService;
+    var targetType = TypeDescriptor.valueOf(Integer.class);
+    var converter = service.getConverter(TypeDescriptor.valueOf(String.class), targetType);
+    assertThat(converter).isNotNull();
+    assertThat(service.getConverter(String.class, targetType)).isSameAs(converter);
+    assertThat(service.getConverter("42", targetType)).isSameAs(converter);
+    assertThat(service.getConverter("42", Integer.class)).isSameAs(converter);
+    assertThat(service.getConverter(String.class, Integer.class)).isSameAs(converter);
+    assertThatIllegalArgumentException().isThrownBy(() -> service.getConverter((Object) null, targetType));
+  }
 
   @Test
   void canConvert() {
@@ -140,7 +180,35 @@ class GenericConversionServiceTests {
   @Test
   void converterNotFound() {
     assertThatExceptionOfType(ConverterNotFoundException.class).isThrownBy(() ->
-            conversionService.convert("3", Integer.class));
+            conversionService.convert("3", Integer.class)).satisfies(ex -> {
+      assertThat(ex.getSourceType()).isEqualTo(TypeDescriptor.valueOf(String.class));
+      assertThat(ex.getTargetType()).isEqualTo(TypeDescriptor.valueOf(Integer.class));
+    });
+  }
+
+  @Test
+  void convertiblePairsDescribeTheOrderedSourceAndTargetTypes() {
+    var pair = new GenericConverter.ConvertiblePair(String.class, Integer.class);
+    var equivalent = new GenericConverter.ConvertiblePair(String.class, Integer.class);
+
+    assertThat(pair.equals(pair)).isTrue();
+    assertThat(pair).isEqualTo(equivalent).hasSameHashCodeAs(equivalent)
+            .isNotEqualTo(new GenericConverter.ConvertiblePair(Integer.class, String.class))
+            .isNotEqualTo("java.lang.String -> java.lang.Integer")
+            .hasToString("java.lang.String -> java.lang.Integer");
+  }
+
+  @Test
+  void arrayToObjectConversionPreservesAnAssignableArrayAndHandlesEmptyInput() {
+    var converter = new ArrayToObjectConverter(DefaultConversionService.getSharedInstance());
+    var source = TypeDescriptor.valueOf(String[].class);
+    var target = TypeDescriptor.valueOf(Integer.class);
+    String[] values = { "42", "99" };
+
+    assertThat(converter.convert(values, source, target)).isEqualTo(42);
+    assertThat(converter.convert(values, source, TypeDescriptor.valueOf(Object.class))).isSameAs(values);
+    assertThat(converter.convert(new String[0], source, target)).isNull();
+    assertThat(converter.convert(null, source, target)).isNull();
   }
 
   @Test

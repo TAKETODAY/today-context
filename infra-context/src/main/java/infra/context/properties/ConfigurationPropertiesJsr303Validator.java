@@ -32,7 +32,7 @@ import infra.validation.beanvalidation.LocalValidatorFactoryBean;
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 final class ConfigurationPropertiesJsr303Validator implements Validator {
 

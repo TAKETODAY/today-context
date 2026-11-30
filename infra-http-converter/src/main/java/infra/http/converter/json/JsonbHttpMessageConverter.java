@@ -44,7 +44,7 @@ import jakarta.json.bind.JsonbConfig;
  * @see jakarta.json.bind.Jsonb
  * @see jakarta.json.bind.JsonbBuilder
  * @see #setJsonb
- * @since 4.0
+ * @since 1.0
  */
 public class JsonbHttpMessageConverter extends AbstractJsonHttpMessageConverter {
 

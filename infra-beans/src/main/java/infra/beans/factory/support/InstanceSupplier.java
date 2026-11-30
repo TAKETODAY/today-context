@@ -37,7 +37,7 @@ import infra.util.function.ThrowingSupplier;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see RegisteredBean
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface InstanceSupplier<T> extends ThrowingSupplier<T> {

@@ -36,7 +36,7 @@ import io.netty.handler.codec.http.websocketx.WebSocketVersion;
  * Default ClientHandshakerFactory
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/1/7 11:06
+ * @since 1.0
  */
 public class DefaultClientHandshakerFactory implements ClientHandshakerFactory {
 

@@ -37,7 +37,7 @@ import infra.util.FileCopyUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/9/11 12:14
- * @since 4.0
+ * @since 1.0
  */
 public class OverridingClassLoader extends DecoratingClassLoader {
 
@@ -67,7 +67,6 @@ public class OverridingClassLoader extends DecoratingClassLoader {
    *
    * @param parent the ClassLoader to build an overriding ClassLoader for
    * @param overrideDelegate the ClassLoader to delegate to for overriding
-   * @since 4.0
    */
   public OverridingClassLoader(@Nullable ClassLoader parent, @Nullable ClassLoader overrideDelegate) {
     super(parent);

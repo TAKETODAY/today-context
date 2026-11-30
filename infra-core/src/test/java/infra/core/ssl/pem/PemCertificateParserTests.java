@@ -26,6 +26,7 @@ import java.security.cert.X509Certificate;
 import java.util.List;
 
 import infra.core.io.ClassPathResource;
+import infra.test.classpath.resources.WithPackageResources;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
@@ -38,16 +39,18 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 class PemCertificateParserTests {
 
   @Test
+  @WithPackageResources("test-cert.pem")
   void parseCertificate() throws Exception {
-    List<X509Certificate> certificates = PemCertificateParser.parse(read("ssl/test-cert.pem"));
+    List<X509Certificate> certificates = PemCertificateParser.parse(read("test-cert.pem"));
     assertThat(certificates).isNotNull();
     assertThat(certificates).hasSize(1);
     assertThat(certificates.get(0).getType()).isEqualTo("X.509");
   }
 
   @Test
+  @WithPackageResources("test-cert-chain.pem")
   void parseCertificateChain() throws Exception {
-    List<X509Certificate> certificates = PemCertificateParser.parse(read("ssl/test-cert-chain.pem"));
+    List<X509Certificate> certificates = PemCertificateParser.parse(read("test-cert-chain.pem"));
     assertThat(certificates).isNotNull();
     assertThat(certificates).hasSize(2);
     assertThat(certificates.get(0).getType()).isEqualTo("X.509");

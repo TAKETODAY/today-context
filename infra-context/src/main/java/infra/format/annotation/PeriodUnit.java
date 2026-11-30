@@ -32,7 +32,7 @@ import java.time.temporal.ChronoUnit;
  *
  * @author Eddú Meléndez
  * @author Edson Chávez
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.FIELD, ElementType.PARAMETER })
 @Retention(RetentionPolicy.RUNTIME)

@@ -42,7 +42,7 @@ import infra.util.ObjectUtils;
  * @author Rod Johnson
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 20:33
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DefaultIntroductionAdvisor extends OrderedSupport implements IntroductionAdvisor, ClassFilter, Ordered, Serializable {

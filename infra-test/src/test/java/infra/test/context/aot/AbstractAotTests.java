@@ -27,7 +27,7 @@ import java.util.stream.Stream;
  * Abstract base class for AOT tests.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractAotTests {
 

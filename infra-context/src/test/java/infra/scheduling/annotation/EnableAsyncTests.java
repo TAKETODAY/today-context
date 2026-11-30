@@ -66,9 +66,16 @@ import static org.mockito.Mockito.mock;
  *
  * @author Chris Beams
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public class EnableAsyncTests {
+
+  @Test
+  void asyncConfigurerWithoutCustomizationsLeavesDefaultStrategiesAvailable() {
+    AsyncConfigurer configurer = new AsyncConfigurer() { };
+    assertThat(configurer.getAsyncExecutor()).isNull();
+    assertThat(configurer.getAsyncUncaughtExceptionHandler()).isNull();
+  }
 
   @Test
   public void proxyingOccurs() {

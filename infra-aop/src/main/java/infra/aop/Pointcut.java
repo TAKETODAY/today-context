@@ -40,7 +40,7 @@ import infra.util.Assert;
  * @author TODAY 2021/2/1 18:12
  * @see ClassFilter
  * @see MethodMatcher
- * @since 3.0
+ * @since 1.0
  */
 public interface Pointcut {
 

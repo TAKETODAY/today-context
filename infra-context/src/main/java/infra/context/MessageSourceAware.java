@@ -32,7 +32,7 @@ import infra.beans.factory.Aware;
  * @author Chris Beams
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ApplicationContextAware
- * @since 4.0
+ * @since 1.0
  */
 public interface MessageSourceAware extends Aware {
 

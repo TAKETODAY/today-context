@@ -49,7 +49,7 @@ import infra.util.StringUtils;
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ConditionalOnProperty
- * @since 4.0 2022/1/16 17:52
+ * @since 1.0
  */
 class OnPropertyCondition extends InfraCondition implements Ordered {
 

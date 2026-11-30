@@ -51,7 +51,7 @@ import infra.util.CollectionUtils;
  * @author Juergen Hoeller
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class UriTemplate implements Serializable {

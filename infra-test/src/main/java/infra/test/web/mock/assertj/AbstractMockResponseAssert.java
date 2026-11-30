@@ -41,7 +41,7 @@ import infra.web.mock.MockResponse;
  * @param <SELF> the type of assertions
  * @param <ACTUAL> the type of the object to assert
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractMockResponseAssert<SELF extends AbstractMockResponseAssert<SELF, ACTUAL>, ACTUAL>
         extends AbstractResponseAssert<MockResponse, SELF, ACTUAL> {

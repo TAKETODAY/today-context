@@ -21,7 +21,7 @@ package infra.beans.testfixture.beans;
 
 /**
  * @author Juergen Hoeller
- * @since 15.03.2005
+ * @since 1.0
  */
 public class CountingTestBean extends TestBean {
 

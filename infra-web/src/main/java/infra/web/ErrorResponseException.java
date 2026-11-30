@@ -39,7 +39,7 @@ import infra.http.ProblemDetail;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/2 13:35
+ * @since 1.0
  */
 public class ErrorResponseException extends NestedRuntimeException implements ErrorResponse {
 
@@ -73,7 +73,6 @@ public class ErrorResponseException extends NestedRuntimeException implements Er
    * {@link infra.context.MessageSource} code and arguments to
    * resolve the detail message with.
    *
-   * @since 5.0
    */
   public ErrorResponseException(HttpStatusCode status, ProblemDetail body, @Nullable Throwable cause,
           @Nullable String messageDetailCode, Object @Nullable [] messageDetailArguments) {

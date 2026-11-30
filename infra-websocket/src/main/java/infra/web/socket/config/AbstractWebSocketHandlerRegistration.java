@@ -44,7 +44,7 @@ import infra.web.socket.server.support.OriginHandshakeInterceptor;
  * @author Rossen Stoyanchev
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/22 22:39
+ * @since 1.0
  */
 public abstract class AbstractWebSocketHandlerRegistration<M> implements WebSocketHandlerRegistration {
 

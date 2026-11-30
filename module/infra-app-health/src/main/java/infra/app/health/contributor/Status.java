@@ -35,7 +35,7 @@ import infra.util.ObjectUtils;
  *
  * @author Christian Dupuis
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 @JsonInclude(Include.NON_EMPTY)
 public final class Status {

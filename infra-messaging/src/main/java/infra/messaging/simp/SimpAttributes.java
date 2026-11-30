@@ -33,7 +33,7 @@ import infra.util.StringUtils;
  * (for example, WebSocket session).
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class SimpAttributes {
 

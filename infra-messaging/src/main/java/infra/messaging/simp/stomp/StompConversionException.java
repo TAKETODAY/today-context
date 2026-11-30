@@ -22,7 +22,7 @@ import infra.core.NestedRuntimeException;
  * Raised after a failure to encode or decode a STOMP message.
  *
  * @author Gary Russell
- * @since 5.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class StompConversionException extends NestedRuntimeException {

@@ -30,7 +30,7 @@ import infra.core.conversion.Converter;
  *
  * @author Keith Donald
  * @author Juergen Hoeller
- * @since 3.0
+ * @since 1.0
  */
 final class StringToBooleanConverter implements Converter<String, Boolean> {
 

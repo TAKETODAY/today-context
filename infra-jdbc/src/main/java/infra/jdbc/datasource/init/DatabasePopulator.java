@@ -34,7 +34,7 @@ import infra.util.Assert;
  * @author Sam Brannen
  * @see ResourceDatabasePopulator
  * @see DataSourceInitializer
- * @since 4.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface DatabasePopulator {

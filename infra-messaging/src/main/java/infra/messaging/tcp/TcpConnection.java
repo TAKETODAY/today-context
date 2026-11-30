@@ -28,7 +28,7 @@ import infra.messaging.Message;
  *
  * @param <P> the type of payload for outbound {@link Message Messages}
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface TcpConnection<P> extends Closeable {
 
@@ -38,7 +38,6 @@ public interface TcpConnection<P> extends Closeable {
    * @param message the message
    * @return a CompletableFuture that can be used to determine when and if the
    * message was successfully sent
-   * @since 5.0
    */
   CompletableFuture<@Nullable Void> sendAsync(Message<P> message);
 

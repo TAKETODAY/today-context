@@ -38,7 +38,7 @@ import infra.test.util.JsonPathExpectationsHelper;
  * @author Rossen Stoyanchev
  * @see <a href="https://github.com/jayway/JsonPath">https://github.com/jayway/JsonPath</a>
  * @see JsonPathExpectationsHelper
- * @since 5.0
+ * @since 1.0
  */
 public abstract class AbstractJsonPathAssertions<B> {
 

@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * A {@link MessageChannel} from which messages may be actively received through polling.
  *
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 public interface PollableChannel extends MessageChannel {
 

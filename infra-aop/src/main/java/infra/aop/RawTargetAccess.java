@@ -34,7 +34,7 @@ import infra.aop.scope.ScopedObject;
  *
  * @author Juergen Hoeller
  * @see ScopedObject
- * @since 4.0
+ * @since 1.0
  */
 public interface RawTargetAccess {
 

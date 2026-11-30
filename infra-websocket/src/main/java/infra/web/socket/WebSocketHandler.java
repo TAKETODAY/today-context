@@ -43,7 +43,7 @@ import infra.util.concurrent.Future;
  * this handler Wraps another {@link WebSocketHandler} instance and delegates to it.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2021/4/3 13:41
+ * @since 1.0
  */
 public abstract class WebSocketHandler {
 
@@ -107,7 +107,6 @@ public abstract class WebSocketHandler {
    * @return a {@code Future} which completes when the {@code WebSocketMessage}
    * may be reclaimed; or {@code null} if it may be reclaimed immediately
    * @see infra.web.socket.handler.ExceptionWebSocketHandler
-   * @since 5.0
    */
   public @Nullable Future<Void> handleMessage(WebSocketSession session, WebSocketMessage message) {
     if (delegate != null) {

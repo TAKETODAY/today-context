@@ -20,7 +20,7 @@ package infra.web.server;
  * Factory interface that can be used to create a {@link WebServer}.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/4/25 16:46
+ * @since 1.0
  */
 public interface GenericWebServerFactory extends WebServerFactory {
 

@@ -36,7 +36,7 @@ import infra.util.Assert;
  * mechanism used in sub-classes.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractUriTemplateHandler implements UriTemplateHandler {
 

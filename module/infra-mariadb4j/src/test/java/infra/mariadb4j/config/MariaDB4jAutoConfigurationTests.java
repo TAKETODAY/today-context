@@ -27,7 +27,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2026/3/22 09:24
+ * @since 1.0
  */
 class MariaDB4jAutoConfigurationTests {
 

@@ -39,7 +39,7 @@ import infra.lang.Constant;
  * @see #setPrefix
  * @see #setSuffix
  * @see #createInvocationTraceName
- * @since 3.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public abstract class AbstractMonitoringInterceptor extends AbstractTraceInterceptor {

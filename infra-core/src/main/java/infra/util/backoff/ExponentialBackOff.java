@@ -56,7 +56,7 @@ import infra.util.Assert;
  * @author Stephane Nicoll
  * @author Gary Russell
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ExponentialBackOff implements BackOff {
 
@@ -67,7 +67,6 @@ public class ExponentialBackOff implements BackOff {
 
   /**
    * The default jitter value for each interval: {@value} ms.
-   * @since 5.0
    */
   public static final long DEFAULT_JITTER = 0;
 
@@ -155,7 +154,6 @@ public class ExponentialBackOff implements BackOff {
    * so the full configured jitter is applied directly as a random interval in
    * the range from {@code 0} to {@code min(jitter, maxInterval)}.
    * @param jitter the jitter value in milliseconds
-   * @since 5.0
    */
   public void setJitter(long jitter) {
     Assert.isTrue(jitter >= 0, () -> "Invalid jitter '" + jitter + "': must be >= 0.");
@@ -164,7 +162,6 @@ public class ExponentialBackOff implements BackOff {
 
   /**
    * Return the jitter value to apply for each interval in milliseconds.
-   * @since 5.0
    */
   public long getJitter() {
     return this.jitter;

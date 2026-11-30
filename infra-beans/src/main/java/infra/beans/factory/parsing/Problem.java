@@ -31,7 +31,7 @@ import infra.util.Assert;
  * @author Rob Harrop
  * @author Juergen Hoeller
  * @see ProblemReporter
- * @since 4.0
+ * @since 1.0
  */
 public class Problem {
 

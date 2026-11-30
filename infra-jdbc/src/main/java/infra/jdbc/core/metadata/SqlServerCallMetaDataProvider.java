@@ -28,7 +28,7 @@ import java.sql.SQLException;
  * This class is intended for internal use by the Simple JDBC classes.
  *
  * @author Thomas Risberg
- * @since 4.0
+ * @since 1.0
  */
 public class SqlServerCallMetaDataProvider extends GenericCallMetaDataProvider {
 

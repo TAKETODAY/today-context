@@ -87,7 +87,7 @@ import infra.test.context.support.DirtiesContextTestExecutionListener;
  * @see ContextConfiguration
  * @see DirtiesContextBeforeModesTestExecutionListener
  * @see DirtiesContextTestExecutionListener
- * @since 4.0
+ * @since 1.0
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)

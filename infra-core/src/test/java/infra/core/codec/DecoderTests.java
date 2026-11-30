@@ -21,6 +21,7 @@ import org.reactivestreams.Publisher;
 
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 import infra.core.ResolvableType;
 import infra.core.io.buffer.DataBuffer;
@@ -31,10 +32,12 @@ import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/11/20 21:59
+ * @since 1.0
  */
 class DecoderTests {
 
@@ -90,6 +93,53 @@ class DecoderTests {
     assertThatExceptionOfType(DecodingException.class)
             .isThrownBy(() -> decoder.decode(buffer, targetType, null, null))
             .withMessageContaining("Failed to decode");
+  }
+
+  @Test
+  void doesNotAdvertiseMimeTypesForUnsupportedTargets() {
+    Decoder<String> decoder = new TestDecoder();
+    assertThat(decoder.getDecodableMimeTypes(ResolvableType.forClass(Integer.class))).isEmpty();
+  }
+
+  @Test
+  void preservesTheOriginalCodecException() {
+    var failure = new DecodingException("invalid input");
+    Decoder<String> decoder = new TestDecoder() {
+      @Override
+      public Mono<String> decodeToMono(Publisher<DataBuffer> inputStream, ResolvableType elementType,
+              MimeType mimeType, Map<String, Object> hints) {
+        return Mono.error(failure);
+      }
+    };
+
+    assertThatExceptionOfType(DecodingException.class)
+            .isThrownBy(() -> decoder.decode(DefaultDataBufferFactory.sharedInstance.allocateBuffer(),
+                    ResolvableType.forClass(String.class), null, null))
+            .isSameAs(failure);
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void translatesAnInterruptedResultRetrieval() throws Exception {
+    var interruption = new InterruptedException("decoding interrupted");
+    CompletableFuture<String> future = mock(CompletableFuture.class);
+    given(future.isDone()).willReturn(true);
+    given(future.get()).willThrow(interruption);
+    Mono<String> decoded = mock(Mono.class);
+    given(decoded.toFuture()).willReturn(future);
+    Decoder<String> decoder = new TestDecoder() {
+      @Override
+      public Mono<String> decodeToMono(Publisher<DataBuffer> inputStream, ResolvableType elementType,
+              MimeType mimeType, Map<String, Object> hints) {
+        return decoded;
+      }
+    };
+
+    assertThatExceptionOfType(DecodingException.class)
+            .isThrownBy(() -> decoder.decode(DefaultDataBufferFactory.sharedInstance.allocateBuffer(),
+                    ResolvableType.forClass(String.class), null, null))
+            .withMessage("Interrupted during decode")
+            .withCause(interruption);
   }
 
   static class TestDecoder implements Decoder<String> {

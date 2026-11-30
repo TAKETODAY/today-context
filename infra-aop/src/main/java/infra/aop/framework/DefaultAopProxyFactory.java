@@ -46,7 +46,7 @@ import infra.util.ClassUtils;
  * @see AdvisedSupport#setOptimize
  * @see AdvisedSupport#setProxyTargetClass
  * @see AdvisedSupport#setInterfaces
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultAopProxyFactory implements AopProxyFactory, Serializable {
 

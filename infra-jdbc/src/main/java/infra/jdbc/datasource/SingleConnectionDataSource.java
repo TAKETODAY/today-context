@@ -53,7 +53,7 @@ import infra.util.ObjectUtils;
  * @see #getConnection()
  * @see Connection#close()
  * @see DataSourceUtils#releaseConnection
- * @since 4.0
+ * @since 1.0
  */
 public class SingleConnectionDataSource extends DriverManagerDataSource
         implements SmartDataSource, DisposableBean, AutoCloseable {

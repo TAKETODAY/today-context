@@ -52,7 +52,7 @@ import reactor.core.publisher.Mono;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class WebClientAdapter extends AbstractReactorHttpExchangeAdapter {
 
@@ -131,7 +131,6 @@ public final class WebClientAdapter extends AbstractReactorHttpExchangeAdapter {
    * Build a request from the given {@code HttpRequestValues}.
    * @param values the values to use
    * @return the request spec
-   * @since 5.0
    */
   public WebClient.RequestBodySpec newRequest(HttpRequestValues values) {
     HttpMethod httpMethod = values.getHttpMethod();

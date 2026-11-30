@@ -47,7 +47,7 @@ import infra.util.function.ThrowingFunction;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see CaffeineCacheManager
- * @since 3.0 2020-08-15 19:50
+ * @since 1.0
  */
 @SuppressWarnings("unchecked")
 public class CaffeineCache extends AbstractValueAdaptingCache {
@@ -126,7 +126,6 @@ public class CaffeineCache extends AbstractValueAdaptingCache {
    * @throws IllegalStateException if no AsyncCache is available
    * @see #CaffeineCache(String, AsyncCache, boolean)
    * @see CaffeineCacheManager#setAsyncCacheMode
-   * @since 4.0
    */
   public final AsyncCache<Object, Object> getAsyncCache() {
     Assert.state(asyncCache != null,

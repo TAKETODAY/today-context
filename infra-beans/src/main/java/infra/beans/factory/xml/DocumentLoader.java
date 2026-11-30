@@ -30,7 +30,7 @@ import infra.util.xml.XmlValidationModeDetector;
  *
  * @author Rob Harrop
  * @see DefaultDocumentLoader
- * @since 4.0
+ * @since 1.0
  */
 public interface DocumentLoader {
 

@@ -20,8 +20,12 @@ package infra.web.handler.function;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
@@ -29,15 +33,24 @@ import java.util.Collections;
 import infra.http.CacheControl;
 import infra.http.MediaType;
 import infra.http.converter.json.JacksonJsonHttpMessageConverter;
+import infra.http.server.ServerHttpResponse;
+import infra.web.ServerHttpExchange;
+import infra.web.async.DeferredResult;
+import infra.web.async.WebAsyncManager;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIOException;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.BDDMockito.willThrow;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/9/17 14:39
+ * @since 1.0
  */
 class StreamingServerResponseTests {
 
@@ -127,6 +140,87 @@ class StreamingServerResponseTests {
             {"name":"John","age":51}
             {"name":"Jane","age":42}
             """);
+  }
+
+  @Test
+  void publishesAnExplicitErrorThroughTheDeferredResult() throws Exception {
+    var failure = new IOException("stream error");
+    var output = mock(ServerHttpResponse.class);
+    var manager = mock(WebAsyncManager.class);
+    var exchange = mock(ServerHttpExchange.class);
+    given(exchange.asHttpOutputMessage()).willReturn(output);
+    given(exchange.asyncManager()).willReturn(manager);
+    var response = (StreamingServerResponse) ServerResponse.ok().stream(stream -> stream
+            .onTimeout(() -> { })
+            .onError(error -> { })
+            .onComplete(() -> { })
+            .error(failure));
+
+    response.writeToInternal(exchange, Collections::emptyList);
+
+    var result = ArgumentCaptor.forClass(DeferredResult.class);
+    then(manager).should().startDeferredResultProcessing(result.capture());
+    assertThat(result.getValue().getResult()).isSameAs(failure);
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = { false, true })
+  void stopsSendingAfterAnOutputFailure(boolean onFlush) throws Exception {
+    var failure = new IOException("closed output");
+    var output = mock(ServerHttpResponse.class);
+    var manager = mock(WebAsyncManager.class);
+    var exchange = mock(ServerHttpExchange.class);
+    given(exchange.asHttpOutputMessage()).willReturn(output);
+    given(exchange.asyncManager()).willReturn(manager);
+    byte[] bytes = { 1 };
+    if (onFlush) {
+      willThrow(failure).given(output).flush();
+    }
+    else {
+      var body = mock(OutputStream.class);
+      given(output.getBody()).willReturn(body);
+      willThrow(failure).given(body).write(bytes);
+    }
+    var response = (StreamingServerResponse) ServerResponse.ok().stream(stream -> {
+      assertThatIOException().isThrownBy(() -> {
+        if (onFlush) {
+          stream.flush();
+        }
+        else {
+          stream.write(bytes);
+        }
+      }).isSameAs(failure);
+      stream.flush();
+      stream.error(failure);
+      stream.complete();
+    });
+
+    response.writeToInternal(exchange, Collections::emptyList);
+
+    var result = ArgumentCaptor.forClass(DeferredResult.class);
+    then(manager).should().startDeferredResultProcessing(result.capture());
+    assertThat(result.getValue().hasResult()).isFalse();
+  }
+
+  @Test
+  void completionReportsAFlushFailureThroughTheDeferredResult() throws Exception {
+    var failure = new IOException("cannot flush");
+    var output = mock(ServerHttpResponse.class);
+    var manager = mock(WebAsyncManager.class);
+    var exchange = mock(ServerHttpExchange.class);
+    given(exchange.asHttpOutputMessage()).willReturn(output);
+    given(exchange.asyncManager()).willReturn(manager);
+    willThrow(failure).given(output).flush();
+    var response = (StreamingServerResponse) ServerResponse.ok().stream(stream -> {
+      stream.write(new Person("No matching converter", 0));
+      stream.complete();
+    });
+
+    response.writeToInternal(exchange, Collections::emptyList);
+
+    var result = ArgumentCaptor.forClass(DeferredResult.class);
+    then(manager).should().startDeferredResultProcessing(result.capture());
+    assertThat(result.getValue().getResult()).isSameAs(failure);
   }
 
   record Person(String name, int age) {

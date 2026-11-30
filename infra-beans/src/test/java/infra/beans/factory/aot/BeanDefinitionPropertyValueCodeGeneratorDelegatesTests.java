@@ -68,7 +68,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Phillip Webb
  * @author Sebastien Deleuze
  * @see BeanDefinitionPropertyValueCodeGeneratorDelegatesTests
- * @since 4.0
+ * @since 1.0
  */
 class BeanDefinitionPropertyValueCodeGeneratorDelegatesTests {
 

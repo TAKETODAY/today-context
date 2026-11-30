@@ -70,7 +70,6 @@ dependencies {
   optional 'org.apache.commons:commons-fileupload2-core'
 
   testFixturesImplementation(testFixtures(project(":infra-web")))
-  testFixturesImplementation(testFixtures(project(":infra-http-reactive")))
 
   testImplementation(project(":infra-core-test"))
   testImplementation(project(":infra-oxm"))

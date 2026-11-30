@@ -51,7 +51,7 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/7 21:35
+ * @since 1.0
  */
 public abstract class AbstractWebSocketIntegrationTests {
 

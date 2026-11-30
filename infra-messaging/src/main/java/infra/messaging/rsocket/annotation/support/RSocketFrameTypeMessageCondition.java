@@ -38,7 +38,7 @@ import io.rsocket.frame.FrameType;
  * stream requests.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class RSocketFrameTypeMessageCondition extends AbstractMessageCondition<RSocketFrameTypeMessageCondition> {
 
@@ -183,7 +183,6 @@ public class RSocketFrameTypeMessageCondition extends AbstractMessageCondition<R
    * @param cardinalityOut -- the response cardinality: 0 for no output
    * payloads, 1 for a single payload, and 2 for many payloads.
    * @return a condition to use for matching the interaction type
-   * @since 5.0
    */
   public static RSocketFrameTypeMessageCondition getCondition(int cardinalityIn, int cardinalityOut) {
     return switch (cardinalityIn) {

@@ -78,7 +78,7 @@ import infra.persistence.support.DefaultEntityManager;
  * @see ParameterSource
  * @see Restriction
  * @see OrderSpec
- * @since 4.0 2024/3/31 15:51
+ * @since 1.0
  */
 public interface QueryCondition extends ParameterSource {
 
@@ -93,7 +93,6 @@ public interface QueryCondition extends ParameterSource {
    * @param platform the database platform whose rendering rules apply
    * @param metadata the metadata of the entity being queried
    * @param sql the buffer to append the rendered WHERE clause to
-   * @since 5.0
    */
   default void appendWhereClause(Platform platform, EntityMetadata metadata, StringBuilder sql) {
     Restrictions.append(platform, collectRestrictions(metadata), sql);
@@ -105,7 +104,6 @@ public interface QueryCondition extends ParameterSource {
    * @param metadata the metadata of the entity being queried
    * @return a new mutable list of restrictions; empty when the entity declares no condition
    * @see #collectRestrictions(EntityMetadata, List)
-   * @since 5.0
    */
   default List<Restriction> collectRestrictions(EntityMetadata metadata) {
     ArrayList<Restriction> restrictions = new ArrayList<>();

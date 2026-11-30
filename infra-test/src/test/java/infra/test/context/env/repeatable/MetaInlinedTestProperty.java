@@ -30,7 +30,7 @@ import infra.test.context.TestPropertySource;
  * {@link TestPropertySource @TestPropertySource}.
  *
  * @author Anatoliy Korovin
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

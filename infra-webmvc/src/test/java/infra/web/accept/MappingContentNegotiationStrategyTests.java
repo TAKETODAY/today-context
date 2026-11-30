@@ -35,7 +35,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * A test fixture with a test sub-class of AbstractMappingContentNegotiationStrategy.
  *
  * @author Rossen Stoyanchev
- * @since 4.0
+ * @since 1.0
  */
 class MappingContentNegotiationStrategyTests {
 

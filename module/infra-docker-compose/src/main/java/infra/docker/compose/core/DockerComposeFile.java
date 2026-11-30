@@ -41,7 +41,7 @@ import infra.util.Assert;
  * @see #of(File)
  * @see #of(Collection)
  * @see #find(File)
- * @since 5.0
+ * @since 1.0
  */
 public final class DockerComposeFile {
 

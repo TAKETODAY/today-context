@@ -27,7 +27,7 @@ import infra.context.ApplicationContext;
  * @author Juergen Hoeller
  * @author TODAY 2021/11/12 17:07
  * @see ContextStartedEvent
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class ContextStoppedEvent extends ApplicationContextEvent {

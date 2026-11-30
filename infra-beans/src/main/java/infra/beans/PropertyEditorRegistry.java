@@ -35,7 +35,7 @@ import java.beans.PropertyEditor;
  * @see PropertyEditorRegistrar
  * @see BeanWrapper
  * @see infra.validation.DataBinder
- * @since 4.0 2022/2/17 17:41
+ * @since 1.0
  */
 public interface PropertyEditorRegistry {
 

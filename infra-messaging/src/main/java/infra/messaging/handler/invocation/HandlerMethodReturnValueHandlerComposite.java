@@ -32,7 +32,7 @@ import infra.messaging.Message;
  * A HandlerMethodReturnValueHandler that wraps and delegates to others.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class HandlerMethodReturnValueHandlerComposite implements AsyncHandlerMethodReturnValueHandler {
 
@@ -47,7 +47,6 @@ public class HandlerMethodReturnValueHandlerComposite implements AsyncHandlerMet
    * Set an alternative logger to use than the one based on the class name.
    *
    * @param logger the logger to use
-   * @since 5.0
    */
   public void setLogger(Logger logger) {
     this.logger = logger;
@@ -56,7 +55,6 @@ public class HandlerMethodReturnValueHandlerComposite implements AsyncHandlerMet
   /**
    * Return the currently configured Logger.
    *
-   * @since 5.0
    */
   public Logger getLogger() {
     return logger;

@@ -44,7 +44,7 @@ import infra.util.CollectionUtils;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see EnableTransactionManagement
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractTransactionManagementConfiguration implements ImportAware {
 
@@ -78,9 +78,6 @@ public abstract class AbstractTransactionManagementConfiguration implements Impo
     this.txManager = configurer.annotationDrivenTransactionManager();
   }
 
-  /**
-   * @since 5.0
-   */
   @Component
   @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
   public TransactionAttributeSource transactionAttributeSource() {

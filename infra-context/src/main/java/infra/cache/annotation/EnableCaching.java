@@ -170,7 +170,7 @@ import infra.core.Ordered;
  * @see CachingConfigurationSelector
  * @see ProxyCachingConfiguration
  * @see infra.cache.aspectj.AspectJCachingConfiguration
- * @since 4.0
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

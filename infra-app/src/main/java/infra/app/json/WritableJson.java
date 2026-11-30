@@ -35,7 +35,7 @@ import infra.util.Assert;
  * @author Phillip Webb
  * @author Moritz Halbritter
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/2/22 17:31
+ * @since 1.0
  */
 @FunctionalInterface
 public interface WritableJson {

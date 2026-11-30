@@ -32,7 +32,7 @@ import infra.util.StringUtils;
  * @author Juergen Hoeller
  * @author Dave Syer
  * @author Chris Beams
- * @since 4.0
+ * @since 1.0
  */
 class PropertyPlaceholderBeanDefinitionParser extends AbstractPropertyLoadingBeanDefinitionParser {
 

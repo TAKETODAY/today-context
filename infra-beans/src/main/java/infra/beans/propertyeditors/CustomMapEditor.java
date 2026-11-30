@@ -36,7 +36,7 @@ import infra.util.ReflectionUtils;
  * @author Juergen Hoeller
  * @see Map
  * @see SortedMap
- * @since 4.0
+ * @since 1.0
  */
 public class CustomMapEditor extends PropertyEditorSupport {
 

@@ -58,7 +58,7 @@ import infra.util.Assert;
  * @see java.nio.file.Path
  * @see java.nio.file.Files
  * @see FileSystemResource
- * @since 4.0 2022/3/25 11:45
+ * @since 1.0
  */
 public class PathResource extends AbstractResource implements WritableResource {
 

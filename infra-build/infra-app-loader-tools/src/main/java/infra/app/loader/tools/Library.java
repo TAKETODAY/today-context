@@ -34,7 +34,7 @@ import infra.util.Assert;
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Libraries
- * @since 4.0
+ * @since 1.0
  */
 public class Library {
 
@@ -74,7 +74,6 @@ public class Library {
    * @param local if the library is local (part of the same build) to the application
    * that is being packaged
    * @param included if the library is included in the uber jar
-   * @since 2.4.8
    */
   public Library(@Nullable String name, @Nullable File file, @Nullable LibraryScope scope,
           @Nullable LibraryCoordinates coordinates, boolean unpackRequired, boolean local, boolean included) {

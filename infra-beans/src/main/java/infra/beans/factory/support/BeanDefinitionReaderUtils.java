@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  * @author Rob Harrop
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultBeanDefinitionDocumentReader
- * @since 4.0 2022/3/6 22:20
+ * @since 1.0
  */
 public abstract class BeanDefinitionReaderUtils {
 

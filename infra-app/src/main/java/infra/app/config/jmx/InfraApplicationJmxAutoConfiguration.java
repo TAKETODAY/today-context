@@ -32,7 +32,7 @@ import infra.stereotype.Component;
  * @author Andy Wilkinson
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see InfraApplicationMXBean
- * @since 4.0
+ * @since 1.0
  */
 @DisableDIAutoConfiguration(after = infra.app.config.jmx.JmxAutoConfiguration.class)
 @ConditionalOnProperty(prefix = "app.admin", value = "enabled", havingValue = "true", matchIfMissing = false)

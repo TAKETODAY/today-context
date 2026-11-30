@@ -54,6 +54,20 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class TestContextAnnotationUtilsTests {
 
+  @Test
+  void enclosingConfigurationModeAcceptsWhitespaceAndIgnoresCase() {
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from("  oVeRrIdE  "))
+            .isEqualTo(NestedTestConfiguration.EnclosingConfiguration.OVERRIDE);
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from(" inherit "))
+            .isEqualTo(NestedTestConfiguration.EnclosingConfiguration.INHERIT);
+  }
+
+  @Test
+  void enclosingConfigurationModeIsAbsentForNullOrUnsupportedNames() {
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from(null)).isNull();
+    assertThat(NestedTestConfiguration.EnclosingConfiguration.from("unsupported")).isNull();
+  }
+
   @Nested
   @DisplayName("searchEnclosingClass() tests")
   class SearchEnclosingClassTests {
@@ -212,27 +226,18 @@ class TestContextAnnotationUtilsTests {
               ClassWithLocalMetaAnnotationAndMetaAnnotatedInterface.class, "meta2", Meta2.class);
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     void findAnnotationDescriptorOnMetaMetaAnnotatedClass() {
       Class<?> startClass = MetaMetaAnnotatedClass.class;
       assertAtComponentOnComposedAnnotation(startClass, startClass, Meta2.class, "meta2");
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     void findAnnotationDescriptorOnMetaMetaMetaAnnotatedClass() {
       Class<?> startClass = MetaMetaMetaAnnotatedClass.class;
       assertAtComponentOnComposedAnnotation(startClass, startClass, Meta2.class, "meta2");
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     void findAnnotationDescriptorOnAnnotatedClassWithMissingTargetMetaAnnotation() {
       // InheritedAnnotationClass is NOT annotated or meta-annotated with @Component
@@ -241,9 +246,6 @@ class TestContextAnnotationUtilsTests {
       assertThat(descriptor).as("Should not find @Component on InheritedAnnotationClass").isNull();
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     void findAnnotationDescriptorOnMetaCycleAnnotatedClassWithMissingTargetMetaAnnotation() {
       AnnotationDescriptor<Component> descriptor = findAnnotationDescriptor(
@@ -510,9 +512,6 @@ class TestContextAnnotationUtilsTests {
               ClassWithLocalMetaAnnotationAndMetaAnnotatedInterface.class, "meta2", Meta2.class);
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     void findAnnotationDescriptorForTypesOnMetaMetaAnnotatedClass() {
       Class<?> startClass = MetaMetaAnnotatedClass.class;
@@ -520,9 +519,6 @@ class TestContextAnnotationUtilsTests {
               startClass, startClass, Meta2.class, "meta2");
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     void findAnnotationDescriptorForTypesOnMetaMetaMetaAnnotatedClass() {
       Class<?> startClass = MetaMetaMetaAnnotatedClass.class;
@@ -530,9 +526,6 @@ class TestContextAnnotationUtilsTests {
               startClass, startClass, Meta2.class, "meta2");
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     @SuppressWarnings("unchecked")
     void findAnnotationDescriptorForTypesOnAnnotatedClassWithMissingTargetMetaAnnotation() {
@@ -543,9 +536,6 @@ class TestContextAnnotationUtilsTests {
       assertThat(descriptor).as("Should not find @Component on InheritedAnnotationClass").isNull();
     }
 
-    /**
-     * @since 4.0.3
-     */
     @Test
     @SuppressWarnings("unchecked")
     void findAnnotationDescriptorForTypesOnMetaCycleAnnotatedClassWithMissingTargetMetaAnnotation() {

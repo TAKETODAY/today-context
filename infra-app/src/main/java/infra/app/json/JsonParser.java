@@ -36,7 +36,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @see BasicJsonParser
  * @see JacksonJsonParser
  * @see GsonJsonParser
- * @since 4.0
+ * @since 1.0
  */
 public interface JsonParser {
 

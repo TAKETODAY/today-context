@@ -20,7 +20,7 @@ import infra.core.style.ToStringBuilder;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2020-04-16 14:23
+ * @since 1.0
  */
 public class ErrorMessage {
 

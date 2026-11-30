@@ -29,7 +29,7 @@ import static infra.util.FeatureDetector.isPresent;
  * Factory for creating request executions with HTTP exchange adapters.
  *
  * @author <a href="https://github.com/TAKETODAY">TAKETODAY</a>
- * @since 5.0
+ * @since 1.0
  */
 final class HttpExchangeAdapterExecutionFactory implements RequestExecutionFactory<HttpRequestValues> {
 
@@ -134,7 +134,6 @@ final class HttpExchangeAdapterExecutionFactory implements RequestExecutionFacto
             || CompletionStage.class == parameterType || CompletableFuture.class == parameterType;
   }
 
-  // @since 5.0
   private static RequestExecution<HttpRequestValues> createResponseFunctionAsync(HttpExchangeAdapter client, Method method, MethodParameter param) {
     RequestExecution<HttpRequestValues> requestExecution = client.createRequestExecution(method, param, true);
     if (requestExecution != null) {

@@ -38,7 +38,7 @@ import infra.util.StringUtils;
  *
  * @author Stephane Nicoll
  * @see GeneratedResource
- * @since 5.0
+ * @since 1.0
  */
 public class GeneratedResources {
 

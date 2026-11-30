@@ -28,7 +28,7 @@ import java.util.function.Function;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see CompositeHealthContributor
- * @since 5.0
+ * @since 1.0
  */
 public non-sealed interface CompositeReactiveHealthContributor extends ReactiveHealthContributor, ReactiveHealthContributors {
 

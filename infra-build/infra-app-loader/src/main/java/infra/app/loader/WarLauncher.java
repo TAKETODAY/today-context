@@ -27,7 +27,7 @@ package infra.app.loader;
  * @author Andy Wilkinson
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public class WarLauncher extends ExecutableArchiveLauncher {
 

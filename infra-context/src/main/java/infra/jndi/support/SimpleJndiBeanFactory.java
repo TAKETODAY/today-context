@@ -67,7 +67,7 @@ import infra.jndi.TypeMismatchNamingException;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see StandardBeanFactory
  * @see CommonAnnotationBeanPostProcessor
- * @since 4.0 2022/3/5 12:11
+ * @since 1.0
  */
 public class SimpleJndiBeanFactory extends JndiLocatorSupport implements BeanFactory {
 

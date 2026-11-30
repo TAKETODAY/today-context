@@ -33,7 +33,7 @@ import infra.bytecode.core.MethodInfo;
 
 /**
  * @author TODAY
- * @since 2019-09-03 19:17
+ * @since 1.0
  */
 final class LazyLoaderGenerator implements CallbackGenerator {
 

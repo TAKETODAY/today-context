@@ -42,7 +42,7 @@ import infra.util.StringUtils;
  * @see #getConfigurationProperty(ConfigurationPropertyName)
  * @see #iterator()
  * @see #stream()
- * @since 4.0
+ * @since 1.0
  */
 public interface IterableConfigurationPropertySource
         extends ConfigurationPropertySource, Iterable<ConfigurationPropertyName> {

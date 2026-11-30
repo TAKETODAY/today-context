@@ -25,7 +25,7 @@ package infra.core.annotation.subpackage;
  * subclasses in different packages.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 public class PublicMethodOverridingSubclass extends PackagePrivateMethodSuperclass {
   @Override

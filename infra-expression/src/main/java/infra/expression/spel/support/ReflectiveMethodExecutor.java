@@ -37,7 +37,7 @@ import infra.util.ReflectionUtils;
  * @author Andy Clement
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ReflectiveMethodExecutor implements MethodExecutor {
 
@@ -70,7 +70,6 @@ public class ReflectiveMethodExecutor implements MethodExecutor {
    *
    * @param method the method to invoke
    * @param targetClass the target class to invoke the method on, or {@code null} if unknown
-   * @since 4.0
    */
   public ReflectiveMethodExecutor(Method method, @Nullable Class<?> targetClass) {
     this.originalMethod = method;

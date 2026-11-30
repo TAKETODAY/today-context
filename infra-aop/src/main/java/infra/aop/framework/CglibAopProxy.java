@@ -84,7 +84,7 @@ import infra.util.ReflectionUtils;
  * @author TODAY
  * @see AdvisedSupport#setProxyTargetClass
  * @see DefaultAopProxyFactory
- * @since 3.0 2021/2/1 21:47
+ * @since 1.0
  */
 class CglibAopProxy implements AopProxy, Serializable {
 
@@ -316,7 +316,6 @@ class CglibAopProxy implements AopProxy, Serializable {
    * configuration callback interface.
    *
    * @see AopProxyUtils#isConfigurationCallbackInterface(Class)
-   * @since 5.0
    */
   static boolean implementsOnlyConfigurationCallbackInterfaces(Method method, Set<Class<?>> ifcs) {
     boolean matched = false;

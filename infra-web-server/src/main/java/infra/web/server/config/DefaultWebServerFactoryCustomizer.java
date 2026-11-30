@@ -36,7 +36,7 @@ import infra.web.server.WebServerFactoryCustomizer;
  * @author Yunkun Huang
  * @author Scott Frederick
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/10/21 11:40
+ * @since 1.0
  */
 public class DefaultWebServerFactoryCustomizer implements WebServerFactoryCustomizer<ConfigurableWebServerFactory>, Ordered {
 

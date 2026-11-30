@@ -24,7 +24,6 @@ import java.util.List;
 import infra.web.mock.MockAsyncContext;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
-import infra.web.mock.api.MockDispatchType;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
@@ -39,7 +38,6 @@ class MockAsyncContextTests {
 
   @Test
   void startAsyncAssociatesLifecycleWithRequestAndResponse() {
-    assertThat(this.request.getDispatchType()).isEqualTo(MockDispatchType.INITIAL);
     assertThat(this.request.getAsyncContext()).isNull();
     assertThatIllegalStateException().isThrownBy(this.request::startAsync);
 

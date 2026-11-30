@@ -54,7 +54,7 @@ import infra.util.InfraStrategies;
  * @see Conditional
  * @see ConditionalOnClass
  * @see ConditionalOnMissingBean
- * @since 4.0 2022/3/5 22:44
+ * @since 1.0
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

@@ -50,7 +50,7 @@ import reactor.netty.http.client.HttpClientResponse;
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see reactor.netty.http.client.HttpClient
- * @since 4.0
+ * @since 1.0
  */
 class ReactorClientHttpResponse implements ClientHttpResponse {
 

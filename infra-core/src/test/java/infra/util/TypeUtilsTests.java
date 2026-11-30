@@ -23,13 +23,15 @@ import org.junit.jupiter.api.Test;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/3/22 20:20
+ * @since 1.0
  */
 class TypeUtilsTests {
 
@@ -128,6 +130,64 @@ class TypeUtilsTests {
 
     Type boundedType = ExtendedContainer.class.getGenericSuperclass();
     assertThat(TypeUtils.isAssignable(ContainerWithBounds.class, boundedType)).isTrue();
+  }
+
+  @Test
+  void acceptsOnlyArgumentsWithinWildcardBounds() throws Exception {
+    Type upper = argument("numbers");
+    Type lower = argument("integerConsumers");
+    assertThat(TypeUtils.isAssignable(upper, Integer.class)).isTrue();
+    assertThat(TypeUtils.isAssignable(upper, String.class)).isFalse();
+    assertThat(TypeUtils.isAssignable(lower, Number.class)).isTrue();
+    assertThat(TypeUtils.isAssignable(lower, Double.class)).isFalse();
+    assertThat(TypeUtils.isAssignable(upper, argument("integers"))).isTrue();
+    assertThat(TypeUtils.isAssignable(argument("integers"), upper)).isFalse();
+    assertThat(TypeUtils.isAssignable(lower, argument("numberConsumers"))).isTrue();
+    assertThat(TypeUtils.isAssignable(argument("numberConsumers"), lower)).isFalse();
+    assertThat(TypeUtils.isAssignable(upper, lower)).isFalse();
+    assertThat(TypeUtils.isAssignable(argument("any"), lower)).isTrue();
+  }
+
+  @Test
+  void comparesParameterizedArgumentsAndGenericArrayComponents() throws Exception {
+    Type numberLists = fieldType("numbers");
+    Type integerLists = fieldType("concreteIntegers");
+    assertThat(TypeUtils.isAssignable(numberLists, integerLists)).isTrue();
+    assertThat(TypeUtils.isAssignable(integerLists, numberLists)).isFalse();
+    assertThat(TypeUtils.isAssignable(numberLists, fieldType("map"))).isFalse();
+    assertThat(TypeUtils.isAssignable(fieldType("numberArray"), fieldType("integerArray"))).isTrue();
+    assertThat(TypeUtils.isAssignable(fieldType("numberArray"), List[].class)).isTrue();
+    assertThat(TypeUtils.isAssignable(fieldType("numberArray"), List.class)).isFalse();
+  }
+
+  private static Type argument(String field) throws NoSuchFieldException {
+    return ((ParameterizedType) fieldType(field)).getActualTypeArguments()[0];
+  }
+
+  private static Type fieldType(String field) throws NoSuchFieldException {
+    return GenericTypes.class.getDeclaredField(field).getGenericType();
+  }
+
+  static class GenericTypes {
+
+    List<?> any;
+
+    List<? extends Number> numbers;
+
+    List<? extends Integer> integers;
+
+    List<? super Integer> integerConsumers;
+
+    List<? super Number> numberConsumers;
+
+    List<Integer> concreteIntegers;
+
+    Map<String, Integer> map;
+
+    List<? extends Number>[] numberArray;
+
+    List<Integer>[] integerArray;
+
   }
 
 }

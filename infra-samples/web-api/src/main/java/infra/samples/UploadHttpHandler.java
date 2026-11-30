@@ -34,7 +34,7 @@ import infra.web.view.ViewRef;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/12/11 11:36
+ * @since 1.0
  */
 @RestController
 @RequestMapping("/upload")

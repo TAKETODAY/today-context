@@ -40,7 +40,7 @@ import static org.mockito.Mockito.when;
  * identical beans are mocked "by name" in the parent and in the child.
  *
  * @author Sam Brannen
- * @since 5.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextHierarchy({

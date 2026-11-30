@@ -47,7 +47,7 @@ import infra.app.loader.tools.BuildPropertiesWriter.ProjectDetails;
  * @author Stephane Nicoll
  * @author Vedran Pavic
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @Mojo(name = "build-info", defaultPhase = LifecyclePhase.GENERATE_RESOURCES, threadSafe = true)
 public class BuildInfoMojo extends AbstractMojo {

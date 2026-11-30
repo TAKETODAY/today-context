@@ -36,7 +36,7 @@ import java.sql.ShardingKey;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ShardingKeyDataSourceAdapter#setShardingKeyProvider
- * @since 4.0
+ * @since 1.0
  */
 public interface ShardingKeyProvider {
 

@@ -43,7 +43,7 @@ package infra.core;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author TODAY 2021/9/12 11:30
- * @since 4.0
+ * @since 1.0
  */
 public interface PriorityOrdered extends Ordered {
 

@@ -32,7 +32,7 @@ import infra.util.CollectionUtils;
  * @author Scott Frederick
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/20 23:13
+ * @since 1.0
  */
 public final class ErrorAttributeOptions {
 

@@ -49,7 +49,7 @@ import infra.util.StreamUtils;
  * @param <T> the converted object type
  * @author Arjen Poutsma
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractXmlHttpMessageConverter<T> extends AbstractHttpMessageConverter<T> {
 

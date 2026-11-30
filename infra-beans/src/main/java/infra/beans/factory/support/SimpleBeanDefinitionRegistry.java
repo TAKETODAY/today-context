@@ -37,7 +37,7 @@ import infra.util.StringUtils;
  * Can for example be used for testing bean definition readers.
  *
  * @author TODAY 2021/10/1 14:56
- * @since 4.0
+ * @since 1.0
  */
 public class SimpleBeanDefinitionRegistry extends DefaultAliasRegistry implements BeanDefinitionRegistry {
 
@@ -137,7 +137,6 @@ public class SimpleBeanDefinitionRegistry extends DefaultAliasRegistry implement
    * <p>Default is "true".
    *
    * @see #registerBeanDefinition
-   * @since 4.0
    */
   public void setAllowBeanDefinitionOverriding(boolean allowBeanDefinitionOverriding) {
     this.allowBeanDefinitionOverriding = allowBeanDefinitionOverriding;

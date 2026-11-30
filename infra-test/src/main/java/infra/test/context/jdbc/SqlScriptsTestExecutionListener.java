@@ -123,7 +123,7 @@ import static infra.core.io.ResourceLoader.CLASSPATH_URL_PREFIX;
  * @see TransactionalTestExecutionListener
  * @see ResourceDatabasePopulator
  * @see ScriptUtils
- * @since 4.0
+ * @since 1.0
  */
 public class SqlScriptsTestExecutionListener extends AbstractTestExecutionListener
         implements AotTestExecutionListener {

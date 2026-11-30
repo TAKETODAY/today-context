@@ -34,7 +34,7 @@ import infra.util.CollectionUtils;
  * (throwables) along with messages.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-11-03 13:15
+ * @since 1.0
  */
 public abstract class Logger implements Serializable {
 

@@ -28,7 +28,7 @@ import java.util.function.Predicate;
  * <p>Copied from the Moduliths project.
  *
  * @author Oliver Drotbohm
- * @since 4.0
+ * @since 1.0
  */
 public interface PublishedEvents {
 

@@ -54,7 +54,7 @@ import infra.web.util.UriBuilderFactory;
  * @author Olga Maciaszek-Sharma
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public final class RestClientAdapter implements HttpExchangeAdapter {
 
@@ -123,7 +123,6 @@ public final class RestClientAdapter implements HttpExchangeAdapter {
    * Build a request from the given {@code HttpRequestValues}.
    * @param values the values to use
    * @return the request spec
-   * @since 5.0
    */
   public RestClient.RequestBodySpec newRequest(HttpRequestValues values) {
     HttpMethod method = values.getHttpMethod();
@@ -201,7 +200,6 @@ public final class RestClientAdapter implements HttpExchangeAdapter {
    *
    * @param asyncExecutor for async request
    * @see RestClient.RequestHeadersSpec#async(Executor)
-   * @since 5.0
    */
   public static RestClientAdapter create(RestClient restClient, @Nullable Executor asyncExecutor) {
     return new RestClientAdapter(restClient, asyncExecutor);

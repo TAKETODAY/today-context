@@ -30,7 +30,7 @@ import infra.web.HandlerInterceptor;
  * @author Rossen Stoyanchev
  * @author Keith Donald
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/8/30 21:43
+ * @since 1.0
  */
 public class InterceptorRegistry {
 

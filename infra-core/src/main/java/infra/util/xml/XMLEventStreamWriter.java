@@ -38,7 +38,7 @@ import javax.xml.stream.events.StartElement;
  *
  * @author Arjen Poutsma
  * @see StaxUtils#createEventStreamWriter(XMLEventWriter, XMLEventFactory)
- * @since 4.0
+ * @since 1.0
  */
 class XMLEventStreamWriter implements XMLStreamWriter {
 

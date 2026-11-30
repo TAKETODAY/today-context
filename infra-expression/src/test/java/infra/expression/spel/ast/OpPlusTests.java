@@ -42,7 +42,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * @author Ivo Smid
  * @author Chris Beams
  * @see OpPlus
- * @since 4.0
+ * @since 1.0
  */
 public class OpPlusTests {
 

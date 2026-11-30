@@ -20,7 +20,7 @@ package infra.messaging;
  * Defines methods for sending messages.
  *
  * @author Mark Fisher
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface MessageChannel {

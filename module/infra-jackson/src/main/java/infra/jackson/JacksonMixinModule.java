@@ -31,7 +31,7 @@ import tools.jackson.databind.module.SimpleModule;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see JacksonMixin
- * @since 4.0 2022/10/29 21:29
+ * @since 1.0
  */
 public class JacksonMixinModule extends SimpleModule {
 

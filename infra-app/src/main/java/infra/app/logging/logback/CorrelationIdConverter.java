@@ -36,7 +36,7 @@ import infra.core.env.Environment;
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see MDCConverter
- * @since 4.0 2023/7/2 16:20
+ * @since 1.0
  */
 @SuppressWarnings("NullAway")
 public class CorrelationIdConverter extends DynamicConverter<ILoggingEvent> {

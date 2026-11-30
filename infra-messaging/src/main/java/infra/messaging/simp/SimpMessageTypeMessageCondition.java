@@ -33,7 +33,7 @@ import infra.messaging.handler.AbstractMessageCondition;
  * {@link SimpMessageHeaderAccessor#getMessageType(Map)}.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public class SimpMessageTypeMessageCondition extends AbstractMessageCondition<SimpMessageTypeMessageCondition> {
 

@@ -28,7 +28,7 @@ import infra.bytecode.core.MethodInfo;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 2019-09-03 19:15
+ * @since 1.0
  */
 final class FixedValueGenerator implements CallbackGenerator {
 

@@ -53,7 +53,7 @@ import infra.util.StringUtils;
  * @author Andy Wilkinson
  * @author Diego Berrueta
  * @author Camille Vienot
- * @since 4.0
+ * @since 1.0
  */
 public class JsonContentAssert extends AbstractAssert<JsonContentAssert, CharSequence> {
 
@@ -78,7 +78,6 @@ public class JsonContentAssert extends AbstractAssert<JsonContentAssert, CharSeq
    * @param resourceLoadClass the source class used to load resources
    * @param charset the charset of the JSON resources
    * @param json the actual JSON content
-   * @since 4.0
    */
   public JsonContentAssert(Class<?> resourceLoadClass, Charset charset, CharSequence json) {
     this(resourceLoadClass, charset, json, Configuration.defaultConfiguration());
@@ -815,7 +814,6 @@ public class JsonContentAssert extends AbstractAssert<JsonContentAssert, CharSeq
    * @return {@code this} assertion object
    * @throws AssertionError if the value at the given path is missing
    * @see #hasJsonPathValue(CharSequence, Object...)
-   * @since 4.0
    */
   public JsonContentAssert hasJsonPath(CharSequence expression, Object... args) {
     new JsonPathValue(expression, args).assertHasPath();
@@ -936,7 +934,6 @@ public class JsonContentAssert extends AbstractAssert<JsonContentAssert, CharSeq
    * @return {@code this} assertion object
    * @throws AssertionError if the value at the given path is not missing
    * @see #doesNotHaveJsonPathValue(CharSequence, Object...)
-   * @since 4.0
    */
   public JsonContentAssert doesNotHaveJsonPath(CharSequence expression, Object... args) {
     new JsonPathValue(expression, args).assertDoesNotHavePath();

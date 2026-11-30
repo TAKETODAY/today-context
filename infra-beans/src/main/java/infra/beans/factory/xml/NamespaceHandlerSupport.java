@@ -42,7 +42,7 @@ import infra.beans.factory.config.BeanDefinitionHolder;
  * @author Juergen Hoeller
  * @see #registerBeanDefinitionParser(String, BeanDefinitionParser)
  * @see #registerBeanDefinitionDecorator(String, BeanDefinitionDecorator)
- * @since 4.0
+ * @since 1.0
  */
 public abstract class NamespaceHandlerSupport implements NamespaceHandler {
 

@@ -45,7 +45,7 @@ import infra.web.cors.CorsConfiguration;
  * @author Sebastien Deleuze
  * @author Sam Brannen
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2019-12-08 18:14
+ * @since 1.0
  */
 @Documented
 @Target({ ElementType.TYPE, ElementType.METHOD })

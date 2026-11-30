@@ -29,7 +29,7 @@ import infra.util.CollectionUtils;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/6/17 15:42
+ * @since 1.0
  */
 public class QueryBuilder extends SimpleSelectQueryStatement implements QueryCondition {
 

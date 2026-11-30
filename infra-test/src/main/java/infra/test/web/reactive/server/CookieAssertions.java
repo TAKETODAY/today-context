@@ -31,7 +31,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  *
  * @author Rossen Stoyanchev
  * @author Rob Worsnop
- * @since 4.0
+ * @since 1.0
  */
 public class CookieAssertions extends AbstractCookieAssertions<ExchangeResult, WebTestClient.ResponseSpec> {
 

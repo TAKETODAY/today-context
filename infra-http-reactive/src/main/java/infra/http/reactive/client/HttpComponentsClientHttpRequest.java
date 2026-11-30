@@ -52,7 +52,7 @@ import static infra.http.MediaType.ALL_VALUE;
  * @author Martin Tarjányi
  * @author Arjen Poutsma
  * @see <a href="https://hc.apache.org/index.html">Apache HttpComponents</a>
- * @since 4.0
+ * @since 1.0
  */
 class HttpComponentsClientHttpRequest extends AbstractClientHttpRequest {
 

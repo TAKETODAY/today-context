@@ -37,7 +37,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 /**
  * @author Juergen Hoeller
  * @author Stephane Nicoll
- * @since 07.03.2006
+ * @since 1.0
  */
 class DataBinderFieldAccessTests {
 

@@ -31,7 +31,7 @@ import java.util.Objects;
  * cached, since the outcome may differ between class loaders.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0
+ * @since 1.0
  */
 public final class Feature {
 

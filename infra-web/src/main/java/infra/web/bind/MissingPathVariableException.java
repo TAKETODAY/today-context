@@ -29,7 +29,7 @@ import infra.http.HttpStatus;
  * declared on the method parameter.
  *
  * @author TODAY 2021/4/30 22:06
- * @since 3.0
+ * @since 1.0
  */
 public class MissingPathVariableException extends MissingRequestValueException {
 

@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  * level and then propagates it.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2024/12/2 16:44
+ * @since 1.0
  */
 final class PropagatingErrorHandler extends LoggingErrorHandler {
 

@@ -45,7 +45,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
  * Unit tests for {@link BootstrapTestUtils} involving {@link MergedContextConfiguration}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUtilsTests {
 
@@ -57,9 +57,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
     assertMergedConfig(mergedConfig, testClass, EMPTY_STRING_ARRAY, EMPTY_CLASS_ARRAY, DelegatingSmartContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   @Disabled("InfraStrategies 加载问题")
   void buildMergedConfigWithContextConfigurationWithoutLocationsClassesOrInitializers() {
@@ -228,9 +225,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
     assertThat(mergedConfig.getPropertySourceProperties()).isEmpty();
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForNestedTestClassWithInheritedConfig() {
     Class<?> testClass = OuterTestCase.NestedTestCaseWithInheritedConfig.class;
@@ -241,9 +235,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             AnnotationConfigContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForNestedTestClassWithMergedInheritedConfig() {
     Class<?> testClass = OuterTestCase.NestedTestCaseWithMergedInheritedConfig.class;
@@ -254,9 +245,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             AnnotationConfigContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForNestedTestClassWithOverriddenConfig() {
     Class<?> testClass = OuterTestCase.NestedTestCaseWithOverriddenConfig.class;
@@ -267,9 +255,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             DelegatingSmartContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForDoubleNestedTestClassWithInheritedOverriddenConfig() {
     Class<?> testClass = OuterTestCase.NestedTestCaseWithOverriddenConfig.DoubleNestedTestCaseWithInheritedOverriddenConfig.class;
@@ -280,9 +265,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             DelegatingSmartContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForContextHierarchy() {
     Class<?> testClass = ContextHierarchyOuterTestCase.class;
@@ -302,9 +284,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             AnnotationConfigContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForNestedTestClassWithInheritedConfigForContextHierarchy() {
     Class<?> enclosingTestClass = ContextHierarchyOuterTestCase.class;
@@ -322,9 +301,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             AnnotationConfigContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForNestedTestClassWithMergedInheritedConfigForContextHierarchy() {
     Class<?> testClass = ContextHierarchyOuterTestCase.NestedTestCaseWithMergedInheritedConfig.class;
@@ -341,9 +317,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             AnnotationConfigContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   public void buildMergedConfigForNestedTestClassWithOverriddenConfigForContextHierarchy() {
     Class<?> testClass = ContextHierarchyOuterTestCase.NestedTestCaseWithOverriddenConfig.class;
@@ -359,9 +332,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
             array(BarConfig.class), AnnotationConfigContextLoader.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void buildMergedConfigWithDuplicateConfigurationOnSuperclassAndSubclass() {
     compareApplesToApples(AppleConfigTestCase.class, DuplicateConfigAppleConfigTestCase.class);
@@ -370,9 +340,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
     compareApplesToOranges(DuplicateConfigApplesAndOrangesConfigTestCase.class, SubDuplicateConfigApplesAndOrangesConfigTestCase.class);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void buildMergedConfigWithDuplicateConfigurationOnEnclosingClassAndNestedClass() {
     compareApplesToApples(AppleConfigTestCase.class, AppleConfigTestCase.Nested.class);
@@ -411,9 +378,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
     assertThat(parentMergedConfig).isEqualTo(childMergedConfig);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void buildMergedConfigWithEmptyConfigurationOnSuperclassAndSubclass() {
     // not equal because different defaults are detected for each class
@@ -443,9 +407,6 @@ class BootstrapTestUtilsMergedConfigTests extends AbstractContextConfigurationUt
     assertThat(childMergedConfig).isNotEqualTo(grandchildMergedConfig);
   }
 
-  /**
-   * @since 4.0
-   */
   @Test
   void buildMergedConfigWithEmptyConfigurationOnEnclosingClassAndExplicitConfigOnNestedClass() {
     Class<EmptyConfigTestCase> enclosingClass = EmptyConfigTestCase.class;

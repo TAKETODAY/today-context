@@ -41,7 +41,7 @@ import infra.core.ResolvableType;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see ApplicationListener
- * @since 4.0 2021/12/8 15:18
+ * @since 1.0
  */
 public interface ApplicationEventMulticaster {
 

@@ -28,7 +28,7 @@ import infra.beans.factory.parsing.DefaultsDefinition;
  * {@code default-lazy-init}, {@code default-autowire}, etc.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public class DocumentDefaultsDefinition implements DefaultsDefinition {
 

@@ -56,7 +56,7 @@ import infra.util.InfraStrategies;
  * @author Adrian Colyer
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractAspectJAdvisorFactory implements AspectJAdvisorFactory {
 
@@ -75,7 +75,6 @@ public abstract class AbstractAspectJAdvisorFactory implements AspectJAdvisorFac
    * Note that we recommend restructuring your AspectJ configuration to
    * avoid such double exposure of an AspectJ aspect to begin with.
    *
-   * @since 5.0
    */
   public static final String IGNORE_AJC_PROPERTY_NAME = "infra.aop.ajc.ignore";
 

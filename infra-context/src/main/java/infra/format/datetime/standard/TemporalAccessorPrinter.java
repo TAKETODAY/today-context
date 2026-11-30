@@ -32,7 +32,7 @@ import infra.format.Printer;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DateTimeContextHolder#getFormatter
  * @see DateTimeFormatter#format(TemporalAccessor)
- * @since 4.0
+ * @since 1.0
  */
 public final class TemporalAccessorPrinter implements Printer<TemporalAccessor> {
 

@@ -34,6 +34,35 @@ import static org.mockito.Mockito.mock;
 public class DeferredImportSelectorTests {
 
   @Test
+  void importsConfigurationWithoutAnExplicitGroup() {
+    try (var context = new AnnotationConfigApplicationContext(UngroupedConfiguration.class)) {
+      assertThat(context.getBean(ImportedConfiguration.class)).isNotNull();
+    }
+  }
+
+  @Test
+  void entryDescribesTheImportedClass() {
+    var metadata = AnnotationMetadata.introspect(UngroupedConfiguration.class);
+    assertThat(new Group.Entry(metadata, ImportedConfiguration.class.getName()))
+            .hasToString(ImportedConfiguration.class.getName());
+  }
+
+  @Configuration(proxyBeanMethods = false)
+  @Import(UngroupedSelector.class)
+  static class UngroupedConfiguration { }
+
+  static class UngroupedSelector implements DeferredImportSelector {
+
+    @Override
+    public String[] selectImports(AnnotationMetadata importingClassMetadata) {
+      return new String[] { ImportedConfiguration.class.getName() };
+    }
+  }
+
+  @Configuration(proxyBeanMethods = false)
+  static class ImportedConfiguration { }
+
+  @Test
   public void entryEqualsSameInstance() {
     AnnotationMetadata metadata = mock(AnnotationMetadata.class);
     Group.Entry entry = new Group.Entry(metadata, "com.example.Test");

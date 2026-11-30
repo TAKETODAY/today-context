@@ -27,7 +27,7 @@ import infra.web.bind.WebDataBinder;
  * @author Juergen Hoeller
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public interface WebBindingInitializer {
 

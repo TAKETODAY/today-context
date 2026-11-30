@@ -26,7 +26,7 @@ include::example$managing-dependencies/dependencies.gradle[tags=dependencies]
 [[managing-dependencies.dependency-management-plugin.customizing]]
 === 自定义受管理的版本
 应用依赖管理插件时自动导入的 `infra-dependencies` BOM 使用属性来控制其所管理的依赖版本。
-这些属性的完整列表见 Infra 参考文档的{version-properties-appendix}[依赖版本附录]。
+可在同版本 `infra-dependencies` 的 POM 中查看 `<properties>` 下声明的版本属性。
 
 要自定义受管理的版本，请设置对应的属性。
 例如，SLF4J 的版本由 `slf4j.version` 属性控制，可以按如下方式自定义：

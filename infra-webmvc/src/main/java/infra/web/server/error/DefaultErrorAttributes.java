@@ -60,7 +60,7 @@ import infra.web.util.WebUtils;
  * @author Vedran Pavic
  * @author Scott Frederick
  * @see ErrorAttributes
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultErrorAttributes implements ErrorAttributes, Ordered {
 

@@ -26,7 +26,7 @@ import infra.core.NestedRuntimeException;
  *
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 18:52
- * @since 3.0
+ * @since 1.0
  */
 public class AopInvocationException extends NestedRuntimeException {
 

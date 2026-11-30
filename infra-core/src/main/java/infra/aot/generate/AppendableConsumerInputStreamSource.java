@@ -31,7 +31,7 @@ import infra.util.function.ThrowingConsumer;
  * an {@link InputStreamSource}.
  *
  * @author Phillip Webb
- * @since 4.0
+ * @since 1.0
  */
 class AppendableConsumerInputStreamSource implements InputStreamSource {
 

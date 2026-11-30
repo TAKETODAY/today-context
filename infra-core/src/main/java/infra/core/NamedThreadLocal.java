@@ -31,7 +31,7 @@ import infra.util.Assert;
  * @param <T> the value type
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 3.0 2021/2/1 20:43
+ * @since 1.0
  */
 public class NamedThreadLocal<T extends @Nullable Object> extends ThreadLocal<T> {
 
@@ -61,7 +61,6 @@ public class NamedThreadLocal<T extends @Nullable Object> extends ThreadLocal<T>
    * @param supplier the supplier to be used to determine the initial value
    * @return a new thread local variable
    * @throws IllegalArgumentException if the specified supplier is null
-   * @since 4.0
    */
   public static <S extends @Nullable Object> NamedThreadLocal<S> withInitial(String name, Supplier<? extends S> supplier) {
     final class Supplied extends NamedThreadLocal<S> {

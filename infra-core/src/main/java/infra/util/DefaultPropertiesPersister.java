@@ -53,7 +53,7 @@ import java.util.Properties;
  * @see java.util.Properties
  * @see java.util.Properties#load
  * @see java.util.Properties#store
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultPropertiesPersister implements PropertiesPersister {
 

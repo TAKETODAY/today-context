@@ -32,7 +32,7 @@ import infra.util.function.ThrowingSupplier;
  * Utility methods for Exception
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 2018-11-13 21:25
+ * @since 1.0
  */
 public abstract class ExceptionUtils {
 
@@ -68,7 +68,6 @@ public abstract class ExceptionUtils {
    * @param failure the primary failure, or {@code null}
    * @param additionalFailure the additional failure (never {@code null})
    * @return the primary failure, or the additional failure if no primary exists
-   * @since 5.0
    */
   public static Throwable aggregate(@Nullable Throwable failure, Throwable additionalFailure) {
     Assert.notNull(additionalFailure, "Additional failure is required");
@@ -87,7 +86,6 @@ public abstract class ExceptionUtils {
    * @param message the base message
    * @param cause the root cause
    * @return the full exception message
-   * @since 3.0
    */
   @Nullable
   public static String getNestedMessage(@Nullable Throwable cause, @Nullable String message) {
@@ -107,7 +105,6 @@ public abstract class ExceptionUtils {
    *
    * @param original the original exception to introspect
    * @return the innermost exception, or {@code null} if none
-   * @since 3.0
    */
   @Nullable
   public static Throwable getRootCause(@Nullable Throwable original) {
@@ -131,7 +128,6 @@ public abstract class ExceptionUtils {
    *
    * @param original the original exception to introspect
    * @return the most specific cause (never {@code null})
-   * @since 3.0
    */
   public static Throwable getMostSpecificCause(Throwable original) {
     Throwable rootCause = getRootCause(original);
@@ -143,7 +139,6 @@ public abstract class ExceptionUtils {
    *
    * @param original the original exception to introspect
    * @return the most specific cause, Maybe {@code null} if not found
-   * @since 4.0
    */
   @Nullable
   @SuppressWarnings("unchecked")
@@ -229,7 +224,6 @@ public abstract class ExceptionUtils {
    *
    * @param t The throwable to throw without requiring you to catch its type.
    * @return A dummy RuntimeException; this method never returns normally, it <em>always</em> throws an exception!
-   * @since 4.0
    */
   public static RuntimeException sneakyThrow(@Nullable Throwable t) {
     if (t == null)
@@ -249,7 +243,6 @@ public abstract class ExceptionUtils {
    *
    * @param action the {@link ThrowingRunnable} to execute
    * @throws RuntimeException if the action throws a throwable, which is rethrown sneakily
-   * @since 4.0
    */
   public static void sneakyThrow(ThrowingRunnable action) {
     try {
@@ -270,7 +263,6 @@ public abstract class ExceptionUtils {
    * @param <T> the type of the result produced by the supplier
    * @return the result produced by the supplier
    * @throws RuntimeException if the action throws a throwable, which is rethrown sneakily
-   * @since 4.0
    */
   public static <T extends @Nullable Object> T sneakyThrow(ThrowingSupplier<T> action) {
     try {
@@ -289,7 +281,6 @@ public abstract class ExceptionUtils {
    *
    * @param action the {@link ThrowingRunnable} to wrap
    * @return a {@link Runnable} that executes the given action with sneaky exception handling
-   * @since 5.0
    */
   public static Runnable sneaky(ThrowingRunnable action) {
     return () -> sneakyThrow(action);

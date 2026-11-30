@@ -62,11 +62,53 @@ import static org.assertj.core.api.Assertions.within;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/17 22:01
+ * @since 1.0
  */
 abstract class AbstractPropertyAccessorTests {
 
   protected abstract AbstractPropertyAccessor createAccessor(Object target);
+
+  @Test
+  void appliesMapUpdatesAndRestoresStrictHandlingAfterIgnoringUnknownProperties() {
+    var bean = new TestBean();
+    var accessor = createAccessor(bean);
+
+    accessor.setPropertyValues(Map.of());
+    accessor.setPropertyValues(Map.of("name", "Ada"));
+    accessor.setPropertyValues(Map.of("missing", "ignored", "age", "42"), true);
+    assertThat(bean.getName()).isEqualTo("Ada");
+    assertThat(bean.getAge()).isEqualTo(42);
+
+    assertThatExceptionOfType(NotWritablePropertyException.class)
+            .isThrownBy(() -> accessor.setPropertyValues(Map.of("missing", "rejected")));
+  }
+
+  @Test
+  void controlsWhetherMapUpdatesIgnoreNullNestedPaths() {
+    var bean = new TestBean();
+    var accessor = createAccessor(bean);
+
+    assertThatExceptionOfType(NullValueInNestedPathException.class)
+            .isThrownBy(() -> accessor.setPropertyValues(Map.of("spouse.name", "Ada")));
+
+    accessor.setPropertyValues(Map.of("spouse.name", "Ada", "name", "Grace"), false, true);
+    assertThat(bean.getName()).isEqualTo("Grace");
+    assertThat(bean.getSpouse()).isNull();
+  }
+
+  @Test
+  void aggregatesMapConversionFailuresAndStillAppliesValidValues() {
+    var bean = new TestBean();
+    var accessor = createAccessor(bean);
+
+    assertThatExceptionOfType(PropertyBatchUpdateException.class)
+            .isThrownBy(() -> accessor.setPropertyValues(Map.of("name", "Ada", "age", "not a number")))
+            .satisfies(failure -> {
+              assertThat(failure.getExceptionCount()).isEqualTo(1);
+              assertThat(failure.getPropertyAccessException("age")).isInstanceOf(TypeMismatchException.class);
+            });
+    assertThat(bean.getName()).isEqualTo("Ada");
+  }
 
   @Test
   void createWithNullTarget() {

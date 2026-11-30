@@ -39,7 +39,7 @@ import infra.core.Ordered;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see BeanInfoFactory
  * @see CachedIntrospectionResults
- * @since 4.0 2022/2/23 11:27
+ * @since 1.0
  */
 public class ExtendedBeanInfoFactory implements BeanInfoFactory, Ordered {
 

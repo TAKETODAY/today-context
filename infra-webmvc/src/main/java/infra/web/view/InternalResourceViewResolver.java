@@ -36,7 +36,7 @@ package infra.web.view;
  * @see #setSuffix
  * @see #setExchangeAttribute
  * @see InternalResourceView
- * @since 4.0
+ * @since 1.0
  */
 public class InternalResourceViewResolver extends UrlBasedViewResolver {
 

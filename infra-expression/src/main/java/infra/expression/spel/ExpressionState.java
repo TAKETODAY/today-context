@@ -52,7 +52,7 @@ import infra.util.CollectionUtils;
  * @author Andy Clement
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class ExpressionState {
 
@@ -259,7 +259,6 @@ public class ExpressionState {
    * Track an operation during expression evaluation.
    *
    * @see SpelParserConfiguration#getMaximumOperations()
-   * @since 5.0
    */
   public void trackOperation() {
     int maxOperations = this.configuration.getMaximumOperations();

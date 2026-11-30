@@ -30,7 +30,7 @@ package infra.web.util.pattern;
  *
  * @author Andy Clement
  * @author Brian Clozel
- * @since 4.0
+ * @since 1.0
  */
 class WildcardSegmentsPathElement extends PathElement {
 

@@ -36,7 +36,7 @@ import infra.core.io.ResourceLoader;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Resource
- * @since 4.0 2022/3/6 22:20
+ * @since 1.0
  */
 public interface BeanDefinitionReader {
 

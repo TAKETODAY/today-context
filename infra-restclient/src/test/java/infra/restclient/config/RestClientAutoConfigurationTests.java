@@ -56,7 +56,7 @@ import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/16 14:07
+ * @since 1.0
  */
 class RestClientAutoConfigurationTests {
 
@@ -246,7 +246,7 @@ class RestClientAutoConfigurationTests {
   }
 
   @Test
-  void whenServletWebApplicationRestClientIsConfigured() {
+  void whenNonWebApplicationRestClientIsConfigured() {
     new ApplicationContextRunner().withConfiguration(AutoConfigurations.of(RestClientAutoConfiguration.class))
             .run((context) -> {
               Assertions.assertThat(context).hasSingleBean(RestClientBuilderConfigurer.class);

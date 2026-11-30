@@ -50,7 +50,7 @@ import infra.util.InfraStrategies;
  * built-in factories in the above lookup order.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2024/4/10 17:55
+ * @since 1.0
  */
 public final class EntityQueryFactories {
 

@@ -25,7 +25,7 @@ package infra.context;
  * @author Mark Fisher
  * @author TODAY 2021/11/12 16:29
  * @see SmartLifecycle
- * @since 4.0
+ * @since 1.0
  */
 public interface Phased {
 

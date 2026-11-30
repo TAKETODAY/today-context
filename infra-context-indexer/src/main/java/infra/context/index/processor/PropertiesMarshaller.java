@@ -33,7 +33,7 @@ import infra.util.CollectionUtils;
  *
  * @author Stephane Nicoll
  * @author Vedran Pavic
- * @since 4.0
+ * @since 1.0
  */
 abstract class PropertiesMarshaller {
 

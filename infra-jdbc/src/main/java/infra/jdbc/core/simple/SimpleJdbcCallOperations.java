@@ -33,7 +33,7 @@ import infra.jdbc.core.namedparam.SqlParameterSource;
  *
  * @author Thomas Risberg
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 public interface SimpleJdbcCallOperations {
 
@@ -117,7 +117,6 @@ public interface SimpleJdbcCallOperations {
    * Indicates that parameters should be bound by name.
    *
    * @return the instance of this SimpleJdbcCall
-   * @since 4.0
    */
   SimpleJdbcCallOperations withNamedBinding();
 

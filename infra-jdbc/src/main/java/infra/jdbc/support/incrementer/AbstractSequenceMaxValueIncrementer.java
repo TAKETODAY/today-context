@@ -36,7 +36,7 @@ import infra.jdbc.support.JdbcUtils;
  *
  * @author Juergen Hoeller
  * @see #getSequenceQuery
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractSequenceMaxValueIncrementer extends AbstractDataFieldMaxValueIncrementer {
 

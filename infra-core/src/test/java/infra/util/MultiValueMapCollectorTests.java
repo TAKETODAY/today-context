@@ -27,9 +27,27 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/12/14 20:41
+ * @since 1.0
  */
 class MultiValueMapCollectorTests {
+
+  @Test
+  void mergesGroupsFromParallelStreamPartitions() {
+    var result = Stream.of("a", "b", "cc", "dd").parallel()
+            .collect(MultiValueMapCollector.indexingBy(String::length));
+
+    assertThat(result.get(1)).containsExactlyInAnyOrder("a", "b");
+    assertThat(result.get(2)).containsExactlyInAnyOrder("cc", "dd");
+  }
+
+  @Test
+  void identityFinisherPreservesTheAccumulatedMap() {
+    var collector = MultiValueMapCollector.indexingBy(String::length);
+    var map = collector.supplier().get();
+    collector.accumulator().accept(map, "value");
+
+    assertThat(collector.finisher().apply(map)).isSameAs(map);
+  }
 
   @Test
   void ofFactoryMethod() {

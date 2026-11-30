@@ -39,7 +39,7 @@ import infra.util.FileCopyUtils;
  * Optionally used by {@link DefaultLobHandler}.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 class PassThroughClob implements Clob {
 

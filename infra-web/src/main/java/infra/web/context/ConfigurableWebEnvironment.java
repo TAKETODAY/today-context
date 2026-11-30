@@ -22,7 +22,7 @@ import infra.core.env.ConfigurableEnvironment;
  * Specialization of {@link ConfigurableEnvironment} for web application contexts.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/2/4 23:57
+ * @since 1.0
  */
 public interface ConfigurableWebEnvironment extends ConfigurableEnvironment {
 

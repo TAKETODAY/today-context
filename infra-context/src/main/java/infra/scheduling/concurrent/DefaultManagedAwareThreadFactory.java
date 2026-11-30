@@ -50,7 +50,7 @@ import infra.util.concurrent.CustomizableThreadFactory;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 public class DefaultManagedAwareThreadFactory extends CustomizableThreadFactory implements InitializingBean {

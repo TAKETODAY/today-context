@@ -31,7 +31,7 @@ import infra.cache.interceptor.CacheOperationInvoker;
  * Intercept methods annotated with {@link CacheRemove}.
  *
  * @author Stephane Nicoll
- * @since 4.0
+ * @since 1.0
  */
 @SuppressWarnings("serial")
 class CacheRemoveEntryInterceptor extends AbstractKeyCacheInterceptor<CacheRemoveOperation, CacheRemove> {

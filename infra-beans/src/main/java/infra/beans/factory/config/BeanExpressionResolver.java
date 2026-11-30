@@ -33,7 +33,7 @@ import infra.beans.factory.BeanFactory;
  * will provide expression support out of the box.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public interface BeanExpressionResolver {
 

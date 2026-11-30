@@ -68,7 +68,7 @@ import jakarta.mail.internet.MimeMessage;
  * @see JavaMailSenderImpl
  * @see MimeMessagePreparator
  * @see MimeMessageHelper
- * @since 4.0
+ * @since 1.0
  */
 public interface JavaMailSender extends MailSender {
 

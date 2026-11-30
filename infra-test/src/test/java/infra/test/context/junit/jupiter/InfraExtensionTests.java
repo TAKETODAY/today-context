@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Sam Brannen
  * @see InfraExtension
  * @see ComposedInfraExtensionTests
- * @since 4.0
+ * @since 1.0
  */
 @ExtendWith(InfraExtension.class)
 @ContextConfiguration(classes = TestConfig.class)

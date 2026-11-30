@@ -65,7 +65,7 @@ import infra.util.StringUtils;
  * @author Tadaya Tsuyukubo
  * @see EnabledIf
  * @see DisabledIf
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractExpressionEvaluatingCondition implements ExecutionCondition {
 

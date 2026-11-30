@@ -30,7 +30,7 @@ import infra.jdbc.core.InterruptibleBatchPreparedStatementSetter;
  *
  * @author Juergen Hoeller
  * @see #setValuesIfAvailable
- * @since 4.0
+ * @since 1.0
  */
 public abstract class AbstractInterruptibleBatchPreparedStatementSetter
         implements InterruptibleBatchPreparedStatementSetter {

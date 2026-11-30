@@ -30,7 +30,7 @@ import infra.core.io.ClassPathResource;
  *
  * @author Sebastien Deleuze
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 class WebUtilRuntimeHints implements RuntimeHintsRegistrar {
 

@@ -29,7 +29,7 @@ import infra.util.Assert;
  *
  * @author Juergen Hoeller
  * @see ReaderEventListener#importProcessed(ImportDefinition)
- * @since 4.0
+ * @since 1.0
  */
 public class ImportDefinition implements BeanMetadataElement {
 

@@ -44,7 +44,7 @@ import infra.util.ResourceUtils;
  *
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/2/20 16:28
+ * @since 1.0
  */
 public abstract class AbstractFileResolvingResource extends AbstractResource {
 
@@ -358,7 +358,6 @@ public abstract class AbstractFileResolvingResource extends AbstractResource {
    *
    * @param con the URLConnection to customize
    * @see ResourceUtils#useCachesIfNecessary(URLConnection)
-   * @since 5.0
    */
   void useCachesIfNecessary(URLConnection con) {
     ResourceUtils.useCachesIfNecessary(con);

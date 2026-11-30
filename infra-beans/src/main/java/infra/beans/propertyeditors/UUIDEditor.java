@@ -29,7 +29,7 @@ import infra.util.StringUtils;
  *
  * @author Juergen Hoeller
  * @see UUID
- * @since 4.0
+ * @since 1.0
  */
 public class UUIDEditor extends PropertyEditorSupport {
 

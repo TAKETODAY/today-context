@@ -37,7 +37,7 @@ import static org.assertj.core.api.InstanceOfAssertFactories.type;
  *
  * @author Andy Clement
  * @author Giovanni Dall'Oglio Risso
- * @since 3.0.4
+ * @since 1.0
  */
 public class ListTests extends AbstractExpressionTests {
 

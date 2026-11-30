@@ -33,7 +33,7 @@ import java.util.Collections;
  * @param <T> the instance type
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/3/9 20:40
+ * @since 1.0
  */
 public class InstanceFilter<T> {
 
@@ -50,7 +50,6 @@ public class InstanceFilter<T> {
    *
    * @param includes the collection of includes
    * @param excludes the collection of excludes
-   * @since 5.0
    */
   public InstanceFilter(@Nullable Collection<? extends T> includes,
           @Nullable Collection<? extends T> excludes) {

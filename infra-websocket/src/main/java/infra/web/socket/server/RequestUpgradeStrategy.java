@@ -33,7 +33,7 @@ import infra.web.socket.WebSocketSession;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/12/20 22:23
+ * @since 1.0
  */
 public interface RequestUpgradeStrategy {
 

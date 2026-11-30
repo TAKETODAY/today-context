@@ -43,7 +43,7 @@ import infra.util.ClassUtils;
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see SuppressWarnings
- * @since 4.0
+ * @since 1.0
  */
 public class CodeWarnings {
 

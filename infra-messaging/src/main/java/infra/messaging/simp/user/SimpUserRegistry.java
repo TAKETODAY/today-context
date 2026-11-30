@@ -24,7 +24,7 @@ import java.util.Set;
  * A registry of currently connected users.
  *
  * @author Rossen Stoyanchev
- * @since 5.0
+ * @since 1.0
  */
 public interface SimpUserRegistry {
 
@@ -48,7 +48,6 @@ public interface SimpUserRegistry {
    * Return the count of all connected users.
    *
    * @return the number of connected users
-   * @since 5.0
    */
   int getUserCount();
 

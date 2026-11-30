@@ -28,7 +28,7 @@ import infra.aop.framework.autoproxy.AbstractAutoProxyCreator;
  * @author Juergen Hoeller
  * @author TODAY 2021/2/1 21:31
  * @see AbstractAutoProxyCreator
- * @since 3.0
+ * @since 1.0
  */
 public interface AopInfrastructureBean {
 

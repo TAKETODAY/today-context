@@ -38,7 +38,7 @@ import static org.mockito.BDDMockito.then;
  * @author Sam Brannen
  * @author Andy Wilkinson
  * @see MockitoSpyBeanAndCircularDependenciesWithAutowiredSettersIntegrationTests
- * @since 5.0
+ * @since 1.0
  */
 @JUnitConfig
 class MockitoSpyBeanAndCircularDependenciesWithLazyResolutionProxyIntegrationTests {

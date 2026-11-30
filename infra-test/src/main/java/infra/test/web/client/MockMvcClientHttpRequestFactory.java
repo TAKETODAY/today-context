@@ -43,7 +43,7 @@ import static infra.test.web.mock.request.MockMvcRequestBuilders.request;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class MockMvcClientHttpRequestFactory implements ClientHttpRequestFactory {
 

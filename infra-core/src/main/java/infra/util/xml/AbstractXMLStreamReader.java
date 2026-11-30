@@ -29,7 +29,7 @@ import javax.xml.stream.XMLStreamReader;
  * Abstract base class for {@code XMLStreamReader}s.
  *
  * @author Arjen Poutsma
- * @since 4.0
+ * @since 1.0
  */
 abstract class AbstractXMLStreamReader implements XMLStreamReader {
 

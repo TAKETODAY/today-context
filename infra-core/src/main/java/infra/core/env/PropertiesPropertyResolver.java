@@ -24,7 +24,7 @@ import java.util.Properties;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2021/10/3 15:44
+ * @since 1.0
  */
 public class PropertiesPropertyResolver extends MapPropertyResolver {
 

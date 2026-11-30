@@ -52,7 +52,7 @@ import infra.web.annotation.RequestPart;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/11/3 14:20
+ * @since 1.0
  */
 public class RequestPartArgumentResolver extends AbstractNamedValueArgumentResolver {
 

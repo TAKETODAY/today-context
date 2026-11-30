@@ -44,7 +44,7 @@ import infra.util.Assert;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see LoadTimeWeaverAware
  * @see infra.context.ConfigurableApplicationContext#LOAD_TIME_WEAVER_BEAN_NAME
- * @since 4.0
+ * @since 1.0
  */
 public class LoadTimeWeaverAwareProcessor implements InitializationBeanPostProcessor, BeanFactoryAware {
 

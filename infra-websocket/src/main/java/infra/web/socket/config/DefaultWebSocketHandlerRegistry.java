@@ -38,7 +38,7 @@ import infra.web.socket.server.support.WebSocketHandlerMapping;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultWebSocketHandlerRegistry implements WebSocketHandlerRegistry {
 

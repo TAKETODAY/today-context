@@ -34,7 +34,7 @@ import infra.util.StringUtils;
  *
  * @author Brian Clozel
  * @author Stephane Nicoll
- * @since 5.0
+ * @since 1.0
  */
 public class MediaTypeAssert extends AbstractObjectAssert<MediaTypeAssert, MediaType> {
 

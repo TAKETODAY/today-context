@@ -187,7 +187,7 @@ import infra.util.StringUtils;
  * @see #setServiceLocatorInterface
  * @see #setServiceMappings
  * @see SupplierFactoryCreatingFactoryBean
- * @since 4.0 2021/11/30 14:26
+ * @since 1.0
  */
 public class ServiceLocatorFactoryBean implements FactoryBean<Object>, BeanFactoryAware, InitializingBean {
 

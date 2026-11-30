@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Unit tests for {@link TestConstructorUtils}.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 class TestConstructorUtilsTests {
 

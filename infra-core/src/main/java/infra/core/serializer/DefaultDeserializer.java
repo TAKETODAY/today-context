@@ -36,7 +36,7 @@ import infra.core.ConfigurableObjectInputStream;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @see ObjectInputStream
- * @since 4.0
+ * @since 1.0
  */
 public class DefaultDeserializer implements Deserializer<Object> {
 
@@ -73,7 +73,6 @@ public class DefaultDeserializer implements Deserializer<Object> {
    * @param objectInputFilter a custom ObjectInputFilter to apply
    * @see ConfigurableObjectInputStream#ConfigurableObjectInputStream(InputStream, ClassLoader)
    * @see ObjectInputStream#setObjectInputFilter
-   * @since 5.0
    */
   public DefaultDeserializer(@Nullable ClassLoader classLoader, @Nullable ObjectInputFilter objectInputFilter) {
     this.classLoader = classLoader;
@@ -85,7 +84,6 @@ public class DefaultDeserializer implements Deserializer<Object> {
    * to use the "latest user-defined ClassLoader".
    *
    * @see ConfigurableObjectInputStream#ConfigurableObjectInputStream(InputStream, ClassLoader)
-   * @since 5.0
    */
   public final @Nullable ClassLoader getClassLoader() {
     return this.classLoader;
@@ -96,7 +94,6 @@ public class DefaultDeserializer implements Deserializer<Object> {
    * if any.
    *
    * @see ObjectInputStream#setObjectInputFilter
-   * @since 5.0
    */
   public final @Nullable ObjectInputFilter getObjectInputFilter() {
     return this.objectInputFilter;

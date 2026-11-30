@@ -22,7 +22,7 @@ import java.util.Iterator;
  * Iterable {@link PropertyResolver} extension
  *
  * @author TODAY 2021/10/6 17:35
- * @since 4.0
+ * @since 1.0
  */
 public interface IterablePropertyResolver extends PropertyResolver, Iterable<String> {
 

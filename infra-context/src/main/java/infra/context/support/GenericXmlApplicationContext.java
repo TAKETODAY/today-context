@@ -41,7 +41,7 @@ import infra.core.io.Resource;
  * @see #load
  * @see XmlBeanDefinitionReader
  * @see AnnotationConfigApplicationContext
- * @since 4.0 2022/3/6 22:26
+ * @since 1.0
  */
 public class GenericXmlApplicationContext extends GenericApplicationContext {
 

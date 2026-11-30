@@ -41,7 +41,7 @@ import infra.core.conversion.ConverterRegistry;
  * @author Juergen Hoeller
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0
+ * @since 1.0
  */
 public class DefaultConversionService extends GenericConversionService {
 

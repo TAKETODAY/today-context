@@ -40,7 +40,7 @@ import infra.web.view.View;
  *
  * @author Rossen Stoyanchev
  * @author Rob Winch
- * @since 4.0
+ * @since 1.0
  */
 class DefaultMvcResult implements MvcResult {
 

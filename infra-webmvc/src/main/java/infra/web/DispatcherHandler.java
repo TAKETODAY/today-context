@@ -82,7 +82,7 @@ import static infra.web.ServerHttpExchange.FORWARD_REQUEST_URI_ATTRIBUTE;
  * hooks for customizing various aspects of request handling through configurable strategies.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 3.0 2019-11-16 19:05
+ * @since 1.0
  */
 public class DispatcherHandler extends WebLifecycleManager {
 
@@ -108,10 +108,9 @@ public class DispatcherHandler extends WebLifecycleManager {
   /** exception handler */
   private HandlerExceptionHandler exceptionHandler;
 
-  /** @since 4.0 */
   private ReturnValueHandlerManager returnValueHandler;
 
-  /** Throw a HandlerNotFoundException if no Handler was found to process this request? @since 4.0 */
+  /** Throw a HandlerNotFoundException if no Handler was found to process this request? */
   private boolean throwExceptionIfNoHandlerFound = false;
 
   /** Detect all HandlerMappings or just expect "HandlerRegistry" bean?. */
@@ -129,10 +128,8 @@ public class DispatcherHandler extends WebLifecycleManager {
 
   private @Nullable RequestToViewNameTranslator viewNameTranslator;
 
-  /** @since 5.0 */
   private @Nullable DefaultFilterChain filterChain;
 
-  /** @since 5.0 */
   private @Nullable ApiVersionStrategy apiVersionStrategy;
 
   /**
@@ -188,7 +185,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    *
    * @param returnValueHandler the ReturnValueHandlerManager instance to use
    * @throws IllegalArgumentException if the provided returnValueHandler is null
-   * @since 4.0
    */
   public void setReturnValueHandler(ReturnValueHandlerManager returnValueHandler) {
     Assert.notNull(returnValueHandler, "ReturnValueHandlerManager is required");
@@ -201,7 +197,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * <p>Default is "true". Turn this off if you want this handler to use a single
    * HandlerMapping, despite multiple HandlerMapping beans being defined in the context.
    *
-   * @since 4.0
    */
   public void setDetectAllHandlerMapping(boolean detectAllHandlerMapping) {
     this.detectAllHandlerMapping = detectAllHandlerMapping;
@@ -213,7 +208,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * <p>Default is "true". Turn this off if you want this handler to use a single
    * HandlerAdapter, despite multiple HandlerAdapter beans being defined in the context.
    *
-   * @since 4.0
    */
   public void setDetectAllHandlerAdapters(boolean detectAllHandlerAdapters) {
     this.detectAllHandlerAdapters = detectAllHandlerAdapters;
@@ -225,7 +219,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * <p>Default is "true". Turn this off if you want this handler to use a single
    * HandlerExceptionHandler, despite multiple HandlerExceptionHandler beans being defined in the context.
    *
-   * @since 4.0
    */
   public void setDetectAllHandlerExceptionHandlers(boolean detectAllHandlerExceptionHandlers) {
     this.detectAllHandlerExceptionHandlers = detectAllHandlerExceptionHandlers;
@@ -236,7 +229,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * This exception can then be caught with a HandlerExceptionHandler or an
    * {@code @ExceptionHandler} controller method.
    *
-   * @since 4.0
    */
   public void setThrowExceptionIfNoHandlerFound(boolean throwExceptionIfNoHandlerFound) {
     this.throwExceptionIfNoHandlerFound = throwExceptionIfNoHandlerFound;
@@ -247,7 +239,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    *
    * @param notFoundHandler the NotFoundHandler instance to use
    * @throws IllegalArgumentException if the provided notFoundHandler is null
-   * @since 4.0
    */
   public void setNotFoundHandler(NotFoundHandler notFoundHandler) {
     Assert.notNull(notFoundHandler, "NotFoundHandler is required");
@@ -258,7 +249,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * Set WebAsyncManagerFactory
    *
    * @param factory WebAsyncManagerFactory
-   * @since 4.0
    */
   public void setWebAsyncManagerFactory(WebAsyncManagerFactory factory) {
     Assert.notNull(factory, "WebAsyncManagerFactory is required");
@@ -272,7 +262,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    *
    * @param viewNameTranslator the RequestToViewNameTranslator instance to use,
    * or {@code null} to disable automatic view name translation
-   * @since 5.0
    */
   public void setViewNameTranslator(@Nullable RequestToViewNameTranslator viewNameTranslator) {
     this.viewNameTranslator = viewNameTranslator;
@@ -282,7 +271,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * add RequestHandledListener array to the list of listeners to be notified when a request is handled.
    *
    * @param array RequestHandledListener array
-   * @since 4.0
    */
   public void addRequestCompletedActions(RequestCompletedListener @Nullable ... array) {
     CollectionUtils.addAll(requestCompletedActions, array);
@@ -293,7 +281,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * add RequestHandledListener list to the list of listeners to be notified when a request is handled.
    *
    * @param list RequestHandledListener list
-   * @since 4.0
    */
   public void addRequestCompletedActions(@Nullable Collection<RequestCompletedListener> list) {
     requestCompletedActions.addAll(list);
@@ -304,7 +291,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * Set RequestHandledListener list to the list of listeners to be notified when a request is handled.
    *
    * @param list RequestHandledListener list
-   * @since 4.0
    */
   public void setRequestCompletedActions(@Nullable Collection<RequestCompletedListener> list) {
     requestCompletedActions.clear();
@@ -318,7 +304,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    *
    * @param apiVersionStrategy the strategy to use, or {@code null} to disable
    * API versioning
-   * @since 5.0
    */
   public void setApiVersionStrategy(@Nullable ApiVersionStrategy apiVersionStrategy) {
     this.apiVersionStrategy = apiVersionStrategy;
@@ -327,7 +312,6 @@ public class DispatcherHandler extends WebLifecycleManager {
   /**
    * Return the configured {@link ApiVersionStrategy}.
    *
-   * @since 5.0
    */
   public @Nullable ApiVersionStrategy getApiVersionStrategy() {
     return this.apiVersionStrategy;
@@ -519,7 +503,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * Initialize the RequestToViewNameTranslator used by this mock instance.
    * <p>If no implementation is configured then we default to DefaultRequestToViewNameTranslator.
    *
-   * @since 5.0
    */
   private void initRequestToViewNameTranslator(ApplicationContext context) {
     setViewNameTranslator(BeanFactoryUtils.find(context, RequestToViewNameTranslator.class));
@@ -600,7 +583,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * @throws Exception in case of any kind of un-handling failure
    * @see #handleRequestInternal(ServerHttpExchange)
    * @see #completeRequest(ServerHttpExchange, Throwable)
-   * @since 4.0
    */
   public void handleRequest(ServerHttpExchange exchange) throws Exception {
     logRequest(exchange);
@@ -639,7 +621,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * @throws IOException if writing the response fails with an I/O error
    * @throws IllegalStateException if the response is committed, the request is
    * completed, or a return value handler fails with another checked exception
-   * @since 5.0
    */
   void send(ServerHttpExchange exchange, @Nullable Object result) throws IOException {
     Assert.state(!exchange.isRequestCompleted(), "Request is already completed");
@@ -883,7 +864,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * completing the request
    * @see RequestCompletedListener
    * @see AbstractServerHttpExchange#completeRequest(Throwable)
-   * @since 5.0
    */
   protected void completeRequest(ServerHttpExchange exchange, @Nullable Throwable notHandled) throws Exception {
     if (exchange.isRequestCompleted() || exchange.isConcurrentHandlingStarted()) {
@@ -918,7 +898,7 @@ public class DispatcherHandler extends WebLifecycleManager {
     }
 
     try {
-      WebUtils.nativeContext(exchange, AbstractServerHttpExchange.class)
+      WebUtils.requireExchange(exchange, AbstractServerHttpExchange.class)
               .completeRequest(notHandled);
     }
     catch (Throwable ex) {
@@ -941,7 +921,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * @param exchange current request
    * @return {@code true} if the request expects a 100 Continue response,
    * {@code false} if it does not, or {@code null} if uncertain
-   * @since 5.0
    */
   public @Nullable Boolean requestContinueExpected(ServerHttpExchange exchange) {
     for (RequestContinueExpectedResolver resolver : requestContinueExpectedResolvers) {
@@ -967,8 +946,7 @@ public class DispatcherHandler extends WebLifecycleManager {
   /**
    * Forward the request to a new path, re-dispatching through the handler
    * pipeline without involving filters.
-   * <p>Similar to Servlet's {@code RequestDispatcher.forward()}.
-   * The response buffer is cleared and the request path is updated before
+   * <p>The response buffer is cleared and the request path is updated before
    * re-dispatching.
    *
    * @param exchange the current HTTP exchange
@@ -976,7 +954,6 @@ public class DispatcherHandler extends WebLifecycleManager {
    * @throws Exception if forwarding fails
    * @throws IllegalStateException if the response has already been committed,
    * or a circular forward is detected
-   * @since 5.0
    */
   void forward(AbstractServerHttpExchange exchange, String path) throws Exception {
     if (exchange.isCommitted()) {
@@ -1066,7 +1043,6 @@ public class DispatcherHandler extends WebLifecycleManager {
     strategy.handleDeprecations(apiVersion, rawHandler, exchange);
   }
 
-  // @since 4.0
   private void logRequest(ServerHttpExchange exchange) {
     if (log.isDebugEnabled()) {
       String params;

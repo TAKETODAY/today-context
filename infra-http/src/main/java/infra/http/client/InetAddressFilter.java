@@ -45,7 +45,7 @@ import infra.util.Assert;
  * @author Rob Winch
  * @author Phillip Webb
  * @see FilteredHostException
- * @since 5.0
+ * @since 1.0
  */
 @FunctionalInterface
 public interface InetAddressFilter {

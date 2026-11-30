@@ -40,7 +40,7 @@ import infra.aop.target.ThreadLocalTargetSource;
  * @see CommonsPool2TargetSource
  * @see ThreadLocalTargetSource
  * @see PrototypeTargetSource
- * @since 4.0 2021/12/13 22:32
+ * @since 1.0
  */
 public class QuickTargetSourceCreator extends AbstractBeanFactoryTargetSourceCreator {
 

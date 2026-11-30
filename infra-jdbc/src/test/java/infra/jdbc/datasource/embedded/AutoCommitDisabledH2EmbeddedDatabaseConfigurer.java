@@ -27,7 +27,7 @@ import infra.util.ClassUtils;
  * with auto-commit disabled.
  *
  * @author Sam Brannen
- * @since 4.0
+ * @since 1.0
  */
 public class AutoCommitDisabledH2EmbeddedDatabaseConfigurer extends AbstractEmbeddedDatabaseConfigurer {
 

@@ -31,7 +31,7 @@ import infra.transaction.support.TransactionSynchronization;
  * @see TransactionalEventListener#phase()
  * @see TransactionalApplicationListener#getTransactionPhase()
  * @see TransactionalApplicationListener#forPayload(TransactionPhase, Consumer)
- * @since 4.0
+ * @since 1.0
  */
 public enum TransactionPhase {
 

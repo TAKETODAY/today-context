@@ -31,13 +31,15 @@ import infra.app.env.PropertiesPropertySourceLoader;
 import infra.app.env.PropertySourceLoader;
 import infra.app.env.YamlPropertySourceLoader;
 import infra.core.test.io.support.MockStrategies;
+import infra.test.classpath.resources.WithResourceDirectory;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/7/3 22:33
+ * @since 1.0
  */
+@WithResourceDirectory("config")
 class ConfigDataLocationRuntimeHintsTests {
 
   @Test

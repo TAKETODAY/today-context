@@ -30,7 +30,7 @@ import org.jspecify.annotations.Nullable;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see DefaultResourceLoader#addProtocolResolver
- * @since 4.0 2021/10/7 17:10
+ * @since 1.0
  */
 @FunctionalInterface
 public interface ProtocolResolver {

@@ -28,11 +28,14 @@ import io.netty.buffer.ByteBufAllocator;
 import io.netty.buffer.Unpooled;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
- * @since 5.0 2025/3/22 16:54
+ * @since 1.0
  */
 class NettyDataBufferTests {
 
@@ -482,6 +485,18 @@ class NettyDataBufferTests {
     NettyDataBuffer buffer = createNettyDataBuffer();
     buffer.write(new byte[] { 1, 2, 3 });
     assertThat(buffer.toString()).contains("ridx:", "widx:", "cap:");
+  }
+
+  @Test
+  void toStringPreservesTheAllocationFailureAsCause() {
+    ByteBuf nativeBuffer = mock(ByteBuf.class);
+    OutOfMemoryError allocationFailure = new OutOfMemoryError("allocation failed");
+    given(nativeBuffer.toString()).willThrow(allocationFailure);
+    NettyDataBuffer buffer = new NettyDataBuffer(nativeBuffer, new NettyDataBufferFactory(ByteBufAllocator.DEFAULT));
+
+    assertThatExceptionOfType(DataBufferLimitException.class).isThrownBy(buffer::toString)
+            .withMessage("Failed to convert data buffer to string: allocation failed")
+            .withCause(allocationFailure);
   }
 
   @Test

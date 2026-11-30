@@ -68,7 +68,7 @@ import infra.logging.LoggerFactory;
  * @see #setServer
  * @see #setRegistrationPolicy
  * @see MBeanExporter
- * @since 4.0
+ * @since 1.0
  */
 public class MBeanRegistrationSupport {
 
@@ -115,7 +115,6 @@ public class MBeanRegistrationSupport {
    * under an {@link ObjectName} that already exists.
    *
    * @param registrationPolicy the policy to use
-   * @since 4.0
    */
   public void setRegistrationPolicy(RegistrationPolicy registrationPolicy) {
     Assert.notNull(registrationPolicy, "RegistrationPolicy is required");

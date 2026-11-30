@@ -42,7 +42,7 @@ import static infra.util.FeatureDetector.isPresent;
  * @author Sebastien Deleuze
  * @author Stephane Nicoll
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2023/6/23 10:55
+ * @since 1.0
  */
 class AspectJBeanFactoryInitializationAotProcessor implements BeanFactoryInitializationAotProcessor {
 

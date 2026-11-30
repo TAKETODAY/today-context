@@ -45,7 +45,7 @@ import infra.util.ClassUtils;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see #isAutowirable
  * @see #resolveDependency
- * @since 4.0 2022/3/8 13:46
+ * @since 1.0
  */
 public final class ParameterResolutionDelegate {
 
@@ -149,7 +149,6 @@ public final class ParameterResolutionDelegate {
    * @see Autowired#required
    * @see SynthesizingMethodParameter#forExecutable(Executable, int)
    * @see AutowireCapableBeanFactory#resolveDependency(DependencyDescriptor, String)
-   * @since 5.0
    */
   public static @Nullable Object resolveDependency(Parameter parameter, int parameterIndex,
           @Nullable String parameterName, Class<?> containingClass, AutowireCapableBeanFactory beanFactory) throws BeansException {

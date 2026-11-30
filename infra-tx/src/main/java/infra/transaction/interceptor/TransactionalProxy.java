@@ -28,7 +28,7 @@ import infra.aop.StandardProxy;
  * re-processing transaction metadata on them.
  *
  * @author Juergen Hoeller
- * @since 4.0
+ * @since 1.0
  */
 public interface TransactionalProxy extends StandardProxy {
 

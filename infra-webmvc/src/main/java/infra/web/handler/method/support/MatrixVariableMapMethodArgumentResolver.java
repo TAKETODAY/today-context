@@ -47,7 +47,7 @@ import infra.web.handler.method.ParameterResolvingStrategy;
  *
  * @author Rossen Stoyanchev
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
- * @since 4.0 2022/1/23 22:23
+ * @since 1.0
  */
 public class MatrixVariableMapMethodArgumentResolver implements ParameterResolvingStrategy {
 

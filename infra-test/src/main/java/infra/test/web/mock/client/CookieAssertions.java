@@ -26,7 +26,7 @@ import infra.util.MultiValueMap;
  * Assertions on cookies of the response.
  *
  * @author Rob Worsnop
- * @since 5.0
+ * @since 1.0
  */
 public class CookieAssertions extends AbstractCookieAssertions<ExchangeResult, RestTestClient.ResponseSpec> {
 

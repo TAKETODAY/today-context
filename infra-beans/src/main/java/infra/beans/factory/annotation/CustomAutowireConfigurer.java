@@ -50,7 +50,7 @@ import infra.util.ClassUtils;
  * @author Juergen Hoeller
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @see Qualifier
- * @since 4.0 2022/1/1 18:00
+ * @since 1.0
  */
 public class CustomAutowireConfigurer extends OrderedSupport implements BeanFactoryPostProcessor, BeanClassLoaderAware, Ordered {
 
