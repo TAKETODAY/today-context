@@ -22,9 +22,7 @@ import org.junit.jupiter.api.Test;
 
 import javax.sql.DataSource;
 
-import infra.core.io.ClassRelativeResourceLoader;
-import infra.core.io.DefaultResourceLoader;
-import infra.core.io.Resource;
+import infra.core.io.ClassPathResource;
 import infra.jdbc.core.JdbcTemplate;
 import infra.jdbc.datasource.init.ResourceDatabasePopulator;
 
@@ -35,17 +33,11 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
  */
 public class EmbeddedDatabaseFactoryBeanTests {
 
-  private final DefaultResourceLoader resourceLoader = new ClassRelativeResourceLoader(getClass());
-
-  Resource resource(String path) {
-    return resourceLoader.getResource(path);
-  }
-
   @Test
   public void testFactoryBeanLifecycle() throws Exception {
     EmbeddedDatabaseFactoryBean bean = new EmbeddedDatabaseFactoryBean();
-    ResourceDatabasePopulator populator = new ResourceDatabasePopulator(resource("db-schema.sql"),
-            resource("db-test-data.sql"));
+    ResourceDatabasePopulator populator = new ResourceDatabasePopulator(
+            new ClassPathResource("schema.sql"), new ClassPathResource("data.sql"));
     bean.setDatabasePopulator(populator);
     bean.afterPropertiesSet();
     DataSource ds = bean.getObject();
