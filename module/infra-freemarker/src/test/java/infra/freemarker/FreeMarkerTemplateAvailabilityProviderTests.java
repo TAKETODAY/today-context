@@ -27,6 +27,7 @@ import infra.beans.factory.aot.AotServices;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
 import infra.mock.env.MockEnvironment;
+import infra.test.classpath.resources.WithResource;
 import infra.ui.template.TemplateAvailabilityProvider;
 
 import static infra.freemarker.FreeMarkerTemplateAvailabilityProvider.FreeMarkerTemplateAvailabilityProperties;
@@ -46,6 +47,7 @@ class FreeMarkerTemplateAvailabilityProviderTests {
   private final MockEnvironment environment = new MockEnvironment();
 
   @Test
+  @WithResource(name = "templates/home.ftl", content = "home")
   void availabilityOfTemplateInDefaultLocation() {
     assertThat(this.provider.isTemplateAvailable("home", this.environment, getClass().getClassLoader(),
             this.resourceLoader))
@@ -60,6 +62,7 @@ class FreeMarkerTemplateAvailabilityProviderTests {
   }
 
   @Test
+  @WithResource(name = "custom-templates/custom.ftl", content = "custom")
   void availabilityOfTemplateWithCustomLoaderPath() {
     this.environment.setProperty("freemarker.template-loader-path", "classpath:/custom-templates/");
     assertThat(this.provider.isTemplateAvailable("custom", this.environment, getClass().getClassLoader(),
@@ -68,6 +71,7 @@ class FreeMarkerTemplateAvailabilityProviderTests {
   }
 
   @Test
+  @WithResource(name = "custom-templates/custom.ftl", content = "custom")
   void availabilityOfTemplateWithCustomLoaderPathConfiguredAsAList() {
     this.environment.setProperty("freemarker.template-loader-path[0]", "classpath:/custom-templates/");
     assertThat(this.provider.isTemplateAvailable("custom", this.environment, getClass().getClassLoader(),
@@ -76,6 +80,7 @@ class FreeMarkerTemplateAvailabilityProviderTests {
   }
 
   @Test
+  @WithResource(name = "templates/prefix/prefixed.ftl", content = "prefixed")
   void availabilityOfTemplateWithCustomPrefix() {
     this.environment.setProperty("freemarker.prefix", "prefix/");
     assertThat(this.provider.isTemplateAvailable("prefixed", this.environment, getClass().getClassLoader(),
@@ -84,6 +89,7 @@ class FreeMarkerTemplateAvailabilityProviderTests {
   }
 
   @Test
+  @WithResource(name = "templates/suffixed.freemarker", content = "suffixed")
   void availabilityOfTemplateWithCustomSuffix() {
     this.environment.setProperty("freemarker.suffix", ".freemarker");
     assertThat(this.provider.isTemplateAvailable("suffixed", this.environment, getClass().getClassLoader(),
