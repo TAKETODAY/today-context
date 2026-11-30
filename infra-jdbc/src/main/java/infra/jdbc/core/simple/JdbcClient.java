@@ -18,10 +18,9 @@
 
 package infra.jdbc.core.simple;
 
-import java.sql.SQLType;
-
 import org.jspecify.annotations.Nullable;
 
+import java.sql.SQLType;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -213,7 +212,6 @@ public interface JdbcClient {
      * @param value the parameter value to bind
      * @param sqlType the associated SQL type
      * @return this statement specification (for chaining)
-     * @since 1.0
      * @see java.sql.PreparedStatement#setObject(int, Object, SQLType)
      */
     StatementSpec param(int jdbcIndex, @Nullable Object value, SQLType sqlType);
@@ -249,7 +247,6 @@ public interface JdbcClient {
      * @param value the parameter value to bind
      * @param sqlType the associated SQL type
      * @return this statement specification (for chaining)
-     * @since 1.0
      * @see infra.jdbc.core.namedparam.MapSqlParameterSource#addValue(String, Object, SQLType)
      */
     StatementSpec param(String name, @Nullable Object value, SQLType sqlType);
@@ -445,7 +442,6 @@ public interface JdbcClient {
    *
    * @see StatementSpec#batch()
    * @see BatchEntry
-   * @since 1.0
    */
   interface BatchSpec {
 
@@ -578,7 +574,6 @@ public interface JdbcClient {
    * (but not both).
    *
    * @see BatchSpec#entry(Consumer)
-   * @since 1.0
    */
   interface BatchEntry {
 
@@ -626,7 +621,6 @@ public interface JdbcClient {
      * @param value the parameter value to bind
      * @param sqlType the associated SQL type
      * @return this batch entry (for chaining)
-     * @since 1.0
      * @see StatementSpec#param(int, Object, SQLType)
      */
     BatchEntry param(int jdbcIndex, @Nullable Object value, SQLType sqlType);
@@ -662,7 +656,6 @@ public interface JdbcClient {
      * @param value the parameter value to bind
      * @param sqlType the associated SQL type
      * @return this batch entry (for chaining)
-     * @since 1.0
      * @see StatementSpec#param(String, Object, SQLType)
      */
     BatchEntry param(String name, @Nullable Object value, SQLType sqlType);
