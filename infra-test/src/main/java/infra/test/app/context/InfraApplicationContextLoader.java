@@ -361,26 +361,6 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
     return initializers;
   }
 
-  private record ReactiveWebEnvironmentInitializer(Application application)
-          implements ApplicationContextInitializer, PriorityOrdered {
-
-    @Override
-    public void initialize(ConfigurableApplicationContext context) {
-      if (this.application.getApplicationType() == ApplicationType.REACTIVE_WEB) {
-        ConfigurableEnvironment environment = context.getEnvironment();
-        Assert.isInstanceOf(ConfigurableWebEnvironment.class, environment,
-                "A reactive web test requires a ConfigurableWebEnvironment");
-        ((ConfigurableWebEnvironment) environment).setReactive(true);
-      }
-    }
-
-    @Override
-    public int getOrder() {
-      return HIGHEST_PRECEDENCE;
-    }
-
-  }
-
   private boolean isEmbeddedWebEnvironment(MergedContextConfiguration config) {
     return InfraTestAnnotation.get(config).getWebEnvironment().isEmbedded();
   }
@@ -594,6 +574,26 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
       Assert.state(!rootContexts.isEmpty(), "No root application context located");
       Assert.state(rootContexts.size() == 1, "No unique root application context located");
       return rootContexts.get(0);
+    }
+
+  }
+
+  private record ReactiveWebEnvironmentInitializer(Application application)
+          implements ApplicationContextInitializer, PriorityOrdered {
+
+    @Override
+    public void initialize(ConfigurableApplicationContext context) {
+      if (this.application.getApplicationType() == ApplicationType.REACTIVE_WEB) {
+        ConfigurableEnvironment environment = context.getEnvironment();
+        Assert.isInstanceOf(ConfigurableWebEnvironment.class, environment,
+                "A reactive web test requires a ConfigurableWebEnvironment");
+        ((ConfigurableWebEnvironment) environment).setReactive(true);
+      }
+    }
+
+    @Override
+    public int getOrder() {
+      return HIGHEST_PRECEDENCE;
     }
 
   }
