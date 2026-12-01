@@ -39,7 +39,6 @@ dependencies {
   testImplementation(project(":infra-core-test"))
   testImplementation(project(":infra-restclient"))
   testImplementation(project(":infra-http-service"))
-  testImplementation(project(":infra-web-reactive"))
   testImplementation(project(":infra-webclient"))
   testImplementation(project(":infra-http-client"))
 

@@ -46,7 +46,7 @@ import infra.util.StringUtils;
 final class OnClassCondition extends FilteringInfraCondition implements Condition, Ordered {
 
   @Override
-  protected ConditionOutcome[] getOutcomes(String[] configClasses, AutoConfigurationMetadata configMetadata) {
+  protected ConditionOutcome[] getFilterOutcome(String[] configClasses, AutoConfigurationMetadata configMetadata) {
     // Split the work and perform half in a background thread if more than one
     // processor is available. Using a single additional thread seems to offer the
     // best performance. More threads make things worse.

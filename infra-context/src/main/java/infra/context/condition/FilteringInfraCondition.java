@@ -72,7 +72,7 @@ public abstract class FilteringInfraCondition extends InfraCondition
   @Override
   public boolean[] match(String[] autoConfigurationClasses, AutoConfigurationMetadata configMetadata) {
     ConditionEvaluationReport report = ConditionEvaluationReport.find(this.beanFactory);
-    @Nullable ConditionOutcome[] outcomes = getOutcomes(autoConfigurationClasses, configMetadata);
+    @Nullable ConditionOutcome[] outcomes = getFilterOutcome(autoConfigurationClasses, configMetadata);
     boolean[] match = new boolean[outcomes.length];
     for (int i = 0; i < outcomes.length; i++) {
       ConditionOutcome outcome = outcomes[i];
@@ -88,7 +88,7 @@ public abstract class FilteringInfraCondition extends InfraCondition
     return match;
   }
 
-  protected abstract @Nullable ConditionOutcome[] getOutcomes(String[] configClasses, AutoConfigurationMetadata configMetadata);
+  protected abstract @Nullable ConditionOutcome[] getFilterOutcome(String[] configClasses, AutoConfigurationMetadata configMetadata);
 
   protected final List<String> filter(@Nullable Collection<String> classNames, ClassNameFilter classNameFilter, @Nullable ClassLoader classLoader) {
     if (CollectionUtils.isEmpty(classNames)) {

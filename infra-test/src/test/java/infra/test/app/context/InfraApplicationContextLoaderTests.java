@@ -20,7 +20,9 @@ import infra.app.InfraConfiguration;
 import infra.test.app.context.InfraTest.UseMainMethod;
 import infra.beans.factory.BeanCreationException;
 import infra.context.ApplicationContext;
+import infra.context.WebEnvironment;
 import infra.context.annotation.AnnotationConfigApplicationContext;
+import infra.context.support.GenericApplicationContext;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.core.env.ConfigurableEnvironment;
@@ -39,7 +41,6 @@ import infra.test.context.support.TestPropertySourceUtils;
 import infra.test.util.ReflectionTestUtils;
 import infra.test.util.TestPropertyValues;
 import infra.web.mock.support.GenericMockWebApplicationContext;
-import infra.web.reactive.context.GenericReactiveWebApplicationContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
@@ -162,7 +163,10 @@ class InfraApplicationContextLoaderTests {
   void whenEnvironmentChangesWebApplicationTypeToReactiveThenContextTypeChangesAccordingly() {
     TestContext context = new ExposedTestContextManager(ChangingWebApplicationTypeToReactive.class)
             .getExposedTestContext();
-    assertThat(context.getApplicationContext()).isInstanceOf(GenericReactiveWebApplicationContext.class);
+    var applicationContext = context.getApplicationContext();
+    assertThat(applicationContext).isExactlyInstanceOf(GenericApplicationContext.class);
+    assertThat(applicationContext.getEnvironment()).isInstanceOfSatisfying(WebEnvironment.class,
+            environment -> assertThat(environment.isReactive()).isTrue());
   }
 
   @Test

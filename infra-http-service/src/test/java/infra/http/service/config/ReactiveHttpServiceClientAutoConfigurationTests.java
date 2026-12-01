@@ -42,14 +42,14 @@ import infra.http.reactive.client.ClientHttpConnector;
 import infra.http.reactive.client.ClientHttpConnectorBuilder;
 import infra.http.reactive.client.config.ReactiveHttpClientAutoConfiguration;
 import infra.http.service.annotation.GetExchange;
-import infra.http.service.registry.HttpServiceGroup.ClientType;
 import infra.http.service.registry.HttpServiceGroup;
+import infra.http.service.registry.HttpServiceGroup.ClientType;
 import infra.http.service.registry.HttpServiceGroupConfigurer.ClientCallback;
 import infra.http.service.registry.HttpServiceGroupConfigurer.Groups;
 import infra.http.service.registry.HttpServiceProxyRegistry;
 import infra.http.service.registry.ImportHttpServices;
 import infra.http.service.support.WebClientHttpServiceGroupConfigurer;
-import infra.test.context.runner.ReactiveWebApplicationContextRunner;
+import infra.test.context.runner.WebApplicationContextRunner;
 import infra.test.util.ReflectionTestUtils;
 import infra.web.util.UriComponentsBuilder;
 import infra.webclient.WebClient;
@@ -70,7 +70,7 @@ import static org.mockito.Mockito.mock;
  */
 class ReactiveHttpServiceClientAutoConfigurationTests {
 
-  private final ReactiveWebApplicationContextRunner contextRunner = new ReactiveWebApplicationContextRunner()
+  private final WebApplicationContextRunner contextRunner = WebApplicationContextRunner.forReactive()
           .withConfiguration(AutoConfigurations.of(ReactiveHttpServiceClientAutoConfiguration.class,
                   ReactiveHttpClientAutoConfiguration.class, WebClientAutoConfiguration.class));
 

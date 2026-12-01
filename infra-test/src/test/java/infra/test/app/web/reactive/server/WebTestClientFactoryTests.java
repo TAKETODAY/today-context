@@ -20,18 +20,18 @@ import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-import infra.app.ApplicationType;
 import infra.aot.AotDetector;
 import infra.beans.factory.config.ConfigurableBeanFactory;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.support.GenericApplicationContext;
 import infra.http.MediaType;
 import infra.http.codec.CodecCustomizer;
-import infra.mock.env.MockEnvironment;
 import infra.test.app.context.InfraTest;
 import infra.test.context.MergedContextConfiguration;
-import infra.test.web.reactive.server.WebTestClient;
+import infra.test.context.support.TestPropertySourceUtils;
 import infra.test.web.reactive.server.HttpHandlerConnector;
+import infra.test.web.reactive.server.WebTestClient;
+import infra.web.context.StandardWebEnvironment;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -45,10 +45,14 @@ class WebTestClientFactoryTests {
   void factoryCachesClientAndAppliesBuilderAndCodecCustomizers() throws Exception {
     AtomicInteger codecCalls = new AtomicInteger();
     try (GenericApplicationContext context = new GenericApplicationContext()) {
-      context.setEnvironment(new MockEnvironment().withProperty("local.server.port", "9123"));
+      var environment = new StandardWebEnvironment();
+      environment.setReactive(true);
+      context.setEnvironment(environment);
+      TestPropertySourceUtils.addInlinedPropertiesToEnvironment(environment,
+              "local.server.port=9123", "infra.reactive.base-path=/test");
         context.registerBean("builder", WebTestClientBuilderCustomizer.class, () -> builder -> builder.clientConnector(
                 new HttpHandlerConnector((request, response) -> {
-                  assertThat(request.getURI().toString()).isEqualTo("http://localhost:9123/hello");
+                  assertThat(request.getURI().toString()).isEqualTo("http://localhost:9123/test/hello");
                   response.getHeaders().setContentType(MediaType.TEXT_PLAIN);
                   return response.writeWith(Mono.just(response.bufferFactory().wrap("custom".getBytes(java.nio.charset.StandardCharsets.UTF_8))));
                 })));
@@ -72,8 +76,6 @@ class WebTestClientFactoryTests {
       WebTestClientContextCustomizer.WebTestClientFactory factory = new WebTestClientContextCustomizer.WebTestClientFactory();
       factory.setApplicationContext(context);
       assertThat(factory.getObject()).isNotNull();
-      assertThat(WebTestClientContextCustomizer.WebTestClientFactory.deduceFromApplicationContext(context.getClass()))
-              .isEqualTo(ApplicationType.NORMAL);
     }
     try (GenericApplicationContext context = new GenericApplicationContext()) {
       WebTestClient client = WebTestClient.bindToServer().build();

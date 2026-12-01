@@ -30,7 +30,7 @@ import java.util.List;
 
 import infra.app.config.ssl.SslAutoConfiguration;
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.test.context.runner.ReactiveWebApplicationContextRunner;
+import infra.test.context.runner.WebApplicationContextRunner;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.context.annotation.config.AutoConfigurations;
@@ -100,7 +100,7 @@ class ImperativeHttpClientAutoConfigurationTests {
   @Test
   @Disabled("Reactive")
   void whenReactiveWebApplicationBeansAreNotConfigured() {
-    new ReactiveWebApplicationContextRunner().withConfiguration(autoConfigurations)
+    WebApplicationContextRunner.forReactive().withConfiguration(autoConfigurations)
             .run((context) -> assertThat(context).doesNotHaveBean(ClientHttpRequestFactoryBuilder.class)
                     .hasSingleBean(HttpClientSettings.class));
   }

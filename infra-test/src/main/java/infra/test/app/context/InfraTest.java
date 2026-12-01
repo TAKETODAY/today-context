@@ -41,7 +41,6 @@ import infra.test.context.ContextLoader;
 import infra.test.context.junit.jupiter.InfraExtension;
 import infra.test.web.reactive.server.WebTestClient;
 import infra.test.web.server.LocalServerPort;
-import infra.web.reactive.context.ReactiveWebApplicationContext;
 
 /**
  * Annotation that can be specified on a test class that runs Infra based tests.
@@ -145,7 +144,7 @@ public @interface InfraTest {
 
     /**
      * Creates a {@code GenericWebApplicationContext} with a mock environment if
-     * mock APIs are on the classpath, a {@link ReactiveWebApplicationContext} if
+     * mock APIs are on the classpath, a context in reactive web mode if
      * Infra Reactive is on the classpath or a regular {@link ApplicationContext}
      * otherwise.
      */

@@ -27,7 +27,7 @@ import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.context.condition.ConditionalOnWebApplication.Type;
 import infra.http.reactive.server.HttpHandler;
-import infra.web.reactive.context.AnnotationConfigReactiveWebApplicationContext;
+import infra.web.context.StandardWebEnvironment;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -52,12 +52,27 @@ class ConditionalOnWebApplicationTests {
 
   @Test
   void testWebApplicationWithReactiveContext() {
-    AnnotationConfigReactiveWebApplicationContext context = new AnnotationConfigReactiveWebApplicationContext();
-    context.register(AnyWebApplicationConfiguration.class, ReactiveWebApplicationConfiguration.class);
+    AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext();
+    var environment = new StandardWebEnvironment();
+    environment.setReactive(true);
+    context.setEnvironment(environment);
+    context.register(AnyWebApplicationConfiguration.class, ReactiveWebApplicationConfiguration.class,
+            MvcWebApplicationConfiguration.class);
     context.refresh();
     this.context = context;
     assertThat(this.context.getBeansOfType(String.class)).containsExactly(entry("any", "any"),
             entry("reactive", "reactive"));
+  }
+
+  @Configuration(proxyBeanMethods = false)
+  @ConditionalOnWebApplication(type = Type.MVC)
+  static class MvcWebApplicationConfiguration {
+
+    @Bean
+    String mvc() {
+      return "mvc";
+    }
+
   }
 
   @Test
@@ -67,6 +82,17 @@ class ConditionalOnWebApplicationTests {
     ctx.refresh();
     this.context = ctx;
     assertThat(this.context.getBeansOfType(String.class)).isEmpty();
+  }
+
+  @Test
+  void testMvcWebApplicationWithDefaultWebEnvironment() {
+    var context = new AnnotationConfigApplicationContext();
+    this.context = context;
+    context.setEnvironment(new StandardWebEnvironment());
+    context.register(AnyWebApplicationConfiguration.class, ReactiveWebApplicationConfiguration.class,
+            MvcWebApplicationConfiguration.class);
+    context.refresh();
+    assertThat(context.getBeansOfType(String.class)).containsExactly(entry("any", "any"), entry("mvc", "mvc"));
   }
 
   @Configuration(proxyBeanMethods = false)

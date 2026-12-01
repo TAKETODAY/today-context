@@ -30,23 +30,26 @@ import infra.app.ApplicationType;
 import infra.app.context.event.ApplicationEnvironmentPreparedEvent;
 import infra.context.ApplicationListener;
 import infra.context.ConfigurableApplicationContext;
+import infra.context.WebEnvironment;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
+import infra.context.condition.ConditionalOnWebApplication;
 import infra.core.env.PropertySource;
+import infra.core.env.StandardEnvironment;
 import infra.http.reactive.server.HttpHandler;
 import infra.test.classpath.resources.WithResource;
 import infra.test.context.support.TestPropertySourceUtils;
 import infra.web.context.StandardWebEnvironment;
-import infra.web.reactive.context.ReactiveWebApplicationContext;
-import infra.web.reactive.context.StandardReactiveWebEnvironment;
 import infra.web.server.context.AnnotationConfigWebServerApplicationContext;
 import infra.web.server.context.ConfigurableWebServerApplicationContext;
 import infra.web.server.context.WebServerApplicationContext;
 import infra.web.server.reactive.MockReactiveWebServerFactory;
 import infra.web.server.reactive.context.AnnotationConfigReactiveWebServerApplicationContext;
+import infra.web.server.reactive.context.ReactiveWebServerApplicationContext;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 /**
  * Tests for {@link Application} with a {@link WebServer}.
@@ -113,8 +116,28 @@ class ApplicationWebServerTests {
     Application application = new Application(ExampleReactiveWebConfig.class);
     application.setApplicationType(ApplicationType.REACTIVE_WEB);
     this.context = application.run();
-    assertThat(this.context.getEnvironment()).isInstanceOf(StandardReactiveWebEnvironment.class);
     assertThat(this.context.getEnvironment().getClass().getName()).endsWith("ApplicationReactiveWebEnvironment");
+  }
+
+  @Test
+  void reactiveWebModePreservesCustomEnvironment() {
+    var environment = new StandardWebEnvironment();
+    var application = new Application(ExampleReactiveWebConfig.class);
+    application.setEnvironment(environment);
+    this.context = application.run("--app.main.application-type=reactive_web");
+
+    assertThat(this.context.getEnvironment()).isSameAs(environment);
+    assertThat(environment.isReactive()).isTrue();
+    assertThat(this.context).isInstanceOf(ReactiveWebServerApplicationContext.class);
+    assertThat(this.context.getBean(HttpHandler.class)).isNotNull();
+  }
+
+  @Test
+  void reactiveWebServerRejectsAnEnvironmentWithoutWebMode() {
+    try (var context = new ReactiveWebServerApplicationContext()) {
+      assertThatIllegalArgumentException().isThrownBy(() -> context.setEnvironment(new StandardEnvironment()))
+              .withMessageContaining("ConfigurableWebEnvironment");
+    }
   }
 
   @Test
@@ -130,8 +153,7 @@ class ApplicationWebServerTests {
   void reactiveApplicationConfiguredViaAPropertyHasTheCorrectTypeOfContextAndEnvironment() {
     ConfigurableApplicationContext context = new Application(ExampleReactiveWebConfig.class)
             .run("--app.main.application-type=reactive_web");
-    assertThat(context).isInstanceOf(ReactiveWebApplicationContext.class);
-    assertThat(context.getEnvironment()).isInstanceOf(StandardReactiveWebEnvironment.class);
+    assertThat(context).isInstanceOf(ReactiveWebServerApplicationContext.class);
     assertThat(context.getEnvironment().getClass().getName()).endsWith("ApplicationReactiveWebEnvironment");
   }
 
@@ -141,8 +163,7 @@ class ApplicationWebServerTests {
   void environmentIsConvertedIfTypeDoesNotMatch() {
     ConfigurableApplicationContext context = new Application(ExampleReactiveWebConfig.class)
             .run("--infra.profiles.active=withApplicationType");
-    assertThat(context).isInstanceOf(ReactiveWebApplicationContext.class);
-    assertThat(context.getEnvironment()).isInstanceOf(StandardReactiveWebEnvironment.class);
+    assertThat(context).isInstanceOf(ReactiveWebServerApplicationContext.class);
     assertThat(context.getEnvironment().getClass().getName()).endsWith("ApplicationReactiveWebEnvironment");
   }
 
@@ -167,7 +188,8 @@ class ApplicationWebServerTests {
   void nonWebApplicationConfiguredViaAPropertyHasTheCorrectTypeOfContextAndEnvironment() {
     ConfigurableApplicationContext context = new Application(ExampleConfig.class)
             .run("--app.main.application-type=normal");
-    assertThat(context).isNotInstanceOfAny(WebServerApplicationContext.class, ReactiveWebApplicationContext.class);
+    assertThat(context).isNotInstanceOf(WebServerApplicationContext.class);
+    assertThat(context.getEnvironment()).isNotInstanceOf(WebEnvironment.class);
   }
 
   @Configuration(proxyBeanMethods = false)
@@ -198,6 +220,7 @@ class ApplicationWebServerTests {
     }
 
     @Bean
+    @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.REACTIVE)
     HttpHandler httpHandler() {
       return (serverHttpRequest, serverHttpResponse) -> Mono.empty();
     }

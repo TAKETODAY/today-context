@@ -45,7 +45,9 @@ import infra.context.ApplicationContext;
 import infra.context.ApplicationContextInitializer;
 import infra.context.ApplicationListener;
 import infra.context.ConfigurableApplicationContext;
+import infra.context.ConfigurableWebEnvironment;
 import infra.context.aot.AotApplicationContextInitializer;
+import infra.context.support.GenericApplicationContext;
 import infra.core.Ordered;
 import infra.core.PriorityOrdered;
 import infra.core.annotation.MergedAnnotations;
@@ -53,6 +55,7 @@ import infra.core.annotation.MergedAnnotations.SearchStrategy;
 import infra.core.annotation.Order;
 import infra.core.env.ConfigurableEnvironment;
 import infra.core.io.DefaultResourceLoader;
+import infra.core.io.MissingResource;
 import infra.core.io.ResourceLoader;
 import infra.test.app.context.InfraTest.UseMainMethod;
 import infra.test.context.ContextConfigurationAttributes;
@@ -73,8 +76,8 @@ import infra.util.ObjectUtils;
 import infra.util.ReflectionUtils;
 import infra.util.StringUtils;
 import infra.util.function.ThrowingSupplier;
+import infra.web.context.StandardWebEnvironment;
 import infra.web.mock.support.GenericMockWebApplicationContext;
-import infra.web.reactive.context.GenericReactiveWebApplicationContext;
 
 /**
  * A {@link ContextLoader} that can be used to test Infra applications (those that
@@ -229,6 +232,9 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
       application.setBannerMode(Banner.Mode.OFF);
     }
 
+    if (!isEmbeddedWebEnvironment(config)) {
+      initializers.add(0, new ReactiveWebEnvironmentInitializer(application));
+    }
     application.setInitializers(initializers);
     ConfigurableEnvironment environment = getEnvironment();
     if (environment != null) {
@@ -249,16 +255,29 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
    * @return the application context factory to use
    */
   protected ApplicationContextFactory getApplicationContextFactory(MergedContextConfiguration mergedConfig) {
-    return applicationType -> {
-      if (applicationType != ApplicationType.NORMAL && !isEmbeddedWebEnvironment(mergedConfig)) {
-        if (applicationType == ApplicationType.REACTIVE_WEB) {
-          return new GenericReactiveWebApplicationContext();
-        }
-        if (applicationType == ApplicationType.WEB) {
-          return new GenericMockWebApplicationContext();
-        }
+    if (isEmbeddedWebEnvironment(mergedConfig)) {
+      return ApplicationContextFactory.DEFAULT;
+    }
+    return new ApplicationContextFactory() {
+
+      @Override
+      public @Nullable Class<? extends ConfigurableEnvironment> getEnvironmentType(@Nullable ApplicationType applicationType) {
+        var type = DEFAULT.getEnvironmentType(applicationType);
+        return type == null && applicationType == ApplicationType.REACTIVE_WEB ? StandardWebEnvironment.class : type;
       }
-      return ApplicationContextFactory.DEFAULT.create(applicationType);
+
+      @Override
+      public @Nullable ConfigurableApplicationContext create(ApplicationType applicationType) {
+        return switch (applicationType) {
+          case REACTIVE_WEB -> {
+            var context = new GenericApplicationContext();
+            context.setResourcePathResolver(MissingResource::new);
+            yield context;
+          }
+          case WEB -> new GenericMockWebApplicationContext();
+          case NORMAL -> DEFAULT.create(applicationType);
+        };
+      }
     };
   }
 
@@ -340,6 +359,26 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
       initializers.add(new ParentContextApplicationContextInitializer(config.getParentApplicationContext()));
     }
     return initializers;
+  }
+
+  private record ReactiveWebEnvironmentInitializer(Application application)
+          implements ApplicationContextInitializer, PriorityOrdered {
+
+    @Override
+    public void initialize(ConfigurableApplicationContext context) {
+      if (this.application.getApplicationType() == ApplicationType.REACTIVE_WEB) {
+        ConfigurableEnvironment environment = context.getEnvironment();
+        Assert.isInstanceOf(ConfigurableWebEnvironment.class, environment,
+                "A reactive web test requires a ConfigurableWebEnvironment");
+        ((ConfigurableWebEnvironment) environment).setReactive(true);
+      }
+    }
+
+    @Override
+    public int getOrder() {
+      return HIGHEST_PRECEDENCE;
+    }
+
   }
 
   private boolean isEmbeddedWebEnvironment(MergedContextConfiguration config) {

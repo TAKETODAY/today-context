@@ -23,7 +23,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.Collection;
 
 import infra.aot.AotDetector;
-import infra.app.ApplicationType;
 import infra.beans.BeansException;
 import infra.beans.factory.BeanFactory;
 import infra.beans.factory.BeanFactoryAware;
@@ -38,6 +37,7 @@ import infra.beans.factory.support.RootBeanDefinition;
 import infra.context.ApplicationContext;
 import infra.context.ApplicationContextAware;
 import infra.context.ConfigurableApplicationContext;
+import infra.context.WebEnvironment;
 import infra.context.annotation.ConfigurationClassPostProcessor;
 import infra.core.Ordered;
 import infra.http.codec.CodecCustomizer;
@@ -46,7 +46,6 @@ import infra.test.context.ContextCustomizer;
 import infra.test.context.MergedContextConfiguration;
 import infra.test.context.TestContextAnnotationUtils;
 import infra.test.web.reactive.server.WebTestClient;
-import infra.util.ClassUtils;
 import infra.util.CollectionUtils;
 import infra.util.StringUtils;
 import infra.webclient.ExchangeStrategies;
@@ -140,8 +139,6 @@ class WebTestClientContextCustomizer implements ContextCustomizer {
 
     private WebTestClient object;
 
-    private static final String REACTIVE_APPLICATION_CONTEXT_CLASS = "infra.framework.web.reactive.context.ReactiveWebApplicationContext";
-
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
       this.applicationContext = applicationContext;
@@ -182,27 +179,10 @@ class WebTestClientContextCustomizer implements ContextCustomizer {
     }
 
     private @Nullable String deduceBasePath() {
-      ApplicationType webApplicationType = deduceFromApplicationContext(this.applicationContext.getClass());
-      if (webApplicationType == ApplicationType.REACTIVE_WEB) {
-        return this.applicationContext.getEnvironment().getProperty("infra.reactive.base-path");
+      if (this.applicationContext.getEnvironment() instanceof WebEnvironment environment && environment.isReactive()) {
+        return environment.getProperty("infra.reactive.base-path");
       }
       return null;
-    }
-
-    static ApplicationType deduceFromApplicationContext(Class<?> applicationContextClass) {
-      if (isAssignable(REACTIVE_APPLICATION_CONTEXT_CLASS, applicationContextClass)) {
-        return ApplicationType.REACTIVE_WEB;
-      }
-      return ApplicationType.NORMAL;
-    }
-
-    private static boolean isAssignable(String target, Class<?> type) {
-      try {
-        return ClassUtils.resolveClassName(target, null).isAssignableFrom(type);
-      }
-      catch (Throwable ex) {
-        return false;
-      }
     }
 
     private boolean isSslEnabled(ApplicationContext context) {

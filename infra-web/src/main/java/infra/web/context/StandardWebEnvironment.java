@@ -16,19 +16,23 @@
 
 package infra.web.context;
 
+import org.jspecify.annotations.Nullable;
+
+import infra.context.ConfigurableWebEnvironment;
 import infra.core.env.Environment;
 import infra.core.env.PropertySources;
 import infra.core.env.StandardEnvironment;
 
 /**
- * {@link Environment} implementation to be used by {@code netty}-based web
- * applications. All web-related (netty-based) {@code ApplicationContext} classes
- * initialize an instance by default.
+ * Standard {@link Environment} for MVC and reactive Web applications.
+ * New instances default to MVC mode.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 1.0
  */
 public class StandardWebEnvironment extends StandardEnvironment implements ConfigurableWebEnvironment {
+
+  private @Nullable Boolean reactive;
 
   public StandardWebEnvironment() {
     super();
@@ -36,6 +40,20 @@ public class StandardWebEnvironment extends StandardEnvironment implements Confi
 
   protected StandardWebEnvironment(PropertySources propertySources) {
     super(propertySources);
+  }
+
+  @Override
+  public boolean isReactive() {
+    return Boolean.TRUE.equals(this.reactive);
+  }
+
+  @Override
+  public void setReactive(boolean reactive) {
+    Boolean current = this.reactive;
+    if (current != null && current != reactive) {
+      throw new IllegalStateException("Web environment reactive mode has already been set to " + current);
+    }
+    this.reactive = reactive;
   }
 
 }

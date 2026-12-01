@@ -61,9 +61,9 @@ import infra.core.type.AnnotationMetadata;
 import infra.core.type.classreading.CachingMetadataReaderFactory;
 import infra.core.type.classreading.MetadataReader;
 import infra.core.type.classreading.MetadataReaderFactory;
+import infra.stereotype.Component;
 import infra.util.Assert;
 import infra.util.ClassInstantiator;
-import infra.stereotype.Component;
 
 /**
  * Bootstrap Context for application startup and refresh.

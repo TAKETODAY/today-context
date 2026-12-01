@@ -14,14 +14,12 @@
  * limitations under the License.
  */
 
-package infra.web.reactive.context;
+package infra.core.io;
 
 import org.junit.jupiter.api.Test;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-
-import infra.core.io.Resource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -30,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @since 1.0
  */
-class FilteredReactiveWebContextResourceTests {
+class MissingResourceTests {
 
   @Test
   void shouldCreateResourceWithGivenPath() {
@@ -38,7 +36,7 @@ class FilteredReactiveWebContextResourceTests {
     String path = "test/path";
 
     // when
-    FilteredReactiveWebContextResource resource = new FilteredReactiveWebContextResource(path);
+    MissingResource resource = new MissingResource(path);
 
     // then
     assertThat(resource).isNotNull();
@@ -47,7 +45,7 @@ class FilteredReactiveWebContextResourceTests {
   @Test
   void shouldAlwaysReturnFalseForExists() {
     // given
-    FilteredReactiveWebContextResource resource = new FilteredReactiveWebContextResource("test/path");
+    MissingResource resource = new MissingResource("test/path");
 
     // when & then
     assertThat(resource.exists()).isFalse();
@@ -56,18 +54,18 @@ class FilteredReactiveWebContextResourceTests {
   @Test
   void shouldCreateRelativeResource() throws IOException {
     // given
-    FilteredReactiveWebContextResource resource = new FilteredReactiveWebContextResource("test/path");
+    MissingResource resource = new MissingResource("test/path");
 
     Resource relativeResource = resource.createRelative("subpath");
 
-    assertThat(relativeResource).isNotNull();
-    assertThat(relativeResource).isInstanceOf(FilteredReactiveWebContextResource.class);
+    assertThat(relativeResource.exists()).isFalse();
+    assertThat(relativeResource).hasToString("Missing resource [test/subpath]");
   }
 
   @Test
   void shouldThrowFileNotFoundExceptionWhenGetInputStream() {
     // given
-    FilteredReactiveWebContextResource resource = new FilteredReactiveWebContextResource("test/path");
+    MissingResource resource = new MissingResource("test/path");
 
     assertThatThrownBy(resource::getInputStream)
             .isInstanceOf(FileNotFoundException.class)
@@ -78,11 +76,11 @@ class FilteredReactiveWebContextResourceTests {
   void shouldReturnCorrectToStringRepresentation() {
     // given
     String path = "test/path";
-    FilteredReactiveWebContextResource resource = new FilteredReactiveWebContextResource(path);
+    MissingResource resource = new MissingResource(path);
 
     String stringRepresentation = resource.toString();
 
-    assertThat(stringRepresentation).isEqualTo("ReactiveWebContext resource [test/path]");
+    assertThat(stringRepresentation).isEqualTo("Missing resource [test/path]");
   }
 
 }

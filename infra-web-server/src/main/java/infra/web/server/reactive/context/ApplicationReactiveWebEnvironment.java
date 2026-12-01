@@ -23,17 +23,21 @@ import org.jspecify.annotations.Nullable;
 import infra.context.properties.source.ConfigurationPropertySources;
 import infra.core.env.ConfigurablePropertyResolver;
 import infra.core.env.PropertySources;
-import infra.web.reactive.context.StandardReactiveWebEnvironment;
+import infra.web.context.StandardWebEnvironment;
 
 /**
- * {@link StandardReactiveWebEnvironment} for typical use in a typical
+ * {@link StandardWebEnvironment} for reactive web use in an
  * {@link infra.app.Application}.
  *
  * @author Phillip Webb
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 1.0
  */
-class ApplicationReactiveWebEnvironment extends StandardReactiveWebEnvironment {
+class ApplicationReactiveWebEnvironment extends StandardWebEnvironment {
+
+  ApplicationReactiveWebEnvironment() {
+    setReactive(true);
+  }
 
   @Nullable
   @Override
@@ -53,4 +57,3 @@ class ApplicationReactiveWebEnvironment extends StandardReactiveWebEnvironment {
   }
 
 }
-

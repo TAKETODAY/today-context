@@ -33,7 +33,7 @@ import java.util.Map;
 import infra.test.context.FilteredClassLoader;
 import infra.test.context.assertj.AssertableApplicationContext;
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.test.context.runner.ReactiveWebApplicationContextRunner;
+import infra.test.context.runner.WebApplicationContextRunner;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.context.ApplicationContext;
 import infra.context.annotation.Bean;
@@ -274,7 +274,7 @@ class HttpMessageConvertersAutoConfigurationTests {
   @Test
   @Disabled("reactive")
   void whenReactiveWebApplicationHttpMessageConvertersIsNotConfigured() {
-    new ReactiveWebApplicationContextRunner()
+    WebApplicationContextRunner.forReactive()
             .withConfiguration(AutoConfigurations.of(HttpMessageConvertersAutoConfiguration.class))
             .run((context) -> Assertions.assertThat(context).doesNotHaveBean(ServerHttpMessageConvertersCustomizer.class)
                     .doesNotHaveBean(ClientHttpMessageConvertersCustomizer.class));

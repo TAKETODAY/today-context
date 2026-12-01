@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package infra.web.context;
+package infra.context;
 
 import infra.core.env.ConfigurableEnvironment;
 
@@ -24,6 +24,16 @@ import infra.core.env.ConfigurableEnvironment;
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 1.0
  */
-public interface ConfigurableWebEnvironment extends ConfigurableEnvironment {
+public interface ConfigurableWebEnvironment extends WebEnvironment, ConfigurableEnvironment {
+
+  /**
+   * Set the Web mode before registering conditional configuration.
+   * <p>The first explicit value fixes the mode. Repeating the same value is
+   * idempotent; changing an already configured mode is not allowed.
+   *
+   * @param reactive whether to use reactive Web mode
+   * @throws IllegalStateException if a different mode was already configured
+   */
+  void setReactive(boolean reactive);
 
 }

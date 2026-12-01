@@ -18,9 +18,18 @@
 
 package infra.test.app.context.runner;
 
+import org.junit.jupiter.api.Test;
+
 import infra.context.ConfigurableApplicationContext;
+import infra.context.annotation.AnnotationConfigApplicationContext;
+import infra.context.annotation.Configuration;
+import infra.context.condition.ConditionalOnWebApplication;
 import infra.test.context.assertj.AssertableApplicationContext;
 import infra.test.context.runner.ApplicationContextRunner;
+import infra.test.context.runner.WebApplicationContextRunner;
+import infra.webclient.WebClient;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Tests for {@link ApplicationContextRunner}.
@@ -34,6 +43,40 @@ class ApplicationContextRunnerTests extends AbstractApplicationContextRunnerTest
   @Override
   protected ApplicationContextRunner get() {
     return ApplicationContextRunner.forDefault();
+  }
+
+  @Test
+  void reactiveWebRunnerUsesPlainContextWithRestrictedResourcePaths() {
+    String resource = "/" + ApplicationContextRunnerTests.class.getName().replace('.', '/') + ".class";
+    WebApplicationContextRunner.forReactive().withUserConfiguration(ReactiveConfiguration.class).run(context -> {
+      assertThat(context).hasSingleBean(ReactiveConfiguration.class);
+      assertThat(context.getSourceApplicationContext()).isExactlyInstanceOf(AnnotationConfigApplicationContext.class);
+      assertThat(context.getBeanFactory().getRegisteredScope("request")).isNull();
+      assertThat(context.getBeanFactory().getRegisteredScope("session")).isNull();
+      assertThat(context.getResource(resource).exists()).isFalse();
+      assertThat(context.getResource("classpath:" + resource).exists()).isTrue();
+    });
+  }
+
+  @Test
+  void nonWebChildDoesNotInheritReactiveMode() {
+    WebApplicationContextRunner.forReactive().run(parent -> new ApplicationContextRunner()
+            .withParent(parent.getSourceApplicationContext()).withUserConfiguration(ReactiveConfiguration.class)
+            .run(child -> assertThat(child).doesNotHaveBean(ReactiveConfiguration.class)));
+  }
+
+  @Test
+  void webClientDoesNotActivateReactiveWebMode() {
+    new ApplicationContextRunner().withBean(WebClient.Builder.class, WebClient::builder)
+            .withUserConfiguration(ReactiveConfiguration.class).run(context -> {
+              assertThat(context).hasSingleBean(WebClient.Builder.class);
+              assertThat(context).doesNotHaveBean(ReactiveConfiguration.class);
+            });
+  }
+
+  @Configuration(proxyBeanMethods = false)
+  @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.REACTIVE)
+  static class ReactiveConfiguration {
   }
 
 }

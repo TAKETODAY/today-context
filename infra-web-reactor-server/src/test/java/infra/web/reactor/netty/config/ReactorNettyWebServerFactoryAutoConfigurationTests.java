@@ -31,7 +31,7 @@ import infra.context.support.LazyInitializationExcludeFilter;
 import infra.core.ssl.NoSuchSslBundleException;
 import infra.http.reactive.server.ForwardedHeaderTransformer;
 import infra.http.reactive.server.HttpHandler;
-import infra.test.context.runner.ReactiveWebApplicationContextRunner;
+import infra.test.context.runner.ApplicationContextRunner;
 import infra.web.reactor.netty.NettyRouteProvider;
 import infra.web.reactor.netty.ReactorNettyReactiveWebServerFactory;
 import infra.web.reactor.netty.ReactorNettyServerCustomizer;
@@ -76,7 +76,7 @@ class ReactorNettyWebServerFactoryAutoConfigurationTests {
             });
   }
 
-  private final ReactiveWebApplicationContextRunner contextRunner = new ReactiveWebApplicationContextRunner(
+  private final ApplicationContextRunner contextRunner = new ApplicationContextRunner(
           AnnotationConfigReactiveWebServerApplicationContext::new)
           .withPropertyValues("server.port=0")
           .withBean(LazyInitializationExcludeFilter.class, () -> LazyInitializationExcludeFilter.forBeanTypes(ForwardedHeaderTransformer.class))
@@ -133,7 +133,7 @@ class ReactorNettyWebServerFactoryAutoConfigurationTests {
 
   @Test
   void ReactorNettyServerCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce() {
-    new ReactiveWebApplicationContextRunner(AnnotationConfigReactiveWebServerApplicationContext::new)
+    new ApplicationContextRunner(AnnotationConfigReactiveWebServerApplicationContext::new)
             .withConfiguration(AutoConfigurations.of(ReactorNettyWebServerFactoryAutoConfiguration.class))
 //            .withClassLoader(new FilteredClassLoader(Tomcat.class))
             .withUserConfiguration(DoubleRegistrationReactorNettyServerCustomizerConfiguration.class,

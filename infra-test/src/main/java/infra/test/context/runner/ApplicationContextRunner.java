@@ -25,8 +25,8 @@ import infra.context.annotation.AnnotationConfigApplicationContext;
 import infra.test.context.assertj.AssertableApplicationContext;
 
 /**
- * An {@link AbstractApplicationContextRunner ApplicationContext runner} for a standard,
- * non-web environment {@link ConfigurableApplicationContext}.
+ * An {@link AbstractApplicationContextRunner ApplicationContext runner} for a standard
+ * {@link ConfigurableApplicationContext}.
  * <p>
  * See {@link AbstractApplicationContextRunner} for details.
  *

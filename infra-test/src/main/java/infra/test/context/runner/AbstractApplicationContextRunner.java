@@ -44,11 +44,11 @@ import infra.context.support.GenericApplicationContext;
 import infra.core.ResolvableType;
 import infra.core.env.Environment;
 import infra.core.io.DefaultResourceLoader;
-import infra.util.Assert;
 import infra.test.context.FilteredClassLoader;
 import infra.test.context.assertj.ApplicationContextAssert;
 import infra.test.context.assertj.ApplicationContextAssertProvider;
 import infra.test.util.TestPropertyValues;
+import infra.util.Assert;
 import infra.util.CollectionUtils;
 
 /**
@@ -106,7 +106,7 @@ import infra.util.CollectionUtils;
  * @author Phillip Webb
  * @see ApplicationContextRunner
  * @see WebApplicationContextRunner
- * @see ReactiveWebApplicationContextRunner
+ * @see WebApplicationContextRunner#forReactive()
  * @see ApplicationContextAssert
  * @since 1.0
  */

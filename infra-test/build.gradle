@@ -15,7 +15,6 @@ dependencies {
   optional(project(":infra-app"))
   optional(project(":infra-http-codec"))
   optional(project(":infra-http-converter"))
-  optional(project(":infra-web-reactive"))
   optional(project(":infra-webclient"))
   optional(project(":infra-restclient"))
 

@@ -11,7 +11,7 @@ graph BT
 
     subgraph "Web / HTTP Layer"
         WMVC["infra-webmvc<br/>DispatcherHandler, MVC"]
-        WREACT["infra-web-reactive<br/>Reactive Web"]
+        WREACT["infra-http-reactive<br/>Reactive HTTP"]
         WBSOCK["infra-websocket<br/>WebSocket"]
         HTTP["infra-http<br/>HTTP types, Client/Server"]
         HTTPCLIENT["infra-http-client / infra-http-service<br/>HTTP Clients, Declarative HTTP"]

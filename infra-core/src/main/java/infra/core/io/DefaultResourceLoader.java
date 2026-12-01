@@ -37,6 +37,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
 import infra.util.Assert;
 import infra.util.ClassUtils;
@@ -65,6 +66,8 @@ public class DefaultResourceLoader implements ResourceLoader {
   private @Nullable ClassLoader classLoader;
 
   private @Nullable LinkedHashSet<ProtocolResolver> protocolResolvers;
+
+  private @Nullable Function<String, Resource> resourcePathResolver;
 
   private @Nullable ConcurrentHashMap<Class<?>, Map<Resource, ?>> resourceCaches;
 
@@ -110,6 +113,17 @@ public class DefaultResourceLoader implements ResourceLoader {
   @Override
   public @Nullable ClassLoader getClassLoader() {
     return this.classLoader != null ? this.classLoader : ClassUtils.getDefaultClassLoader();
+  }
+
+  /**
+   * Set the resolver for plain resource paths. Protocol resolvers and explicit
+   * locations such as {@code classpath:} and {@code file:} are handled as usual.
+   * Pass {@code null} to restore the default path resolution.
+   *
+   * @param resolver the resolver to use for plain paths
+   */
+  public void setResourcePathResolver(@Nullable Function<String, Resource> resolver) {
+    this.resourcePathResolver = resolver;
   }
 
   /**
@@ -215,7 +229,8 @@ public class DefaultResourceLoader implements ResourceLoader {
    * @see ClassPathResource
    */
   protected Resource getResourceByPath(String path) {
-    return new ClassPathContextResource(path, getClassLoader());
+    Function<String, Resource> resolver = this.resourcePathResolver;
+    return resolver != null ? resolver.apply(path) : new ClassPathContextResource(path, getClassLoader());
   }
 
   /**
@@ -333,4 +348,3 @@ public class DefaultResourceLoader implements ResourceLoader {
   }
 
 }
-

@@ -1,5 +1,0 @@
-description = "Reactive Web application context infrastructure"
-
-dependencies {
-  api(project(":infra-context"))
-}

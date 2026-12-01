@@ -22,12 +22,15 @@ import java.util.function.Supplier;
 
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.AnnotationConfigApplicationContext;
+import infra.core.io.MissingResource;
 import infra.test.context.assertj.AssertableWebApplicationContext;
+import infra.web.context.StandardWebEnvironment;
 import infra.web.context.support.WebScopeRegistrar;
 
 /**
- * An {@link AbstractApplicationContextRunner ApplicationContext runner} for a Mock
- * based {@link ConfigurableApplicationContext}.
+ * An {@link AbstractApplicationContextRunner ApplicationContext runner} for web
+ * applications. The default runner registers MVC web scopes; {@link #forReactive()}
+ * configures reactive web mode.
  * <p>
  * See {@link AbstractApplicationContextRunner} for details.
  *
@@ -63,6 +66,23 @@ public final class WebApplicationContextRunner
 
   private WebApplicationContextRunner(RunnerConfiguration<ConfigurableApplicationContext> configuration) {
     super(configuration, WebApplicationContextRunner::new);
+  }
+
+  /**
+   * Create a runner that evaluates conditions in reactive web mode without
+   * starting a web server.
+   *
+   * @return the runner
+   */
+  public static WebApplicationContextRunner forReactive() {
+    return new WebApplicationContextRunner(() -> {
+      var context = new AnnotationConfigApplicationContext();
+      var environment = new StandardWebEnvironment();
+      environment.setReactive(true);
+      context.setEnvironment(environment);
+      context.setResourcePathResolver(MissingResource::new);
+      return context;
+    });
   }
 
 }

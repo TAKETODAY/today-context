@@ -22,12 +22,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
+import infra.context.WebEnvironment;
 import infra.context.annotation.Condition;
 import infra.context.annotation.ConditionContext;
 import infra.context.annotation.config.AutoConfigurationMetadata;
 import infra.context.condition.ConditionalOnWebApplication.Type;
 import infra.core.Ordered;
-import infra.core.io.ResourceLoader;
 import infra.core.type.AnnotatedTypeMetadata;
 import infra.util.ClassUtils;
 import infra.util.Feature;
@@ -47,12 +47,6 @@ import static infra.util.FeatureDetector.isMissing;
  */
 class OnWebApplicationCondition extends FilteringInfraCondition implements Ordered {
 
-  private static final String REACTIVE_WEB_APPLICATION_CLASS = "infra.web.reactive.context.ConfigurableReactiveWebEnvironment";
-
-  private static final String REACTIVE_WEB_APPLICATION_CONTEXT_CLASS = "infra.web.reactive.context.ReactiveWebApplicationContext";
-
-  private static final String WEB_ENVIRONMENT_CLASS = "infra.web.context.ConfigurableWebEnvironment";
-
   @Override
   public int getOrder() {
     return Ordered.HIGHEST_PRECEDENCE + 20;
@@ -60,37 +54,21 @@ class OnWebApplicationCondition extends FilteringInfraCondition implements Order
 
   @SuppressWarnings("NullAway")
   @Override
-  protected @Nullable ConditionOutcome[] getOutcomes(String[] configClasses, AutoConfigurationMetadata configMetadata) {
+  protected @Nullable ConditionOutcome[] getFilterOutcome(String[] configClasses, AutoConfigurationMetadata configMetadata) {
     @Nullable ConditionOutcome[] outcomes = new ConditionOutcome[configClasses.length];
     for (int i = 0; i < outcomes.length; i++) {
       String autoConfigurationClass = configClasses[i];
       if (autoConfigurationClass != null) {
-        outcomes[i] = getOutcome(configMetadata.get(autoConfigurationClass, "ConditionalOnWebApplication"));
+        outcomes[i] = getFilterOutcome(configMetadata.get(autoConfigurationClass, "ConditionalOnWebApplication"));
       }
     }
     return outcomes;
   }
 
-  @Nullable
-  private ConditionOutcome getOutcome(@Nullable String type) {
-    if (type == null) {
-      return null;
-    }
-    ConditionMessage.Builder message = ConditionMessage.forCondition(ConditionalOnWebApplication.class);
-    if (ConditionalOnWebApplication.Type.MVC.name().equals(type)) {
-      if (isMissing(Feature.WEB_MVC, getBeanClassLoader())) {
-        return ConditionOutcome.noMatch(message.didNotFind("Web MVC application classes").atAll());
-      }
-    }
-    else if (ConditionalOnWebApplication.Type.REACTIVE.name().equals(type)) {
-      if (isMissing(Feature.REACTOR, getBeanClassLoader())) {
-        return ConditionOutcome.noMatch(message.didNotFind("reactive web application classes").atAll());
-      }
-    }
-
-    if (isMissing(Feature.WEB, getBeanClassLoader())
-            && isMissing(Feature.REACTOR, getBeanClassLoader())) {
-      return ConditionOutcome.noMatch(message.didNotFind("reactive, web application classes").atAll());
+  private @Nullable ConditionOutcome getFilterOutcome(@Nullable String type) {
+    if (Type.MVC.name().equals(type) && isMissing(Feature.WEB_MVC, getBeanClassLoader())) {
+      return ConditionOutcome.noMatch(ConditionMessage.forCondition(ConditionalOnWebApplication.class)
+              .didNotFind("Web MVC application classes").atAll());
     }
     return null;
   }
@@ -136,17 +114,8 @@ class OnWebApplicationCondition extends FilteringInfraCondition implements Order
   private ConditionOutcome isReactiveWebApplication(ConditionContext context) {
     var message = ConditionMessage.forCondition("");
 
-    if (ClassNameFilter.MISSING.matches(REACTIVE_WEB_APPLICATION_CLASS, context.getClassLoader())) {
-      return ConditionOutcome.noMatch(message.didNotFind("reactive web application classes").atAll());
-    }
-
-    if (isInstance(REACTIVE_WEB_APPLICATION_CLASS, context.getEnvironment(), context.getClassLoader())) {
-      return ConditionOutcome.match(message.foundExactly("ConfigurableReactiveWebEnvironment"));
-    }
-
-    ResourceLoader resourceLoader = context.getResourceLoader();
-    if (isInstance(REACTIVE_WEB_APPLICATION_CONTEXT_CLASS, resourceLoader, context.getClassLoader())) {
-      return ConditionOutcome.match(message.foundExactly("ReactiveWebApplicationContext"));
+    if (context.getEnvironment() instanceof WebEnvironment environment && environment.isReactive()) {
+      return ConditionOutcome.match(message.because("reactive web application mode is active"));
     }
     return ConditionOutcome.noMatch(message.because("not a reactive web application"));
   }
@@ -157,14 +126,16 @@ class OnWebApplicationCondition extends FilteringInfraCondition implements Order
       return ConditionOutcome.noMatch(message.didNotFind("web mvc application classes").atAll());
     }
 
+    if (context.getEnvironment() instanceof WebEnvironment environment) {
+      return environment.isReactive()
+              ? ConditionOutcome.noMatch(message.because("reactive web application mode is active"))
+              : ConditionOutcome.match(message.foundExactly("MVC web environment"));
+    }
+
     if (context.getBeanFactory() != null) {
       if (context.getBeanFactory().getRegisteredScope("session") != null) {
         return ConditionOutcome.match(message.foundExactly("'session' scope"));
       }
-    }
-
-    if (isInstance(WEB_ENVIRONMENT_CLASS, context.getEnvironment(), context.getClassLoader())) {
-      return ConditionOutcome.match(message.foundExactly("ConfigurableWebEnvironment"));
     }
 
     for (String name : List.of("infra.web.server.context.GenericWebServerApplicationContext", "infra.web.mock.WebApplicationContext")) {
@@ -184,11 +155,6 @@ class OnWebApplicationCondition extends FilteringInfraCondition implements Order
       return annotation.getEnum("type", Type.class);
     }
     return Type.ANY;
-  }
-
-  private static boolean isInstance(String className, Object object, @Nullable ClassLoader classLoader) {
-    Class<?> type = ClassUtils.load(className, classLoader);
-    return type != null && type.isInstance(object);
   }
 
 }

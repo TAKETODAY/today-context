@@ -91,7 +91,7 @@ com.mycorp.libx.autoconfigure.LibXAutoConfiguration=com.mycorp.libx.autoconfigur
 测试应覆盖默认 Bean、用户 Bean 导致退让、条件不匹配和配置属性变化等场景。
 
 `infra.test.context.FilteredClassLoader` 可以模拟某些类或包不可用的环境。
-Web 和响应式上下文分别使用 `WebApplicationContextRunner` 和 `ReactiveWebApplicationContextRunner`，位于 `infra.test.context.runner`。
+MVC 测试使用 `new WebApplicationContextRunner()`；需要在响应式 Web 模式下评估自动配置时，使用 `WebApplicationContextRunner.forReactive()`，它不启动服务器。
 这些 Runner 用于 JVM 上的上下文测试，不应把它们当作原生镜像内的通用测试设施。
 
 == 创建 Starter

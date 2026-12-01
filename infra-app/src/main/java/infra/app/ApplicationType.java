@@ -62,9 +62,9 @@ public enum ApplicationType {
   public static final String REACTOR_INDICATOR_CLASS = Feature.REACTOR.indicatorClassName();
 
   /**
-   * Determines the application type by checking for the presence of indicator classes.
-   * If the web indicator class ({@link #WEB_MVC_INDICATOR_CLASS}) are present, returns {@link ApplicationType#WEB}.
-   * Otherwise, returns {@link ApplicationType#NORMAL}.
+   * Determines the default application type using the first {@link Resolver} that
+   * returns a type. If no resolver selects a type, returns {@link #WEB} when the
+   * MVC indicator class is present, or {@link #NORMAL} otherwise.
    *
    * @return the application type
    */

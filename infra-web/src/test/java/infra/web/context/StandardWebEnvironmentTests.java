@@ -18,9 +18,9 @@ package infra.web.context;
 
 import org.junit.jupiter.api.Test;
 
+import infra.context.ConfigurableWebEnvironment;
 import infra.core.env.PropertySources;
 import infra.core.env.StandardEnvironment;
-import infra.web.context.ConfigurableWebEnvironment;
 import infra.web.context.StandardWebEnvironment;
 
 import static org.assertj.core.api.Assertions.*;
@@ -55,6 +55,29 @@ class StandardWebEnvironmentTests {
     assertThat(environment).isNotNull();
     assertThat(environment).isInstanceOf(ConfigurableWebEnvironment.class);
     assertThat(environment).isInstanceOf(StandardEnvironment.class);
+  }
+
+  @Test
+  void reactiveModeIsFixedAfterFirstExplicitValue() {
+    StandardWebEnvironment environment = new StandardWebEnvironment();
+
+    environment.setReactive(true);
+    environment.setReactive(true);
+
+    assertThat(environment.isReactive()).isTrue();
+    assertThatIllegalStateException().isThrownBy(() -> environment.setReactive(false))
+            .withMessageContaining("already been set to true");
+  }
+
+  @Test
+  void mvcModeCanBeExplicitlyFixed() {
+    StandardWebEnvironment environment = new StandardWebEnvironment();
+
+    environment.setReactive(false);
+
+    assertThat(environment.isReactive()).isFalse();
+    assertThatIllegalStateException().isThrownBy(() -> environment.setReactive(true))
+            .withMessageContaining("already been set to false");
   }
 
 }

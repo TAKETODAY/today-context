@@ -16,7 +16,6 @@ dependencies {
   optional(project(":infra-aop"))
   optional(project(":infra-oxm"))
   optional(project(":infra-http-reactive"))
-  optional project(":infra-web-reactive")
 
   optional("jakarta.json.bind:jakarta.json.bind-api")
   optional("jakarta.validation:jakarta.validation-api")

@@ -24,7 +24,7 @@ import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.http.reactive.server.HttpHandler;
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.test.context.runner.ReactiveWebApplicationContextRunner;
+import infra.test.context.runner.WebApplicationContextRunner;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -41,7 +41,7 @@ class ConditionalOnNotWebApplicationTests {
   @Test
 //  @Disabled("Reactive Web Server not supported")
   void testNotWebApplicationWithReactiveContext() {
-    new ReactiveWebApplicationContextRunner()
+    WebApplicationContextRunner.forReactive()
             .withUserConfiguration(ReactiveApplicationConfig.class, NotWebApplicationConfiguration.class)
             .run((context) -> assertThat(context).doesNotHaveBean(String.class));
   }

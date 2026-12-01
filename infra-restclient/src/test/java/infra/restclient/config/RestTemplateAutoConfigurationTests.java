@@ -25,8 +25,6 @@ import org.mockito.InOrder;
 
 import java.util.Collections;
 
-import infra.test.context.runner.ApplicationContextRunner;
-import infra.test.context.runner.ReactiveWebApplicationContextRunner;
 import infra.beans.factory.support.BeanDefinitionOverrideException;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
@@ -43,11 +41,13 @@ import infra.http.converter.config.ClientHttpMessageConvertersCustomizer;
 import infra.http.converter.config.HttpMessageConvertersAutoConfiguration;
 import infra.mock.http.client.MockClientHttpRequest;
 import infra.mock.http.client.MockClientHttpResponse;
-import infra.stereotype.Component;
 import infra.restclient.RestTemplate;
 import infra.restclient.RestTemplateBuilder;
 import infra.restclient.RestTemplateCustomizer;
 import infra.restclient.RestTemplateRequestCustomizer;
+import infra.stereotype.Component;
+import infra.test.context.runner.ApplicationContextRunner;
+import infra.test.context.runner.WebApplicationContextRunner;
 
 import static infra.http.converter.HttpMessageConverters.ClientBuilder;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -184,7 +184,7 @@ class RestTemplateAutoConfigurationTests {
   @Test
   @Disabled
   void whenReactiveWebApplicationRestTemplateBuilderIsNotConfigured() {
-    new ReactiveWebApplicationContextRunner()
+    WebApplicationContextRunner.forReactive()
             .withConfiguration(AutoConfigurations.of(RestTemplateAutoConfiguration.class))
             .run(context ->
                     Assertions.assertThat(context).doesNotHaveBean(RestTemplateBuilder.class)

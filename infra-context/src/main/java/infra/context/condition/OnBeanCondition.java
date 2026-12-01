@@ -60,9 +60,9 @@ import infra.core.annotation.MergedAnnotationPredicates;
 import infra.core.annotation.MergedAnnotations;
 import infra.core.type.AnnotatedTypeMetadata;
 import infra.core.type.MethodMetadata;
-import infra.util.Assert;
 import infra.lang.Contract;
 import infra.stereotype.Component;
+import infra.util.Assert;
 import infra.util.ClassUtils;
 import infra.util.CollectionUtils;
 import infra.util.MultiValueMap;
@@ -97,7 +97,7 @@ class OnBeanCondition extends FilteringInfraCondition implements ConfigurationCo
 
   @Override
   @SuppressWarnings("NullAway")
-  protected final @Nullable ConditionOutcome[] getOutcomes(String[] configClasses, AutoConfigurationMetadata configMetadata) {
+  protected final @Nullable ConditionOutcome[] getFilterOutcome(String[] configClasses, AutoConfigurationMetadata configMetadata) {
     @Nullable ConditionOutcome[] outcomes = new ConditionOutcome[configClasses.length];
     for (int i = 0; i < outcomes.length; i++) {
       String autoConfigurationClass = configClasses[i];

@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-present the original author or authors.
+ * Copyright 2017 - 2026 the TODAY authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,18 +14,24 @@
  * limitations under the License.
  */
 
-// Modifications Copyright 2017 - 2026 the TODAY authors.
+package infra.context;
 
-package infra.web.reactive.context;
-
-import infra.context.ApplicationContext;
+import infra.core.env.Environment;
 
 /**
- * Interface to provide configuration for a reactive web application.
+ * Environment for a Web application context, including mock contexts used without
+ * an embedded server.
  *
- * @author Stephane Nicoll
+ * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @since 1.0
  */
-public interface ReactiveWebApplicationContext extends ApplicationContext {
+public interface WebEnvironment extends Environment {
+
+  /**
+   * Return whether this Web environment uses reactive rather than MVC configuration.
+   *
+   * @return whether reactive Web mode is enabled
+   */
+  boolean isReactive();
 
 }

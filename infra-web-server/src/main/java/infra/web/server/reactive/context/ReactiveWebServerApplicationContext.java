@@ -24,11 +24,16 @@ import infra.beans.BeansException;
 import infra.beans.factory.config.ConfigurableBeanFactory;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.context.ApplicationContextException;
+import infra.context.ConfigurableWebEnvironment;
 import infra.context.availability.AvailabilityChangeEvent;
 import infra.context.availability.ReadinessState;
+import infra.context.support.GenericApplicationContext;
+import infra.core.env.ConfigurableEnvironment;
+import infra.core.io.MissingResource;
 import infra.http.reactive.server.HttpHandler;
+import infra.util.Assert;
 import infra.util.StringUtils;
-import infra.web.reactive.context.GenericReactiveWebApplicationContext;
+import infra.web.context.StandardWebEnvironment;
 import infra.web.server.MissingWebServerFactoryBeanException;
 import infra.web.server.WebServer;
 import infra.web.server.context.ConfigurableWebServerApplicationContext;
@@ -36,14 +41,14 @@ import infra.web.server.context.WebServerGracefulShutdownLifecycle;
 import infra.web.server.reactive.ReactiveWebServerFactory;
 
 /**
- * A {@link GenericReactiveWebApplicationContext} that can be used to bootstrap itself
+ * A {@link GenericApplicationContext} that can be used to bootstrap itself
  * from a contained {@link ReactiveWebServerFactory} bean.
  *
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 1.0
  */
-public class ReactiveWebServerApplicationContext extends GenericReactiveWebApplicationContext
+public class ReactiveWebServerApplicationContext extends GenericApplicationContext
         implements ConfigurableWebServerApplicationContext {
 
   private volatile @Nullable WebServerManager serverManager;
@@ -54,6 +59,7 @@ public class ReactiveWebServerApplicationContext extends GenericReactiveWebAppli
    * Create a new {@link ReactiveWebServerApplicationContext}.
    */
   public ReactiveWebServerApplicationContext() {
+    configureReactiveWebMode();
   }
 
   /**
@@ -64,6 +70,33 @@ public class ReactiveWebServerApplicationContext extends GenericReactiveWebAppli
    */
   public ReactiveWebServerApplicationContext(StandardBeanFactory beanFactory) {
     super(beanFactory);
+    configureReactiveWebMode();
+  }
+
+  private void configureReactiveWebMode() {
+    setResourcePathResolver(MissingResource::new);
+  }
+
+  @Override
+  protected ConfigurableEnvironment createEnvironment() {
+    var environment = new StandardWebEnvironment();
+    environment.setReactive(true);
+    return environment;
+  }
+
+  /**
+   * Set the environment and configure it for reactive web mode.
+   *
+   * @param environment the configurable Web environment to use
+   * @throws IllegalArgumentException if the environment does not implement
+   * {@link ConfigurableWebEnvironment}
+   */
+  @Override
+  public void setEnvironment(ConfigurableEnvironment environment) {
+    Assert.isInstanceOf(ConfigurableWebEnvironment.class, environment,
+            "A reactive web server requires a ConfigurableWebEnvironment");
+    ((ConfigurableWebEnvironment) environment).setReactive(true);
+    super.setEnvironment(environment);
   }
 
   @Override

@@ -1,0 +1,1 @@
+infra.app.ApplicationType$Resolver=infra.web.reactor.netty.config.ReactorNettyApplicationTypeResolver

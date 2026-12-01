@@ -16,32 +16,32 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.reactive.context;
+package infra.core.io;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 
-import infra.core.io.AbstractResource;
-import infra.core.io.Resource;
 import infra.util.StringUtils;
 
 /**
- * Resource implementation that replaces the resource in a reactive
- * web application.
- * <p>
- * {@link #exists()} always returns {@code false} in order to avoid exposing the whole
- * classpath in a non-mock environment.
+ * A resource handle for a path that is treated as nonexistent.
+ * Relative resources are also treated as nonexistent.
  *
  * @author Brian Clozel
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @since 1.0
  */
-class FilteredReactiveWebContextResource extends AbstractResource {
+public final class MissingResource extends AbstractResource {
 
   private final String path;
 
-  FilteredReactiveWebContextResource(String path) {
+  /**
+   * Create a handle for the given missing resource path.
+   *
+   * @param path the resource path
+   */
+  public MissingResource(String path) {
     this.path = path;
   }
 
@@ -53,12 +53,12 @@ class FilteredReactiveWebContextResource extends AbstractResource {
   @Override
   public Resource createRelative(String relativePath) throws IOException {
     String pathToUse = StringUtils.applyRelativePath(this.path, relativePath);
-    return new FilteredReactiveWebContextResource(pathToUse);
+    return new MissingResource(pathToUse);
   }
 
   @Override
   public String toString() {
-    return "ReactiveWebContext resource [%s]".formatted(this.path);
+    return "Missing resource [%s]".formatted(this.path);
   }
 
   @Override

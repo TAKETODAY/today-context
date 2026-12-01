@@ -83,7 +83,7 @@ class InfraApplicationContextLoaderAdditionalTests {
     assertThat(factory.create(ApplicationType.NORMAL)).isInstanceOf(GenericApplicationContext.class);
     assertThat(factory.create(ApplicationType.WEB)).isInstanceOf(infra.web.mock.support.GenericMockWebApplicationContext.class);
     assertThat(factory.create(ApplicationType.REACTIVE_WEB))
-            .isInstanceOf(infra.web.reactive.context.GenericReactiveWebApplicationContext.class);
+            .isExactlyInstanceOf(GenericApplicationContext.class);
   }
 
   private MergedContextConfiguration configuration(Class<?> type) {
