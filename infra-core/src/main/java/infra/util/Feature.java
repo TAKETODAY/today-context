@@ -66,7 +66,7 @@ public final class Feature {
   public static final Feature WEB_MVC = Feature.of("infra.web.ServerHttpExchange");
 
   /** infra-web-reactive: the reactive web stack. */
-  public static final Feature WEB_REACTIVE = Feature.of("infra.web.reactive.client.WebClient");
+  public static final Feature WEB_REACTIVE = Feature.of("infra.webclient.WebClient");
 
   /** infra-websocket: WebSocket support. */
   public static final Feature WEBSOCKET = Feature.of("infra.web.socket.WebSocketSession");

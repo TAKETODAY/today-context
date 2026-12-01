@@ -38,12 +38,12 @@ import infra.util.ClassUtils;
 import infra.util.CollectionUtils;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
-import infra.web.reactive.client.ExchangeFilterFunction;
-import infra.web.reactive.client.ExchangeFunction;
-import infra.web.reactive.client.ExchangeFunctions;
-import infra.web.reactive.client.ExchangeStrategies;
 import infra.web.util.DefaultUriBuilderFactory;
 import infra.web.util.UriBuilderFactory;
+import infra.webclient.ExchangeFilterFunction;
+import infra.webclient.ExchangeFunction;
+import infra.webclient.ExchangeFunctions;
+import infra.webclient.ExchangeStrategies;
 
 /**
  * Default implementation of {@link WebTestClient.Builder}.

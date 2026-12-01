@@ -26,7 +26,7 @@ import infra.core.ParameterizedTypeReference;
 import infra.core.ReactiveAdapterRegistry;
 import infra.http.HttpHeaders;
 import infra.http.ResponseEntity;
-import infra.web.reactive.client.ClientResponse;
+import infra.webclient.ClientResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 

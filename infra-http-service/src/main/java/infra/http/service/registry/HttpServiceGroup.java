@@ -67,7 +67,7 @@ public interface HttpServiceGroup {
     REST_CLIENT,
 
     /**
-     * A group backed by {@link infra.web.reactive.client.WebClient}.
+     * A group backed by {@link infra.webclient.WebClient}.
      */
     WEB_CLIENT,
 

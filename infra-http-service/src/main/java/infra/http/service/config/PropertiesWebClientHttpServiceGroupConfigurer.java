@@ -30,7 +30,7 @@ import infra.http.reactive.client.ClientHttpConnectorBuilder;
 import infra.http.service.registry.HttpServiceGroup;
 import infra.http.service.support.WebClientHttpServiceGroupConfigurer;
 import infra.util.StringUtils;
-import infra.web.reactive.client.WebClient;
+import infra.webclient.WebClient;
 
 /**
  * A {@link WebClientHttpServiceGroupConfigurer} that configures the group and its

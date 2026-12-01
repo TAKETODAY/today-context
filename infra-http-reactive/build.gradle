@@ -26,6 +26,7 @@ dependencies {
   testImplementation(project(":infra-web-server"))
   testImplementation(project(":infra-web-netty-server"))
   testImplementation(testFixtures(project(":infra-web-reactive")))
+  testImplementation(project(":infra-webclient"))
   testImplementation(testFixtures(project(":infra-http-client")))
 
   testFixturesApi(testFixtures(project(":infra-http")))

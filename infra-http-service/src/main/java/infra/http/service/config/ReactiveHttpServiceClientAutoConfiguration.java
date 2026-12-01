@@ -31,9 +31,9 @@ import infra.http.reactive.client.config.ReactiveHttpClientAutoConfiguration;
 import infra.http.service.registry.HttpServiceProxyRegistry;
 import infra.http.service.support.WebClientAdapter;
 import infra.stereotype.Component;
-import infra.web.reactive.client.WebClient;
-import infra.web.reactive.client.WebClientCustomizer;
-import infra.web.reactive.client.config.WebClientAutoConfiguration;
+import infra.webclient.WebClient;
+import infra.webclient.WebClientCustomizer;
+import infra.webclient.config.WebClientAutoConfiguration;
 
 /**
  * AutoConfiguration for Infra reactive HTTP Service Clients backed by {@link WebClient}.

@@ -49,7 +49,7 @@ import infra.test.web.reactive.server.WebTestClient;
 import infra.util.ClassUtils;
 import infra.util.CollectionUtils;
 import infra.util.StringUtils;
-import infra.web.reactive.client.ExchangeStrategies;
+import infra.webclient.ExchangeStrategies;
 
 /**
  * {@link ContextCustomizer} for {@link WebTestClient}.

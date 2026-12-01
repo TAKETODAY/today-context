@@ -1,0 +1,26 @@
+description = "Reactive Web Client (WebClient) infrastructure"
+
+dependencies {
+  api(project(":infra-http-reactive"))
+  api(project(":infra-http-codec"))
+  api(project(":infra-web-core"))
+  api("io.projectreactor:reactor-core")
+
+  optional(project(":infra-beans"))
+  optional(project(":infra-context"))
+  optional("io.projectreactor.netty:reactor-netty-http")
+
+  annotationProcessor(project(":infra-build:infra-configuration-processor"))
+  annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
+
+  testImplementation(project(":infra-app"))
+  testImplementation(project(":infra-test"))
+  testImplementation(testFixtures(project(":infra-core")))
+  testImplementation(testFixtures(project(":infra-web-reactive")))
+  testImplementation("tools.jackson.core:jackson-databind")
+  testImplementation("com.squareup.okhttp3:mockwebserver")
+  testImplementation("io.projectreactor:reactor-test")
+  testImplementation("org.apache.httpcomponents.core5:httpcore5-reactive")
+  testImplementation("org.apache.httpcomponents.client5:httpclient5")
+  testRuntimeOnly("ch.qos.logback:logback-classic")
+}

@@ -12,6 +12,7 @@ dependencies {
 
 
   testImplementation project(":infra-test")
+  testImplementation project(":infra-webclient")
   testImplementation project(':infra-test-support')
   testImplementation project(":infra-webmvc-mock")
 

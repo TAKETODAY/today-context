@@ -23,10 +23,10 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import infra.http.reactive.client.ClientHttpConnector;
-import infra.web.reactive.client.ExchangeFilterFunction;
-import infra.web.reactive.client.ExchangeStrategies;
-import infra.web.util.DefaultUriBuilderFactory;
 import infra.web.handler.function.RouterFunction;
+import infra.web.util.DefaultUriBuilderFactory;
+import infra.webclient.ExchangeFilterFunction;
+import infra.webclient.ExchangeStrategies;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;

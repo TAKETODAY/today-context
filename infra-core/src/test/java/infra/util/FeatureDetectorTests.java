@@ -47,7 +47,7 @@ class FeatureDetectorTests {
     assertDetected(Feature.HTTP, "infra.http.HttpMethod");
     assertDetected(Feature.WEB, "infra.web.ErrorResponse");
     assertDetected(Feature.WEB_MVC, "infra.web.DispatcherHandler");
-    assertDetected(Feature.WEB_REACTIVE, "infra.web.reactive.client.WebClient");
+    assertDetected(Feature.WEB_REACTIVE, "infra.webclient.WebClient");
     assertDetected(Feature.WEBSOCKET, "infra.web.socket.WebSocketSession");
     assertDetected(Feature.HTTP_SERVICE, "infra.http.service.annotation.HttpExchange");
     assertDetected(Feature.REACTIVE_STREAMS, "org.reactivestreams.Publisher");

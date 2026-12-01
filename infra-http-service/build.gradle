@@ -2,9 +2,11 @@ description = "HTTP service infrastructure"
 
 dependencies {
   api(project(":infra-http"))
+  api(project(":infra-aop"))
+  api(project(":infra-web"))
 
   optional(project(":infra-restclient"))
-  optional(project(":infra-web-reactive"))
+  optional(project(":infra-webclient"))
 
   optional("io.projectreactor.netty:reactor-netty-http")
 
@@ -15,6 +17,7 @@ dependencies {
   annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
 
   testImplementation(project(":infra-core-test"))
+  testImplementation(project(":infra-web-reactive"))
   testImplementation testFixtures(project(":infra-web"))
   testImplementation testFixtures(project(":infra-restclient"))
   testImplementation testFixtures(project(":infra-webmvc"))

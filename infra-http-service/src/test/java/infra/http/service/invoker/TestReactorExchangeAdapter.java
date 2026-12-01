@@ -30,7 +30,7 @@ import infra.core.ReactiveAdapterRegistry;
 import infra.http.HttpHeaders;
 import infra.http.HttpStatus;
 import infra.http.ResponseEntity;
-import infra.web.reactive.client.ClientResponse;
+import infra.webclient.ClientResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -103,7 +103,7 @@ class TestReactorExchangeAdapter extends TestExchangeAdapter implements ReactorH
 
   @Override
   public @Nullable RequestExecution<HttpRequestValues> createRequestExecution(Method method, MethodParameter returnType, boolean isFuture) {
-    if (returnType.getParameterType() == infra.web.reactive.client.ClientResponse.class) {
+    if (returnType.getParameterType() == infra.webclient.ClientResponse.class) {
       return this::exchangeMono;
     }
     return null;

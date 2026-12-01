@@ -46,13 +46,13 @@ import infra.http.client.HttpRedirects;
 import infra.http.client.InetAddressFilter;
 import infra.http.client.RedirectHandler;
 import infra.test.classpath.resources.WithPackageResources;
-import infra.web.reactive.client.ClientRequest;
-import infra.web.reactive.client.ClientResponse;
-import infra.web.reactive.client.ExchangeFunctions;
-import infra.web.reactive.client.WebClientRequestException;
 import infra.web.server.Ssl;
 import infra.web.server.WebServer;
 import infra.web.server.netty.NettyWebServerFactory;
+import infra.webclient.ClientRequest;
+import infra.webclient.ClientResponse;
+import infra.webclient.ExchangeFunctions;
+import infra.webclient.WebClientRequestException;
 import io.netty.channel.ChannelHandler;
 
 import static org.assertj.core.api.Assertions.assertThat;

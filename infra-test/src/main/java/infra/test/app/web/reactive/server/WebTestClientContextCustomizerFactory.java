@@ -40,7 +40,7 @@ class WebTestClientContextCustomizerFactory implements ContextCustomizerFactory 
 
   static {
     ClassLoader loader = WebTestClientContextCustomizerFactory.class.getClassLoader();
-    webClientPresent = ClassUtils.isPresent("infra.web.reactive.client.WebClient", loader);
+    webClientPresent = ClassUtils.isPresent("infra.webclient.WebClient", loader);
   }
 
   @Override

@@ -21,7 +21,7 @@ package infra.http.service.support;
 import infra.http.service.invoker.HttpExchangeAdapter;
 import infra.http.service.registry.HttpServiceGroupAdapter;
 import infra.http.service.registry.HttpServiceGroupConfigurer;
-import infra.web.reactive.client.WebClient;
+import infra.webclient.WebClient;
 
 /**
  * Adapter for groups backed by {@link WebClient}.

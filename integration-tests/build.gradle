@@ -40,6 +40,7 @@ dependencies {
   testImplementation(project(":infra-restclient"))
   testImplementation(project(":infra-http-service"))
   testImplementation(project(":infra-web-reactive"))
+  testImplementation(project(":infra-webclient"))
   testImplementation(project(":infra-http-client"))
 
   testImplementation("org.apache.httpcomponents.client5:httpclient5")

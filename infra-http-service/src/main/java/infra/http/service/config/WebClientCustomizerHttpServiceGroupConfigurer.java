@@ -21,8 +21,8 @@ package infra.http.service.config;
 import infra.beans.factory.ObjectProvider;
 import infra.http.service.registry.HttpServiceGroup;
 import infra.http.service.support.WebClientHttpServiceGroupConfigurer;
-import infra.web.reactive.client.WebClient;
-import infra.web.reactive.client.WebClientCustomizer;
+import infra.webclient.WebClient;
+import infra.webclient.WebClientCustomizer;
 
 /**
  * A {@link WebClientHttpServiceGroupConfigurer} to apply auto-configured

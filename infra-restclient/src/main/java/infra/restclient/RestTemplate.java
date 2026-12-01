@@ -73,7 +73,7 @@ import infra.web.util.UriTemplateHandler;
  * <p><strong>NOTE:</strong> {@link RestClient} offers a more modern
  * API for synchronous HTTP access. For asynchronous and streaming scenarios,
  * consider the reactive
- * {@link infra.web.reactive.client.WebClient}.
+ * {@code WebClient}.
  *
  * @author Arjen Poutsma
  * @author Brian Clozel

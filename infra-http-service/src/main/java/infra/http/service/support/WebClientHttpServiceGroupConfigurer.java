@@ -19,7 +19,7 @@
 package infra.http.service.support;
 
 import infra.http.service.registry.HttpServiceGroupConfigurer;
-import infra.web.reactive.client.WebClient;
+import infra.webclient.WebClient;
 
 /**
  * Extension of {@link HttpServiceGroupConfigurer} to configure groups

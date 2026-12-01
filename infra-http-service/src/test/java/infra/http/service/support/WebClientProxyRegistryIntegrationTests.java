@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Integration tests for {@link HttpServiceProxyRegistry} with a
- * {@link infra.web.reactive.client.WebClient}.
+ * {@link infra.webclient.WebClient}.
  *
  * @author Rossen Stoyanchev
  */

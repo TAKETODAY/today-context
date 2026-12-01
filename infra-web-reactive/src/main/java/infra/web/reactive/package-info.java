@@ -1,5 +1,5 @@
 /**
- * Provides a foundation for both the reactive client and server subpackages.
+  * Infrastructure for reactive web application contexts and servers.
  */
 @NullMarked
 package infra.web.reactive;

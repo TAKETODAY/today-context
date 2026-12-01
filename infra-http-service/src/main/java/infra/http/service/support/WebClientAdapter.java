@@ -37,9 +37,9 @@ import infra.http.service.invoker.ReactorHttpExchangeAdapter;
 import infra.http.service.invoker.RequestExecution;
 import infra.util.Assert;
 import infra.util.concurrent.Future;
-import infra.web.reactive.client.ClientResponse;
-import infra.web.reactive.client.WebClient;
 import infra.web.util.UriBuilderFactory;
+import infra.webclient.ClientResponse;
+import infra.webclient.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -117,7 +117,7 @@ public final class WebClientAdapter extends AbstractReactorHttpExchangeAdapter {
 
   @Override
   public @Nullable RequestExecution<HttpRequestValues> createRequestExecution(Method method, MethodParameter returnType, boolean isFuture) {
-    if (returnType.getParameterType() == infra.web.reactive.client.ClientResponse.class) {
+    if (returnType.getParameterType() == infra.webclient.ClientResponse.class) {
       return this::exchangeMono;
     }
     return null;

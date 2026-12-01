@@ -37,11 +37,11 @@ import infra.http.service.annotation.GetExchange;
 import infra.http.service.annotation.HttpExchange;
 import infra.http.service.support.RestClientAdapter;
 import infra.http.service.support.WebClientAdapter;
-import infra.util.concurrent.Future;
-import infra.web.annotation.PathVariable;
 import infra.restclient.ClientResponse;
 import infra.restclient.RestClient;
-import infra.web.reactive.client.WebClient;
+import infra.util.concurrent.Future;
+import infra.web.annotation.PathVariable;
+import infra.webclient.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 

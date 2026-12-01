@@ -1,32 +1,19 @@
 apply plugin: "java-test-fixtures"
 
-description = "Web reactive infrastructure"
+description = "Reactive Web context and server infrastructure"
 
 
 dependencies {
   api(project(":infra-web"))
   api(project(":infra-http-reactive"))
-  api(project(":infra-http-codec"))
 
   optional("org.reactivestreams:reactive-streams")
-  optional("io.projectreactor.netty:reactor-netty-http")
   optional("io.projectreactor:reactor-core")
-  optional("io.reactivex.rxjava3:rxjava")
 
-  annotationProcessor(project(":infra-build:infra-configuration-processor"))
-  annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
   testImplementation(project(":infra-app"))
 
   testImplementation project(':infra-test-support')
   testImplementation project(':infra-test')
-
-  testImplementation("tools.jackson.core:jackson-databind")
-  testImplementation("com.squareup.okhttp3:mockwebserver")
-  testImplementation("io.projectreactor:reactor-test")
-  testImplementation 'org.apache.httpcomponents.core5:httpcore5'
-  testImplementation 'org.apache.httpcomponents.core5:httpcore5-reactive'
-  testImplementation 'org.apache.httpcomponents.client5:httpclient5'
-  testImplementation "org.hamcrest:hamcrest"
 
   testFixturesApi(testFixtures(project(":infra-core")))
   testFixturesApi(testFixtures(project(":infra-web")))
@@ -35,4 +22,3 @@ dependencies {
 
   testRuntimeOnly("ch.qos.logback:logback-classic")
 }
-

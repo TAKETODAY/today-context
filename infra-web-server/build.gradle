@@ -57,7 +57,7 @@ dependencies {
   testImplementation testFixtures(project(":infra-app"))
 
   testFixturesImplementation project(':infra-test-support')
-  testFixturesImplementation(project(":infra-web-reactive"))
+  testFixturesImplementation(project(":infra-webclient"))
   testFixturesApi("org.mockito:mockito-core")
   testFixturesApi 'org.awaitility:awaitility'
   testFixturesApi("io.projectreactor:reactor-test")
@@ -70,4 +70,3 @@ dependencies {
   testFixturesImplementation("org.assertj:assertj-core")
 
 }
-
