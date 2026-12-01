@@ -1,5 +1,5 @@
 /**
-  * Infrastructure for reactive web application contexts and servers.
+  * Infrastructure for reactive web application contexts.
  */
 @NullMarked
 package infra.web.reactive;

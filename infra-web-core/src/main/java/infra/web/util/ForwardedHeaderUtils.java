@@ -40,7 +40,7 @@ import infra.util.StringUtils;
  * headers coming from an external source.
  *
  * <p>In most cases, you should not use this class directly but rather rely on
- * {@link infra.web.reactive.server.ForwardedHeaderTransformer} in
+ * {@code ForwardedHeaderTransformer} in
  * order to extract the information from the headers as early as possible and discard
  * such headers. Underlying servers such as Tomcat, and Reactor Netty also
  * provide options to handle forwarded headers even earlier.

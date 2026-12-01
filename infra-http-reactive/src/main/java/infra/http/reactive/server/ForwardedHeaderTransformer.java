@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.reactive.server;
+package infra.http.reactive.server;
 
 import org.jspecify.annotations.Nullable;
 
@@ -25,7 +25,6 @@ import java.net.URI;
 import java.util.function.Function;
 
 import infra.http.HttpHeaders;
-import infra.http.reactive.server.ServerHttpRequest;
 import infra.util.StringUtils;
 import infra.web.util.ForwardedHeaderUtils;
 
@@ -39,7 +38,7 @@ import infra.web.util.ForwardedHeaderUtils;
  * client. This is why a proxy at the boundary of trust should be configured to
  * remove untrusted Forwarded headers that come from the outside.
  *
- * <p>You can also configure the ForwardedHeaderFilter with {@link #setRemoveOnly removeOnly},
+ * <p>You can also configure the transformer with {@link #setRemoveOnly removeOnly},
  * in which case it removes but does not use the headers.
  *
  * @author Rossen Stoyanchev

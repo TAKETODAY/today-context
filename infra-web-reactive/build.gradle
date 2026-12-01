@@ -1,24 +1,5 @@
-apply plugin: "java-test-fixtures"
-
-description = "Reactive Web context and server infrastructure"
-
+description = "Reactive Web application context infrastructure"
 
 dependencies {
-  api(project(":infra-web"))
-  api(project(":infra-http-reactive"))
-
-  optional("org.reactivestreams:reactive-streams")
-  optional("io.projectreactor:reactor-core")
-
-  testImplementation(project(":infra-app"))
-
-  testImplementation project(':infra-test-support')
-  testImplementation project(':infra-test')
-
-  testFixturesApi(testFixtures(project(":infra-core")))
-  testFixturesApi(testFixtures(project(":infra-web")))
-  testFixturesApi(testFixtures(project(":infra-beans")))
-  testFixturesApi(testFixtures(project(":infra-http-reactive")))
-
-  testRuntimeOnly("ch.qos.logback:logback-classic")
+  api(project(":infra-context"))
 }

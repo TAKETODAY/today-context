@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.reactive.server;
+package infra.http.reactive.server;
 
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +25,6 @@ import java.net.URI;
 
 import infra.http.HttpHeaders;
 import infra.http.HttpMethod;
-import infra.http.reactive.server.ServerHttpRequest;
 import infra.web.testfixture.http.server.reactive.MockServerHttpRequest;
 import infra.web.util.ForwardedHeaderUtils;
 

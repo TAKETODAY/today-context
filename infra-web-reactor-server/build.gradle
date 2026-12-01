@@ -1,6 +1,7 @@
 description = "Infra application reactor netty integration"
 
 dependencies {
+  api project(":infra-http-reactive")
   api project(":infra-web-reactive")
   api project(":infra-web-server")
   api 'io.projectreactor.netty:reactor-netty-http'

@@ -29,9 +29,9 @@ import infra.context.annotation.Configuration;
 import infra.context.annotation.config.AutoConfigurations;
 import infra.context.support.LazyInitializationExcludeFilter;
 import infra.core.ssl.NoSuchSslBundleException;
+import infra.http.reactive.server.ForwardedHeaderTransformer;
 import infra.http.reactive.server.HttpHandler;
 import infra.test.context.runner.ReactiveWebApplicationContextRunner;
-import infra.web.reactive.server.ForwardedHeaderTransformer;
 import infra.web.reactor.netty.NettyRouteProvider;
 import infra.web.reactor.netty.ReactorNettyReactiveWebServerFactory;
 import infra.web.reactor.netty.ReactorNettyServerCustomizer;
@@ -78,6 +78,7 @@ class ReactorNettyWebServerFactoryAutoConfigurationTests {
 
   private final ReactiveWebApplicationContextRunner contextRunner = new ReactiveWebApplicationContextRunner(
           AnnotationConfigReactiveWebServerApplicationContext::new)
+          .withPropertyValues("server.port=0")
           .withBean(LazyInitializationExcludeFilter.class, () -> LazyInitializationExcludeFilter.forBeanTypes(ForwardedHeaderTransformer.class))
           .withConfiguration(
                   AutoConfigurations.of(ReactorNettyWebServerFactoryAutoConfiguration.class, SslAutoConfiguration.class));

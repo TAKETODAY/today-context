@@ -35,7 +35,6 @@ dependencies {
 
   testImplementation(testFixtures(project(":infra-beans")))
   testImplementation(testFixtures(project(":infra-beans")))
-  testImplementation(testFixtures(project(":infra-web-reactive")))
 
   testImplementation("ch.qos.logback:logback-classic")
 }

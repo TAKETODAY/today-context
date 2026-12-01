@@ -194,7 +194,7 @@ web:
 
 如果不能使用服务器原生支持，可设置 `strategy: framework`。
 MVC 使用 `infra.web.filter.ForwardedHeaderFilter`，响应式应用使用
-`infra.web.reactive.server.ForwardedHeaderTransformer`，同样通过上述 `naming` 和 `use-prefix` 配置。
+`infra.http.reactive.server.ForwardedHeaderTransformer`，同样通过上述 `naming` 和 `use-prefix` 配置。
 独立 Netty 服务器与 Reactor Netty 是不同的实现，当前请为独立 Netty 显式选择 `framework` 或 `none`，不要依赖云平台推断的原生处理。
 可用时优先选择 `web-server`，避免通用框架处理的额外层次。
 

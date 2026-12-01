@@ -5,6 +5,7 @@ description = "Infra HTTP Reactive API"
 dependencies {
   api(project(":infra-core"))
   api(project(":infra-http"))
+  implementation(project(":infra-web-core"))
 
   optional(project(":infra-beans"))
   optional(project(":infra-context"))
@@ -25,11 +26,11 @@ dependencies {
   testImplementation("io.projectreactor:reactor-test")
   testImplementation(project(":infra-web-server"))
   testImplementation(project(":infra-web-netty-server"))
-  testImplementation(testFixtures(project(":infra-web-reactive")))
   testImplementation(project(":infra-webclient"))
   testImplementation(testFixtures(project(":infra-http-client")))
 
   testFixturesApi(testFixtures(project(":infra-http")))
   testFixturesApi(testFixtures(project(":infra-core")))
+  testFixturesImplementation(project(":infra-web-core"))
 
 }
