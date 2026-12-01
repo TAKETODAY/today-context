@@ -25,22 +25,20 @@ import infra.core.env.PropertySources;
 import infra.web.context.StandardWebEnvironment;
 
 /**
- * Specialization of {@link ConfigurableEnvironment} for netty web application contexts.
+ * Specialization of {@link ConfigurableEnvironment} for MVC and reactive web applications.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 1.0
  */
 class ApplicationWebEnvironment extends StandardWebEnvironment {
 
-  @Nullable
   @Override
-  protected String doGetActiveProfilesProperty() {
+  protected @Nullable String doGetActiveProfilesProperty() {
     return null;
   }
 
-  @Nullable
   @Override
-  protected String doGetDefaultProfilesProperty() {
+  protected @Nullable String doGetDefaultProfilesProperty() {
     return null;
   }
 

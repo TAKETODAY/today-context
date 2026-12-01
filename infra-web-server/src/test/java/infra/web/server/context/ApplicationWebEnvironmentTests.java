@@ -16,32 +16,21 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.server.reactive.context.config;
+package infra.web.server.context;
 
-import infra.context.annotation.Bean;
-import infra.context.annotation.Configuration;
-import infra.http.reactive.server.HttpHandler;
-import infra.web.server.reactive.MockReactiveWebServerFactory;
-
-import static org.mockito.Mockito.mock;
+import infra.app.AbstractApplicationEnvironmentTests;
+import infra.core.env.StandardEnvironment;
 
 /**
- * Example {@code @Configuration} for use with
- * {@code AnnotationConfigReactiveWebServerApplicationContextTests}.
+ * Tests for {@link ApplicationWebEnvironment}.
  *
  * @author Phillip Webb
  */
-@Configuration(proxyBeanMethods = false)
-public class ExampleReactiveWebServerApplicationConfiguration {
+class ApplicationWebEnvironmentTests extends AbstractApplicationEnvironmentTests {
 
-  @Bean
-  public MockReactiveWebServerFactory webServerFactory() {
-    return new MockReactiveWebServerFactory();
-  }
-
-  @Bean
-  public HttpHandler httpHandler() {
-    return mock(HttpHandler.class);
+  @Override
+  protected StandardEnvironment createEnvironment() {
+    return new ApplicationWebEnvironment();
   }
 
 }

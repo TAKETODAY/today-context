@@ -27,7 +27,7 @@ import infra.context.annotation.Import;
 import infra.http.reactive.server.HttpHandler;
 import infra.test.context.FilteredClassLoader;
 import infra.web.ServerHttpExchange;
-import infra.web.server.reactive.context.ReactiveWebServerApplicationContext;
+import infra.web.server.context.AnnotationConfigWebServerApplicationContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -45,8 +45,12 @@ class ReactorNettyApplicationTypeResolverTests {
       try (var context = application.run("--server.port=0")) {
         assertThat(context.getEnvironment()).isInstanceOfSatisfying(WebEnvironment.class,
                 environment -> assertThat(environment.isReactive()).isTrue());
-        assertThat(context).isInstanceOfSatisfying(ReactiveWebServerApplicationContext.class,
-                serverContext -> assertThat(serverContext.getWebServer()).isNotNull());
+        assertThat(context).isExactlyInstanceOf(AnnotationConfigWebServerApplicationContext.class);
+        var server = ((AnnotationConfigWebServerApplicationContext) context).getWebServer();
+        assertThat(server).isNotNull();
+        int port = server.getPort();
+        assertThat(port).isPositive();
+        assertThat(context.getEnvironment().getProperty("local.server.port", Integer.class)).isEqualTo(port);
       }
     }
     finally {

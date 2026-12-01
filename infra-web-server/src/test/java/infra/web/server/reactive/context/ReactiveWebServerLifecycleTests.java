@@ -27,40 +27,55 @@ import java.util.Deque;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import infra.context.availability.AvailabilityChangeEvent;
-import infra.context.availability.ReadinessState;
 import infra.beans.factory.BeanCreationException;
 import infra.beans.factory.support.RootBeanDefinition;
 import infra.context.ApplicationContextException;
 import infra.context.ApplicationEvent;
 import infra.context.ApplicationListener;
+import infra.context.availability.AvailabilityChangeEvent;
+import infra.context.availability.ReadinessState;
 import infra.context.event.ContextClosedEvent;
 import infra.context.event.ContextRefreshedEvent;
 import infra.core.env.ConfigurableEnvironment;
 import infra.http.reactive.server.HttpHandler;
 import infra.http.reactive.server.ServerHttpRequest;
 import infra.http.reactive.server.ServerHttpResponse;
+import infra.web.context.StandardWebEnvironment;
 import infra.web.server.MissingWebServerFactoryBeanException;
+import infra.web.server.WebServer;
+import infra.web.server.WebServerException;
+import infra.web.server.context.GenericWebServerApplicationContext;
 import infra.web.server.context.ServerPortInfoApplicationContextInitializer;
+import infra.web.server.context.WebServerInitializedEvent;
 import infra.web.server.reactive.MockReactiveWebServerFactory;
+import infra.web.server.reactive.ReactiveWebServerFactory;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
-import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+import static org.mockito.BDDMockito.willAnswer;
+import static org.mockito.BDDMockito.willThrow;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 
 /**
- * Tests for {@link ReactiveWebServerApplicationContext}.
+ * Tests for reactive servers managed by {@link GenericWebServerApplicationContext}.
  *
  * @author Andy Wilkinson
  */
-class ReactiveWebServerApplicationContextTests {
+class ReactiveWebServerLifecycleTests {
 
-  private ReactiveWebServerApplicationContext context = new ReactiveWebServerApplicationContext();
+  private final GenericWebServerApplicationContext context = new GenericWebServerApplicationContext();
+
+  ReactiveWebServerLifecycleTests() {
+    var environment = new StandardWebEnvironment();
+    environment.setReactive(true);
+    this.context.setEnvironment(environment);
+  }
 
   @AfterEach
   void cleanUp() {
@@ -70,21 +85,21 @@ class ReactiveWebServerApplicationContextTests {
   @Test
   void whenThereIsNoWebServerFactoryBeanThenContextRefreshWillFail() {
     assertThatExceptionOfType(ApplicationContextException.class)
-            .isThrownBy(() -> this.context.refresh())
+            .isThrownBy(this.context::refresh)
             .havingCause()
             .isInstanceOf(MissingWebServerFactoryBeanException.class)
             .withMessageContaining(
-                    "Unable to start ReactiveWebServerApplicationContext due to missing ReactiveWebServerFactory bean");
+                    "Unable to start GenericWebServerApplicationContext due to missing ReactiveWebServerFactory bean");
   }
 
   @Test
   void whenThereIsNoHttpHandlerBeanThenContextRefreshWillFail() {
     addWebServerFactoryBean();
     assertThatExceptionOfType(ApplicationContextException.class)
-            .isThrownBy(() -> this.context.refresh())
+            .isThrownBy(this.context::refresh)
             .havingCause()
             .isInstanceOf(ApplicationContextException.class)
-            .withMessageContaining("Unable to start ReactiveWebApplicationContext due to missing HttpHandler bean");
+            .withMessageContaining("missing HttpHandler bean");
   }
 
   @Test
@@ -92,11 +107,11 @@ class ReactiveWebServerApplicationContextTests {
     addWebServerFactoryBean();
     addWebServerFactoryBean("anotherWebServerFactory");
     assertThatExceptionOfType(ApplicationContextException.class)
-            .isThrownBy(() -> this.context.refresh())
+            .isThrownBy(this.context::refresh)
             .havingCause()
             .isInstanceOf(ApplicationContextException.class)
             .withMessageContaining(
-                    "Unable to start ReactiveWebApplicationContext due to multiple ReactiveWebServerFactory beans");
+                    "multiple ReactiveWebServerFactory beans");
   }
 
   @Test
@@ -105,26 +120,27 @@ class ReactiveWebServerApplicationContextTests {
     addHttpHandlerBean("httpHandler1");
     addHttpHandlerBean("httpHandler2");
     assertThatExceptionOfType(ApplicationContextException.class)
-            .isThrownBy(() -> this.context.refresh())
+            .isThrownBy(this.context::refresh)
             .havingCause()
             .isInstanceOf(ApplicationContextException.class)
             .withMessageContaining(
-                    "Unable to start ReactiveWebApplicationContext due to multiple HttpHandler beans");
+                    "multiple HttpHandler beans");
   }
 
   @Test
-  void whenContextIsRefreshedThenReactiveWebServerInitializedEventIsPublished() {
+  void whenContextIsRefreshedThenWebServerInitializedEventIsPublished() {
     addWebServerFactoryBean();
     addHttpHandlerBean();
     TestApplicationListener listener = new TestApplicationListener();
     this.context.addApplicationListener(listener);
     this.context.refresh();
     List<ApplicationEvent> events = listener.receivedEvents();
-    assertThat(events).hasSize(2).extracting("class").containsExactly(ReactiveWebServerInitializedEvent.class,
+    assertThat(events).hasSize(2).extracting("class").containsExactly(WebServerInitializedEvent.class,
             ContextRefreshedEvent.class);
-    ReactiveWebServerInitializedEvent initializedEvent = (ReactiveWebServerInitializedEvent) events.get(0);
-    assertThat(initializedEvent.getSource().getPort()).isGreaterThanOrEqualTo(0);
-    assertThat(initializedEvent.getApplicationContext()).isEqualTo(this.context);
+    WebServerInitializedEvent initializedEvent = (WebServerInitializedEvent) events.get(0);
+    assertThat(initializedEvent.getWebServer()).isSameAs(this.context.getWebServer());
+    assertThat(initializedEvent.getWebServer().getPort()).isGreaterThanOrEqualTo(0);
+    assertThat(initializedEvent.getApplicationContext()).isSameAs(this.context);
   }
 
   @Test
@@ -136,6 +152,29 @@ class ReactiveWebServerApplicationContextTests {
     ConfigurableEnvironment environment = this.context.getEnvironment();
     assertThat(environment.containsProperty("local.server.port")).isTrue();
     assertThat(environment.getProperty("local.server.port")).isEqualTo("8080");
+  }
+
+  @Test
+  void resolvesHttpHandlerAfterServerCreationAndBeforeServerStart() {
+    AtomicInteger creations = new AtomicInteger();
+    WebServer webServer = mock(WebServer.class);
+    this.context.getBeanFactory().registerSingleton("webServerFactory", (ReactiveWebServerFactory) handler -> {
+      assertThat(creations).hasValue(0);
+      return webServer;
+    });
+    this.context.registerBean("httpHandler", HttpHandler.class, () -> {
+      creations.incrementAndGet();
+      return (request, response) -> Mono.empty();
+    });
+    this.context.getBeanFactory().getBeanDefinition("httpHandler").setLazyInit(true);
+    willAnswer(invocation -> {
+      assertThat(creations).hasValue(1);
+      return null;
+    }).given(webServer).start();
+
+    this.context.refresh();
+
+    then(webServer).should().start();
   }
 
   @Test
@@ -182,8 +221,29 @@ class ReactiveWebServerApplicationContextTests {
     this.context.refresh();
     MockReactiveWebServerFactory factory = this.context.getBean(MockReactiveWebServerFactory.class);
     this.context.close();
+    this.context.close();
     then(factory.getWebServer()).should(times(2)).stop();
     then(factory.getWebServer()).should().destroy();
+  }
+
+  @Test
+  void whenServerStartFailsThenServerIsStoppedAndDestroyed() {
+    WebServer webServer = mock(WebServer.class);
+    this.context.getBeanFactory().registerSingleton("webServerFactory", (ReactiveWebServerFactory) handler -> webServer);
+    addHttpHandlerBean();
+    WebServerException failure = new WebServerException("expected start failure", new IllegalStateException());
+    willThrow(failure).given(webServer).start();
+
+    assertThatExceptionOfType(ApplicationContextException.class).isThrownBy(this.context::refresh)
+            .havingCause().isSameAs(failure);
+    this.context.close();
+
+    var order = inOrder(webServer);
+    order.verify(webServer).start();
+    order.verify(webServer).stop();
+    order.verify(webServer).destroy();
+    order.verifyNoMoreInteractions();
+    assertThat(this.context.getWebServer()).isNull();
   }
 
   @Test

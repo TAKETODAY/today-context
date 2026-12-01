@@ -57,6 +57,7 @@ import infra.context.ApplicationContext;
 import infra.context.ApplicationContextInitializer;
 import infra.context.ApplicationListener;
 import infra.context.ConfigurableApplicationContext;
+import infra.context.ConfigurableWebEnvironment;
 import infra.context.annotation.AnnotationConfigUtils;
 import infra.context.annotation.ConfigurationClassPostProcessor;
 import infra.context.aot.AotApplicationContextInitializer;
@@ -475,6 +476,15 @@ public class Application {
 
     if (!this.isCustomEnvironment) {
       environment = EnvironmentConverter.convertIfNecessary(environment, deduceEnvironmentClass());
+    }
+
+    if (this.applicationType == ApplicationType.REACTIVE_WEB) {
+      Assert.isInstanceOf(ConfigurableWebEnvironment.class, environment,
+              "A reactive web application requires a ConfigurableWebEnvironment");
+      ConfigurableWebEnvironment webEnvironment = (ConfigurableWebEnvironment) environment;
+      if (!webEnvironment.isReactive()) {
+        webEnvironment.setReactive(true);
+      }
     }
 
     ConfigurationPropertySources.attach(environment);

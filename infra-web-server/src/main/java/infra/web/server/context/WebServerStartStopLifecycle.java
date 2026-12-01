@@ -18,6 +18,8 @@
 
 package infra.web.server.context;
 
+import org.jspecify.annotations.Nullable;
+
 import infra.context.SmartLifecycle;
 import infra.web.server.WebServer;
 
@@ -36,13 +38,27 @@ public class WebServerStartStopLifecycle implements SmartLifecycle {
 
   private final WebServerApplicationContext context;
 
+  private final @Nullable Runnable prepareServer;
+
   public WebServerStartStopLifecycle(WebServerApplicationContext context, WebServer webServer) {
+    this(context, webServer, null);
+  }
+
+  WebServerStartStopLifecycle(WebServerApplicationContext context, WebServer webServer, @Nullable Runnable prepareServer) {
     this.context = context;
     this.webServer = webServer;
+    this.prepareServer = prepareServer;
+  }
+
+  WebServer getWebServer() {
+    return this.webServer;
   }
 
   @Override
   public void start() {
+    if (prepareServer != null) {
+      prepareServer.run();
+    }
     webServer.start();
     this.running = true;
     context.publishEvent(new WebServerInitializedEvent(webServer, context));

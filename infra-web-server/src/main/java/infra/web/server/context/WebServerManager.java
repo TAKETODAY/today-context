@@ -16,21 +16,24 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.server.reactive.context;
+package infra.web.server.context;
 
 import java.util.function.Supplier;
 
+import infra.beans.factory.support.StandardBeanFactory;
+import infra.context.ApplicationContextException;
 import infra.http.reactive.server.HttpHandler;
 import infra.http.reactive.server.ServerHttpRequest;
 import infra.http.reactive.server.ServerHttpResponse;
-import infra.util.Assert;
+import infra.util.StringUtils;
+import infra.web.server.MissingWebServerFactoryBeanException;
 import infra.web.server.WebServer;
 import infra.web.server.reactive.ReactiveWebServerFactory;
 import reactor.core.publisher.Mono;
 
 /**
- * Internal class used to manage the server and the {@link HttpHandler}, taking care not
- * to initialize the handler too early.
+ * Creates a reactive web server and defers {@link HttpHandler} resolution until
+ * the lifecycle starts the server or, for a lazy factory, until a request arrives.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @author Andy Wilkinson
@@ -38,34 +41,45 @@ import reactor.core.publisher.Mono;
  */
 final class WebServerManager {
 
-  public final ReactiveWebServerApplicationContext applicationContext;
-
-  public final DelayedInitializationHttpHandler handler;
-
-  public final WebServer webServer;
-
-  WebServerManager(ReactiveWebServerApplicationContext applicationContext,
-          ReactiveWebServerFactory factory, Supplier<HttpHandler> handlerSupplier, boolean lazyInit) {
-    Assert.notNull(factory, "Factory is required");
-    this.applicationContext = applicationContext;
-    this.handler = new DelayedInitializationHttpHandler(handlerSupplier, lazyInit);
-    this.webServer = factory.createWebServer(handler);
+  private WebServerManager() {
   }
 
-  void start() {
-    handler.initializeHandler();
-    webServer.start();
-    applicationContext.publishEvent(new ReactiveWebServerInitializedEvent(webServer, applicationContext));
+  static WebServerStartStopLifecycle createLifecycle(GenericWebServerApplicationContext context) {
+    StandardBeanFactory beanFactory = context.getBeanFactory();
+    // Use local beans only so a parent context cannot supply this server's factory or handler.
+    String[] factoryNames = beanFactory.getBeanNamesForType(ReactiveWebServerFactory.class);
+    if (factoryNames.length == 0) {
+      throw new MissingWebServerFactoryBeanException(context.getClass(), ReactiveWebServerFactory.class);
+    }
+    if (factoryNames.length > 1) {
+      throw new ApplicationContextException("Unable to start reactive web server due to multiple ReactiveWebServerFactory beans : "
+              + StringUtils.arrayToCommaDelimitedString(factoryNames));
+    }
+    String factoryName = factoryNames[0];
+    ReactiveWebServerFactory factory = beanFactory.getBean(factoryName, ReactiveWebServerFactory.class);
+    boolean lazyInit = beanFactory.containsBeanDefinition(factoryName)
+            && beanFactory.getBeanDefinition(factoryName).isLazyInit();
+    var handler = new DelayedInitializationHttpHandler(() -> getHttpHandler(beanFactory), lazyInit);
+    WebServer webServer = factory.createWebServer(handler);
+    return new WebServerStartStopLifecycle(context, webServer, handler::initializeHandler);
   }
 
-  void stop() {
-    webServer.stop();
+  private static HttpHandler getHttpHandler(StandardBeanFactory beanFactory) {
+    String[] names = beanFactory.getBeanNamesForType(HttpHandler.class);
+    if (names.length == 0) {
+      throw new ApplicationContextException("Unable to start reactive web server due to missing HttpHandler bean.");
+    }
+    if (names.length > 1) {
+      throw new ApplicationContextException("Unable to start reactive web server due to multiple HttpHandler beans : "
+              + StringUtils.arrayToCommaDelimitedString(names));
+    }
+    return beanFactory.getBean(names[0], HttpHandler.class);
   }
 
   /**
    * A delayed {@link HttpHandler} that doesn't initialize things too early.
    */
-  static final class DelayedInitializationHttpHandler implements HttpHandler {
+  private static final class DelayedInitializationHttpHandler implements HttpHandler {
 
     private final Supplier<HttpHandler> handlerSupplier;
 

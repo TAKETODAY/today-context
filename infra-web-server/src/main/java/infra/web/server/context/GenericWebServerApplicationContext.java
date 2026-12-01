@@ -20,20 +20,22 @@ package infra.web.server.context;
 
 import org.jspecify.annotations.Nullable;
 
-import infra.beans.BeansException;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.context.ApplicationContextException;
+import infra.context.WebEnvironment;
 import infra.context.availability.AvailabilityChangeEvent;
 import infra.context.availability.ReadinessState;
 import infra.context.support.GenericApplicationContext;
+import infra.core.env.ConfigurableEnvironment;
 import infra.util.StringUtils;
+import infra.web.context.StandardWebEnvironment;
 import infra.web.server.GenericWebServerFactory;
 import infra.web.server.MissingWebServerFactoryBeanException;
 import infra.web.server.WebServer;
 
 /**
- * A {@link GenericWebServerApplicationContext} that can be used to bootstrap itself
- * from a contained {@link GenericWebServerFactory} bean.
+ * An application context that manages an embedded web server. The environment's
+ * web mode selects the server factory to use.
  *
  * @author <a href="https://github.com/TAKETODAY">Harry Yang</a>
  * @since 1.0
@@ -61,16 +63,39 @@ public class GenericWebServerApplicationContext extends GenericApplicationContex
   }
 
   @Override
-  public final void refresh() throws BeansException, IllegalStateException {
+  protected ConfigurableEnvironment createEnvironment() {
+    return new StandardWebEnvironment();
+  }
+
+  private boolean isReactiveEnvironment() {
+    return getEnvironment() instanceof WebEnvironment environment && environment.isReactive();
+  }
+
+  @Override
+  protected void cancelRefresh(Throwable cause) {
     try {
-      super.refresh();
-    }
-    catch (RuntimeException ex) {
       WebServer webServer = this.webServer;
       if (webServer != null) {
-        webServer.stop();
+        try {
+          webServer.stop();
+        }
+        catch (RuntimeException | Error ex) {
+          if (ex != cause) {
+            cause.addSuppressed(ex);
+          }
+        }
+        try {
+          destroyWebServer();
+        }
+        catch (RuntimeException | Error ex) {
+          if (ex != cause) {
+            cause.addSuppressed(ex);
+          }
+        }
       }
-      throw ex;
+    }
+    finally {
+      super.cancelRefresh(cause);
     }
   }
 
@@ -79,7 +104,13 @@ public class GenericWebServerApplicationContext extends GenericApplicationContex
     super.onRefresh();
     try {
       if (webServer == null) {
-        this.webServer = createWebServer();
+        WebServerStartStopLifecycle lifecycle = isReactiveEnvironment()
+                ? WebServerManager.createLifecycle(this)
+                : new WebServerStartStopLifecycle(this, createWebServer());
+        WebServer webServer = lifecycle.getWebServer();
+        this.webServer = webServer;
+        beanFactory.registerSingleton("webServerGracefulShutdown", new WebServerGracefulShutdownLifecycle(webServer));
+        beanFactory.registerSingleton("webServerStartStop", lifecycle);
       }
     }
     catch (Throwable ex) {
@@ -89,24 +120,36 @@ public class GenericWebServerApplicationContext extends GenericApplicationContex
 
   @Override
   protected void doClose() {
-    if (isActive()) {
-      AvailabilityChangeEvent.publish(this, ReadinessState.REFUSING_TRAFFIC);
+    try {
+      if (isActive()) {
+        AvailabilityChangeEvent.publish(this, ReadinessState.REFUSING_TRAFFIC);
+      }
     }
-    super.doClose();
+    finally {
+      try {
+        super.doClose();
+      }
+      finally {
+        destroyWebServer();
+      }
+    }
+  }
+
+  private void destroyWebServer() {
     WebServer webServer = this.webServer;
     if (webServer != null) {
+      this.webServer = null;
       webServer.destroy();
     }
   }
 
+  /**
+   * Create the embedded server for non-reactive web mode.
+   *
+   * @return the embedded web server
+   */
   protected WebServer createWebServer() {
-    GenericWebServerFactory factory = getWebServerFactory();
-
-    WebServer webServer = factory.createWebServer();
-
-    beanFactory.registerSingleton("webServerStartStop", new WebServerStartStopLifecycle(this, webServer));
-    beanFactory.registerSingleton("webServerGracefulShutdown", new WebServerGracefulShutdownLifecycle(webServer));
-    return webServer;
+    return getWebServerFactory().createWebServer();
   }
 
   /**
@@ -130,8 +173,8 @@ public class GenericWebServerApplicationContext extends GenericApplicationContex
   }
 
   /**
-   * Returns the {@link WebServer} that was created by the context or {@code null} if
-   * the server has not yet been created.
+   * Returns the {@link WebServer} owned by this context, or {@code null} before
+   * creation or after destruction.
    *
    * @return the embedded web server
    */

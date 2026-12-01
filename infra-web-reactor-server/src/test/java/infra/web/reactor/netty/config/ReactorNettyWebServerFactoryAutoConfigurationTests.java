@@ -40,7 +40,8 @@ import infra.web.server.config.DefaultWebServerFactoryCustomizer;
 import infra.web.server.reactive.ConfigurableReactiveWebServerFactory;
 import infra.web.server.reactive.MockReactiveWebServerFactory;
 import infra.web.server.reactive.ReactiveWebServerFactory;
-import infra.web.server.reactive.context.AnnotationConfigReactiveWebServerApplicationContext;
+import infra.web.context.StandardWebEnvironment;
+import infra.web.server.context.AnnotationConfigWebServerApplicationContext;
 import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
 import reactor.netty.http.server.HttpServer;
@@ -67,7 +68,7 @@ class ReactorNettyWebServerFactoryAutoConfigurationTests {
                     response.sendString(Mono.just("custom route"))))
             .withPropertyValues("server.address=127.0.0.1", "server.port=0")
             .run(context -> {
-              var applicationContext = (AnnotationConfigReactiveWebServerApplicationContext) context.getSourceApplicationContext();
+              var applicationContext = (AnnotationConfigWebServerApplicationContext) context.getSourceApplicationContext();
               var server = applicationContext.getWebServer();
               var body = HttpClient.create().host("127.0.0.1").port(server.getPort())
                       .get().uri("/custom").responseSingle((response, content) -> content.asString())
@@ -77,11 +78,19 @@ class ReactorNettyWebServerFactoryAutoConfigurationTests {
   }
 
   private final ApplicationContextRunner contextRunner = new ApplicationContextRunner(
-          AnnotationConfigReactiveWebServerApplicationContext::new)
+          ReactorNettyWebServerFactoryAutoConfigurationTests::createReactiveContext)
           .withPropertyValues("server.port=0")
           .withBean(LazyInitializationExcludeFilter.class, () -> LazyInitializationExcludeFilter.forBeanTypes(ForwardedHeaderTransformer.class))
           .withConfiguration(
                   AutoConfigurations.of(ReactorNettyWebServerFactoryAutoConfiguration.class, SslAutoConfiguration.class));
+
+  private static AnnotationConfigWebServerApplicationContext createReactiveContext() {
+    var context = new AnnotationConfigWebServerApplicationContext();
+    var environment = new StandardWebEnvironment();
+    environment.setReactive(true);
+    context.setEnvironment(environment);
+    return context;
+  }
 
   @Test
   void createFromConfigClass() {
@@ -133,7 +142,7 @@ class ReactorNettyWebServerFactoryAutoConfigurationTests {
 
   @Test
   void ReactorNettyServerCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce() {
-    new ApplicationContextRunner(AnnotationConfigReactiveWebServerApplicationContext::new)
+    new ApplicationContextRunner(ReactorNettyWebServerFactoryAutoConfigurationTests::createReactiveContext)
             .withConfiguration(AutoConfigurations.of(ReactorNettyWebServerFactoryAutoConfiguration.class))
 //            .withClassLoader(new FilteredClassLoader(Tomcat.class))
             .withUserConfiguration(DoubleRegistrationReactorNettyServerCustomizerConfiguration.class,

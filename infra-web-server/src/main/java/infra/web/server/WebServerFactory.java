@@ -29,5 +29,4 @@ package infra.web.server;
  * @since 1.0
  */
 public interface WebServerFactory {
-
 }

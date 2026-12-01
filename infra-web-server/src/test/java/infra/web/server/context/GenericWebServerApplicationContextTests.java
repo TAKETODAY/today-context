@@ -81,6 +81,7 @@ class GenericWebServerApplicationContextTests {
       assertThatThrownBy(context::refresh).isInstanceOf(BeanCreationException.class)
               .hasRootCauseMessage("expected failure");
       then(webServer).should().stop();
+      then(webServer).should().destroy();
       then(webServer).shouldHaveNoMoreInteractions();
     }
   }

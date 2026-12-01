@@ -33,15 +33,14 @@ import infra.core.env.StandardEnvironment;
  * @since 1.0
  */
 class ApplicationEnvironment extends StandardEnvironment {
-  @Nullable
+
   @Override
-  protected String doGetActiveProfilesProperty() {
+  protected @Nullable String doGetActiveProfilesProperty() {
     return null;
   }
 
-  @Nullable
   @Override
-  protected String doGetDefaultProfilesProperty() {
+  protected @Nullable String doGetDefaultProfilesProperty() {
     return null;
   }
 

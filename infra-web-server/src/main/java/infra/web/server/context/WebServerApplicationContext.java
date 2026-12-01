@@ -35,8 +35,8 @@ import infra.web.server.WebServer;
 public interface WebServerApplicationContext extends ApplicationContext {
 
   /**
-   * Returns the {@link WebServer} that was created by the context or {@code null} if
-   * the server has not yet been created.
+   * Returns the {@link WebServer} owned by this context, or {@code null} before
+   * creation or after destruction.
    *
    * @return the web server
    */

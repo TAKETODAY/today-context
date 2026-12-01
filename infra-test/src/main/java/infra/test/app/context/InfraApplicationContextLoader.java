@@ -45,7 +45,6 @@ import infra.context.ApplicationContext;
 import infra.context.ApplicationContextInitializer;
 import infra.context.ApplicationListener;
 import infra.context.ConfigurableApplicationContext;
-import infra.context.ConfigurableWebEnvironment;
 import infra.context.aot.AotApplicationContextInitializer;
 import infra.context.support.GenericApplicationContext;
 import infra.core.Ordered;
@@ -232,9 +231,6 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
       application.setBannerMode(Banner.Mode.OFF);
     }
 
-    if (!isEmbeddedWebEnvironment(config)) {
-      initializers.add(0, new ReactiveWebEnvironmentInitializer(application));
-    }
     application.setInitializers(initializers);
     ConfigurableEnvironment environment = getEnvironment();
     if (environment != null) {
@@ -574,26 +570,6 @@ public class InfraApplicationContextLoader extends AbstractContextLoader impleme
       Assert.state(!rootContexts.isEmpty(), "No root application context located");
       Assert.state(rootContexts.size() == 1, "No unique root application context located");
       return rootContexts.get(0);
-    }
-
-  }
-
-  private record ReactiveWebEnvironmentInitializer(Application application)
-          implements ApplicationContextInitializer, PriorityOrdered {
-
-    @Override
-    public void initialize(ConfigurableApplicationContext context) {
-      if (this.application.getApplicationType() == ApplicationType.REACTIVE_WEB) {
-        ConfigurableEnvironment environment = context.getEnvironment();
-        Assert.isInstanceOf(ConfigurableWebEnvironment.class, environment,
-                "A reactive web test requires a ConfigurableWebEnvironment");
-        ((ConfigurableWebEnvironment) environment).setReactive(true);
-      }
-    }
-
-    @Override
-    public int getOrder() {
-      return HIGHEST_PRECEDENCE;
     }
 
   }

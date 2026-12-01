@@ -25,6 +25,7 @@ import infra.app.ApplicationContextFactory;
 import infra.app.ApplicationType;
 import infra.context.ConfigurableApplicationContext;
 import infra.core.env.ConfigurableEnvironment;
+import infra.core.io.MissingResource;
 
 /**
  * {@link ApplicationContextFactory} registered in {@code infra.strategies} to support
@@ -39,24 +40,29 @@ class WebServerApplicationContextFactory implements ApplicationContextFactory {
 
   @Override
   public @Nullable Class<? extends ConfigurableEnvironment> getEnvironmentType(@Nullable ApplicationType applicationType) {
-    return applicationType != ApplicationType.WEB ? null : ApplicationWebEnvironment.class;
+    return supports(applicationType) ? ApplicationWebEnvironment.class : null;
   }
 
   @Override
   public @Nullable ConfigurableEnvironment createEnvironment(@Nullable ApplicationType applicationType) {
-    return applicationType != ApplicationType.WEB ? null : new ApplicationWebEnvironment();
+    return supports(applicationType) ? new ApplicationWebEnvironment() : null;
   }
 
   @Override
   public @Nullable ConfigurableApplicationContext create(@Nullable ApplicationType applicationType) {
-    return applicationType != ApplicationType.WEB ? null : createContext();
+    if (!supports(applicationType)) {
+      return null;
+    }
+    var context = AotDetector.useGeneratedArtifacts()
+            ? new GenericWebServerApplicationContext() : new AnnotationConfigWebServerApplicationContext();
+    if (applicationType == ApplicationType.REACTIVE_WEB) {
+      context.setResourcePathResolver(MissingResource::new);
+    }
+    return context;
   }
 
-  private ConfigurableApplicationContext createContext() {
-    if (AotDetector.useGeneratedArtifacts()) {
-      return new GenericWebServerApplicationContext();
-    }
-    return new AnnotationConfigWebServerApplicationContext();
+  private static boolean supports(@Nullable ApplicationType applicationType) {
+    return applicationType == ApplicationType.WEB || applicationType == ApplicationType.REACTIVE_WEB;
   }
 
 }
