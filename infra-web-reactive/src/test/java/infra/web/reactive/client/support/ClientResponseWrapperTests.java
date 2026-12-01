@@ -32,8 +32,8 @@ import infra.util.MultiValueMap;
 import infra.web.reactive.client.ClientResponse;
 import infra.web.reactive.client.ExchangeStrategies;
 import infra.web.reactive.client.WebClientResponseException;
-import infra.web.reactive.BodyExtractor;
-import infra.web.reactive.BodyExtractors;
+import infra.http.codec.BodyExtractor;
+import infra.http.codec.BodyExtractors;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 

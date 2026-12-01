@@ -44,7 +44,7 @@ import infra.http.reactive.server.ServerHttpResponse;
 import infra.http.support.ReactorResourceFactory;
 import infra.test.classpath.resources.WithPackageResources;
 import infra.web.config.WebProperties.ForwardedHeaders.Naming;
-import infra.web.reactive.BodyInserters;
+import infra.http.codec.BodyInserters;
 import infra.web.reactive.client.WebClient;
 import infra.web.server.ForwardedRequestHeaders;
 import infra.web.server.PortInUseException;

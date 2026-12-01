@@ -29,6 +29,7 @@ dependencies {
   testImplementation("jakarta.xml.bind:jakarta.xml.bind-api")
   testImplementation("org.skyscreamer:jsonassert")
   testImplementation("io.projectreactor:reactor-test")
+  testImplementation("io.reactivex.rxjava3:rxjava")
   testImplementation testFixtures(project(":infra-http"))
   testImplementation testFixtures(project(":infra-http-reactive"))
 

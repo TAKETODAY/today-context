@@ -31,7 +31,7 @@ import infra.http.HttpHeaders;
 import infra.http.HttpMethod;
 import infra.http.reactive.client.ClientHttpRequest;
 import infra.util.MultiValueMap;
-import infra.web.reactive.BodyInserter;
+import infra.http.codec.BodyInserter;
 import reactor.core.publisher.Mono;
 
 /**

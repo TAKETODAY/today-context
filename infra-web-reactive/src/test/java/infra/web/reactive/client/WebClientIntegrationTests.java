@@ -68,7 +68,7 @@ import infra.http.reactive.client.ClientHttpConnector;
 import infra.http.reactive.client.HttpComponentsClientHttpConnector;
 import infra.http.reactive.client.JdkClientHttpConnector;
 import infra.http.reactive.client.ReactorClientHttpConnector;
-import infra.web.reactive.BodyExtractors;
+import infra.http.codec.BodyExtractors;
 import infra.web.reactive.client.WebClient.ResponseSpec;
 import infra.web.testfixture.Pojo;
 import io.netty.channel.Channel;

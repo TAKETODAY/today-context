@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.reactive;
+package infra.http.codec;
 
 import com.fasterxml.jackson.annotation.JsonView;
 
@@ -48,15 +48,10 @@ import infra.core.io.buffer.DefaultDataBufferFactory;
 import infra.http.HttpMethod;
 import infra.http.HttpRange;
 import infra.http.MediaType;
-import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.codec.EncoderHttpMessageWriter;
-import infra.http.codec.FormHttpMessageWriter;
-import infra.http.codec.HttpMessageWriter;
-import infra.http.codec.ResourceHttpMessageWriter;
 import infra.http.ServerSentEvent;
-import infra.http.codec.ServerSentEventHttpMessageWriter;
 import infra.http.codec.json.JacksonJsonEncoder;
 import infra.http.codec.multipart.MultipartHttpMessageWriter;
+import infra.http.reactive.ReactiveHttpOutputMessage;
 import infra.http.reactive.client.ClientHttpRequest;
 import infra.http.reactive.server.ServerHttpRequest;
 import infra.http.reactive.server.ServerHttpResponse;
@@ -122,7 +117,7 @@ class BodyInsertersTests {
   @Test
   void ofString() {
     String body = "foo";
-    BodyInserter<String, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromValue(body);
+    BodyInserter<String, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromValue(body);
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
@@ -139,7 +134,7 @@ class BodyInsertersTests {
   @Test
   void ofObject() {
     User body = new User("foo", "bar");
-    BodyInserter<User, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromValue(body);
+    BodyInserter<User, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromValue(body);
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
     StepVerifier.create(result).expectComplete().verify();
@@ -153,7 +148,7 @@ class BodyInsertersTests {
   @Test
   void ofObjectWithHints() {
     User body = new User("foo", "bar");
-    BodyInserter<User, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromValue(body);
+    BodyInserter<User, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromValue(body);
     this.hints.put(JSON_VIEW_HINT, SafeToSerialize.class);
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
@@ -168,7 +163,7 @@ class BodyInsertersTests {
   @Test
   void ofProducerWithMono() {
     Mono<User> body = Mono.just(new User("foo", "bar"));
-    BodyInserter<?, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromProducer(body, User.class);
+    BodyInserter<?, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromProducer(body, User.class);
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
@@ -182,7 +177,7 @@ class BodyInsertersTests {
   @Test
   void ofProducerWithFlux() {
     Flux<String> body = Flux.just("foo");
-    BodyInserter<?, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromProducer(body, String.class);
+    BodyInserter<?, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromProducer(body, String.class);
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
@@ -199,7 +194,7 @@ class BodyInsertersTests {
   @Test
   void ofProducerWithSingle() {
     Single<User> body = Single.just(new User("foo", "bar"));
-    BodyInserter<?, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromProducer(body, User.class);
+    BodyInserter<?, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromProducer(body, User.class);
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
@@ -213,7 +208,7 @@ class BodyInsertersTests {
   @Test
   void ofPublisher() {
     Flux<String> body = Flux.just("foo");
-    BodyInserter<Flux<String>, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromPublisher(body, String.class);
+    BodyInserter<Flux<String>, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromPublisher(body, String.class);
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
@@ -233,7 +228,7 @@ class BodyInsertersTests {
     Resource resource = new ClassPathResource("response.txt");
 
     MockServerHttpResponse response = new MockServerHttpResponse();
-    Mono<Void> result = infra.web.reactive.BodyInserters.fromResource(resource).insert(response, this.context);
+    Mono<Void> result = infra.http.codec.BodyInserters.fromResource(resource).insert(response, this.context);
     StepVerifier.create(result).expectComplete().verify();
 
     byte[] expectedBytes = Files.readAllBytes(resource.getFile().toPath());
@@ -256,7 +251,7 @@ class BodyInsertersTests {
 
     MockClientHttpRequest request = new MockClientHttpRequest(HttpMethod.POST, "/");
     request.getHeaders().setContentType(MediaType.TEXT_MARKDOWN);
-    Mono<Void> result = infra.web.reactive.BodyInserters.fromResource(resource).insert(request, this.context);
+    Mono<Void> result = infra.http.codec.BodyInserters.fromResource(resource).insert(request, this.context);
     StepVerifier.create(result).expectComplete().verify();
 
     byte[] expectedBytes = Files.readAllBytes(resource.getFile().toPath());
@@ -278,7 +273,7 @@ class BodyInsertersTests {
   void ofResourceRange() throws IOException {
     final int rangeStart = 10;
     Resource body = new ClassPathResource("response.txt");
-    BodyInserter<Resource, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromResource(body);
+    BodyInserter<Resource, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromResource(body);
 
     MockServerHttpRequest request = MockServerHttpRequest.get("/foo")
             .range(HttpRange.createByteRange(rangeStart))
@@ -322,7 +317,7 @@ class BodyInsertersTests {
     ServerSentEvent<String> event = ServerSentEvent.builder("foo").build();
     Flux<ServerSentEvent<String>> body = Flux.just(event);
     BodyInserter<Flux<ServerSentEvent<String>>, ServerHttpResponse> inserter =
-            infra.web.reactive.BodyInserters.fromServerSentEvents(body);
+            infra.http.codec.BodyInserters.fromServerSentEvents(body);
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);
@@ -338,7 +333,7 @@ class BodyInsertersTests {
     body.add("name 3", null);
 
     BodyInserter<MultiValueMap<String, String>, ClientHttpRequest>
-            inserter = infra.web.reactive.BodyInserters.fromFormData(body);
+            inserter = infra.http.codec.BodyInserters.fromFormData(body);
 
     MockClientHttpRequest request = new MockClientHttpRequest(HttpMethod.GET, URI.create("https://example.com"));
     Mono<Void> result = inserter.insert(request, this.context);
@@ -359,7 +354,7 @@ class BodyInsertersTests {
   @Test
   void fromFormDataWith() {
     BodyInserter<MultiValueMap<String, String>, ClientHttpRequest>
-            inserter = infra.web.reactive.BodyInserters.fromFormData("name 1", "value 1")
+            inserter = infra.http.codec.BodyInserters.fromFormData("name 1", "value 1")
             .with("name 2", "value 2+1")
             .with("name 2", "value 2+2")
             .with("name 3", null);
@@ -385,8 +380,8 @@ class BodyInsertersTests {
     MultiValueMap<String, Object> map = new LinkedMultiValueMap<>();
     map.setOrRemove("name 3", "value 3");
 
-    infra.web.reactive.BodyInserters.FormInserter<Object> inserter =
-            infra.web.reactive.BodyInserters.fromMultipartData("name 1", "value 1")
+    infra.http.codec.BodyInserters.FormInserter<Object> inserter =
+            infra.http.codec.BodyInserters.fromMultipartData("name 1", "value 1")
                     .withPublisher("name 2", Flux.just("foo", "bar", "baz"), String.class)
                     .with(map);
 
@@ -400,7 +395,7 @@ class BodyInsertersTests {
   public void fromMultipartDataWithMultipleValues() {
     MultiValueMap<String, Object> map = new LinkedMultiValueMap<>();
     map.put("name", Arrays.asList("value1", "value2"));
-    infra.web.reactive.BodyInserters.FormInserter<Object> inserter = infra.web.reactive.BodyInserters.fromMultipartData(map);
+    infra.http.codec.BodyInserters.FormInserter<Object> inserter = infra.http.codec.BodyInserters.fromMultipartData(map);
 
     MockClientHttpRequest request = new MockClientHttpRequest(HttpMethod.GET, URI.create("https://example.com"));
     Mono<Void> result = inserter.insert(request, this.context);
@@ -452,7 +447,7 @@ class BodyInsertersTests {
     DefaultDataBuffer dataBuffer = DefaultDataBufferFactory.sharedInstance.wrap(ByteBuffer.wrap(bytes));
     Flux<DataBuffer> body = Flux.just(dataBuffer);
 
-    BodyInserter<Flux<DataBuffer>, ReactiveHttpOutputMessage> inserter = infra.web.reactive.BodyInserters.fromDataBuffers(body);
+    BodyInserter<Flux<DataBuffer>, ReactiveHttpOutputMessage> inserter = infra.http.codec.BodyInserters.fromDataBuffers(body);
 
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, this.context);

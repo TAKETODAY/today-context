@@ -34,7 +34,7 @@ import infra.core.io.buffer.DefaultDataBufferFactory;
 import infra.http.codec.EncoderHttpMessageWriter;
 import infra.http.codec.HttpMessageWriter;
 import infra.http.reactive.client.ClientHttpRequest;
-import infra.web.reactive.BodyInserter;
+import infra.http.codec.BodyInserter;
 import infra.web.testfixture.http.client.reactive.MockClientHttpRequest;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;

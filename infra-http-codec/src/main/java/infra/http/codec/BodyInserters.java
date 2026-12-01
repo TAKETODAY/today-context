@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.reactive;
+package infra.http.codec;
 
 import org.jspecify.annotations.Nullable;
 import org.reactivestreams.Publisher;
@@ -38,7 +38,6 @@ import infra.core.io.buffer.DataBufferUtils;
 import infra.http.HttpEntity;
 import infra.http.MediaType;
 import infra.http.ServerSentEvent;
-import infra.http.codec.HttpMessageWriter;
 import infra.http.codec.multipart.MultipartBodyBuilder;
 import infra.http.reactive.ReactiveHttpOutputMessage;
 import infra.http.reactive.client.ClientHttpRequest;
@@ -46,8 +45,6 @@ import infra.http.reactive.server.ServerHttpResponse;
 import infra.util.Assert;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
-import infra.web.UnsupportedMediaTypeException;
-import infra.web.reactive.client.WebClient;
 import reactor.core.publisher.Mono;
 
 /**
@@ -89,7 +86,7 @@ public abstract class BodyInserters {
   /**
    * Inserter to write the given value.
    * <p>Alternatively, consider using the {@code bodyValue(Object)} shortcuts on
-   * {@link WebClient WebClient}
+   * {@code WebClient}
    *
    * @param body the value to write
    * @param <T> the type of the body
@@ -112,7 +109,7 @@ public abstract class BodyInserters {
   /**
    * Inserter to write the given value.
    * <p>Alternatively, consider using the {@code bodyValue(Object, ParameterizedTypeReference)} shortcuts on
-   * {@link infra.web.reactive.client.WebClient WebClient}
+   * {@code WebClient}
    *
    * @param body the value to write
    * @param bodyType the type of the body, used to capture the generic type
@@ -139,8 +136,8 @@ public abstract class BodyInserters {
    * or another producer adaptable to a {@code Publisher} via
    * {@link ReactiveAdapterRegistry}.
    * <p>Alternatively, consider using the {@code body} shortcuts on
-   * {@link WebClient WebClient} and
-   * {@link infra.web.handler.function.ServerResponse ServerResponse}.
+   * {@code WebClient} and
+   * {@code ServerResponse}.
    *
    * @param <T> the type of the body
    * @param producer the source of body value(s).
@@ -161,8 +158,8 @@ public abstract class BodyInserters {
    * or another producer adaptable to a {@code Publisher} via
    * {@link ReactiveAdapterRegistry}.
    * <p>Alternatively, consider using the {@code body} shortcuts on
-   * {@link WebClient WebClient} and
-   * {@link infra.web.handler.function.ServerResponse ServerResponse}.
+   * {@code WebClient} and
+   * {@code ServerResponse}.
    *
    * @param <T> the type of the body
    * @param producer the source of body value(s).
@@ -182,8 +179,8 @@ public abstract class BodyInserters {
   /**
    * Inserter to write the given {@link Publisher}.
    * <p>Alternatively, consider using the {@code body} shortcuts on
-   * {@link WebClient WebClient} and
-   * {@link infra.web.handler.function.ServerResponse ServerResponse}.
+   * {@code WebClient} and
+   * {@code ServerResponse}.
    *
    * @param publisher the publisher to write with
    * @param elementClass the class of elements in the publisher
@@ -201,8 +198,8 @@ public abstract class BodyInserters {
   /**
    * Inserter to write the given {@link Publisher}.
    * <p>Alternatively, consider using the {@code body} shortcuts on
-   * {@link WebClient WebClient} and
-   * {@link infra.web.handler.function.ServerResponse ServerResponse}.
+   * {@code WebClient} and
+   * {@code ServerResponse}.
    *
    * @param publisher the publisher to write with
    * @param elementTypeRef the type of elements contained in the publisher

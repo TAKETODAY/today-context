@@ -27,7 +27,7 @@ import infra.http.ResponseEntity;
 import infra.http.reactive.client.ClientHttpResponse;
 import infra.util.Assert;
 import infra.util.MultiValueMap;
-import infra.web.reactive.BodyExtractor;
+import infra.http.codec.BodyExtractor;
 import infra.web.reactive.client.ClientResponse;
 import infra.web.reactive.client.ExchangeFilterFunction;
 import infra.web.reactive.client.ExchangeStrategies;

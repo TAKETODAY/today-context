@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web;
+package infra.http.codec;
 
 import org.jspecify.annotations.Nullable;
 

@@ -43,7 +43,7 @@ import infra.http.HttpStatus;
 import infra.http.HttpStatusCode;
 import infra.http.MediaType;
 import infra.http.codec.ClientCodecConfigurer;
-import infra.web.reactive.BodyExtractors;
+import infra.http.codec.BodyExtractors;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 

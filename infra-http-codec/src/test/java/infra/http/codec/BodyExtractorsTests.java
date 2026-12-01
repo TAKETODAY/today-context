@@ -16,7 +16,7 @@
 
 // Modifications Copyright 2017 - 2026 the TODAY authors.
 
-package infra.web.reactive;
+package infra.http.codec;
 
 import com.fasterxml.jackson.annotation.JsonView;
 
@@ -43,9 +43,6 @@ import infra.core.io.buffer.NettyDataBuffer;
 import infra.core.io.buffer.NettyDataBufferFactory;
 import infra.http.HttpStatus;
 import infra.http.MediaType;
-import infra.http.codec.DecoderHttpMessageReader;
-import infra.http.codec.FormHttpMessageReader;
-import infra.http.codec.HttpMessageReader;
 import infra.http.codec.json.JacksonJsonDecoder;
 import infra.http.codec.multipart.DefaultPartHttpMessageReader;
 import infra.http.codec.multipart.FilePart;
@@ -56,7 +53,6 @@ import infra.http.reactive.ReactiveHttpInputMessage;
 import infra.http.reactive.server.ServerHttpRequest;
 import infra.http.reactive.server.ServerHttpResponse;
 import infra.util.MultiValueMap;
-import infra.web.UnsupportedMediaTypeException;
 import infra.web.testfixture.http.client.reactive.MockClientHttpResponse;
 import infra.web.testfixture.http.server.reactive.MockServerHttpRequest;
 import io.netty.buffer.PooledByteBufAllocator;
@@ -116,7 +112,7 @@ class BodyExtractorsTests {
 
   @Test
   void toMono() {
-    BodyExtractor<Mono<String>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toMono(String.class);
+    BodyExtractor<Mono<String>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toMono(String.class);
 
     DefaultDataBufferFactory factory = DefaultDataBufferFactory.sharedInstance;
     DefaultDataBuffer dataBuffer =
@@ -135,7 +131,7 @@ class BodyExtractorsTests {
   @Test
   void toMonoParameterizedTypeReference() {
     BodyExtractor<Mono<Map<String, String>>, ReactiveHttpInputMessage> extractor =
-            infra.web.reactive.BodyExtractors.toMono(new ParameterizedTypeReference<>() { });
+            infra.http.codec.BodyExtractors.toMono(new ParameterizedTypeReference<>() { });
 
     byte[] bytes = "{\"username\":\"foo\",\"password\":\"bar\"}".getBytes(StandardCharsets.UTF_8);
     DefaultDataBuffer dataBuffer = DefaultDataBufferFactory.sharedInstance.wrap(ByteBuffer.wrap(bytes));
@@ -155,7 +151,7 @@ class BodyExtractorsTests {
 
   @Test
   void toMonoWithHints() {
-    BodyExtractor<Mono<User>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toMono(User.class);
+    BodyExtractor<Mono<User>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toMono(User.class);
     this.hints.put(JSON_VIEW_HINT, SafeToDeserialize.class);
 
     byte[] bytes = "{\"username\":\"foo\",\"password\":\"bar\"}".getBytes(StandardCharsets.UTF_8);
@@ -180,7 +176,7 @@ class BodyExtractorsTests {
   @Test
   void toMonoWithEmptyBodyAndNoContentType() {
     BodyExtractor<Mono<Map<String, String>>, ReactiveHttpInputMessage> extractor =
-            infra.web.reactive.BodyExtractors.toMono(new ParameterizedTypeReference<>() { });
+            infra.http.codec.BodyExtractors.toMono(new ParameterizedTypeReference<>() { });
 
     MockServerHttpRequest request = MockServerHttpRequest.post("/").body(Flux.empty());
     Mono<Map<String, String>> result = extractor.extract(request, this.context);
@@ -194,7 +190,7 @@ class BodyExtractorsTests {
     DefaultDataBuffer dataBuffer = DefaultDataBufferFactory.sharedInstance.wrap(ByteBuffer.wrap(bytes));
     TestPublisher<DataBuffer> body = TestPublisher.create();
 
-    BodyExtractor<Mono<Void>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toMono(Void.class);
+    BodyExtractor<Mono<Void>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toMono(Void.class);
     MockClientHttpResponse response = new MockClientHttpResponse(HttpStatus.OK);
     response.setBody(body.flux());
 
@@ -212,7 +208,7 @@ class BodyExtractorsTests {
   void toMonoVoidAsClientWithEmptyBody() {
     TestPublisher<DataBuffer> body = TestPublisher.create();
 
-    BodyExtractor<Mono<Void>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toMono(Void.class);
+    BodyExtractor<Mono<Void>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toMono(Void.class);
     MockClientHttpResponse response = new MockClientHttpResponse(HttpStatus.OK);
     response.setBody(body.flux());
 
@@ -226,7 +222,7 @@ class BodyExtractorsTests {
 
   @Test
   void toFlux() {
-    BodyExtractor<Flux<String>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toFlux(String.class);
+    BodyExtractor<Flux<String>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toFlux(String.class);
 
     byte[] bytes = "foo".getBytes(StandardCharsets.UTF_8);
     DefaultDataBuffer dataBuffer = DefaultDataBufferFactory.sharedInstance.wrap(ByteBuffer.wrap(bytes));
@@ -243,7 +239,7 @@ class BodyExtractorsTests {
 
   @Test
   void toFluxWithHints() {
-    BodyExtractor<Flux<User>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toFlux(User.class);
+    BodyExtractor<Flux<User>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toFlux(User.class);
     this.hints.put(JSON_VIEW_HINT, SafeToDeserialize.class);
 
     String text = "[{\"username\":\"foo\",\"password\":\"bar\"},{\"username\":\"bar\",\"password\":\"baz\"}]";
@@ -272,7 +268,7 @@ class BodyExtractorsTests {
 
   @Test
   void toFluxUnacceptable() {
-    BodyExtractor<Flux<String>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toFlux(String.class);
+    BodyExtractor<Flux<String>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toFlux(String.class);
 
     byte[] bytes = "foo".getBytes(StandardCharsets.UTF_8);
     DefaultDataBuffer dataBuffer = DefaultDataBufferFactory.sharedInstance.wrap(ByteBuffer.wrap(bytes));
@@ -315,7 +311,7 @@ class BodyExtractorsTests {
             .contentType(MediaType.APPLICATION_FORM_URLENCODED)
             .body(body);
 
-    Mono<MultiValueMap<String, String>> result = infra.web.reactive.BodyExtractors.toFormData().extract(request, this.context);
+    Mono<MultiValueMap<String, String>> result = infra.http.codec.BodyExtractors.toFormData().extract(request, this.context);
 
     StepVerifier.create(result)
             .consumeNextWith(form -> {
@@ -356,7 +352,7 @@ class BodyExtractorsTests {
 
   @Test
   void toParts() {
-    BodyExtractor<Flux<Part>, ServerHttpRequest> extractor = infra.web.reactive.BodyExtractors.toParts();
+    BodyExtractor<Flux<Part>, ServerHttpRequest> extractor = infra.http.codec.BodyExtractors.toParts();
 
     String bodyContents = """
             -----------------------------9051914041544843365972754266
@@ -412,7 +408,7 @@ class BodyExtractorsTests {
 
   @Test
   void toDataBuffers() {
-    BodyExtractor<Flux<DataBuffer>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toDataBuffers();
+    BodyExtractor<Flux<DataBuffer>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toDataBuffers();
 
     byte[] bytes = "foo".getBytes(StandardCharsets.UTF_8);
     DefaultDataBuffer dataBuffer = DefaultDataBufferFactory.sharedInstance.wrap(ByteBuffer.wrap(bytes));
@@ -437,7 +433,7 @@ class BodyExtractorsTests {
     response.getHeaders().setContentType(MediaType.APPLICATION_PDF);
     response.setBody(body.flux());
 
-    BodyExtractor<Mono<User>, ReactiveHttpInputMessage> extractor = infra.web.reactive.BodyExtractors.toMono(User.class);
+    BodyExtractor<Mono<User>, ReactiveHttpInputMessage> extractor = infra.http.codec.BodyExtractors.toMono(User.class);
     StepVerifier.create(extractor.extract(response, this.context))
             .then(() -> {
               body.assertWasSubscribed();

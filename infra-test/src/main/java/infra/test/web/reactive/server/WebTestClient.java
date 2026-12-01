@@ -42,8 +42,8 @@ import infra.http.reactive.client.ClientHttpRequest;
 import infra.test.util.XmlExpectationsHelper;
 import infra.util.MultiValueMap;
 import infra.web.handler.function.RouterFunction;
-import infra.web.reactive.BodyInserter;
-import infra.web.reactive.BodyInserters;
+import infra.http.codec.BodyInserter;
+import infra.http.codec.BodyInserters;
 import infra.web.reactive.client.ExchangeFilterFunction;
 import infra.web.reactive.client.ExchangeStrategies;
 import infra.web.reactive.client.WebClient;
@@ -651,7 +651,7 @@ public interface WebTestClient {
      *
      * @param inserter the body inserter to use
      * @return spec for further declaration of the request
-     * @see infra.web.reactive.BodyInserters
+     * @see infra.http.codec.BodyInserters
      */
     RequestHeadersSpec<?> body(BodyInserter<?, ? super ClientHttpRequest> inserter);
 

@@ -28,7 +28,7 @@ import java.util.Map;
 import infra.core.ParameterizedTypeReference;
 import infra.http.HttpMethod;
 import infra.http.MediaType;
-import infra.web.reactive.BodyInserters;
+import infra.http.codec.BodyInserters;
 import reactor.core.publisher.Mono;
 
 import static org.assertj.core.api.Assertions.assertThat;

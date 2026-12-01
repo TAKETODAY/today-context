@@ -54,7 +54,7 @@ import infra.http.reactive.server.ServerHttpResponse;
 import infra.test.classpath.resources.ResourcePath;
 import infra.test.classpath.resources.WithPackageResources;
 import infra.util.DataSize;
-import infra.web.reactive.BodyInserters;
+import infra.http.codec.BodyInserters;
 import infra.web.reactive.client.WebClient;
 import infra.web.reactive.client.WebClientRequestException;
 import infra.web.server.Compression;

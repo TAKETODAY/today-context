@@ -50,8 +50,8 @@ import infra.util.Assert;
 import infra.lang.Constant;
 import infra.util.MimeType;
 import infra.util.MultiValueMap;
-import infra.web.reactive.BodyExtractor;
-import infra.web.reactive.BodyExtractors;
+import infra.http.codec.BodyExtractor;
+import infra.http.codec.BodyExtractors;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 

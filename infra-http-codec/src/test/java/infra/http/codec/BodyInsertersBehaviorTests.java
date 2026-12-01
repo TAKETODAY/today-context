@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package infra.web.reactive;
+package infra.http.codec;
 
 import org.junit.jupiter.api.Test;
 import org.reactivestreams.Publisher;
@@ -28,12 +28,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.Executor;
 
-import infra.core.io.buffer.DataBuffer;
 import infra.core.io.ByteArrayResource;
-import infra.http.codec.HttpMessageWriter;
+import infra.core.io.buffer.DataBuffer;
 import infra.http.reactive.ReactiveHttpOutputMessage;
 import infra.http.reactive.server.ServerHttpRequest;
-import infra.web.UnsupportedMediaTypeException;
 import infra.web.testfixture.http.server.reactive.MockServerHttpResponse;
 import reactor.core.publisher.Mono;
 

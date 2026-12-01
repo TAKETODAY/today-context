@@ -40,7 +40,7 @@ import infra.http.codec.HttpMessageReader;
 import infra.http.codec.HttpMessageWriter;
 import infra.http.reactive.client.ClientHttpResponse;
 import infra.util.MultiValueMap;
-import infra.web.reactive.BodyExtractor;
+import infra.http.codec.BodyExtractor;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 

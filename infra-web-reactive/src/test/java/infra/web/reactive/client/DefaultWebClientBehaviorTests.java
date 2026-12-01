@@ -37,7 +37,7 @@ import infra.http.HttpMethod;
 import infra.http.HttpStatus;
 import infra.http.MediaType;
 import infra.util.LinkedMultiValueMap;
-import infra.web.reactive.BodyInserters;
+import infra.http.codec.BodyInserters;
 import infra.web.testfixture.http.client.reactive.MockClientHttpRequest;
 import infra.web.testfixture.http.client.reactive.MockClientHttpResponse;
 import reactor.core.publisher.Flux;
