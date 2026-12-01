@@ -1,6 +1,19 @@
 codecov:
   max_report_age: off
 
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 0.5%
+        base: auto
+        if_ci_failed: error
+
+    patch:
+      default:
+        target: 80%
+
 ignore:
   - "infra-webmvc-mock/**/*"
   - "infra-samples/**/*"
