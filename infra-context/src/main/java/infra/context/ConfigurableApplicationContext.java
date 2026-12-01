@@ -129,12 +129,12 @@ public interface ConfigurableApplicationContext extends ApplicationContext, Life
   void setId(String id);
 
   /**
-   * Set the parent of this application context.
-   * <p>Note that the parent shouldn't be changed: It should only be set outside
-   * a constructor if it isn't available when an object of this class is created,
-   * for example when setting up a web application context.
+   * Set the optional parent of this application context.
+   * <p>If the parent is not available at construction time, set it during
+   * context configuration, before {@link #refresh()}. Do not change the
+   * parent once it has been set.
    *
-   * @param parent the parent context
+   * @param parent the parent context, or {@code null} for a standalone context
    */
   void setParent(@Nullable ApplicationContext parent);
 

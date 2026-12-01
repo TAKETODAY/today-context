@@ -35,13 +35,10 @@ import java.lang.annotation.Target;
  * scenarios for integration tests that require the use of context hierarchies.
  *
  * <h4>Single Test Class with Context Hierarchy</h4>
- * <p>{@code ControllerIntegrationTests} represents a typical integration testing
- * scenario for a MVC web application by declaring a context hierarchy
- * consisting of two levels, one for the <em>root</em> application context
- * (with {@code TestAppConfig}) and one for the <em>dispatcher</em>
- * application context (with {@code WebConfig}). The {@code ApplicationContext}
- * that is <em>autowired</em> into the test instance is
- * the one for the child context (i.e., the lowest context in the hierarchy).
+ * <p>{@code ControllerIntegrationTests} explicitly configures two levels: a
+ * parent context with {@code TestAppConfig} and a child context with
+ * {@code WebConfig}. The {@code ApplicationContext} autowired into the test
+ * instance is the child context.
  *
  * <pre class="code">
  * &#064;RunWith(Runner.class)
@@ -60,8 +57,8 @@ import java.lang.annotation.Target;
  *
  * <h4>Class Hierarchy with Implicit Parent Context</h4>
  * <p>The following test classes define a context hierarchy within a test class
- * hierarchy. {@code AbstractWebTests} declares the configuration for a root
- * application context in an Infra-powered web application. Note,
+ * hierarchy. {@code AbstractWebTests} declares configuration that its
+ * subclasses can use for a parent context. Note,
  * however, that {@code AbstractWebTests} does not declare {@code @ContextHierarchy};
  * consequently, subclasses of {@code AbstractWebTests} can optionally participate
  * in a context hierarchy or follow the standard semantics for {@code @ContextConfiguration}.

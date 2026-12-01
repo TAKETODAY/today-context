@@ -1,7 +1,7 @@
 [[testcontext-ctx-management-ctx-hierarchies]]
 = 上下文层级结构
 
-在编写依赖于已加载的 Infra `ApplicationContext` 的集成测试时，针对单个上下文进行测试通常就足够了。
+普通 Web MVC 应用使用一个 `ApplicationContext`，测试通常也只需加载一个上下文。只有测试需要显式配置父子关系时，才使用上下文层级。
 
 你可以通过在单个测试类上或测试类层次结构中声明带有 `@ContextHierarchy` 注解的上下文配置来编写使用上下文层级结构的集成测试。
 如果在测试类层次结构中的多个类上声明了上下文层级结构，你还可以合并或覆盖上下文层级结构中特定命名级别的上下文配置。
@@ -11,10 +11,8 @@
 
 **具有上下文层级结构的单个测试类**
 --
-`ControllerIntegrationTests` 代表了 Web MVC web 应用程序的典型集成测试场景，它通过声明一个包含两个级别的上下文层级结构来实现，
-一级用于根 `GenericMockWebApplicationContext`（使用 `TestAppConfig` `@Configuration` 类加载），
-另一级用于 dispatcher Handler `GenericMockWebApplicationContext`（使用 `WebConfig` `@Configuration` 类加载）。
-自动装配到测试实例中的 `GenericMockWebApplicationContext` 是子上下文（即层级结构中最低的上下文）的上下文。以下清单显示了此配置场景：
+`ControllerIntegrationTests` 显式配置了两个层级：父上下文加载 `TestAppConfig`，子上下文加载 `WebConfig`。
+自动装配到测试实例中的 `GenericMockWebApplicationContext` 是子上下文：
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
@@ -37,7 +35,7 @@ class ControllerIntegrationTests {
 
 **具有隐式父上下文的类层次结构**
 --
-此示例中的测试类在测试类层次结构中定义了上下文层级结构。`AbstractWebTests` 声明了 Infra 驱动的 web 应用程序中根 `GenericMockWebApplicationContext` 的配置。
+此示例中的测试类在测试类层次结构中定义了上下文层级结构。`AbstractWebTests` 声明了可由子类用作父上下文的配置。
 但请注意，`AbstractWebTests` 没有声明 `@ContextHierarchy`。因此，`AbstractWebTests` 的子类可以选择参与上下文层级结构或遵循 `@ContextConfiguration` 的标准语义。
 `SoapWebServiceTests` 和 `RestWebServiceTests` 都扩展了 `AbstractWebTests` 并使用 `@ContextHierarchy` 定义了上下文层级结构。结果是加载了三个应用程序上下文
 （每个 `@ContextConfiguration` 声明一个），并且基于 `AbstractWebTests` 中的配置加载的应用程序上下文被设置为为具体子类加载的每个上下文的父上下文。以下清单显示了此配置场景：

@@ -40,7 +40,7 @@ import infra.web.ServerHttpExchange;
  * <p>This approach is particularly useful for Filter implementations with complex
  * setup needs, allowing to apply the full Infra bean definition machinery to
  * Filter instances. Alternatively, consider standard Filter setup in combination
- * with looking up service beans from the Infra root application context.
+ * with looking up service beans from the application context.
  *
  * @author Juergen Hoeller
  * @author Sam Brannen
@@ -184,7 +184,7 @@ public class DelegatingFilterProxy extends GenericFilterBean implements Applicat
    * and calls the standard {@code Filter.init} method on it, passing
    * in the FilterConfig of this Filter proxy.
    *
-   * @param wac the root application context
+   * @param wac the application context from which to retrieve the target filter
    * @return the initialized delegate Filter
    * @see #getTargetBeanName()
    */

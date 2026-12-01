@@ -54,16 +54,11 @@ WebTestClient client =
 
 对于 Web MVC，`MockMvcWebTestClient.bindToApplicationContext` 将 `ApplicationContext` 传给
 link:{today-framework-api}/test/web/mock/setup/MockMvcBuilders.html#webAppContextSetup(infra.context.ApplicationContext)[`MockMvcBuilders.webAppContextSetup`]，
-创建 xref:testing/mvc-test-framework.adoc[MockMvc] 实例来处理请求：
+创建 xref:testing/mvc-test-framework.adoc[MockMvc] 实例来处理请求。下面的示例使用一个应用上下文来加载 MVC 配置和控制器：
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
-@ExtendWith(InfraExtension.class)
-@WebAppConfiguration("classpath:META-INF/web-resources") // <1>
-@ContextHierarchy({
-  @ContextConfiguration(classes = RootConfig.class),
-  @ContextConfiguration(classes = WebConfig.class)
-})
+@JUnitWebConfig(WebConfig.class) // <1>
 class MyTests {
 
   @Autowired
@@ -77,7 +72,7 @@ class MyTests {
   }
 }
 ----
-<1> 指定要加载的配置
+<1> 从 `WebConfig` 加载测试的 MVC 配置
 <2> 注入测试的 `ApplicationContext`
 <3> 创建 `WebTestClient`
 

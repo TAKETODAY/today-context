@@ -111,11 +111,8 @@ public class RouterFunctionMapping extends AbstractHandlerMapping implements Ini
 
   /**
    * Set whether to detect handler functions in ancestor ApplicationContexts.
-   * <p>Default is "false": Only handler functions in the current ApplicationContext
-   * will be detected, i.e. only in the context that this HandlerMapping itself
-   * is defined in (typically the current DispatcherHandler's context).
-   * <p>Enable this flag to detect handler functions in ancestor contexts,
-   * including the root application context.
+   * <p>By default, only handler functions in the current application context
+   * are detected. Enable this flag to include ancestor contexts, if configured.
    */
   public void setDetectHandlerFunctionsInAncestorContexts(boolean detectHandlerFunctionsInAncestorContexts) {
     this.detectHandlerFunctionsInAncestorContexts = detectHandlerFunctionsInAncestorContexts;

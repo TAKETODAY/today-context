@@ -41,11 +41,8 @@ public abstract class AbstractDetectingUrlHandlerMapping extends AbstractUrlHand
 
   /**
    * Set whether to detect handler beans in ancestor ApplicationContexts.
-   * <p>Default is "false": Only handler beans in the current ApplicationContext
-   * will be detected, i.e. only in the context that this HandlerMapping itself
-   * is defined in (typically the current DispatcherHandler's context).
-   * <p>Switch this flag on to detect handler beans in ancestor contexts
-   * (including the root application context) as well.
+   * <p>By default, only handler beans in the current application context
+   * are detected. Enable this flag to include ancestor contexts, if configured.
    */
   public void setDetectHandlersInAncestorContexts(boolean detectHandlersInAncestorContexts) {
     this.detectHandlersInAncestorContexts = detectHandlersInAncestorContexts;

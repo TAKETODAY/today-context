@@ -32,9 +32,7 @@ import groovy.text.markup.MarkupTemplateEngine;
 public interface GroovyMarkupConfig {
 
   /**
-   * Return the Groovy {@link MarkupTemplateEngine} for the current
-   * web application context. May be unique to one, or shared
-   * in the root context.
+   * Return the Groovy {@link MarkupTemplateEngine} used by the application.
    *
    * @return the Groovy MarkupTemplateEngine engine
    */
