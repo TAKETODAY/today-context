@@ -39,6 +39,7 @@ dependencies {
   jacocoAggregation project(':infra-http-converter')
   jacocoAggregation project(':infra-http-reactive')
   jacocoAggregation project(':infra-restclient')
+  jacocoAggregation project(':infra-webclient')
   jacocoAggregation project(':infra-web-core')
   jacocoAggregation project(':infra-web-reactive')
   jacocoAggregation project(':infra-web-netty-server')
