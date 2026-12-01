@@ -36,6 +36,7 @@ import infra.http.MediaType;
 import infra.http.client.ClientHttpRequestFactory;
 import infra.http.client.ClientHttpRequestInterceptor;
 import infra.http.converter.HttpMessageConverters;
+import infra.restclient.RestClient;
 import infra.test.json.JsonComparator;
 import infra.test.json.JsonCompareMode;
 import infra.test.json.JsonComparison;
@@ -47,7 +48,6 @@ import infra.test.web.mock.setup.StandaloneMockMvcBuilder;
 import infra.util.MultiValueMap;
 import infra.web.client.ApiVersionFormatter;
 import infra.web.client.ApiVersionInserter;
-import infra.restclient.RestClient;
 import infra.web.util.UriBuilder;
 import infra.web.util.UriBuilderFactory;
 
@@ -152,7 +152,7 @@ public interface RestTestClient {
 
   /**
    * Begin creating a {@link RestTestClient} with a {@linkplain MockMvcBuilders#webAppContextSetup
-   * WebApplicationContext MockMvc setup}.
+   * MockMvc setup with an ApplicationContext}.
    */
   static WebAppContextSetupBuilder bindToApplicationContext(ApplicationContext context) {
     return new DefaultRestTestClientBuilder.DefaultWebAppContextSetupBuilder(context);

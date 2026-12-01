@@ -48,7 +48,7 @@ import infra.web.mock.support.GenericMockWebApplicationContext;
  * #beforeTestMethod(TestContext) before each test method} and creates a {@link
  * MockRequest}, {@link MockResponse}, and
  * {@link ServerHttpExchange} based on the {@link DefaultMockContext} present in
- * the {@code WebApplicationContext}. This listener also ensures that the
+ * the web application context. This listener also ensures that the
  * {@code MockResponse} and {@code MockServerHttpExchange} can be injected
  * into the test instance, and once the test is complete this listener {@linkplain
  * #afterTestMethod(TestContext) cleans up} thread-local state.

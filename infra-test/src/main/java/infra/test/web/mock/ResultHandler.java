@@ -37,7 +37,7 @@ import infra.test.web.mock.result.MockMvcResultHandlers;
  *
  * // ...
  *
- * WebApplicationContext wac = ...;
+ * ApplicationContext wac = ...;
  *
  * MockMvc mockMvc = webAppContextSetup(wac).build();
  *

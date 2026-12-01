@@ -28,7 +28,6 @@ import infra.context.support.GenericApplicationContext;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.FileSystemResourceLoader;
 import infra.core.io.ResourceLoader;
-import infra.util.Assert;
 import infra.logging.Logger;
 import infra.logging.LoggerFactory;
 import infra.test.context.ContextLoadException;
@@ -37,6 +36,7 @@ import infra.test.context.MergedContextConfiguration;
 import infra.test.context.SmartContextLoader;
 import infra.test.context.aot.AotContextLoader;
 import infra.test.context.support.AbstractContextLoader;
+import infra.util.Assert;
 import infra.web.mock.DefaultMockContext;
 import infra.web.mock.support.GenericMockWebApplicationContext;
 
@@ -85,7 +85,7 @@ public abstract class AbstractGenericWebContextLoader extends AbstractContextLoa
    * {@linkplain GenericApplicationContext#setParent(ApplicationContext) set as the parent}
    * for the context created by this method.</li>
    * <li>Delegates to {@link #configureWebResources} to create the
-   * {@link DefaultMockContext} and set it in the {@code WebApplicationContext}.</li>
+   * {@link DefaultMockContext} and set it in the web application context.</li>
    * <li>Calls {@link #prepareContext} to allow for customizing the context
    * before bean definitions are loaded.</li>
    * <li>Calls {@link #customizeBeanFactory} to allow for customizing the
@@ -260,13 +260,13 @@ public abstract class AbstractGenericWebContextLoader extends AbstractContextLoa
   /**
    * Factory method for creating the {@link GenericApplicationContext} used
    * by this {@code ContextLoader}.
-   * <p>The default implementation creates a {@code GenericWebApplicationContext}
+   * <p>The default implementation creates a {@link GenericMockWebApplicationContext}
    * using the default constructor. This method may be overridden &mdash; for
    * example, to use a custom context subclass or to create a
-   * {@code GenericWebApplicationContext} with a custom
+   * {@code GenericMockWebApplicationContext} with a custom
    * {@link StandardBeanFactory} implementation.
    *
-   * @return a newly instantiated {@code GenericWebApplicationContext}
+   * @return a newly instantiated web application context
    */
   protected GenericApplicationContext createContext() {
     return new GenericMockWebApplicationContext();
@@ -293,7 +293,7 @@ public abstract class AbstractGenericWebContextLoader extends AbstractContextLoa
    * <li>A {@code MockContext} will be created using the resource base
    * path and resource loader.</li>
    * <li>Finally, the {@code MockContext} is set in the
-   * {@code WebApplicationContext}.</li>
+   * web application context.</li>
    * </ul>
    *
    * @param context the web application context for which to configure the web resources
@@ -305,7 +305,7 @@ public abstract class AbstractGenericWebContextLoader extends AbstractContextLoa
   }
 
   /**
-   * Customize the internal bean factory of the {@code WebApplicationContext}
+   * Customize the internal bean factory of the web application context
    * created by this context loader.
    * <p>The default implementation is empty but can be overridden in subclasses
    * to customize {@code StandardBeanFactory}'s standard settings.

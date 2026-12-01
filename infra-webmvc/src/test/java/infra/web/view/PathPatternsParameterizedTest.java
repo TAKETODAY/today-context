@@ -35,7 +35,7 @@ import infra.web.util.pattern.PathPatternParser;
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
-// Do not auto-close arguments since ConfigurableWebApplicationContext implements
+// Do not auto-close arguments since ConfigurableApplicationContext implements
 // AutoCloseable and is shared between parameterized test invocations.
 @org.junit.jupiter.params.ParameterizedTest(autoCloseArguments = false)
 @org.junit.jupiter.params.provider.MethodSource("pathPatternsArguments")

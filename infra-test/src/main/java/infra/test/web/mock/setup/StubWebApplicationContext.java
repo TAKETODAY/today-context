@@ -29,7 +29,7 @@ import infra.context.support.GenericApplicationContext;
 import infra.util.ObjectUtils;
 
 /**
- * A stub WebApplicationContext that accepts registrations of object instances.
+ * A stub web application context that accepts registrations of object instances.
  *
  * <p>As registered object instances are instantiated and initialized externally,
  * there is no wiring, bean initialization, lifecycle events, as well as no

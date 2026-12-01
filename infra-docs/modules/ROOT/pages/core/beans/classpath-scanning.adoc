@@ -59,8 +59,10 @@ public @interface Service {
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
-@Scope(WebApplicationContext.SCOPE_SESSION)
+@Scope(SessionScope.NAME)
 public @interface SessionScope {
+
+  String NAME = "session";
 
   /**
    * Alias for {@link Scope#proxyMode}.
@@ -532,7 +534,6 @@ public class CachingMovieCatalog implements MovieCatalog {
 
 NOTE: 与大多数基于注解的替代方案一样，请记住，注解元数据绑定到类定义本身，
 而使用 XML 允许同一类型的多个 bean 提供限定符元数据的变化，因为该元数据是按实例而不是按类提供的。
-
 
 
 

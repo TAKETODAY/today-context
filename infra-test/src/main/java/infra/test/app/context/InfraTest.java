@@ -143,7 +143,7 @@ public @interface InfraTest {
   enum WebEnvironment {
 
     /**
-     * Creates a {@code GenericWebApplicationContext} with a mock environment if
+     * Creates a {@code GenericMockWebApplicationContext} with a mock environment if
      * mock APIs are on the classpath, a context in reactive web mode if
      * Infra Reactive is on the classpath or a regular {@link ApplicationContext}
      * otherwise.

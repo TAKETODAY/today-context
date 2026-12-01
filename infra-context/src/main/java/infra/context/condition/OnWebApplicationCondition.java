@@ -20,8 +20,6 @@ package infra.context.condition;
 
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
-
 import infra.context.WebEnvironment;
 import infra.context.annotation.Condition;
 import infra.context.annotation.ConditionContext;
@@ -138,13 +136,10 @@ class OnWebApplicationCondition extends FilteringInfraCondition implements Order
       }
     }
 
-    for (String name : List.of("infra.web.server.context.GenericWebServerApplicationContext", "infra.web.mock.WebApplicationContext")) {
-      Class<?> gwsac = ClassUtils.load(name, context.getClassLoader());
-      if (gwsac != null) {
-        if (gwsac.isInstance(context.getResourceLoader())) {
-          return ConditionOutcome.match(message.foundExactly(name));
-        }
-      }
+    String contextClassName = "infra.web.server.context.GenericWebServerApplicationContext";
+    Class<?> contextClass = ClassUtils.load(contextClassName, context.getClassLoader());
+    if (contextClass != null && contextClass.isInstance(context.getResourceLoader())) {
+      return ConditionOutcome.match(message.foundExactly(contextClassName));
     }
     return ConditionOutcome.noMatch(message.because("not a web application"));
   }

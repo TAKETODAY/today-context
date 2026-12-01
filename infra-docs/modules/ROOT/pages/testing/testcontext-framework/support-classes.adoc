@@ -71,7 +71,7 @@ Java::
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
 // 指示 Infra 向 JUnit Jupiter 注册 InfraExtension
-// 并从 TestWebConfig.class 加载 WebApplicationContext
+// 并从 TestWebConfig.class 加载 GenericMockWebApplicationContext
 @JUnitWebConfig(TestWebConfig.class)
 class SimpleWebTests {
 

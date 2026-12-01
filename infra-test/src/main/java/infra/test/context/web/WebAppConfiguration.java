@@ -32,7 +32,7 @@ import infra.web.mock.support.GenericMockWebApplicationContext;
 /**
  * {@code @WebAppConfiguration} is a class-level annotation that is used to
  * declare that the {@code ApplicationContext} loaded for an integration test
- * should be a {@link GenericMockWebApplicationContext GenericWebApplicationContext}.
+ * should be a {@link GenericMockWebApplicationContext}.
  *
  * <p>Note that {@code @WebAppConfiguration} must be used in conjunction with
  * {@link ContextConfiguration @ContextConfiguration},

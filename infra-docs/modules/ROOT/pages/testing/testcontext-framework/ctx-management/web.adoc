@@ -1,5 +1,5 @@
 [[testcontext-ctx-management-web]]
-= 加载 `GenericWebApplicationContext`
+= 加载 `GenericMockWebApplicationContext`
 
 要让 TestContext 框架加载 `GenericMockWebApplicationContext` 而不是标准的 `ApplicationContext`，
 可以在相应测试类上标注 `@WebAppConfiguration`。

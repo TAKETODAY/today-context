@@ -123,7 +123,7 @@ public abstract class AbstractHandlerMethodMapping<T> extends AbstractHandlerMap
    * considered, i.e. only in the context that this HandlerMapping itself
    * is defined in (typically the current DispatcherHandler's context).
    * <p>Switch this flag on to detect handler beans in ancestor contexts
-   * (typically the root WebApplicationContext) as well.
+   * (including the root application context) as well.
    *
    * @see #getCandidateBeanNames()
    */

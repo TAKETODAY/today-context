@@ -47,10 +47,9 @@ import infra.stereotype.Component;
  * hierarchies at the class level are irrelevant for metadata purposes.
  *
  * <p>In this context, <em>scope</em> means the lifecycle of an instance,
- * such as {@code singleton}, {@code prototype}, and so forth. Scopes
- * provided out of the box in Framework may be referred to using the
- * {@code SCOPE_*} constants available in the {@link ConfigurableBeanFactory}
- * and {@code WebApplicationContext} interfaces.
+ * such as {@code singleton}, {@code prototype}, and so forth. The
+ * {@code SCOPE_*} constants on {@link ConfigurableBeanFactory} identify the
+ * standard scopes. Web applications also support {@code request} and {@code session}.
  *
  * <p>To register additional custom scopes, see
  * {@link CustomScopeConfigurer CustomScopeConfigurer}.

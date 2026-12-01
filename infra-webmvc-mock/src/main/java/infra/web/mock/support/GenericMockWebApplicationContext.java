@@ -44,7 +44,7 @@ import infra.web.context.support.WebScopeRegistrar;
  * by {@code AbstractApplicationContext}.
  *
  * <p>If you wish to register annotated <em>component classes</em> with a
- * {@code GenericWebApplicationContext}, you can use an
+ * {@code GenericMockWebApplicationContext}, you can use an
  * {@link AnnotatedBeanDefinitionReader
  * AnnotatedBeanDefinitionReader}, as demonstrated in the following example.
  * Component classes include in particular
@@ -53,7 +53,7 @@ import infra.web.context.support.WebScopeRegistrar;
  * classes as well as JSR-330 compliant classes using {@code jakarta.inject} annotations.
  *
  * <pre class="code">
- * GenericWebApplicationContext context = new GenericWebApplicationContext();
+ * GenericMockWebApplicationContext context = new GenericMockWebApplicationContext();
  * AnnotatedBeanDefinitionReader reader = new AnnotatedBeanDefinitionReader(context);
  * reader.register(AppConfig.class, UserController.class, UserRepository.class);</pre>
  *
@@ -67,7 +67,7 @@ public class GenericMockWebApplicationContext extends GenericApplicationContext
         implements ConfigurableApplicationContext {
 
   /**
-   * Create a new {@code GenericWebApplicationContext}.
+   * Create a new {@code GenericMockWebApplicationContext}.
    *
    * @see #registerBeanDefinition
    * @see #refresh
@@ -77,7 +77,7 @@ public class GenericMockWebApplicationContext extends GenericApplicationContext
   }
 
   /**
-   * Create a new {@code GenericWebApplicationContext} with the given {@link StandardBeanFactory}.
+   * Create a new {@code GenericMockWebApplicationContext} with the given {@link StandardBeanFactory}.
    *
    * @param beanFactory the {@code StandardBeanFactory} instance to use for this context
    * @see #registerBeanDefinition

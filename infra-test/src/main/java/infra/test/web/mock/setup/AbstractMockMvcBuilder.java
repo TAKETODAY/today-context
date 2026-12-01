@@ -49,7 +49,7 @@ import infra.web.mock.api.MockContext;
  * global result actions.
  *
  * <p>Subclasses can use different strategies to prepare the Infra
- * {@code WebApplicationContext} that will be passed to the
+ * {@link ApplicationContext} that will be passed to the
  * {@code DispatcherHandler}.
  *
  * @param <B> a self reference to the builder type

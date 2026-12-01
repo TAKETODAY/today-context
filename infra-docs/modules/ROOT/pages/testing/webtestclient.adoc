@@ -52,7 +52,9 @@ WebTestClient client =
 
 此设置允许你加载带有 Web MVC 或 Infra Reactive 基础设施和控制器声明的 Infra 配置，并使用它通过 mock 请求和响应对象处理请求，而无需运行服务器。
 
-对于 Web MVC，使用以下代码，其中 Infra `ApplicationContext` 被传递给 {today-framework-api}/test/web/mock/setup/MockMvcBuilders.html#webAppContextSetup-infra.web.context.WebApplicationContext-[MockMvcBuilders.webAppContextSetup] 以创建一个 xref:testing/mvc-test-framework.adoc[MockMvc] 实例来处理请求：
+对于 Web MVC，`MockMvcWebTestClient.bindToApplicationContext` 将 `ApplicationContext` 传给
+link:{today-framework-api}/test/web/mock/setup/MockMvcBuilders.html#webAppContextSetup(infra.context.ApplicationContext)[`MockMvcBuilders.webAppContextSetup`]，
+创建 xref:testing/mvc-test-framework.adoc[MockMvc] 实例来处理请求：
 
 [source,java,indent=0,subs="verbatim,quotes",role="primary"]
 ----
@@ -65,18 +67,18 @@ WebTestClient client =
 class MyTests {
 
   @Autowired
-  WebApplicationContext wac; // <2>
+  ApplicationContext context; // <2>
 
   WebTestClient client;
 
   @BeforeEach
   void setUp() {
-    client = MockMvcWebTestClient.bindToApplicationContext(this.wac).build(); // <3>
+    client = MockMvcWebTestClient.bindToApplicationContext(this.context).build(); // <3>
   }
 }
 ----
 <1> 指定要加载的配置
-<2> 注入配置
+<2> 注入测试的 `ApplicationContext`
 <3> 创建 `WebTestClient`
 
 

@@ -27,7 +27,7 @@
 class ControllerIntegrationTests {
 
   @Autowired
-  GenericWebApplicationContext wac;
+  GenericMockWebApplicationContext wac;
 
   // ...
 }
