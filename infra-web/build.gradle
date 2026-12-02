@@ -9,6 +9,7 @@ dependencies {
   api(project(":infra-core"))
   api(project(":infra-context"))
   api(project(":infra-http"))
+  api(project(":infra-http-server"))
   api(project(":infra-web-core"))
 
   optional(project(":infra-aop"))

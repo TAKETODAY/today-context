@@ -27,6 +27,7 @@ dependencies {
   testImplementation project(":infra-test")
   testImplementation project(":infra-webmvc-mock")
   testImplementation testFixtures(project(":infra-test"))
+  testImplementation(project(":infra-http-server"))
   testImplementation("org.apache.commons:commons-fileupload2-core")
   testImplementation testFixtures(project(":infra-http"))
   testImplementation testFixtures(project(":infra-core"))

@@ -3,6 +3,7 @@ description = "Web Client (RestClient) infrastructure"
 dependencies {
   api(project(":infra-http"))
   api(project(":infra-http-client"))
+  api(project(":infra-http-client"))
   api(project(":infra-http-converter"))
   api(project(":infra-web-core"))
 

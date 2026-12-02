@@ -8,6 +8,7 @@ dependencies {
 
   optional(project(":infra-beans"))
   optional(project(":infra-context"))
+  optional(project(":infra-http-client"))
   optional("io.projectreactor.netty:reactor-netty-http")
 
   annotationProcessor(project(":infra-build:infra-configuration-processor"))

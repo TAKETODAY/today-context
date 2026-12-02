@@ -8,6 +8,12 @@
 
 image::architecture-diagram.svg[架构总览图, 100%]
 
+Web / HTTP 部分仅展示主要依赖。箭头由被依赖模块指向使用方，虚线表示可选依赖。
+
+* `infra-http` 提供共享 HTTP 类型和传输支持；`infra-http-client` 提供客户端配置和请求工厂；`infra-http-server` 提供服务端请求、响应和路径模型。嵌入式服务器的生命周期由 `infra-web-server` 管理。
+* `RestClient` 通过 `infra-http-client` 使用共享 HTTP 类型。`WebClient` 仍通过 `infra-http-reactive` 间接依赖 `infra-http-server`：响应式连接器和服务端处理器仍在同一个模块，`infra-http-codec` 也仍引用响应式服务端类型。
+* `infra-http-service` 通过 `infra-web` 间接获得 `infra-http-server`，没有直接依赖 `infra-http-server`。
+
 [[architecture-layers]]
 == 分层说明
 
@@ -19,8 +25,8 @@ image::architecture-diagram.svg[架构总览图, 100%]
 | `infra-app`, `infra-starter-*`
 
 | Web / HTTP Layer
-| Web MVC、Reactive、WebSocket、HTTP 客户端/服务器
-| `infra-webmvc`, `infra-http`, `infra-web-netty-server`, `infra-web-reactor-server`
+| 共享 HTTP 模型、客户端实现、服务端抽象、响应式适配与 MVC
+| `infra-http`, `infra-http-client`, `infra-http-server`, `infra-http-reactive`, `infra-restclient`, `infra-webclient`, `infra-webmvc`
 
 | Data Layer
 | JDBC 抽象、事务管理、轻量 ORM、缓存

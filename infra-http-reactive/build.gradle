@@ -5,10 +5,12 @@ description = "Infra HTTP Reactive API"
 dependencies {
   api(project(":infra-core"))
   api(project(":infra-http"))
+  api(project(":infra-http-server"))
   implementation(project(":infra-web-core"))
 
   optional(project(":infra-beans"))
   optional(project(":infra-context"))
+  optional(project(":infra-http-client"))
 
   optional("org.reactivestreams:reactive-streams")
   optional("io.projectreactor.netty:reactor-netty-http")

@@ -2,6 +2,8 @@
 
 > 版本: {infra-version} · 七层纵向分层架构
 
+Web / HTTP 部分的箭头由被依赖模块指向使用方，虚线表示可选依赖。
+
 ```mermaid
 graph BT
     subgraph "Application Layer"
@@ -10,15 +12,21 @@ graph BT
     end
 
     subgraph "Web / HTTP Layer"
-        WMVC["infra-webmvc<br/>DispatcherHandler, MVC"]
-        WREACT["infra-http-reactive<br/>Reactive HTTP"]
-        WBSOCK["infra-websocket<br/>WebSocket"]
-        HTTP["infra-http<br/>HTTP types, Client/Server"]
-        HTTPCLIENT["infra-http-client / infra-http-service<br/>HTTP Clients, Declarative HTTP"]
-        WCONV["infra-http-converter<br/>HTTP Message Converters"]
+        WEB["infra-web<br/>Web APIs, Path Matching"]
+        WEBCORE["infra-web-core<br/>Shared URI and Web Utilities"]
+        WMVC["infra-webmvc<br/>DispatcherHandler, MVC Pattern"]
+        WREACT["infra-http-reactive<br/>Reactive Messages, Client Connectors,<br/>Server Handlers"]
+        WBSOCK["infra-websocket<br/>WebSocket Client / Server"]
+        HTTP["infra-http<br/>Shared HTTP Types and Transport Support"]
+        HTTPCLIENT["infra-http-client<br/>Client Settings and Request Factories"]
+        HTTPSERVER["infra-http-server<br/>Server Request / Response, Path Models"]
+        HTTPSERVICE["infra-http-service<br/>Declarative HTTP Interfaces"]
+        RESTCLIENT["infra-restclient<br/>RestClient / RestTemplate"]
+        WEBCLIENT["infra-webclient<br/>WebClient"]
+        WCONV["infra-http-converter<br/>JSON / XML Message Converters"]
         WCODE["infra-http-codec<br/>HTTP Codecs"]
-        WSERV["infra-web-server<br/>WebServer Abstraction"]
-        NETTY["infra-web-netty-server<br/>Netty Server"]
+        WSERV["infra-web-server<br/>Embedded Server Lifecycle"]
+        NETTY["infra-web-netty-server<br/>Netty HTTP Server"]
         REACTNETTY["infra-web-reactor-server<br/>Reactor Netty Server"]
     end
 
@@ -82,22 +90,40 @@ graph BT
     CTX --> OXM
     CTX --> INTEGRATION
 
-    CTX --> HTTP
+    CORE --> HTTP
     CTX --> WSERV
+    HTTP --> WEBCORE
+    HTTP --> HTTPCLIENT
+    HTTP --> HTTPSERVER
+    HTTP --> WREACT
+    HTTP --> WCONV
+    HTTPSERVER --> WEB
+    HTTPSERVER --> WREACT
+    WEBCORE --> WEB
+    WEBCORE --> RESTCLIENT
+    WEBCORE --> WEBCLIENT
+    WEB --> WMVC
+    WEB --> WSERV
+    WEB --> WBSOCK
+    WEB --> HTTPSERVICE
+    WMVC --> NETTY
     WSERV --> NETTY
     WSERV --> REACTNETTY
-    HTTP --> WCODE
-    HTTP --> WCONV
-    HTTP --> HTTPCLIENT
+    WREACT --> REACTNETTY
+    WREACT --> WCODE
+    WREACT --> WEBCLIENT
+    WCODE --> WEBCLIENT
+    WCONV --> RESTCLIENT
+    WCONV --> WMVC
+    HTTPCLIENT --> RESTCLIENT
+    HTTPCLIENT -.-> WREACT
+    HTTPCLIENT -.-> WEBCLIENT
+    HTTPCLIENT -.-> WBSOCK
+    RESTCLIENT -.-> HTTPSERVICE
+    WEBCLIENT -.-> HTTPSERVICE
 
-    HTTP --> WMVC
-    HTTP --> WREACT
-    HTTP --> WBSOCK
-
-    WMVC --> APP
-    WREACT --> APP
-    WBSOCK --> APP
-    HTTPCLIENT --> APP
+    WEB -.-> APP
+    WREACT -.-> APP
     INTEGRATION --> APP
     PERSIST --> APP
     TX --> APP
@@ -119,5 +145,5 @@ graph BT
 | **AOP** | JDK/CGLIB 代理、@AspectJ | `infra-aop`, `infra-aspects` |
 | **Context / IoC** | ApplicationContext、事件、条件配置、调度、校验 | `infra-context` |
 | **Data** | JDBC 抽象、事务管理、轻量 ORM、缓存 | `infra-jdbc`, `infra-tx`, `infra-persistence` |
-| **Web / HTTP** | Web MVC、Reactive、WebSocket、HTTP 客户端/服务器 | `infra-webmvc`, `infra-http`, 各种 server 模块 |
+| **Web / HTTP** | 共享 HTTP 模型、客户端实现、服务端抽象、响应式适配与 MVC | `infra-http`, `infra-http-client`, `infra-http-server`, `infra-http-reactive`, `infra-restclient`, `infra-webclient`, `infra-webmvc` |
 | **Application** | 应用启动、自动配置、健康检查 | `infra-app`, `infra-starter-*` |

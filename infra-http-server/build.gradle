@@ -1,0 +1,11 @@
+description = "TODAY Infrastructure HTTP Server Abstractions"
+
+dependencies {
+  api(project(":infra-core"))
+  api(project(":infra-http"))
+
+  compileOnly("org.jspecify:jspecify")
+
+  testImplementation(project(":infra-core-test"))
+  testImplementation(testFixtures(project(":infra-core")))
+}
