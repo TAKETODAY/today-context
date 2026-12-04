@@ -59,17 +59,17 @@ public abstract class InterceptorChain {
    * with the execution chain. If there are remaining interceptors,
    * the next one is invoked. Otherwise, the target handler is invoked.
    *
-   * @param context the current request context
+   * @param exchange the current exchange
    * @return the result returned by the handler or an interceptor,
    * which will be processed by {@link infra.web.ReturnValueHandler}
    * @throws Exception if any interceptor or the handler throws an exception
    * @see infra.web.ReturnValueHandler
    */
-  public final @Nullable Object proceed(ServerHttpExchange context) throws Exception {
+  public final @Nullable Object proceed(ServerHttpExchange exchange) throws Exception {
     if (currentIndex < interceptorLength) {
-      return interceptors[currentIndex++].intercept(context, this);
+      return interceptors[currentIndex++].intercept(exchange, this);
     }
-    return invokeHandler(context, handler);
+    return invokeHandler(exchange, handler);
   }
 
   /**
@@ -80,7 +80,7 @@ public abstract class InterceptorChain {
    * actual invocation of the target handler, which may be a {@link HandlerMethod}
    * or another type of handler wrapped by {@link HandlerWrapper}.
    *
-   * @param context the current request context containing request and response information
+   * @param exchange the current request context containing request and response information
    * @param handler the target handler to invoke, which may need to be unwrapped using
    * {@link HandlerWrapper#unwrapIfNecessary(Object)} if it is a wrapped handler
    * @return the result returned by the handler, which will be processed by
@@ -89,7 +89,7 @@ public abstract class InterceptorChain {
    * @see HandlerMethod
    * @see HandlerWrapper
    */
-  protected abstract @Nullable Object invokeHandler(ServerHttpExchange context, Object handler)
+  protected abstract @Nullable Object invokeHandler(ServerHttpExchange exchange, Object handler)
           throws Exception;
 
   /**

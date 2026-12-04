@@ -133,9 +133,9 @@ class InterceptorChainTests {
 
     @Nullable
     @Override
-    protected Object invokeHandler(ServerHttpExchange context, Object handler) {
+    protected Object invokeHandler(ServerHttpExchange exchange, Object handler) {
       invokeHandlerCalled = true;
-      invokeHandlerContext = context;
+      invokeHandlerContext = exchange;
       invokeHandlerHandler = handler;
       return testResult;
     }

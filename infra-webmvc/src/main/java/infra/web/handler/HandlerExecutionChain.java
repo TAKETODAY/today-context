@@ -23,7 +23,6 @@ import org.jspecify.annotations.Nullable;
 import infra.web.HandlerAdapter;
 import infra.web.HandlerInterceptor;
 import infra.web.HandlerMapping;
-import infra.web.HttpRequestHandler;
 import infra.web.InterceptorChain;
 import infra.web.ServerHttpExchange;
 
@@ -36,11 +35,9 @@ import infra.web.ServerHttpExchange;
  * @see HandlerInterceptor
  * @since 1.0
  */
-public class HandlerExecutionChain implements HandlerWrapper, HandlerAdapterAware, HttpRequestHandler {
+public class HandlerExecutionChain implements HandlerWrapper {
 
   private final Object handler;
-
-  private HandlerAdapter handlerAdapter;
 
   private final HandlerInterceptor @Nullable [] interceptors;
 
@@ -73,18 +70,21 @@ public class HandlerExecutionChain implements HandlerWrapper, HandlerAdapterAwar
     return this.handler;
   }
 
-  @Override
-  public void setHandlerAdapter(HandlerAdapter handlerAdapter) {
-    this.handlerAdapter = handlerAdapter;
-  }
-
-  @Override
-  public @Nullable Object handleRequest(ServerHttpExchange context) throws Exception {
+  /**
+   * Execute the interceptors for this request and invoke the handler through the
+   * given adapter if no interceptor short-circuits the chain.
+   *
+   * @param exchange the current HTTP exchange
+   * @param handlerAdapter the adapter to use for this execution
+   * @return the result returned by the handler or an interceptor
+   * @throws Exception if an interceptor or the handler fails
+   */
+  public @Nullable Object execute(ServerHttpExchange exchange, HandlerAdapter handlerAdapter) throws Exception {
     var interceptors = this.interceptors;
-    if (interceptors == null) {
-      return handlerAdapter.handle(context, handler);
+    if (interceptors == null || interceptors.length == 0) {
+      return handlerAdapter.handle(exchange, handler);
     }
-    return new Chain(interceptors, handler).proceed(context);
+    return new Chain(interceptors, handler, handlerAdapter).proceed(exchange);
   }
 
   public HandlerInterceptor @Nullable [] getInterceptors() {
@@ -100,15 +100,18 @@ public class HandlerExecutionChain implements HandlerWrapper, HandlerAdapterAwar
             .formatted(handler, interceptors != null ? interceptors.length : 0);
   }
 
-  private final class Chain extends InterceptorChain {
+  private static final class Chain extends InterceptorChain {
 
-    private Chain(HandlerInterceptor[] interceptors, Object handler) {
+    private final HandlerAdapter handlerAdapter;
+
+    private Chain(HandlerInterceptor[] interceptors, Object handler, HandlerAdapter handlerAdapter) {
       super(interceptors, handler);
+      this.handlerAdapter = handlerAdapter;
     }
 
     @Override
-    protected @Nullable Object invokeHandler(ServerHttpExchange context, Object handler) throws Exception {
-      return handlerAdapter.handle(context, handler);
+    protected @Nullable Object invokeHandler(ServerHttpExchange exchange, Object handler) throws Exception {
+      return handlerAdapter.handle(exchange, handler);
     }
   }
 

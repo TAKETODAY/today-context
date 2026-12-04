@@ -22,13 +22,15 @@ import org.junit.jupiter.api.Test;
 
 import infra.web.HandlerAdapter;
 import infra.web.HandlerInterceptor;
+import infra.web.InterceptorChain;
 import infra.web.ServerHttpExchange;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.same;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 
 /**
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
@@ -55,18 +57,6 @@ class HandlerExecutionChainTests {
 
     assertThat(chain.getRawHandler()).isSameAs(handler);
     assertThat(chain.getInterceptors()).isSameAs(interceptors);
-  }
-
-  @Test
-  void setHandlerAdapterStoresAdapter() {
-    Object handler = new Object();
-    HandlerAdapter adapter = mock(HandlerAdapter.class);
-
-    HandlerExecutionChain chain = new HandlerExecutionChain(handler);
-    chain.setHandlerAdapter(adapter);
-
-    // We can't directly verify the stored adapter, but we can test the behavior
-    assertThatCode(() -> chain.setHandlerAdapter(adapter)).doesNotThrowAnyException();
   }
 
   @Test
@@ -97,7 +87,7 @@ class HandlerExecutionChainTests {
   }
 
   @Test
-  void handleRequestWithNoInterceptors() throws Throwable {
+  void executeWithNoInterceptors() throws Exception {
     Object handler = new Object();
     HandlerAdapter adapter = mock(HandlerAdapter.class);
     ServerHttpExchange request = mock(ServerHttpExchange.class);
@@ -106,12 +96,48 @@ class HandlerExecutionChainTests {
     given(adapter.handle(request, handler)).willReturn(result);
 
     HandlerExecutionChain chain = new HandlerExecutionChain(handler);
-    chain.setHandlerAdapter(adapter);
 
-    Object actualResult = chain.handleRequest(request);
+    assertThat(chain.execute(request, adapter)).isSameAs(result);
+  }
 
-    assertThat(actualResult).isSameAs(result);
-    verify(adapter).handle(request, handler);
+  @Test
+  void interceptorCanShortCircuitBeforeAdapterInvocation() throws Exception {
+    HandlerAdapter adapter = mock(HandlerAdapter.class);
+    ServerHttpExchange request = mock(ServerHttpExchange.class);
+    Object result = new Object();
+    HandlerInterceptor interceptor = mock(HandlerInterceptor.class);
+    HandlerExecutionChain chain = new HandlerExecutionChain(new Object(), new HandlerInterceptor[] { interceptor });
+
+    given(interceptor.intercept(same(request), any())).willReturn(result);
+
+    assertThat(chain.execute(request, adapter)).isSameAs(result);
+    then(adapter).shouldHaveNoInteractions();
+  }
+
+  @Test
+  void reentrantExecutionUsesItsOwnAdapterAndInterceptorPosition() throws Exception {
+    Object handler = new Object();
+    ServerHttpExchange outerRequest = mock(ServerHttpExchange.class);
+    ServerHttpExchange innerRequest = mock(ServerHttpExchange.class);
+    HandlerAdapter outerAdapter = mock(HandlerAdapter.class);
+    HandlerAdapter innerAdapter = mock(HandlerAdapter.class);
+    Object outerResult = new Object();
+    Object innerResult = new Object();
+    HandlerInterceptor interceptor = mock(HandlerInterceptor.class);
+    HandlerExecutionChain chain = new HandlerExecutionChain(handler, new HandlerInterceptor[] { interceptor });
+
+    given(outerAdapter.handle(outerRequest, handler)).willReturn(outerResult);
+    given(innerAdapter.handle(innerRequest, handler)).willReturn(innerResult);
+    given(interceptor.intercept(same(outerRequest), any()))
+            .willAnswer(invocation -> {
+              assertThat(chain.execute(innerRequest, innerAdapter)).isSameAs(innerResult);
+              return invocation.<InterceptorChain>getArgument(1).proceed(outerRequest);
+            });
+    given(interceptor.intercept(same(innerRequest), any()))
+            .willAnswer(invocation -> invocation.<InterceptorChain>getArgument(1).proceed(innerRequest));
+
+    assertThat(chain.execute(outerRequest, outerAdapter)).isSameAs(outerResult);
+    then(interceptor).should().intercept(same(innerRequest), any());
   }
 
 }

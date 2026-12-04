@@ -47,7 +47,7 @@ import infra.web.accept.MissingApiVersionException;
 import infra.web.async.WebAsyncManagerFactory;
 import infra.web.context.support.SessionManagerDiscover;
 import infra.web.handler.AsyncHandler;
-import infra.web.handler.HandlerAdapterAware;
+import infra.web.handler.HandlerExecutionChain;
 import infra.web.handler.HandlerNotFoundException;
 import infra.web.handler.HandlerWrapper;
 import infra.web.handler.ReturnValueHandlerManager;
@@ -657,10 +657,10 @@ public class DispatcherHandler extends WebLifecycleManager {
       }
       else {
         handleDeprecations(exchange, handler, apiVersion);
-        if (handler instanceof HandlerAdapterAware aware) {
-          aware.setHandlerAdapter(handlerAdapter);
+        if (handler instanceof HandlerExecutionChain chain) {
+          returnValue = chain.execute(exchange, handlerAdapter);
         }
-        if (handler instanceof HttpRequestHandler requestHandler) {
+        else if (handler instanceof HttpRequestHandler requestHandler) {
           // specially for HttpRequestHandler
           returnValue = requestHandler.handleRequest(exchange);
         }
