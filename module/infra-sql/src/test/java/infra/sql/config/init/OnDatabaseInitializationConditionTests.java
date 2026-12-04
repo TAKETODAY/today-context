@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 import infra.context.annotation.ConditionContext;
 import infra.context.condition.ConditionOutcome;
 import infra.core.type.AnnotatedTypeMetadata;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.util.TestPropertyValues;
 
 import static org.assertj.core.api.Assertions.assertThat;

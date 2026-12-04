@@ -29,7 +29,7 @@ import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
 import infra.groovy.template.config.GroovyTemplateAvailabilityProvider.GroovyTemplateAvailabilityProperties;
 import infra.groovy.template.config.GroovyTemplateAvailabilityProvider.GroovyTemplateAvailabilityRuntimeHints;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.resources.WithResource;
 import infra.test.context.FilteredClassLoader;
 import infra.ui.template.TemplateAvailabilityProvider;

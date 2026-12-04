@@ -25,7 +25,7 @@ import java.time.Duration;
 import infra.app.config.ssl.SslAutoConfiguration;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.ssl.SslBundle;
 import infra.core.ssl.SslBundles;
 import infra.http.HttpStatus;

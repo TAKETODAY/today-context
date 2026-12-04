@@ -25,7 +25,7 @@ import java.util.List;
 
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.properties.ConfigurationProperties;
 import infra.context.properties.EnableConfigurationProperties;
 import infra.core.ssl.SslBundle;

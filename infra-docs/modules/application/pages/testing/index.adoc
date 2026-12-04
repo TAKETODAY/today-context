@@ -16,9 +16,9 @@ Starter 当前也包含 Hamcrest，但本仓库测试约定使用 AssertJ 和 Mo
 |模块 |用途
 |`infra-test` |上下文、应用测试、HTTP 测试和常用测试工具。
 |`infra-test-support` |共享的测试支持设施。
-|`infra-app-jdbc-test` |JDBC 测试切片，提供 `infra.jdbc.test.config.JdbcTest`。
-|`infra-app-restclient-test` |REST 客户端测试切片，提供 `infra.app.restclient.test.config.RestClientTest`。
-|`infra-app-webmvc-test` |MVC 测试切片，提供 `infra.app.webmvc.test.config.WebMvcTest`。
+|`infra-jdbc-test` |JDBC 测试切片，提供 `infra.jdbc.test.config.JdbcTest`。
+|`infra-restclient-test` |REST 客户端测试切片，提供 `infra.restclient.test.config.RestClientTest`。
+|`infra-webmvc-test` |MVC 测试切片，提供 `infra.webmvc.test.config.WebMvcTest`。
 |`infra-testcontainers` |Testcontainers 集成和服务连接支持。
 |===
 

@@ -71,7 +71,10 @@ public class AutoConfigurationImportSelector implements DeferredImportSelector,
 
   private static final String PROPERTY_NAME_AUTOCONFIGURE_EXCLUDE = "infra.auto-configuration.exclude";
 
-  static final int ORDER = Ordered.LOWEST_PRECEDENCE - 1;
+  /**
+   * The order in which auto-configuration is applied.
+   */
+  public static final int ORDER = Ordered.LOWEST_PRECEDENCE - 1;
 
   private final Class<?> autoConfigurationAnnotation;
 
@@ -501,4 +504,3 @@ public class AutoConfigurationImportSelector implements DeferredImportSelector,
   }
 
 }
-

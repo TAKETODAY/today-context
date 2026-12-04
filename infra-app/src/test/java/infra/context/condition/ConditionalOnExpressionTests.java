@@ -28,7 +28,7 @@ import infra.context.annotation.ConditionContext;
 import infra.context.annotation.Configuration;
 import infra.core.annotation.MergedAnnotation;
 import infra.core.type.AnnotatedTypeMetadata;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;

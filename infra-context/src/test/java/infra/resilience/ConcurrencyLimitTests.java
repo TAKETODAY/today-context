@@ -37,7 +37,7 @@ import infra.beans.factory.support.RootBeanDefinition;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.context.annotation.AnnotationConfigApplicationContext;
 import infra.core.Ordered;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockPropertySource;
 import infra.resilience.annotation.ConcurrencyLimit;
 import infra.resilience.annotation.ConcurrencyLimitBeanPostProcessor;
 import infra.resilience.annotation.EnableResilientMethods;

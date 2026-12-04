@@ -18,9 +18,9 @@
 
 package infra.jackson.config;
 
-import infra.test.app.config.json.ConditionalOnJsonTesters;
-import infra.test.app.config.json.JsonMarshalTesterRuntimeHints;
-import infra.test.app.config.json.JsonTesterFactoryBean;
+import infra.test.app.json.config.ConditionalOnJsonTesters;
+import infra.test.app.json.config.JsonMarshalTesterRuntimeHints;
+import infra.test.app.json.config.JsonTesterFactoryBean;
 import infra.test.app.json.JacksonTester;
 import infra.beans.factory.FactoryBean;
 import infra.context.annotation.ImportRuntimeHints;

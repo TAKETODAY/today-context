@@ -13,7 +13,7 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 
 import infra.beans.factory.support.StandardBeanFactory;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.RepositoryManager;
 import infra.jdbc.config.DataSourceAutoConfiguration;
 import infra.jdbc.config.DataSourceTransactionManagerAutoConfiguration;

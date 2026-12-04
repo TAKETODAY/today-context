@@ -33,7 +33,7 @@ import infra.beans.factory.NoSuchBeanDefinitionException;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jmx.export.MBeanExporter;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.web.server.context.WebServerApplicationContext;

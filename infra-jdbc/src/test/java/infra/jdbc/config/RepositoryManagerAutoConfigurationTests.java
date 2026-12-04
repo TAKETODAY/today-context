@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.RepositoryManager;
 import infra.jdbc.type.MappedTypes;
 import infra.jdbc.type.TypeHandler;

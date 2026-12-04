@@ -26,7 +26,7 @@ import java.time.Duration;
 
 import javax.sql.DataSource;
 
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.test.context.runner.ApplicationContextRunner;
 import oracle.ucp.config.PoolProperties;
 import oracle.ucp.config.PoolPropertiesException;

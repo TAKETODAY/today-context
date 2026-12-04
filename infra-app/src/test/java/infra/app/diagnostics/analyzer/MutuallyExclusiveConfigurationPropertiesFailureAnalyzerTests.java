@@ -32,7 +32,7 @@ import infra.context.properties.source.MutuallyExclusiveConfigurationPropertiesE
 import infra.context.properties.IncompatibleConfigurationException;
 import infra.core.env.EnumerablePropertySource;
 import infra.core.env.MapPropertySource;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.origin.Origin;
 import infra.origin.OriginLookup;
 

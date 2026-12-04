@@ -25,7 +25,7 @@ import java.util.UUID;
 import javax.sql.DataSource;
 
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.datasource.DataSourceTransactionManager;
 import infra.jdbc.support.JdbcTransactionManager;
 import infra.transaction.TransactionManager;

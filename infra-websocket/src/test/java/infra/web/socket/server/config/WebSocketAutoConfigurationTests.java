@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.stereotype.Component;
 import infra.web.server.context.AnnotationConfigWebServerApplicationContext;
 import infra.web.server.netty.RandomPortWebServerConfig;

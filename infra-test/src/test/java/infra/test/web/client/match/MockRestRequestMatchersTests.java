@@ -26,7 +26,7 @@ import java.util.Collections;
 import java.util.List;
 
 import infra.http.HttpMethod;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.containsString;

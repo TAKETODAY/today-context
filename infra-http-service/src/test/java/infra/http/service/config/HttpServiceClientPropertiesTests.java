@@ -29,7 +29,7 @@ import infra.aot.hint.predicate.RuntimeHintsPredicates;
 import infra.context.annotation.Configuration;
 import infra.context.properties.EnableConfigurationProperties;
 import infra.http.client.HttpRedirects;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

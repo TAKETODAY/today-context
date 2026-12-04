@@ -52,7 +52,7 @@ import infra.context.annotation.config.AutoConfigureAfter;
 import infra.context.annotation.config.EnableAutoConfiguration;
 import infra.context.annotation.config.ImportCandidates;
 import infra.core.type.AnnotationMetadata;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.resources.WithResource;
 
 import static org.assertj.core.api.Assertions.assertThat;

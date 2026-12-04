@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import infra.app.health.config.contributor.HealthContributorAutoConfiguration;
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.mail.health.MailHealthIndicator;
 
 import static org.assertj.core.api.Assertions.assertThat;

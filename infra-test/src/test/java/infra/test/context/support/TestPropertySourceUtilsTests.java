@@ -35,8 +35,8 @@ import infra.core.env.PropertySources;
 import infra.core.io.ByteArrayResource;
 import infra.core.io.PropertySourceDescriptor;
 import infra.core.io.ResourceLoader;
-import infra.mock.env.MockEnvironment;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockEnvironment;
+import infra.test.mock.env.MockPropertySource;
 import infra.test.context.TestPropertySource;
 
 import static infra.test.context.support.TestPropertySourceUtils.INLINED_PROPERTIES_PROPERTY_SOURCE_NAME;

@@ -27,12 +27,12 @@ import infra.http.client.BufferingClientHttpRequestFactory;
 import infra.http.client.ClientHttpRequest;
 import infra.http.client.ClientHttpRequestFactory;
 import infra.http.client.ClientHttpResponse;
-import infra.util.Assert;
-import infra.mock.http.client.MockClientHttpRequest;
-import infra.test.web.mock.MockMvc;
 import infra.restclient.RestClient;
 import infra.restclient.RestTemplate;
 import infra.restclient.support.RestGatewaySupport;
+import infra.test.mock.http.client.MockClientHttpRequest;
+import infra.test.web.mock.MockMvc;
+import infra.util.Assert;
 
 /**
  * <strong>Main entry point for client-side REST testing</strong>. Used for tests

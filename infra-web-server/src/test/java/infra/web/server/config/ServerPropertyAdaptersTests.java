@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 import infra.context.properties.bind.Binder;
 import infra.core.env.ConfigurableEnvironment;
 import infra.core.env.Environment;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.ClassPathExclusions;
 import infra.web.config.WebProperties;
 import infra.web.config.WebProperties.ForwardedHeaders.Naming;

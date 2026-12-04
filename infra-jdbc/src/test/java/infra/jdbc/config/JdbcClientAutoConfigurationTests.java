@@ -21,7 +21,7 @@ package infra.jdbc.config;
 import org.junit.jupiter.api.Test;
 
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.core.JdbcOperations;
 import infra.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import infra.jdbc.core.simple.JdbcClient;

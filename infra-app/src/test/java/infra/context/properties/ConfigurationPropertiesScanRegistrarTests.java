@@ -33,7 +33,7 @@ import infra.context.properties.scan.combined.d.OtherCombinedConfiguration;
 import infra.context.properties.scan.valid.ConfigurationPropertiesScanConfiguration;
 import infra.core.type.AnnotationMetadata;
 import infra.core.type.classreading.SimpleMetadataReaderFactory;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 import infra.app.health.DiskSpaceHealthIndicator;
 import infra.app.health.config.contributor.HealthContributorAutoConfiguration;
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.util.DataSize;
 
 import static org.assertj.core.api.Assertions.assertThat;

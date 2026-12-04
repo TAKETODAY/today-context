@@ -87,7 +87,7 @@ com.mycorp.libx.autoconfigure.LibXAutoConfiguration=com.mycorp.libx.autoconfigur
 == 测试自动配置
 
 `infra.test.context.runner.ApplicationContextRunner` 可以为每个用例创建独立上下文，组合用户配置、属性和自动配置。
-使用 `infra.context.annotation.config.AutoConfigurations.of(...)` 提供自动配置候选，使用 `withUserConfiguration` 加入用户配置，使用 `withPropertyValues` 设置环境属性，再通过 `run` 回调断言结果。
+使用 `infra.test.context.runner.AutoConfigurations.of(...)` 提供自动配置候选，使用 `withUserConfiguration` 加入用户配置，使用 `withPropertyValues` 设置环境属性，再通过 `run` 回调断言结果。
 测试应覆盖默认 Bean、用户 Bean 导致退让、条件不匹配和配置属性变化等场景。
 
 `infra.test.context.FilteredClassLoader` 可以模拟某些类或包不可用的环境。

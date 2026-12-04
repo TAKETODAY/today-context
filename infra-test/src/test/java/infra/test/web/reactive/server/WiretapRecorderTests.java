@@ -25,8 +25,8 @@ import java.time.Duration;
 import infra.core.io.buffer.DefaultDataBufferFactory;
 import infra.core.io.buffer.DataBuffer;
 import infra.http.HttpMethod;
-import infra.mock.http.client.reactive.MockClientHttpRequest;
-import infra.mock.http.client.reactive.MockClientHttpResponse;
+import infra.test.mock.http.client.reactive.MockClientHttpRequest;
+import infra.test.mock.http.client.reactive.MockClientHttpResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Sinks;
 

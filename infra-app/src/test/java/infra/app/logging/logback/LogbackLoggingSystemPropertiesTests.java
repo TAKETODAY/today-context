@@ -29,7 +29,7 @@ import java.util.Set;
 import infra.app.logging.LoggingSystemProperties;
 import infra.app.logging.LoggingSystemProperty;
 import infra.format.support.ApplicationConversionService;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

@@ -32,7 +32,7 @@ import infra.test.stdio.CapturedOutput;
 import infra.test.stdio.OutputCaptureExtension;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.annotation.Order;
 import infra.test.classpath.ClassPathExclusions;
 import infra.test.classpath.resources.WithResource;

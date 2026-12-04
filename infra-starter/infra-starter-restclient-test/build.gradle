@@ -2,5 +2,5 @@ description = "Starter for testing Infra blocking HTTP clients (RestClient, Rest
 
 dependencies {
 	api(project(":infra-starter:infra-starter-restclient"))
-	api project(':module:infra-app-restclient-test')
+	api project(':module:infra-restclient-test')
 }

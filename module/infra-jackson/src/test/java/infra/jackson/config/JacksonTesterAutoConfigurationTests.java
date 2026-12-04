@@ -23,10 +23,10 @@ import org.junit.jupiter.api.Test;
 import infra.aot.hint.predicate.ReflectionHintsPredicates;
 import infra.aot.hint.predicate.RuntimeHintsPredicates;
 import infra.aot.test.generate.TestGenerationContext;
-import infra.test.app.config.json.JsonTestersAutoConfiguration;
+import infra.test.app.json.config.JsonTestersAutoConfiguration;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.test.app.json.JacksonTester;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.aot.ApplicationContextAotGenerator;
 import infra.context.support.GenericApplicationContext;
 

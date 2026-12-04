@@ -24,7 +24,7 @@ import infra.app.json.JsonParseException;
 import infra.core.env.ConfigurableEnvironment;
 import infra.core.env.PropertySource;
 import infra.core.env.StandardEnvironment;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockPropertySource;
 import infra.origin.PropertySourceOrigin;
 import infra.test.context.support.TestPropertySourceUtils;
 

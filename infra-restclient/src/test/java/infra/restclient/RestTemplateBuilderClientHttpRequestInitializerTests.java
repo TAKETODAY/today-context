@@ -31,7 +31,7 @@ import java.util.Set;
 
 import infra.http.HttpHeaders;
 import infra.http.client.ClientHttpRequest;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.inOrder;

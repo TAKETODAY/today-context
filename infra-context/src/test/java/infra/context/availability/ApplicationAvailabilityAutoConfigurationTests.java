@@ -20,7 +20,7 @@ package infra.context.availability;
 
 import org.junit.jupiter.api.Test;
 
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.availability.config.ApplicationAvailabilityAutoConfiguration;
 import infra.context.support.LazyInitializationBeanFactoryPostProcessor;
 import infra.test.context.runner.ApplicationContextRunner;

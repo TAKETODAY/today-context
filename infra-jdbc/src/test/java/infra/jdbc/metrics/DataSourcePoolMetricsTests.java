@@ -10,7 +10,7 @@ import javax.sql.DataSource;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.config.DataSourceAutoConfiguration;
 import infra.jdbc.metadata.DataSourcePoolMetadataProvider;
 import io.micrometer.core.instrument.MeterRegistry;

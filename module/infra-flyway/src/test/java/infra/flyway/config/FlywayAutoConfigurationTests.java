@@ -58,7 +58,7 @@ import infra.beans.factory.BeanCreationException;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.context.annotation.Primary;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.properties.EnableConfigurationProperties;
 import infra.core.Ordered;
 import infra.core.annotation.Order;

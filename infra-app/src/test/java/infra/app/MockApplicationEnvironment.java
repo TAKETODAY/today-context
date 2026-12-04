@@ -18,7 +18,7 @@
 
 package infra.app;
 
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 /**
  * {@link MockEnvironment} with the same property overrides as

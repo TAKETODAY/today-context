@@ -30,7 +30,7 @@ import infra.beans.factory.InitializationBeanPostProcessor;
 import infra.beans.factory.config.BeanPostProcessor;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.datasource.DelegatingDataSource;
 import infra.test.classpath.ClassPathExclusions;
 import infra.test.classpath.ClassPathOverrides;

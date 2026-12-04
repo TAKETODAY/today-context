@@ -20,7 +20,7 @@ package infra.web.config;
 
 import org.junit.jupiter.api.Test;
 
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.context.properties.bind.Binder;
 import infra.web.config.WebProperties.ForwardedHeaders.Naming;
 

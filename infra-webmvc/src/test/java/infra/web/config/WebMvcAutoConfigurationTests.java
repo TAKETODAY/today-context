@@ -51,7 +51,7 @@ import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.context.annotation.EnableAspectJAutoProxy;
 import infra.context.annotation.Import;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.annotation.config.ImportAutoConfiguration;
 import infra.context.config.PropertyPlaceholderAutoConfiguration;
 import infra.core.Ordered;

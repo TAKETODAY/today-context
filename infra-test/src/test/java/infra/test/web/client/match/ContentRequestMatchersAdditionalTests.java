@@ -26,7 +26,7 @@ import infra.http.HttpEntity;
 import infra.http.HttpHeaders;
 import infra.http.MediaType;
 import infra.http.converter.FormHttpMessageConverter;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
 

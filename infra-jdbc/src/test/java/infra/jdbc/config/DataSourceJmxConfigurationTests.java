@@ -39,7 +39,7 @@ import infra.test.context.runner.ApplicationContextRunner;
 import infra.beans.factory.InitializationBeanPostProcessor;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.datasource.DelegatingDataSource;
 
 import static org.assertj.core.api.Assertions.assertThat;

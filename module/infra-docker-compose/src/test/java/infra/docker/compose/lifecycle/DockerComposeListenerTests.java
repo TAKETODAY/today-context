@@ -32,7 +32,7 @@ import infra.context.ConfigurableApplicationContext;
 import infra.context.properties.bind.Binder;
 import infra.context.support.GenericApplicationContext;
 import infra.docker.compose.core.DockerCompose;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;

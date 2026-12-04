@@ -33,7 +33,7 @@ import infra.beans.factory.support.BeanDefinitionRegistry;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.context.annotation.Primary;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.annotation.Order;
 import infra.test.util.ReflectionTestUtils;
 import infra.validation.annotation.Validated;

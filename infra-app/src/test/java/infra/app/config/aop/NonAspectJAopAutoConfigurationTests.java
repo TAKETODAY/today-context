@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 import infra.aop.config.AopConfigUtils;
 import infra.aop.framework.autoproxy.AutoProxyUtils;
 import infra.beans.factory.config.BeanDefinition;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.test.classpath.ClassPathExclusions;
 import infra.test.context.runner.ApplicationContextRunner;
 

@@ -24,7 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 
 import infra.http.MediaType;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
 

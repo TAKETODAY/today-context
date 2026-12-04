@@ -17,7 +17,7 @@
 package infra.app.json.test.config.app;
 
 import infra.app.InfraApplication;
-import infra.test.app.config.json.JsonTest;
+import infra.test.app.json.config.JsonTest;
 
 /**
  * Example {@link InfraApplication @InfraApplication} for use with

@@ -26,7 +26,7 @@ import java.util.Collections;
 
 import infra.http.HttpMethod;
 import infra.http.MediaType;
-import infra.mock.http.server.reactive.MockServerHttpRequest;
+import infra.test.mock.http.server.reactive.MockServerHttpRequest;
 import infra.util.MultiValueMap;
 
 import static org.assertj.core.api.Assertions.assertThat;

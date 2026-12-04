@@ -21,7 +21,7 @@ package infra.jsonb.config;
 import org.junit.jupiter.api.Test;
 
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import jakarta.json.bind.Jsonb;
 
 import static org.assertj.core.api.Assertions.assertThat;

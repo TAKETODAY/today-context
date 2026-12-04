@@ -7,7 +7,7 @@ import java.net.InetAddress;
 
 import infra.core.ssl.DefaultSslBundleRegistry;
 import infra.core.ssl.SslBundles;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.util.ReflectionTestUtils;
 import infra.web.server.Shutdown;
 import infra.web.server.ForwardedRequestHeaders;

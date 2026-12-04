@@ -80,12 +80,12 @@
   <suppress files="infra-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />
   <suppress files="infra-test[\\/]src[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
   <suppress files="infra-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnit4Imports" />
-  <suppress files="infra-app-restclient-test[\\/]src[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
-  <suppress files="infra-app-restclient-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />
-  <suppress files="infra-app-webmvc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
-  <suppress files="infra-app-webmvc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />
-  <suppress files="infra-app-jdbc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
-  <suppress files="infra-app-jdbc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />
+  <suppress files="infra-restclient-test[\\/]src[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
+  <suppress files="infra-restclient-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />
+  <suppress files="infra-webmvc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
+  <suppress files="infra-webmvc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />
+  <suppress files="infra-jdbc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
+  <suppress files="infra-jdbc-test[\\/]src[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />
 
   <suppress files="src[\\/]dockerTest[\\/]" checks="IllegalImport" id="bannedHamcrestImports" />
   <suppress files="src[\\/]dockerTest[\\/]" checks="IllegalImport" id="bannedJUnitJupiterImports" />

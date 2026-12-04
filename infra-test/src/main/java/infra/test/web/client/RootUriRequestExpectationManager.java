@@ -31,7 +31,7 @@ import infra.http.client.ClientHttpRequest;
 import infra.http.client.ClientHttpResponse;
 import infra.http.client.support.DelegatingHttpRequest;
 import infra.util.Assert;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 import infra.test.web.client.MockRestServiceServer.MockRestServiceServerBuilder;
 import infra.util.concurrent.Future;
 import infra.restclient.RestTemplate;

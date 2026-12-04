@@ -26,7 +26,7 @@ import infra.aot.hint.TypeHint;
 import infra.beans.factory.aot.AotServices;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.resources.WithResource;
 import infra.ui.template.TemplateAvailabilityProvider;
 

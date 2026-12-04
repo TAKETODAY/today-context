@@ -91,7 +91,7 @@ import infra.format.annotation.PeriodFormat;
 import infra.format.annotation.PeriodStyle;
 import infra.format.annotation.PeriodUnit;
 import infra.format.support.ApplicationConversionService;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.stereotype.Component;
 import infra.test.context.support.TestPropertySourceUtils;
 import infra.util.DataSize;

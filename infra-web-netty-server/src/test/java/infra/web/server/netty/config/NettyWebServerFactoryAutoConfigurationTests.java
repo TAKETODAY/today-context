@@ -33,7 +33,7 @@ import infra.test.classpath.ClassPathExclusions;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.util.ClassUtils;
 import infra.web.context.StandardWebEnvironment;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.properties.bind.Binder;
 import infra.util.DataSize;
 import infra.web.server.HttpRequestExecutor;

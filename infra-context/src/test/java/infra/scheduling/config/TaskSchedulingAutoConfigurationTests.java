@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit;
 
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.support.LazyInitializationBeanFactoryPostProcessor;
 import infra.core.task.TaskDecorator;
 import infra.core.task.TaskExecutor;

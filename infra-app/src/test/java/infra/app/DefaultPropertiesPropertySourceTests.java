@@ -31,8 +31,8 @@ import java.util.function.Consumer;
 import infra.core.env.CompositePropertySource;
 import infra.core.env.PropertySource;
 import infra.core.env.PropertySources;
-import infra.mock.env.MockEnvironment;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockEnvironment;
+import infra.test.mock.env.MockPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.then;

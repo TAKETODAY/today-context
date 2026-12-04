@@ -26,7 +26,7 @@ import java.util.List;
 import infra.core.ApplicationPid;
 import infra.core.env.MapPropertySource;
 import infra.core.env.PropertySource;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

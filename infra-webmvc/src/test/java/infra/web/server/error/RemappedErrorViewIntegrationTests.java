@@ -21,7 +21,7 @@ package infra.web.server.error;
 import org.junit.jupiter.api.Test;
 
 import infra.scheduling.config.TaskExecutionAutoConfiguration;
-import infra.app.resttestclient.TestRestTemplate;
+import infra.resttestclient.TestRestTemplate;
 import infra.test.app.context.InfraTest;
 import infra.test.app.context.InfraTest.WebEnvironment;
 import infra.context.annotation.Configuration;

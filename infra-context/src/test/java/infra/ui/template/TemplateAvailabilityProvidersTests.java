@@ -29,7 +29,7 @@ import java.util.Collections;
 
 import infra.context.ApplicationContext;
 import infra.core.io.ResourceLoader;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;

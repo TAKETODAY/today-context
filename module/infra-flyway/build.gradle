@@ -20,7 +20,7 @@ dependencies {
   annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
 
   dockerTestImplementation(project(":infra-test"))
-  dockerTestImplementation(project(":module:infra-app-jdbc-test"))
+  dockerTestImplementation(project(":module:infra-jdbc-test"))
   dockerTestImplementation(project(":infra-test-support"))
   dockerTestImplementation(testFixtures(project(":module:infra-docker-compose")))
   dockerTestImplementation("org.testcontainers:testcontainers-junit-jupiter")

@@ -28,7 +28,7 @@ import infra.app.info.BuildProperties;
 import infra.app.info.GitProperties;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.test.classpath.resources.WithResource;
 import infra.test.context.runner.ApplicationContextRunner;
 

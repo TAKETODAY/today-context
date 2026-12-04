@@ -28,7 +28,7 @@ import infra.app.cloud.CloudPlatform;
 import infra.app.context.config.ConfigDataProperties.Activate;
 import infra.context.properties.bind.Binder;
 import infra.context.properties.source.MapConfigurationPropertySource;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

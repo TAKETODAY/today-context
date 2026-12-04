@@ -26,7 +26,7 @@ import infra.beans.factory.support.BeanDefinitionRegistry;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.support.PropertySourcesPlaceholderConfigurer;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.util.StringUtils;

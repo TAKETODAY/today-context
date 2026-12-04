@@ -31,7 +31,7 @@ import infra.app.ConfigurableBootstrapContext;
 import infra.app.DefaultBootstrapContext;
 import infra.core.env.PropertySource;
 import infra.core.test.io.support.MockStrategies;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;

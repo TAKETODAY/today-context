@@ -30,7 +30,7 @@ import infra.beans.factory.config.BeanDefinition;
 import infra.context.annotation.Bean;
 import infra.context.annotation.ConditionContext;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.ssl.SslBundle;
 import infra.core.task.VirtualThreadTaskExecutor;
 import infra.core.type.AnnotatedTypeMetadata;

@@ -111,7 +111,7 @@ import infra.core.io.Resource;
 import infra.core.io.ResourceLoader;
 import infra.core.testfixture.DisabledIfInContinuousIntegration;
 import infra.format.support.ApplicationConversionService;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.stereotype.Component;
 import infra.test.classpath.ForkedClassPath;
 import infra.test.classpath.resources.WithResource;

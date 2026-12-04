@@ -33,7 +33,7 @@ import infra.context.MessageSourceResolvable;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.context.annotation.PropertySource;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.support.ReloadableResourceBundleMessageSource;
 import infra.context.support.ResourceBundleMessageSource;
 import infra.core.io.ClassPathResource;

@@ -35,7 +35,7 @@ import infra.context.annotation.config.ImportAutoConfigurationImportSelector;
 import infra.core.annotation.AliasFor;
 import infra.core.type.AnnotationMetadata;
 import infra.core.type.classreading.SimpleMetadataReaderFactory;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.resources.WithResource;
 import infra.util.ClassUtils;
 

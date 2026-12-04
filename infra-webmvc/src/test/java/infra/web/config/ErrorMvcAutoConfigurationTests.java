@@ -29,7 +29,7 @@ import infra.test.context.runner.ApplicationContextRunner;
 import infra.test.stdio.CapturedOutput;
 import infra.test.stdio.OutputCaptureExtension;
 import infra.context.annotation.AnnotationConfigApplicationContext;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.context.StandardWebEnvironment;

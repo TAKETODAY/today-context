@@ -36,7 +36,7 @@ import infra.http.HttpStatusCode;
 import infra.http.MediaType;
 import infra.http.client.ClientHttpResponse;
 import infra.http.converter.StringHttpMessageConverter;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 import infra.util.StreamUtils;
 
 import static infra.restclient.DefaultResponseErrorHandlerHttpStatusTests.mockRequest;

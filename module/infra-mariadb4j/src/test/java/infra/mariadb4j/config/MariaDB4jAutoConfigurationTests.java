@@ -8,7 +8,7 @@ import java.util.List;
 import javax.sql.DataSource;
 
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.mariadb4j.DBConfiguration;
 import infra.mariadb4j.MariaDB;
 import infra.mariadb4j.MariaDB4jLifecycle;

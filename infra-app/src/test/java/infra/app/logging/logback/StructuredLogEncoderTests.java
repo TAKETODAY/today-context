@@ -33,7 +33,7 @@ import ch.qos.logback.core.Context;
 import ch.qos.logback.core.ContextBase;
 import infra.app.logging.structured.StructuredLogFormatter;
 import infra.core.env.Environment;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;

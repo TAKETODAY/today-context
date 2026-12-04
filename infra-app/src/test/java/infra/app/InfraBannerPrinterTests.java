@@ -31,7 +31,7 @@ import infra.context.support.GenericApplicationContext;
 import infra.core.io.Resource;
 import infra.core.io.ResourceLoader;
 import infra.logging.Logger;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.resources.WithResource;
 
 import static org.assertj.core.api.Assertions.assertThat;

@@ -5,6 +5,6 @@ dependencies {
 
   api project(':infra-webmvc-mock')
   api project(":infra-test")
-  api project(":module:infra-app-webmvc-test")
-  api project(':module:infra-app-resttestclient')
+  api project(":module:infra-webmvc-test")
+  api project(':module:infra-resttestclient')
 }

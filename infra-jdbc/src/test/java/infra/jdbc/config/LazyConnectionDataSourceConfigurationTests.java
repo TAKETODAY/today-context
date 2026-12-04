@@ -15,7 +15,7 @@ import javax.sql.DataSource;
 
 import infra.app.config.jmx.JmxAutoConfiguration;
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.datasource.LazyConnectionDataSourceProxy;
 
 import static org.assertj.core.api.Assertions.assertThat;

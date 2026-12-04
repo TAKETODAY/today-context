@@ -11,8 +11,8 @@ import infra.http.HttpMethod;
 import infra.http.client.ClientHttpRequest;
 import infra.http.client.ClientHttpRequestFactory;
 import infra.http.client.ClientHttpResponse;
-import infra.mock.http.client.MockClientHttpRequest;
-import infra.mock.http.client.MockClientHttpResponse;
+import infra.test.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpResponse;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.mock;

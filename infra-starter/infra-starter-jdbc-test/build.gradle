@@ -4,7 +4,7 @@ dependencies {
   api project(':infra-starter:infra-starter-jdbc')
   api project(':infra-starter:infra-starter-test')
 
-  api project(':module:infra-app-jdbc-test')
+  api project(':module:infra-jdbc-test')
 
 }
 

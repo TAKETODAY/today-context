@@ -25,7 +25,7 @@ import infra.beans.factory.config.BeanDefinition;
 import infra.beans.factory.config.ConfigurableBeanFactory;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.jdbc.init.DataSourceScriptDatabaseInitializer;
 import infra.jdbc.datasource.SimpleDriverDataSource;
 import infra.sql.config.init.ApplicationScriptDatabaseInitializer;

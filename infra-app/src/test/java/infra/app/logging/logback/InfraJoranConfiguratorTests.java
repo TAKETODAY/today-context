@@ -37,7 +37,7 @@ import infra.app.logging.LoggingStartupContext;
 import infra.beans.factory.aot.BeanFactoryInitializationAotContribution;
 import infra.context.aot.AbstractAotProcessor;
 import infra.context.properties.source.ConfigurationPropertySources;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.ClassPathExclusions;
 import infra.test.classpath.resources.WithResource;
 import infra.test.context.support.TestPropertySourceUtils;

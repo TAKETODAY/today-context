@@ -35,7 +35,7 @@ import infra.core.env.MapPropertySource;
 import infra.core.env.PropertyResolver;
 import infra.core.io.ByteArrayResource;
 import infra.core.io.Resource;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 
 import infra.app.logging.structured.StructuredLogFormatterFactory.CommonFormatters;
 import infra.core.env.Environment;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.util.Instantiator.AvailableParameters;
 
 import static org.assertj.core.api.Assertions.assertThat;

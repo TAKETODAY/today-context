@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import infra.app.diagnostics.FailureAnalysis;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.beans.factory.config.ConfigurableBeanFactory;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.mail.MailSender;
 
 import static org.assertj.core.api.Assertions.assertThat;

@@ -27,7 +27,7 @@ import java.time.Duration;
 import java.util.Map;
 
 import infra.context.properties.source.ConfigurationPropertySources;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.util.DataSize;
 import infra.web.reactor.netty.ReactorNettyReactiveWebServerFactory;
 import infra.web.reactor.netty.ReactorNettyServerCustomizer;

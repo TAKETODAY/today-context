@@ -33,7 +33,7 @@ import infra.core.env.PropertySource;
 import infra.core.io.ClassPathResource;
 import infra.core.io.DefaultResourceLoader;
 import infra.core.io.ResourceLoader;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.resources.ResourcePath;
 import infra.test.classpath.resources.ResourcesRoot;
 import infra.test.classpath.resources.WithResource;

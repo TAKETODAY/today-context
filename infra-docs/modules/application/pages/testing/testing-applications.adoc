@@ -14,7 +14,7 @@
 ----
 import org.junit.jupiter.api.Test;
 
-import infra.app.webmvc.test.config.AutoConfigureMockMvc;
+import infra.webmvc.test.config.AutoConfigureMockMvc;
 import infra.beans.factory.annotation.Autowired;
 import infra.test.app.context.InfraTest;
 import infra.test.web.mock.assertj.MockMvcTester;
@@ -41,7 +41,7 @@ class MockHttpTests {
 ----
 import org.junit.jupiter.api.Test;
 
-import infra.app.resttestclient.config.AutoConfigureRestTestClient;
+import infra.resttestclient.config.AutoConfigureRestTestClient;
 import infra.beans.factory.annotation.Autowired;
 import infra.test.app.context.InfraTest;
 import infra.test.web.mock.client.RestTestClient;
@@ -72,7 +72,7 @@ NOTE: 通过实际 HTTP 发出的请求由服务器独立处理。测试方法�
 
 === MVC 控制器
 
-使用 `cn.infra-tech:infra-starter-webmvc-test` 提供的 `infra.app.webmvc.test.config.WebMvcTest` 指定待测控制器。它已包含 MockMvc 配置，可以沿用上面的 `MockMvcTester` 断言：
+使用 `cn.infra-tech:infra-starter-webmvc-test` 提供的 `infra.webmvc.test.config.WebMvcTest` 指定待测控制器。它已包含 MockMvc 配置，可以沿用上面的 `MockMvcTester` 断言：
 
 [source,java]
 ----
@@ -115,7 +115,7 @@ class DatabaseTests {
 
 === 出站 REST 客户端
 
-`RestTestClient` 向自己的应用发请求。测试自己的组件如何向远程服务发请求时，使用 `cn.infra-tech:infra-starter-restclient-test` 提供的 `infra.app.restclient.test.config.RestClientTest`。
+`RestTestClient` 向自己的应用发请求。测试自己的组件如何向远程服务发请求时，使用 `cn.infra-tech:infra-starter-restclient-test` 提供的 `infra.restclient.test.config.RestClientTest`。
 以下示例假设 `GreetingClient` 通过注入的 `RestClient.Builder` 构建客户端，`greeting()` 向指定地址发送 GET 请求并读取文本。`MockRestServiceServer` 拦截这个出站请求，无须启动远程服务。
 
 [source,java]

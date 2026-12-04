@@ -35,7 +35,7 @@ import infra.app.info.SslInfo.CertificateChainInfo;
 import infra.test.context.runner.ApplicationContextRunner;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.ssl.SslBundles;
 import infra.test.classpath.resources.WithPackageResources;
 

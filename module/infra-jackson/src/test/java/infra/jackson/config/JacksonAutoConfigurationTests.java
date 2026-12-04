@@ -45,7 +45,7 @@ import infra.context.annotation.Configuration;
 import infra.context.annotation.Import;
 import infra.context.annotation.Primary;
 import infra.context.annotation.config.AutoConfigurationPackage;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.annotation.Order;
 import infra.http.ProblemDetail;
 import infra.http.support.JacksonHandlerInstantiator;

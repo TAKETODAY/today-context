@@ -121,7 +121,7 @@ dependencies {
   testImplementation project(':module:infra-freemarker')
   testImplementation project(':module:infra-jackson')
   testImplementation project(':infra-web-netty-server')
-  testImplementation project(':module:infra-app-resttestclient')
+  testImplementation project(':module:infra-resttestclient')
 
   testImplementation "jakarta.validation:jakarta.validation-api"
   testImplementation 'org.hibernate.validator:hibernate-validator'

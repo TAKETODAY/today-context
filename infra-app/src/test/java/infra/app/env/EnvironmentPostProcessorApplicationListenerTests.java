@@ -65,8 +65,8 @@ import infra.core.test.tools.Compiled;
 import infra.core.test.tools.TestCompiler;
 import infra.javapoet.ClassName;
 import infra.util.InfraStrategies;
-import infra.mock.env.MockEnvironment;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockEnvironment;
+import infra.test.mock.env.MockPropertySource;
 import infra.util.StringUtils;
 
 import static infra.app.env.EnvironmentPostProcessorApplicationListener.EnvironmentBeanFactoryInitializationAotProcessor;

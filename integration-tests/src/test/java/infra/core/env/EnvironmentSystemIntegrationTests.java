@@ -44,7 +44,7 @@ import infra.context.support.GenericXmlApplicationContext;
 import infra.context.support.StaticApplicationContext;
 import infra.core.ApplicationTemp;
 import infra.core.io.ClassPathResource;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.util.FileCopyUtils;
 import infra.web.context.StandardWebEnvironment;
 

@@ -68,7 +68,7 @@ class ConfigDataLocationResolversTests {
   @Test
   void defaultStrategiesIncludeSystemEnvironmentResolver() {
     var resolvers = new ConfigDataLocationResolvers(this.bootstrapContext,
-            Binder.get(new infra.mock.env.MockEnvironment()), this.resourceLoader,
+            Binder.get(new infra.test.mock.env.MockEnvironment()), this.resourceLoader,
             infra.util.InfraStrategies.forDefaultResourceLocation(getClass().getClassLoader()));
     assertThat(resolvers.getResolvers()).anyMatch(SystemEnvironmentConfigDataLocationResolver.class::isInstance);
   }

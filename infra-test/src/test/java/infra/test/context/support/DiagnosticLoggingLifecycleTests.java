@@ -112,7 +112,7 @@ class DiagnosticLoggingLifecycleTests {
       }
       var properties = TestPropertySourceUtils.buildMergedTestPropertySources(DuplicateProperties.class);
       assertThat(properties.getProperties()).containsExactly("diagnostics=true");
-      var environment = new infra.mock.env.MockEnvironment();
+      var environment = new infra.test.mock.env.MockEnvironment();
       TestPropertySourceUtils.addInlinedPropertiesToEnvironment(environment, "first=1");
       TestPropertySourceUtils.addInlinedPropertiesToEnvironment(environment, "second=2");
       assertThat(environment.getProperty("first")).isEqualTo("1");

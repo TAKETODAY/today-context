@@ -33,7 +33,7 @@ import infra.http.ResponseCookie;
 import infra.http.client.ClientHttpRequest;
 import infra.http.client.ClientHttpResponse;
 import infra.util.Assert;
-import infra.mock.http.client.MockClientHttpResponse;
+import infra.test.mock.http.client.MockClientHttpResponse;
 import infra.test.web.client.ResponseCreator;
 import infra.util.MultiValueMap;
 

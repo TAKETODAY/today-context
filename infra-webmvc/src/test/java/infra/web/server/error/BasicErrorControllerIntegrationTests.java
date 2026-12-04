@@ -31,7 +31,7 @@ import java.util.Map;
 
 import infra.app.Application;
 import infra.scheduling.config.TaskExecutionAutoConfiguration;
-import infra.app.resttestclient.TestRestTemplate;
+import infra.resttestclient.TestRestTemplate;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;

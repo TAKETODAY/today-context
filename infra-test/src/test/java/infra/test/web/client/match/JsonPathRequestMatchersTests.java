@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.hamcrest.Matchers.equalTo;

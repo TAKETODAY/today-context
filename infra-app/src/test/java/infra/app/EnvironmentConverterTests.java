@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 import infra.core.conversion.support.ConfigurableConversionService;
 import infra.core.env.AbstractEnvironment;
 import infra.core.env.StandardEnvironment;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;

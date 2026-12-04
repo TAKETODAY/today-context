@@ -37,7 +37,7 @@ import infra.beans.factory.support.BeanDefinitionOverrideException;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.task.SimpleAsyncTaskExecutor;
 import infra.core.task.SyncTaskExecutor;
 import infra.core.task.TaskDecorator;

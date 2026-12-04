@@ -19,7 +19,7 @@ package infra.app.logging.structured;
 import org.junit.jupiter.api.Test;
 
 import infra.app.json.JsonWriter;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

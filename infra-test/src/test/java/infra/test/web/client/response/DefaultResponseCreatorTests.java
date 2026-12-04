@@ -39,7 +39,7 @@ import infra.http.HttpStatus;
 import infra.http.MediaType;
 import infra.http.ResponseCookie;
 import infra.http.client.ClientHttpResponse;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
 import infra.web.util.UriComponentsBuilder;

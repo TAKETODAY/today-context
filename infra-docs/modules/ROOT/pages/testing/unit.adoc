@@ -22,14 +22,14 @@ Infra 包含许多专门用于 mocking 的包：
 [[mock-objects-env]]
 === Environment
 
-`infra.mock.env` 包包含 `Environment` 和 `PropertySource` 抽象的 mock 实现（参见 xref:core/beans/environment.adoc#beans-definition-profiles[Bean 定义 Profile]
+`infra.test.mock.env` 包包含 `Environment` 和 `PropertySource` 抽象的 mock 实现（参见 xref:core/beans/environment.adoc#beans-definition-profiles[Bean 定义 Profile]
 和 xref:core/beans/environment.adoc#beans-property-source-abstraction[`PropertySource` 抽象]）。`MockEnvironment` 和 `MockPropertySource`
 对于开发依赖于特定环境属性的代码的容器外测试非常有用。
 
 [[mock-objects-mockApi]]
 === Mock API
 
-`infra.mock.web` 包包含一套全面的 Mock API，对于测试 Web 上下文、控制器和过滤器非常有用。这些 mock 对象旨在与 Infra Web MVC 框架一起使用，
+`infra.web.mock` 包包含一套全面的 Mock API，对于测试 Web 上下文、控制器和过滤器非常有用。这些 mock 对象旨在与 Infra Web MVC 框架一起使用，
 并且通常比动态 mock 对象（如 https://easymock.org/[EasyMock]）或其他 Mock API mock 对象（如 http://www.mockobjects.com[MockObjects]）更易于使用。
 
 Web MVC Test 框架建立在 Mock API 对象之上，为 Web MVC 提供集成测试框架。参见 xref:testing/mvc-test-framework.adoc[MockMvc]。
@@ -37,7 +37,7 @@ Web MVC Test 框架建立在 Mock API 对象之上，为 Web MVC 提供集成测
 [[mock-objects-web-reactive]]
 === Infra Web Reactive
 
-`infra.mock.http.server.reactive` 包包含 `ServerHttpRequest` 和 `ServerHttpResponse` 的 mock 实现，用于 Reactive 应用程序。
+`infra.test.mock.http.server.reactive` 包包含 `ServerHttpRequest` 和 `ServerHttpResponse` 的 mock 实现，用于 Reactive 应用程序。
 
 `MockServerHttpRequest` 和 `MockServerHttpResponse` 与服务器特定的实现都扩展自相同的抽象基类，并与它们共享行为。例如，mock 请求一旦创建就是不可变的，
 但你可以使用 `ServerHttpRequest` 中的 `mutate()` 方法来创建一个修改后的实例。

@@ -33,7 +33,7 @@ import java.util.Map;
 import infra.aop.Advisor;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.http.HttpHeaders;
 import infra.http.client.HttpClientSettings;
 import infra.http.client.HttpRedirects;

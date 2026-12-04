@@ -24,7 +24,7 @@ import infra.app.logging.LogLevel;
 import infra.app.logging.LoggingSystem;
 import infra.beans.factory.support.StandardBeanFactory;
 import infra.core.env.Environment;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.context.DynamicPropertyRegistrar;
 
 import static org.assertj.core.api.Assertions.assertThat;

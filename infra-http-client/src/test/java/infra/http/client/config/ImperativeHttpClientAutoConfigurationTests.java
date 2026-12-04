@@ -33,7 +33,7 @@ import infra.test.context.runner.ApplicationContextRunner;
 import infra.test.context.runner.WebApplicationContextRunner;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.core.ssl.SslBundle;
 import infra.core.task.VirtualThreadTaskExecutor;
 import infra.http.client.ClientHttpRequestFactory;

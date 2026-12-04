@@ -25,7 +25,7 @@ import infra.context.availability.config.ApplicationAvailabilityAutoConfiguratio
 import infra.app.health.LivenessStateHealthIndicator;
 import infra.app.health.ReadinessStateHealthIndicator;
 import infra.test.context.runner.ApplicationContextRunner;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

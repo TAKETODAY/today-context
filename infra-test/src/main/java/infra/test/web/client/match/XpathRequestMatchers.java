@@ -27,7 +27,7 @@ import java.util.Map;
 import javax.xml.xpath.XPathExpressionException;
 
 import infra.http.client.ClientHttpRequest;
-import infra.mock.http.client.MockClientHttpRequest;
+import infra.test.mock.http.client.MockClientHttpRequest;
 import infra.test.util.XpathExpectationsHelper;
 import infra.test.web.client.RequestMatcher;
 

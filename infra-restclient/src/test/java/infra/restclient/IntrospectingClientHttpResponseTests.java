@@ -30,7 +30,7 @@ import java.util.stream.Stream;
 import infra.http.HttpStatus;
 import infra.http.HttpStatusCode;
 import infra.http.client.ClientHttpResponse;
-import infra.mock.http.client.MockClientHttpResponse;
+import infra.test.mock.http.client.MockClientHttpResponse;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;

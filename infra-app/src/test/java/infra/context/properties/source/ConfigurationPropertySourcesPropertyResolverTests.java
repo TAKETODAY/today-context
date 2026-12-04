@@ -29,7 +29,7 @@ import infra.core.conversion.ConversionFailedException;
 import infra.core.env.ConfigurablePropertyResolver;
 import infra.core.env.PropertySources;
 import infra.core.env.StandardEnvironment;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;

@@ -29,7 +29,7 @@ import infra.test.stdio.OutputCaptureExtension;
 import infra.context.annotation.Bean;
 import infra.context.annotation.Configuration;
 import infra.context.annotation.Import;
-import infra.context.annotation.config.AutoConfigurations;
+import infra.test.context.runner.AutoConfigurations;
 import infra.context.properties.ConfigurationProperties;
 import infra.context.properties.EnableConfigurationProperties;
 import infra.test.context.DynamicPropertyRegistrar;

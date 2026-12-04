@@ -28,7 +28,7 @@ import infra.context.properties.source.InvalidConfigurationPropertyValueExceptio
 import infra.core.env.EnumerablePropertySource;
 import infra.core.env.MapPropertySource;
 import infra.core.env.SystemEnvironmentPropertySource;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.origin.Origin;
 import infra.origin.OriginLookup;
 import infra.util.ObjectUtils;

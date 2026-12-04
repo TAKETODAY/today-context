@@ -1,3 +1,0 @@
-# Infra Test Execution Listeners
-infra.test.context.TestExecutionListener=\
-infra.app.webmvc.test.config.MockMvcPrintOnlyOnFailureTestExecutionListener

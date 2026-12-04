@@ -27,7 +27,7 @@ import infra.http.HttpHeaders;
 import infra.http.HttpStatus;
 import infra.http.HttpStatusCode;
 import infra.http.MediaType;
-import infra.mock.http.client.MockClientHttpResponse;
+import infra.test.mock.http.client.MockClientHttpResponse;
 import infra.test.web.client.ResponseCreator;
 import infra.util.StreamUtils;
 

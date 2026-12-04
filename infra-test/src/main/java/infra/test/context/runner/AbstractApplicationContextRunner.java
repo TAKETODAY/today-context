@@ -38,8 +38,6 @@ import infra.context.ApplicationContext;
 import infra.context.ApplicationContextInitializer;
 import infra.context.ConfigurableApplicationContext;
 import infra.context.annotation.AnnotatedBeanDefinitionReader;
-import infra.context.annotation.config.Configurations;
-import infra.context.annotation.config.UserConfigurations;
 import infra.context.support.GenericApplicationContext;
 import infra.core.ResolvableType;
 import infra.core.env.Environment;

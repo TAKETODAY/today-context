@@ -1,0 +1,24 @@
+description = "Infra application RestTestClient integration"
+
+dependencies {
+  api(project(":infra-app"))
+  api project(":infra-restclient")
+  api project(":infra-test")
+
+  optional 'org.apache.httpcomponents.core5:httpcore5'
+  optional 'org.apache.httpcomponents.core5:httpcore5-reactive'
+  optional 'org.apache.httpcomponents.client5:httpclient5'
+
+  compileOnly("org.junit.jupiter:junit-jupiter-api")
+
+  annotationProcessor(project(":infra-build:infra-configuration-processor"))
+  annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
+
+  testImplementation(project(":infra-app"))
+  testImplementation(project(":infra-test-support"))
+
+  testImplementation project(":infra-webmvc-mock")
+  testImplementation "org.hamcrest:hamcrest"
+  testImplementation 'io.projectreactor:reactor-test'
+  testImplementation testFixtures(project(':infra-web-netty-server'))
+}

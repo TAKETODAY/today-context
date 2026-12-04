@@ -41,8 +41,8 @@ import infra.core.conversion.ConversionService;
 import infra.core.conversion.support.DefaultConversionService;
 import infra.core.io.DefaultResourceLoader;
 import infra.util.InfraStrategies;
-import infra.mock.env.MockEnvironment;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockEnvironment;
+import infra.test.mock.env.MockPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;

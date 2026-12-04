@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 
 import infra.context.properties.source.ConfigurationPropertyName;
 import infra.context.properties.source.ConfigurationPropertySource;
-import infra.mock.env.MockPropertySource;
+import infra.test.mock.env.MockPropertySource;
 import infra.origin.Origin;
 import infra.origin.PropertySourceOrigin;
 import infra.test.util.ReflectionTestUtils;

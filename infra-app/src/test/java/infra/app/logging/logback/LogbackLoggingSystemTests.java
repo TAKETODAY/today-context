@@ -78,7 +78,7 @@ import infra.core.env.Environment;
 import infra.core.env.MapPropertySource;
 import infra.core.testfixture.DisabledIfInContinuousIntegration;
 import infra.format.support.ApplicationConversionService;
-import infra.mock.env.MockEnvironment;
+import infra.test.mock.env.MockEnvironment;
 import infra.test.classpath.ClassPathOverrides;
 import infra.test.classpath.resources.WithResource;
 import infra.test.stdio.CapturedOutput;

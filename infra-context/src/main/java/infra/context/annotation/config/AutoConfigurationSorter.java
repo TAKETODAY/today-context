@@ -50,7 +50,7 @@ import infra.util.Assert;
  * @since 1.0
  */
 @SuppressWarnings("NullAway")
-class AutoConfigurationSorter {
+public class AutoConfigurationSorter {
 
   private final MetadataReaderFactory metadataReaderFactory;
 
@@ -66,6 +66,25 @@ class AutoConfigurationSorter {
     this.replacementMapper = replacementMapper;
     this.metadataReaderFactory = metadataReaderFactory;
     this.autoConfigurationMetadata = autoConfigurationMetadata;
+  }
+
+  /**
+   * Resolve replacements and sort explicitly selected auto-configuration candidates.
+   * Unlike auto-configuration imports, this operation does not use generated
+   * auto-configuration metadata.
+   *
+   * @param classNames the candidate class names
+   * @param metadataReaderFactory the factory used to read class metadata
+   * @param replacementMapper an optional replacement mapping; when {@code null},
+   * the standard auto-configuration replacements are used
+   * @return the ordered candidate class names after replacement
+   */
+  public static List<String> sortCandidates(Collection<String> classNames,
+          MetadataReaderFactory metadataReaderFactory, @Nullable UnaryOperator<String> replacementMapper) {
+    UnaryOperator<String> mapper = replacementMapper != null ? replacementMapper
+            : DefaultReplacements.INSTANCE::replace;
+    List<String> names = classNames.stream().map(mapper).toList();
+    return new AutoConfigurationSorter(metadataReaderFactory, null, mapper).getInPriorityOrder(names);
   }
 
   protected List<String> getInPriorityOrder(Collection<String> classNames) {
@@ -126,6 +145,12 @@ class AutoConfigurationSorter {
     if (processing.contains(after)) {
       throw new IllegalStateException("AutoConfigure cycle detected between %s and %s".formatted(current, after));
     }
+  }
+
+  private static final class DefaultReplacements {
+
+    private static final AutoConfigurationReplacements INSTANCE = AutoConfigurationReplacements.load(AutoConfiguration.class, null);
+
   }
 
   private class AutoConfigurationClasses {
@@ -294,4 +319,3 @@ class AutoConfigurationSorter {
   }
 
 }
-
