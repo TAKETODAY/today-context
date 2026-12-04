@@ -35,7 +35,6 @@ import infra.web.accept.StandardApiVersionDeprecationHandler;
 import infra.web.config.annotation.ApiVersionConfigurer;
 import infra.web.config.annotation.EnableWebMvc;
 import infra.web.config.annotation.WebMvcConfigurer;
-import infra.web.handler.HandlerExecutionChain;
 import infra.web.HandlerMapping;
 import infra.web.accept.ApiVersionStrategy;
 import infra.web.handler.function.HandlerFunction;
@@ -84,16 +83,16 @@ public class RouterFunctionMappingVersionTests {
     MockServerHttpExchange context = new MockServerHttpExchange(request, response);
     // API version resolution is a DispatcherHandler concern; simulate it here.
     Comparable<?> apiVersion = resolveApiVersion(context);
-    HandlerExecutionChain chain = (HandlerExecutionChain) this.mapping.getHandler(context);
-    assertThat(chain).isNotNull();
+    TestHandler handler = (TestHandler) this.mapping.getHandler(context);
+    assertThat(handler).isNotNull();
 
     ApiVersionStrategy strategy = this.mapping.getApiVersionStrategy();
     assertThat(strategy).isNotNull();
-    strategy.handleDeprecations(apiVersion, chain.getRawHandler(), context);
+    strategy.handleDeprecations(apiVersion, handler, context);
 
     context.flush();
 
-    assertThat(((TestHandler) chain.getRawHandler()).body()).isEqualTo("none");
+    assertThat(handler.body()).isEqualTo("none");
     assertThat(response.getHeader("Link"))
             .isEqualTo("<https://example.org/deprecation>; rel=\"deprecation\"; type=\"text/html\"");
   }
@@ -104,8 +103,7 @@ public class RouterFunctionMappingVersionTests {
     MockServerHttpExchange context = new MockServerHttpExchange(request);
     // API version resolution is a DispatcherHandler concern; simulate it here.
     resolveApiVersion(context);
-    HandlerExecutionChain chain = (HandlerExecutionChain) this.mapping.getHandler(context);
-    HandlerFunction<?> handler = (HandlerFunction<?>) chain.getRawHandler();
+    HandlerFunction<?> handler = (HandlerFunction<?>) this.mapping.getHandler(context);
     assertThat(((TestHandler) handler).body()).isEqualTo(expectedBody);
   }
 

@@ -82,10 +82,14 @@ public final class TestMockDispatcherHandler extends MockDispatcherHandler {
   @Override
   public Object lookupHandler(ServerHttpExchange context) throws Exception {
     Object handler = super.lookupHandler(context);
+    DefaultMvcResult mvcResult = getMvcResult(context);
     if (handler instanceof HandlerExecutionChain chain) {
-      DefaultMvcResult mvcResult = getMvcResult(context);
       mvcResult.setHandler(chain.getRawHandler());
       mvcResult.setInterceptors(chain.getInterceptors());
+    }
+    else {
+      mvcResult.setHandler(handler);
+      mvcResult.setInterceptors(null);
     }
     return handler;
   }

@@ -31,7 +31,6 @@ import infra.http.converter.HttpMessageConverter;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
-import infra.web.handler.HandlerExecutionChain;
 import infra.web.handler.function.HandlerFunction;
 import infra.web.handler.function.RouterFunction;
 import infra.web.handler.function.RouterFunctions;
@@ -58,10 +57,10 @@ class RouterFunctionMappingTests {
     mapping.setMessageConverters(this.messageConverters);
 
     MockServerHttpExchange request = createTestRequest("/match");
-    HandlerExecutionChain result = (HandlerExecutionChain) mapping.getHandler(request);
+    Object result = mapping.getHandler(request);
 
     assertThat(result).isNotNull();
-    assertThat(result.getRawHandler()).isSameAs(handlerFunction);
+    assertThat(result).isSameAs(handlerFunction);
   }
 
   @Test
@@ -120,19 +119,18 @@ class RouterFunctionMappingTests {
     mapping.setApplicationContext(context3);
     mapping.afterPropertiesSet();
 
-    HandlerExecutionChain chain1 = (HandlerExecutionChain) mapping.getHandler(createTestRequest("/fn1"));
-    HandlerExecutionChain chain2 = (HandlerExecutionChain) mapping.getHandler(createTestRequest("/fn2"));
+    Object handler1 = mapping.getHandler(createTestRequest("/fn1"));
+    Object handler2 = mapping.getHandler(createTestRequest("/fn2"));
     if (detect) {
-      assertThat(chain1).isNotNull().extracting(HandlerExecutionChain::getRawHandler).isSameAs(function1);
-      assertThat(chain2).isNotNull().extracting(HandlerExecutionChain::getRawHandler).isSameAs(function2);
+      assertThat(handler1).isSameAs(function1);
+      assertThat(handler2).isSameAs(function2);
     }
     else {
-      assertThat(chain1).isNull();
-      assertThat(chain2).isNull();
+      assertThat(handler1).isNull();
+      assertThat(handler2).isNull();
     }
 
-    HandlerExecutionChain chain3 = (HandlerExecutionChain) mapping.getHandler(createTestRequest("/fn3"));
-    assertThat(chain3).isNotNull().extracting(HandlerExecutionChain::getRawHandler).isSameAs(function3);
+    assertThat(mapping.getHandler(createTestRequest("/fn3"))).isSameAs(function3);
 
   }
 
@@ -150,10 +148,10 @@ class RouterFunctionMappingTests {
     mapping.afterPropertiesSet();
 
     MockServerHttpExchange request = createTestRequest("/FOO");
-    HandlerExecutionChain result = (HandlerExecutionChain) mapping.getHandler(request);
+    Object result = mapping.getHandler(request);
 
     assertThat(result).isNotNull();
-    assertThat(result.getRawHandler()).isSameAs(handlerFunction);
+    assertThat(result).isSameAs(handlerFunction);
   }
 
   @Test
@@ -167,7 +165,7 @@ class RouterFunctionMappingTests {
     mapping.setMessageConverters(this.messageConverters);
 
     MockServerHttpExchange request = createTestRequest("/match");
-    HandlerExecutionChain result = (HandlerExecutionChain) mapping.getHandler(request);
+    Object result = mapping.getHandler(request);
 
     assertThat(result).isNotNull();
   }

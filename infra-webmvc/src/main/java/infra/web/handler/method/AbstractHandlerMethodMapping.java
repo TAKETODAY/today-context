@@ -476,7 +476,6 @@ public abstract class AbstractHandlerMethodMapping<T> extends AbstractHandlerMap
    * @param request the current request
    */
   protected @Nullable HandlerMethod handleNoMatch(Set<T> mappings, String lookupPath, ServerHttpExchange request) {
-
     return null;
   }
 
@@ -489,8 +488,8 @@ public abstract class AbstractHandlerMethodMapping<T> extends AbstractHandlerMap
   }
 
   @Override
-  protected @Nullable CorsConfiguration getCorsConfiguration(Object handler, ServerHttpExchange request) {
-    CorsConfiguration corsConfig = super.getCorsConfiguration(handler, request);
+  protected @Nullable CorsConfiguration getCorsConfiguration(Object handler, ServerHttpExchange exchange) {
+    CorsConfiguration corsConfig = super.getCorsConfiguration(handler, exchange);
     HandlerMethod handlerMethod = HandlerMethod.resolve(handler);
     if (handlerMethod != null) {
       if (handlerMethod.equals(PREFLIGHT_AMBIGUOUS_MATCH)) {
@@ -812,7 +811,9 @@ public abstract class AbstractHandlerMethodMapping<T> extends AbstractHandlerMap
     protected HandlerInterceptor[] createValue(Method method, @Nullable HandlerMethod handlerMethod) {
       Class<?> controllerClass = getControllerClass(method, handlerMethod);
       List<HandlerInterceptor> interceptors = getInterceptors(controllerClass, method);
-      return interceptors.toArray(HandlerInterceptor.EMPTY_ARRAY);
+      return interceptors.isEmpty()
+              ? HandlerInterceptor.EMPTY_ARRAY
+              : interceptors.toArray(HandlerInterceptor.EMPTY_ARRAY);
     }
 
     private Class<?> getControllerClass(Method method, @Nullable HandlerMethod handlerMethod) {

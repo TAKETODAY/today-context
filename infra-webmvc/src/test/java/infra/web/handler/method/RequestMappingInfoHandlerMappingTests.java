@@ -464,9 +464,8 @@ class RequestMappingInfoHandlerMappingTests {
     var context = new MockServerHttpExchange(null, request, new MockResponse());
 
     Object handler = mapping.getHandler(context);
-    assertThat(handler).isNotNull().isInstanceOf(HandlerExecutionChain.class);
-    HandlerExecutionChain chain = (HandlerExecutionChain) handler;
-    return (HandlerMethod) chain.getRawHandler();
+    assertThat(handler).isInstanceOf(HandlerMethod.class);
+    return (HandlerMethod) handler;
   }
 
   private void testHttpMediaTypeNotSupportedException(TestRequestMappingInfoHandlerMapping mapping, String url) {

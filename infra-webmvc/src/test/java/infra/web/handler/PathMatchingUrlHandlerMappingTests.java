@@ -273,18 +273,19 @@ public class PathMatchingUrlHandlerMappingTests {
           throws Throwable {
 
     MockServerHttpExchange context = new MockServerHttpExchange(wac, request, new MockResponse());
-    HandlerExecutionChain chain = (HandlerExecutionChain) mapping.getHandler(context);
-
-    HandlerInterceptor[] interceptors = chain.getInterceptors();
-    if (interceptors != null) {
-      for (HandlerInterceptor interceptor : interceptors) {
-        interceptor.preProcessing(context, chain.getRawHandler());
+    Object handler = mapping.getHandler(context);
+    if (handler instanceof HandlerExecutionChain chain) {
+      HandlerInterceptor[] interceptors = chain.getInterceptors();
+      if (interceptors != null) {
+        for (HandlerInterceptor interceptor : interceptors) {
+          interceptor.preProcessing(context, chain.getRawHandler());
+        }
       }
     }
 
     HandlerMatchingMetadata matchingMetadata = HandlerMatchingMetadata.find(context);
     request.setAttribute(PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE, matchingMetadata.getPathWithinMapping().value());
-    return chain;
+    return handler instanceof HandlerExecutionChain chain ? chain : new HandlerExecutionChain(handler);
   }
 
 }

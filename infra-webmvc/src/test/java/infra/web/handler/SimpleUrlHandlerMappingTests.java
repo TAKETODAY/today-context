@@ -74,10 +74,9 @@ public class SimpleUrlHandlerMappingTests {
 
     MockRequest request = new MockRequest("GET", "/foo%0a%0dbar/baz");
 
-    HandlerExecutionChain hec = (HandlerExecutionChain) mapping.getHandler(new MockServerHttpExchange(
+    Object handler = mapping.getHandler(new MockServerHttpExchange(
             null, request, new MockResponse()));
-    assertThat(hec).isNotNull();
-    assertThat(hec.getRawHandler()).isSameAs(controller);
+    assertThat(handler).isSameAs(controller);
   }
 
   @ParameterizedTest
@@ -155,18 +154,20 @@ public class SimpleUrlHandlerMappingTests {
 
     MockServerHttpExchange context = new MockServerHttpExchange(
             null, request, new MockResponse());
-    HandlerExecutionChain chain = (HandlerExecutionChain) mapping.getHandler(context);
-    HandlerInterceptor[] interceptors = chain.getInterceptors();
-    if (interceptors != null) {
-      for (HandlerInterceptor interceptor : interceptors) {
-        interceptor.preProcessing(context, chain.getRawHandler());
+    Object handler = mapping.getHandler(context);
+    if (handler instanceof HandlerExecutionChain chain) {
+      HandlerInterceptor[] interceptors = chain.getInterceptors();
+      if (interceptors != null) {
+        for (HandlerInterceptor interceptor : interceptors) {
+          interceptor.preProcessing(context, chain.getRawHandler());
+        }
       }
     }
 
     HandlerMatchingMetadata matchingMetadata = HandlerMatchingMetadata.find(context);
     request.setAttribute(PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE, matchingMetadata.getPathWithinMapping().value());
     request.setAttribute(BEST_MATCHING_HANDLER_ATTRIBUTE, matchingMetadata.getHandler());
-    return chain;
+    return handler instanceof HandlerExecutionChain chain ? chain : new HandlerExecutionChain(handler);
   }
 
 }

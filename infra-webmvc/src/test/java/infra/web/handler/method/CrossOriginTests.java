@@ -43,6 +43,7 @@ import infra.web.mock.MockRequest;
 import infra.stereotype.Controller;
 import infra.util.CollectionUtils;
 import infra.web.HandlerInterceptor;
+import infra.web.HttpRequestHandler;
 import infra.web.annotation.CrossOrigin;
 import infra.web.annotation.GetMapping;
 import infra.web.annotation.PostMapping;
@@ -115,9 +116,8 @@ class CrossOriginTests {
     MockRequest request = new MockRequest("OPTIONS", "/no");
     request.addHeader(HttpHeaders.ORIGIN, "https://domain.com/");
     request.addHeader(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET");
-    HandlerExecutionChain chain = getHandler(mapping, request);
-    assertThat(chain).isNotNull();
-    assertThat(chain.getRawHandler().getClass().getName()).endsWith("AbstractHandlerMapping$PreFlightHandler");
+    Object handler = mapping.getHandler(new MockServerHttpExchange(request));
+    assertThat(handler).isInstanceOf(HttpRequestHandler.class);
   }
 
   @PathPatternsParameterizedTest

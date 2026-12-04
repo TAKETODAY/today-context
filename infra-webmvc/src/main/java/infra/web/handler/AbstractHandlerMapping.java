@@ -327,7 +327,7 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
       handler = applicationContext().getBean((String) handler);
     }
 
-    HandlerExecutionChain chain;
+    Object mappedHandler;
     if (hasCorsConfigurationSource(handler) || exchange.isPreFlightRequest()) {
       // handler config
       CorsConfiguration config = getCorsConfiguration(handler, exchange);
@@ -343,17 +343,17 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
         config.validateAllowCredentials();
         config.validateAllowPrivateNetwork();
       }
-      chain = getCorsHandlerExecutionChain(exchange, handler, config);
+      mappedHandler = getCorsHandlerExecutionChain(exchange, handler, config);
     }
     else {
-      chain = getHandlerExecutionChain(handler, null);
+      mappedHandler = getHandlerExecutionChain(handler, null);
     }
 
     if (!HandlerMatchingMetadata.has(exchange)) {
       HandlerMatchingMetadata.set(exchange, new HandlerMatchingMetadata(handler, exchange, patternParser));
     }
 
-    return chain;
+    return mappedHandler;
   }
 
   /**
@@ -364,10 +364,7 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * the pre-flight request but for the expected actual request based on the URL
    * path, the HTTP methods from the "Access-Control-Request-Method" header, and
    * the headers from the "Access-Control-Request-Headers" header thus allowing
-   * the CORS configuration to be obtained via {@link #getCorsConfiguration(Object, ServerHttpExchange)},
-   * <p>Note: This method may also return a pre-built {@link HandlerExecutionChain},
-   * combining a handler object with dynamically determined interceptors.
-   * Statically specified interceptors will get merged into such an existing chain.
+   * the CORS configuration to be obtained via {@link #getCorsConfiguration(Object, ServerHttpExchange)}.
    *
    * @param request current HTTP request
    * @return the corresponding handler instance, or {@code null} if none found
@@ -376,22 +373,16 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
   protected abstract @Nullable Object getHandlerInternal(ServerHttpExchange request) throws Exception;
 
   /**
-   * Build a {@link HandlerExecutionChain} for the given handler, including
-   * applicable interceptors.
-   * <p>The default implementation builds a standard {@link HandlerExecutionChain}
-   * with the given handler, the common interceptors of the handler mapping, and any
-   * {@link MappedInterceptor MappedInterceptors} matching to the current request URL. Interceptors
-   * are added in the order they were registered. Subclasses may override this
-   * in order to extend/rearrange the list of interceptors.
-   * <p><b>NOTE:</b> The passed-in handler object may be a raw handler or a
-   * pre-built {@link HandlerExecutionChain}. This method should handle those
-   * two cases explicitly, either building a new {@link HandlerExecutionChain}
-   * or extending the existing chain.
+   * Return the resolved handler, wrapping it in a {@link HandlerExecutionChain}
+   * when there are interceptors to apply. The optional first interceptor is
+   * followed by handler-specific interceptors and the common interceptors of
+   * this mapping.
    *
-   * @param handler the resolved handler instance (never {@code null})
-   * @return the HandlerExecutionChain (never {@code null})
+   * @param handler the resolved handler
+   * @param firstInterceptor an interceptor to apply first, or {@code null}
+   * @return the handler or an execution chain, never {@code null}
    */
-  protected HandlerExecutionChain getHandlerExecutionChain(Object handler, @Nullable HandlerInterceptor firstInterceptor) {
+  protected Object getHandlerExecutionChain(Object handler, @Nullable HandlerInterceptor firstInterceptor) {
     ArrayList<HandlerInterceptor> interceptors = null;
     if (firstInterceptor != null) {
       interceptors = new ArrayList<>(4);
@@ -399,7 +390,7 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
     }
 
     HandlerInterceptor[] ia = getHandlerInterceptors(handler);
-    if (ia != null) {
+    if (ia != null && ia != HandlerInterceptor.EMPTY_ARRAY) {
       if (interceptors == null) {
         interceptors = new ArrayList<>(ia.length + 2);
       }
@@ -417,8 +408,10 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
       }
     }
 
-    return new HandlerExecutionChain(handler, interceptors == null
-            ? null : interceptors.toArray(new HandlerInterceptor[interceptors.size()]));
+    if (CollectionUtils.isEmpty(interceptors)) {
+      return handler;
+    }
+    return new HandlerExecutionChain(handler, interceptors.toArray(new HandlerInterceptor[interceptors.size()]));
   }
 
   protected HandlerInterceptor @Nullable [] getHandlerInterceptors(Object handler) {
@@ -438,31 +431,32 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
    * Retrieve the CORS configuration for the given handler.
    *
    * @param handler the handler to check (never {@code null}).
-   * @param request the current request.
+   * @param exchange the current request.
    * @return the CORS configuration for the handler, or {@code null} if none
    */
-  protected @Nullable CorsConfiguration getCorsConfiguration(Object handler, ServerHttpExchange request) {
+  protected @Nullable CorsConfiguration getCorsConfiguration(Object handler, ServerHttpExchange exchange) {
     handler = HandlerWrapper.unwrapIfNecessary(handler);
     if (handler instanceof CorsConfigurationSource configSource) {
-      return configSource.getCorsConfiguration(request);
+      return configSource.getCorsConfiguration(exchange);
     }
     return null;
   }
 
   /**
-   * Update the HandlerExecutionChain for CORS-related handling.
+   * Prepare a handler for CORS-related processing.
    * <p>For pre-flight requests, the default implementation replaces the selected
-   * handler with a simple HttpRequestHandler that invokes the configured
-   * {@link #setCorsProcessor}.
+   * handler with an {@link HttpRequestHandler} that invokes the configured CORS
+   * processor, retaining the interceptors of the selected handler.
    * <p>For actual requests, the default implementation inserts a
    * HandlerInterceptor that makes CORS-related checks and adds CORS headers.
    *
-   * @param request the current request
+   * @param exchange the current request
    * @param handler the handler
    * @param config the applicable CORS configuration (possibly {@code null})
+   * @return the CORS handler or an execution chain, never {@code null}
    */
-  protected HandlerExecutionChain getCorsHandlerExecutionChain(ServerHttpExchange request, Object handler, @Nullable CorsConfiguration config) {
-    if (request.isPreFlightRequest()) {
+  protected Object getCorsHandlerExecutionChain(ServerHttpExchange exchange, Object handler, @Nullable CorsConfiguration config) {
+    if (exchange.isPreFlightRequest()) {
       ArrayList<HandlerInterceptor> interceptors = new ArrayList<>();
       HandlerInterceptor[] interceptorsArr = getHandlerInterceptors(handler);
       if (interceptorsArr != null) {
@@ -473,12 +467,15 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
       if (!this.interceptors.isEmpty()) {
         interceptors.addAll(this.interceptors);
       }
-      return new HandlerExecutionChain(new PreFlightHandler(config),
-              interceptors.isEmpty() ? null : interceptors.toArray(new HandlerInterceptor[interceptors.size()]));
+
+      var preFlightHandler = new PreFlightHandler(config);
+      if (interceptors.isEmpty()) {
+        return preFlightHandler;
+      }
+      return new HandlerExecutionChain(preFlightHandler,
+              interceptors.toArray(new HandlerInterceptor[interceptors.size()]));
     }
-    else {
-      return getHandlerExecutionChain(handler, new CorsInterceptor(config));
-    }
+    return getHandlerExecutionChain(handler, new CorsInterceptor(config));
   }
 
   private class PreFlightHandler implements HttpRequestHandler, CorsConfigurationSource {

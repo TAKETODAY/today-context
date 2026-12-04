@@ -147,16 +147,9 @@ class WebMvcConfigurationSupportTests {
     handlerMapping.setApplicationContext(this.context);
     assertThat(handlerMapping).isNotNull();
     assertThat(handlerMapping.getOrder()).isEqualTo(1);
-    chain = (HandlerExecutionChain) handlerMapping.getHandler(
-            new MockServerHttpExchange(new MockRequest("GET", "/path")));
-    assertThat(chain).isNotNull();
-    assertThat(chain.getRawHandler()).isNotNull();
-    chain = (HandlerExecutionChain) handlerMapping.getHandler(new MockServerHttpExchange(new MockRequest("GET", "/bad")));
-    assertThat(chain).isNotNull();
-    assertThat(chain.getRawHandler()).isNotNull();
-    chain = (HandlerExecutionChain) handlerMapping.getHandler(new MockServerHttpExchange(new MockRequest("GET", "/old")));
-    assertThat(chain).isNotNull();
-    assertThat(chain.getRawHandler()).isNotNull();
+    assertThat(handlerMapping.getHandler(new MockServerHttpExchange(new MockRequest("GET", "/path")))).isNotNull();
+    assertThat(handlerMapping.getHandler(new MockServerHttpExchange(new MockRequest("GET", "/bad")))).isNotNull();
+    assertThat(handlerMapping.getHandler(new MockServerHttpExchange(new MockRequest("GET", "/old")))).isNotNull();
 
     handlerMapping = (AbstractHandlerMapping) this.config.resourceHandlerMapping(null,
             this.config.mvcContentNegotiationManager());
@@ -226,8 +219,7 @@ class WebMvcConfigurationSupportTests {
     handlerMapping.setApplicationContext(this.context);
 
     request = new MockRequest("GET", "/resources/foo.gif");
-    HandlerExecutionChain chain = (HandlerExecutionChain) handlerMapping.getHandler(new MockServerHttpExchange(request));
-    assertThat(chain).isNotNull();
+    assertThat(handlerMapping.getHandler(new MockServerHttpExchange(request))).isNotNull();
   }
 
   @Test

@@ -31,7 +31,6 @@ import infra.web.mock.MockResponse;
 import infra.stereotype.Controller;
 import infra.web.Filter;
 import infra.web.annotation.RequestMapping;
-import infra.web.handler.HandlerExecutionChain;
 import infra.web.handler.method.HandlerMethod;
 import infra.web.handler.method.RequestMappingHandlerMapping;
 
@@ -56,11 +55,11 @@ class StandaloneMockMvcBuilderTests {
     RequestMappingHandlerMapping hm = builder.wac.getBean(RequestMappingHandlerMapping.class);
 
     MockRequest request = new MockRequest("GET", "/foo");
-    HandlerExecutionChain chain = (HandlerExecutionChain) hm.getHandler(new MockServerHttpExchange(null,
+    HandlerMethod handler = (HandlerMethod) hm.getHandler(new MockServerHttpExchange(null,
             request, new MockResponse()));
 
-    assertThat(chain).isNotNull();
-    assertThat(((HandlerMethod) chain.getRawHandler()).getMethod().getName()).isEqualTo("handleWithPlaceholders");
+    assertThat(handler).isNotNull();
+    assertThat(handler.getMethod().getName()).isEqualTo("handleWithPlaceholders");
   }
 
   @Test
@@ -71,15 +70,13 @@ class StandaloneMockMvcBuilderTests {
     RequestMappingHandlerMapping hm = builder.wac.getBean(RequestMappingHandlerMapping.class);
 
     MockRequest request = new MockRequest("GET", "/persons");
-    HandlerExecutionChain chain = (HandlerExecutionChain) hm.getHandler(new MockServerHttpExchange(null,
+    HandlerMethod handler = (HandlerMethod) hm.getHandler(new MockServerHttpExchange(null,
             request, new MockResponse()));
-    assertThat(chain).isNotNull();
-    assertThat(((HandlerMethod) chain.getRawHandler()).getMethod().getName()).isEqualTo("persons");
+    assertThat(handler).isNotNull();
+    assertThat(handler.getMethod().getName()).isEqualTo("persons");
 
     request = new MockRequest("GET", "/persons.xml");
-    chain = (HandlerExecutionChain) hm.getHandler(new MockServerHttpExchange(null,
-            request, new MockResponse()));
-    assertThat(chain).isNull();
+    assertThat(hm.getHandler(new MockServerHttpExchange(null, request, new MockResponse()))).isNull();
   }
 
   @Test

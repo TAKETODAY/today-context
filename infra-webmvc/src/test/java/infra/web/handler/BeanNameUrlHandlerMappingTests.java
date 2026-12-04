@@ -86,38 +86,30 @@ class BeanNameUrlHandlerMappingTests {
     Object bean = wac.getBean("godCtrl");
 
     MockRequest req = new MockRequest("GET", "/mypath/welcome.html");
-    HandlerExecutionChain hec = getChain(hm, req);
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/welcome.html");
-    hec = getChain(hm, req);
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/welcome.html");
-    hec = getChain(hm, req);
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/welcome.html");
-    hec = getChain(hm, req);
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/welcome.html");
-    hec = getChain(hm, req);
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/show.html");
-    hec = getChain(hm, req);
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/bookseats.html");
-    hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
   }
 
   @Nullable
-  private static HandlerExecutionChain getChain(HandlerMapping hm, MockRequest req) throws Exception {
-    return (HandlerExecutionChain) hm.getHandler(new MockServerHttpExchange(null, req, new MockResponse()));
+  private static Object getHandler(HandlerMapping hm, MockRequest req) throws Exception {
+    return hm.getHandler(new MockServerHttpExchange(null, req, new MockResponse()));
   }
 
   @Test
@@ -128,29 +120,19 @@ class BeanNameUrlHandlerMappingTests {
     Object bean = wac.getBean("godCtrl");
 
     MockRequest req = new MockRequest("GET", "/mypath/welcome.html");
-    HandlerExecutionChain hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/welcome.html");
-    hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/");
-    hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/welcome.html");
-    hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/welcome.html");
-    hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
   }
 
   @Test
@@ -159,19 +141,13 @@ class BeanNameUrlHandlerMappingTests {
     Object bean = wac.getBean("godCtrl");
 
     MockRequest req = new MockRequest("GET", "/mypath/test.html");
-    HandlerExecutionChain hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/testarossa");
-    hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/tes");
-    hec = getChain(hm, req);
-
-    assertThat(hec).as("Handler is correct bean").isNull();
+    assertThat(getHandler(hm, req)).isNull();
   }
 
   @Test
@@ -182,19 +158,13 @@ class BeanNameUrlHandlerMappingTests {
     Object bean = wac.getBean("godCtrl");
 
     MockRequest req = new MockRequest("GET", "/mypath/test.html");
-    HandlerExecutionChain hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == bean).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(bean);
 
     req = new MockRequest("GET", "/mypath/testarossa");
-    hec = getChain(hm, req);
-
-    assertThat(hec != null && hec.getRawHandler() == anotherHandler).as("Handler is correct bean").isTrue();
+    assertThat(getHandler(hm, req)).isSameAs(anotherHandler);
 
     req = new MockRequest("GET", "/mypath/tes");
-    hec = getChain(hm, req);
-
-    assertThat(hec).as("Handler is correct bean").isNull();
+    assertThat(getHandler(hm, req)).isNull();
   }
 
   @Test

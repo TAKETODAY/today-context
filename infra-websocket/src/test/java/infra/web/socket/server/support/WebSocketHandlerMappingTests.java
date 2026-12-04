@@ -26,7 +26,6 @@ import infra.context.annotation.AnnotationConfigApplicationContext;
 import infra.web.mock.MockRequest;
 import infra.web.mock.MockResponse;
 import infra.web.HttpRequestHandler;
-import infra.web.handler.HandlerExecutionChain;
 import infra.web.mock.MockServerHttpExchange;
 import infra.web.socket.WebSocketHandler;
 
@@ -52,25 +51,19 @@ public class WebSocketHandlerMappingTests {
 
     MockRequest request = new MockRequest("GET", "/path");
     MockServerHttpExchange context = new MockServerHttpExchange(null, request, new MockResponse());
-    HandlerExecutionChain chain = (HandlerExecutionChain) mapping.getHandler(context);
-    assertThat(chain).isNotNull();
-    assertThat(chain.getRawHandler()).isSameAs(handler);
+    assertThat(mapping.getHandler(context)).isSameAs(handler);
 
     mapping.setWebSocketUpgradeMatch(true);
 
-    chain = (HandlerExecutionChain) mapping.getHandler(context);
-    assertThat(chain).isNull();
+    assertThat(mapping.getHandler(context)).isNull();
 
     request.addHeader("Upgrade", "websocket");
     context = new MockServerHttpExchange(null, request, new MockResponse());
-    chain = (HandlerExecutionChain) mapping.getHandler(context);
-    assertThat(chain).isNotNull();
-    assertThat(chain.getRawHandler()).isSameAs(handler);
+    assertThat(mapping.getHandler(context)).isSameAs(handler);
 
     request.setMethod("POST");
     context = new MockServerHttpExchange(null, request, new MockResponse());
-    chain = (HandlerExecutionChain) mapping.getHandler(context);
-    assertThat(chain).isNull();
+    assertThat(mapping.getHandler(context)).isNull();
   }
 
 }

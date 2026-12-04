@@ -44,12 +44,10 @@ import infra.web.handler.method.RequestMappingHandlerMapping;
  * are included in the framework. The former is the default if no HandlerMapping bean
  * is registered in the application context.
  *
- * <p>HandlerMapping implementations can support mapped interceptors but do not
- * have to. A handler will always be wrapped in a {@link HandlerExecutionChain}
- * instance, optionally accompanied by some {@link HandlerInterceptor} instances.
- * The DispatcherHandler will first call each HandlerInterceptor's
- * {@code preHandle} method in the given order, finally invoking the handler
- * itself if all {@code preHandle} methods have returned {@code true}.
+ * <p>HandlerMapping implementations may return a handler directly or wrap it in
+ * a {@link HandlerExecutionChain} with {@link HandlerInterceptor} instances.
+ * The chain invokes interceptors in order, allowing them to prevent invocation
+ * of the handler.
  *
  * <p>The ability to parameterize this mapping is a powerful and unusual
  * capability of this MVC framework. For example, it is possible to write
@@ -93,9 +91,9 @@ public interface HandlerMapping {
    * Return a handler and any interceptors for this request. The choice may be made
    * on request URL, session state, or any factor the implementing class chooses.
    *
-   * <p>Implementations typically return a {@link HandlerExecutionChain} wrapping
-   * the handler and its interceptors, but may also return the handler object
-   * itself when no interceptors or CORS handling are required. The handler is
+   * <p>Implementations may return a {@link HandlerExecutionChain} wrapping
+   * the handler and its interceptors, or return the handler object directly
+   * when no chain is required. The handler is
    * deliberately not constrained to a tag interface, so that handlers from other
    * frameworks can be integrated without custom coding; for example, a
    * {@link HandlerAdapter} could be written to allow another framework's handler
