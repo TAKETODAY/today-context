@@ -247,6 +247,7 @@ include::gradle-plugin:partial$nav-gradle-plugin.adoc[]
 ** xref:web/websocket.adoc[]
 *** xref:web/websocket/server.adoc[]
 *** xref:web/websocket/fallback.adoc[]
+** xref:rsocket.adoc[]
 // ** xref:web/integration.adoc[]
 
 * xref:integration.adoc[]

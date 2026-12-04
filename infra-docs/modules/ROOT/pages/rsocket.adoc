@@ -1,0 +1,558 @@
+= RSocket
+
+[[rsocket]]
+本章介绍 TODAY Infrastructure 对 RSocket 协议的支持。
+
+[[rsocket-overview]]
+== 概览
+
+RSocket 是一种应用层协议，可在 TCP、WebSocket 等字节流传输之上提供多路复用的双向通信。它支持以下四种交互模型：
+
+* `Request-Response`（请求-响应）：发送一条消息并接收一条响应。
+* `Request-Stream`（请求-流）：发送一条消息并接收一个消息流。
+* `Channel`（双向流）：双方都可以在同一个请求中发送消息流。
+* `Fire-and-Forget`（单向发送）：发送一条消息，不等待响应。
+
+连接建立后，双方是对称的：客户端和服务端都可以发起上述任意一种交互。
+因此，协议用「请求方」和「响应方」表示一次交互中的角色，把交互称为「请求流」或简称「请求」。
+
+RSocket 的主要特性包括：
+
+* 跨网络保留 {reactive-streams-site}/[Reactive Streams] 语义。对于 `Request-Stream` 和 `Channel`，请求方可以通过背压信号让响应方从源头放慢发送速度，减少对网络层拥塞控制和缓冲的依赖。
+* 请求限流（Leasing）。连接的一端可以发送 `LEASE` 帧，限制对端在指定时间内可以发起的请求数。租约可以定期续期。
+* 会话恢复。短暂断线后可以恢复会话。协议会维护恢复所需的状态，对应用透明；背压也有助于减少需要保留的状态。
+* 大消息分片与重组。
+* 保活（心跳）。
+
+RSocket 有 {rsocket-github-org}[多种语言的实现]。Java 版本基于 {reactor-site}/[Project Reactor]，
+并使用 {reactor-github-org}/reactor-netty[Reactor Netty] 提供传输。这使应用中 Reactive Streams 发布者的信号能够通过 RSocket 跨网络传递。
+
+[[rsocket-protocol]]
+=== 协议
+
+{rsocket-site}/about/protocol[RSocket 规范]定义了线上行为，常用的元数据格式则由 {rsocket-protocol-extensions}[协议扩展]定义。
+无论使用哪种语言或框架 API，都可以直接参考这些规范。
+
+==== 建立连接
+
+客户端通过 TCP、WebSocket 等传输协议连接服务端，并发送 `SETUP` 帧以设置连接参数。
+服务端可以拒绝 `SETUP`。通常，客户端发出 `SETUP`、服务端收到 `SETUP` 后，双方就可以发起请求。
+若启用了租约机制，请求方必须先收到对端授予的 `LEASE`，才能发起请求。
+
+==== 发起请求
+
+连接建立后，任一端都可以通过 `REQUEST_RESPONSE`、`REQUEST_STREAM`、`REQUEST_CHANNEL` 或 `REQUEST_FNF` 帧发起请求。
+这四种帧都携带请求方发给响应方的第一条消息。
+
+响应方可以用 `PAYLOAD` 帧返回消息。对于 `REQUEST_CHANNEL`，请求方也可以用 `PAYLOAD` 帧继续发送请求消息。
+在 `Request-Stream` 和 `Channel` 中，消息流的发送方必须遵循接收方声明的需求量，需求量以消息条数计。
+对响应流的初始需求量包含在 `REQUEST_STREAM` 或 `REQUEST_CHANNEL` 帧中，后续需求量通过 `REQUEST_N` 帧发送。
+
+任一端都可以发送 `METADATA_PUSH` 帧。该帧携带的是连接级元数据，不属于任何单独的请求。
+
+==== 消息格式
+
+RSocket 消息包含数据和元数据。元数据可用于传递路由、认证令牌等信息。
+数据和元数据可以采用不同的格式，两者的 MIME 类型在 `SETUP` 帧中声明，适用于该连接上的所有请求。
+
+每条消息都可以携带元数据，但路由等信息通常只与整个请求有关，因此一般只放在请求的第一帧中。
+常见的元数据协议扩展包括：
+
+* {rsocket-protocol-extensions}/CompositeMetadata.md[复合元数据]：在一条消息中携带多个独立编码的元数据条目。
+* {rsocket-protocol-extensions}/Routing.md[路由元数据]：携带请求的路由。
+
+[[rsocket-java]]
+=== Java 实现
+
+{rsocket-java}[RSocket Java] 的 API 专注于协议本身，应用层可以在其上选择自己的编程模型，例如通过代码生成提供 RPC 接口。
+
+核心接口 {rsocket-java-code}rsocket-core/src/main/java/io/rsocket/RSocket.java[`io.rsocket.RSocket`] 表示四种请求交互。
+其中 `Mono` 表示单条消息，`Flux` 表示消息流，`io.rsocket.Payload` 则提供对数据与元数据字节缓冲区的访问。
+发起请求时，应用通过 `RSocket` 实例发送请求；响应请求时，应用可以实现同一个接口来处理请求。
+
+使用 TODAY Infrastructure 时，通常不必直接调用这层 API。若想单独了解协议实现，可以参考
+{rsocket-java-code}rsocket-examples[RSocket Java 示例]。
+
+[[rsocket-spring]]
+=== TODAY Infrastructure 支持
+
+`infra-messaging` 模块提供：
+
+* <<rsocket-requester,`RSocketRequester`>>：以流式 API 发起请求，自动编码和解码数据及元数据。
+* <<rsocket-annot-responders,注解式响应方>>：使用 `@MessageMapping`、`@RSocketExchange` 处理请求，使用 `@ConnectMapping` 处理连接级事件。
+* <<rsocket-interface,RSocket 服务接口>>：在 Java 接口上声明 `@RSocketExchange` 方法，既可创建请求代理，也可由响应方实现。
+
+使用下文示例中的 TCP 或 WebSocket 传输时，还需在应用中引入 `io.rsocket:rsocket-core` 和 `io.rsocket:rsocket-transport-netty`。
+`infra-http-codec` 提供 Jackson CBOR、JSON 和 Protobuf 等编解码器；选用某种格式时，还需引入对应的第三方库。
+`infra-web` 提供 `PathPatternRouteMatcher`，可用于高效匹配 RSocket 路由。
+
+[[rsocket-requester]]
+== RSocketRequester
+
+`RSocketRequester` 提供发起 RSocket 请求的流式 API，使用 Java 对象收发数据和元数据，无需直接操作底层缓冲区。
+客户端可以用它请求服务端，服务端也可以用它请求已连接的客户端。
+
+[[rsocket-requester-client]]
+=== 客户端请求方
+
+客户端通过 `RSocketRequester.Builder` 配置底层 `io.rsocket.core.RSocketConnector`，包括建立连接时要发送的 `SETUP` 帧。
+下面分别展示使用默认设置的 TCP 和 WebSocket 请求方：
+
+[source,java]
+----
+RSocketRequester tcpRequester = RSocketRequester.builder().tcp("localhost", 7000);
+
+URI url = URI.create("wss://example.org:8080/rsocket");
+RSocketRequester websocketRequester = RSocketRequester.builder().websocket(url);
+----
+
+创建请求方不会立即连接。首次订阅请求时才会建立连接，同一个请求方发出的多个请求可以共享该连接。
+
+[[rsocket-requester-client-setup]]
+==== 连接设置
+
+`RSocketRequester.Builder` 提供以下方法来定制初始 `SETUP` 帧：
+
+* `dataMimeType(MimeType)`：设置连接的数据 MIME 类型。
+* `metadataMimeType(MimeType)`：设置连接的元数据 MIME 类型。
+* `setupData(Object)`：设置 `SETUP` 帧携带的数据。
+* `setupRoute(String, Object...)`：设置 `SETUP` 帧元数据中的路由。
+* `setupMetadata(Object, MimeType)`：为 `SETUP` 帧添加其他元数据。
+
+未显式指定数据 MIME 类型时，请求方优先从声明了 MIME 类型的第一个非基础 `Decoder` 推断；找不到时再从基础解码器中选择。
+元数据默认采用 {rsocket-protocol-extensions}/CompositeMetadata.md[复合元数据格式]，允许在同一请求中携带多个使用不同 MIME 类型编码的条目。
+
+`SETUP` 帧的数据和元数据都是可选的。服务端可通过 <<rsocket-annot-connectmapping,`@ConnectMapping`>> 方法处理连接建立事件并读取这些内容，例如使用连接级元数据进行认证。
+
+[[rsocket-requester-client-strategies]]
+==== 编解码策略
+
+`RSocketRequester.Builder` 接受 `RSocketStrategies`，用于配置数据和元数据的编解码器等组件。
+默认只注册 `infra-core` 中的基础编解码器，例如处理字符串、`byte[]`、`ByteBuffer` 和 `DataBuffer` 的编解码器。
+例如，可以按如下方式注册 `infra-http-codec` 中的 CBOR 编解码器：
+
+[source,java]
+----
+RSocketStrategies strategies = RSocketStrategies.builder()
+    .encoder(new JacksonCborEncoder())
+    .decoder(new JacksonCborDecoder())
+    .build();
+
+RSocketRequester requester = RSocketRequester.builder()
+    .rsocketStrategies(strategies)
+    .tcp("localhost", 7000);
+----
+
+`RSocketStrategies` 可以复用。同一个应用内的客户端与服务端需要共享编解码配置时，可以将其声明为一个 Bean。
+
+[[rsocket-requester-client-responder]]
+==== 客户端响应方
+
+客户端也可以通过注解式处理方法响应服务端请求。下面演示如何以编程方式注册处理器：
+
+[source,java]
+----
+RSocketStrategies strategies = RSocketStrategies.builder()
+    .routeMatcher(new PathPatternRouteMatcher()) // <1>
+    .build();
+
+SocketAcceptor responder = RSocketMessageHandler.responder(strategies, new ClientHandler()); // <2>
+
+RSocketRequester requester = RSocketRequester.builder()
+    .rsocketStrategies(strategies)
+    .rsocketConnector(connector -> connector.acceptor(responder)) // <3>
+    .tcp("localhost", 7000);
+----
+<1> 引入 `infra-web` 后，可使用 `PathPatternRouteMatcher` 匹配路由。
+<2> 使用带有 `@MessageMapping` 或 `@ConnectMapping` 方法的处理器创建响应方。
+<3> 在连接器中注册响应方。
+
+如果客户端处理器已经由容器管理，也可以将 `RSocketMessageHandler` 声明为 Bean，再使用其 `responder()`：
+
+[source,java]
+----
+RSocketMessageHandler handler = context.getBean(RSocketMessageHandler.class);
+
+RSocketRequester requester = RSocketRequester.builder()
+    .rsocketStrategies(handler.getRSocketStrategies())
+    .rsocketConnector(connector -> connector.acceptor(handler.responder()))
+    .tcp("localhost", 7000);
+----
+
+如果同一个应用中既有服务端又有客户端，或者有多个客户端，可通过 `RSocketMessageHandler#setHandlerPredicate` 限定每个响应方检测哪些处理器。
+例如，可以使用自定义的 `@RSocketClientResponder` 注解来标记客户端处理器，而不是匹配所有默认的 `@Controller` Bean。
+有关处理方法的详细说明，参见 <<rsocket-annot-responders,注解式响应方>>。
+
+[[rsocket-requester-client-advanced]]
+==== 高级配置
+
+`RSocketRequester.Builder#rsocketConnector` 提供对底层 `io.rsocket.core.RSocketConnector` 的访问，
+可用于配置心跳间隔、会话恢复和拦截器等选项：
+
+[source,java]
+----
+RSocketRequester requester = RSocketRequester.builder()
+    .rsocketConnector(connector -> {
+      // 配置底层连接器
+    })
+    .tcp("localhost", 7000);
+----
+
+[[rsocket-requester-server]]
+=== 服务端请求方
+
+服务端可在 `@ConnectMapping` 或 `@MessageMapping` 方法中声明 `RSocketRequester` 参数，获取当前连接对应的请求方。
+`@ConnectMapping` 要先处理完 `SETUP` 帧，才能在该连接上发起请求。
+因此，如果想在连接建立后立即请求对端，不能让 `@ConnectMapping` 等待该请求完成，否则连接无法完成初始化：
+
+[source,java]
+----
+@ConnectMapping
+Mono<Void> handle(RSocketRequester requester) {
+  requester.route("status")
+      .data("5")
+      .retrieveFlux(StatusReport.class)
+      .subscribe(report -> { // <1>
+        // 处理状态报告
+      }, error -> {
+        // 处理请求失败
+      });
+  return Mono.empty(); // <2>
+}
+----
+<1> 独立订阅发往客户端的请求，不等待它完成。
+<2> 返回用于表示连接处理完成的 `Mono<Void>`。
+
+[[rsocket-requester-requests]]
+=== 发起请求
+
+获取<<rsocket-requester-client,客户端>>或<<rsocket-requester-server,服务端>>的 `RSocketRequester` 后，就可以发起请求：
+
+[source,java]
+----
+Flux<AirportLocation> locations = requester.route("locate.radars.within") // <1>
+    .data(request) // <2>
+    .retrieveFlux(AirportLocation.class); // <3>
+----
+<1> 指定路由，写入请求消息的元数据。
+<2> 提供请求数据，例如一个 `MapRequest` 实例。
+<3> 声明响应是一个消息流，以及每条响应消息的类型。
+
+交互类型由请求数据的数量和所选的响应方法决定。上例发送一个值、接收一个流，因此是 `Request-Stream`。
+使用 `retrieveMono` 接收单个响应时，请求不能包含多值流；发送多值流应使用 `retrieveFlux`，以采用 `Channel` 交互。
+
+`data(Object)` 接受 `Flux`、`Mono` 等 Reactive Streams `Publisher`，也接受可由 `ReactiveAdapterRegistry` 适配的其他类型。
+对于发出同一类型元素的多值发布者，可以使用以下重载预先指定元素类型，避免为每个元素单独查找 `Encoder`：
+
+[source,java]
+----
+data(Object producer, Class<?> elementClass);
+data(Object producer, ParameterizedTypeReference<?> elementTypeRef);
+----
+
+请求不需要发送数据时，可以省略 `data`：
+
+[source,java]
+----
+Mono<AirportLocation> location = requester.route("find.radar.EWR")
+    .retrieveMono(AirportLocation.class);
+----
+
+如果使用默认的复合元数据格式，并且已注册能编码相应值的 `Encoder`，可以通过 `metadata` 添加条目：
+
+[source,java]
+----
+MimeType requestIdMimeType = MimeType.valueOf("text/plain");
+
+Flux<AirportLocation> locations = requester.route("locate.radars.within")
+    .metadata(requestId, requestIdMimeType)
+    .data(request)
+    .retrieveFlux(AirportLocation.class);
+----
+
+参见 <<rsocket-metadata-extractor,`MetadataExtractor`>> 了解如何在响应方读取额外的元数据。
+
+对于 `Fire-and-Forget`，使用返回 `Mono<Void>` 的 `send()`。该 `Mono` 完成只表示消息已成功发送，不表示对端已处理。
+对于 `Metadata-Push`，使用同样返回 `Mono<Void>` 的 `sendMetadata()`。
+
+[[rsocket-annot-responders]]
+== 注解式响应方
+
+`@MessageMapping` 方法处理单个请求，`@ConnectMapping` 方法处理连接建立和元数据推送等连接级事件。
+这一编程模型同时适用于服务端和客户端。
+
+[[rsocket-annot-responders-server]]
+=== 服务端响应方
+
+在应用配置中注册 `RSocketMessageHandler`，使其识别 `@Controller` Bean 中的 `@MessageMapping`、`@ConnectMapping` 和 `@RSocketExchange` 方法：
+
+[source,java]
+----
+@Configuration
+class ServerConfig {
+
+  @Bean
+  RSocketMessageHandler rsocketMessageHandler() {
+    RSocketMessageHandler handler = new RSocketMessageHandler();
+    handler.setRouteMatcher(new PathPatternRouteMatcher());
+    return handler;
+  }
+}
+----
+
+然后使用 RSocket Java API 启动服务端，并将 `RSocketMessageHandler` 提供的 `SocketAcceptor` 注册为响应方：
+
+[source,java]
+----
+RSocketMessageHandler handler = context.getBean(RSocketMessageHandler.class);
+
+CloseableChannel server = RSocketServer.create(handler.responder())
+    .bind(TcpServerTransport.create("localhost", 7000))
+    .block();
+----
+
+`RSocketMessageHandler` 默认支持 {rsocket-protocol-extensions}/CompositeMetadata.md[复合元数据]和
+{rsocket-protocol-extensions}/Routing.md[路由元数据]。若要处理其他 MIME 类型，可配置
+<<rsocket-metadata-extractor,`MetadataExtractor`>>。
+
+响应方需要为支持的数据和元数据格式配置相应的 `Encoder` 和 `Decoder`，并与请求方约定格式。
+路由默认通过基于 `AntPathMatcher` 的 `SimpleRouteMatcher` 匹配，也可以改用 `infra-web` 中的 `PathPatternRouteMatcher`。
+两者默认均使用 `.` 作为路由分隔符。RSocket 路由不是 URL 路径，不会像 HTTP URL 那样进行 URL 解码。
+
+如果服务端和客户端需要共享策略，可使用 `RSocketStrategies` 统一配置：
+
+[source,java]
+----
+@Configuration
+class ServerConfig {
+
+  @Bean
+  RSocketMessageHandler rsocketMessageHandler(RSocketStrategies strategies) {
+    RSocketMessageHandler handler = new RSocketMessageHandler();
+    handler.setRSocketStrategies(strategies);
+    return handler;
+  }
+
+  @Bean
+  RSocketStrategies rsocketStrategies() {
+    return RSocketStrategies.builder()
+        .encoder(new JacksonCborEncoder())
+        .decoder(new JacksonCborDecoder())
+        .routeMatcher(new PathPatternRouteMatcher())
+        .build();
+  }
+}
+----
+
+[[rsocket-annot-responders-client]]
+=== 客户端响应方
+
+客户端响应方需要通过 `RSocketRequester.Builder` 注册，参见 <<rsocket-requester-client-responder,客户端响应方配置>>。
+
+[[rsocket-annot-messagemapping]]
+=== @MessageMapping
+
+完成<<rsocket-annot-responders-server,服务端>>或<<rsocket-annot-responders-client,客户端>>响应方配置后，就可以使用 `@MessageMapping` 声明处理方法：
+
+[source,java]
+----
+@Controller
+public class RadarsController {
+
+  @MessageMapping("locate.radars.within")
+  public Flux<AirportLocation> radars(@Payload MapRequest request) {
+    // ...
+  }
+}
+----
+
+上面的方法处理路由为 `locate.radars.within` 的 `Request-Stream` 请求。处理方法支持以下参数：
+
+[cols="1,3",options="header"]
+|===
+| 参数 | 说明
+
+| `@Payload`
+| 请求的载荷，可以是普通值，也可以是 `Mono` 或 `Flux` 等异步类型。不是简单类型且不能被其他参数解析器处理的参数，可以省略 `@Payload`。
+
+| `RSocketRequester`
+| 当前连接的请求方，用于向对端发起请求。
+
+| `@DestinationVariable`
+| 从路由中提取的变量。例如，pass:q[`@MessageMapping("find.radar.{id}")`] 中定义了变量 `id`。
+
+| `@Header`
+| 单个已提取的元数据值，参见 <<rsocket-metadata-extractor,`MetadataExtractor`>>。
+
+| `@Headers Map<String, Object>`
+| 所有已提取的元数据值，参见 <<rsocket-metadata-extractor,`MetadataExtractor`>>。
+|===
+
+返回值会被序列化为响应载荷。方法可以返回普通值、`Mono` 或 `Flux` 等异步类型，也可以返回 `void` 或 `Mono<Void>` 表示不返回数据。
+处理方法匹配哪种交互类型，取决于输入（`@Payload` 参数）和输出（返回值）的值数量：
+
+[cols="1,3",options="header"]
+|===
+| 值数量 | 说明
+
+| 0
+| 输入没有 `@Payload` 参数；输出为 `void` 或 `Mono<Void>` 等不产生值的异步类型。
+
+| 1
+| 普通值，或 `Mono<T>` 等至多产生一个值的异步类型。
+
+| 多个
+| `Flux<T>` 等可产生多个值的异步类型。
+|===
+
+[cols="1,1,2",options="header"]
+|===
+| 输入值数量 | 输出值数量 | 匹配的交互类型
+
+| 0 或 1 | 0 | `Fire-and-Forget`、`Request-Response`
+| 0 或 1 | 1 | `Request-Response`
+| 0 或 1 | 多个 | `Request-Stream`
+| 多个 | 0、1 或多个 | `Channel`（`REQUEST_CHANNEL`）
+|===
+
+[[rsocket-annot-rsocketexchange]]
+=== @RSocketExchange
+
+除了 `@MessageMapping`，还可以实现带有 `@RSocketExchange` 方法的 <<rsocket-interface,RSocket 服务接口>>来处理请求。
+同一个接口也可以交给 `RSocketServiceProxyFactory` 创建请求代理。
+
+[source,java]
+----
+public interface RadarsService {
+
+  @RSocketExchange("locate.radars.within")
+  Flux<AirportLocation> radars(@Payload MapRequest request);
+}
+
+@Controller
+public class RadarsController implements RadarsService {
+
+  @Override
+  public Flux<AirportLocation> radars(MapRequest request) {
+    // ...
+  }
+}
+----
+
+`@MessageMapping` 可以匹配多个路由模式；`@RSocketExchange` 要同时适用于请求方和响应方，因此只能声明一个路由，可以包含待展开的路由变量。
+两者支持的参数也略有不同，尤其是元数据参数。参见 <<rsocket-annot-messagemapping,响应方的参数>>和
+<<rsocket-interface-method-parameters,服务接口代理的参数>>。
+
+`@RSocketExchange` 也可以标在接口上，为该接口中的所有交换方法指定共同的路由前缀。
+
+[[rsocket-annot-connectmapping]]
+=== @ConnectMapping
+
+`@ConnectMapping` 处理连接建立时的 `SETUP` 帧，以及之后收到的 `METADATA_PUSH` 帧（对应 `io.rsocket.RSocket#metadataPush(Payload)`）。
+
+处理方法支持与 <<rsocket-annot-messagemapping,`@MessageMapping`>> 相同的参数，但数据和元数据来自连接级帧。
+可以声明路由模式来匹配帧中的路由；不指定模式时，处理方法适用于所有连接。
+
+`@ConnectMapping` 方法不能返回数据，应声明 `void` 或 `Mono<Void>` 返回类型。
+如果处理 `SETUP` 时发生错误，连接将被拒绝。
+不要在处理 `SETUP` 时等待通过当前连接向对端发出的请求，参见 <<rsocket-requester-server,服务端请求方>>。
+
+[[rsocket-metadata-extractor]]
+== MetadataExtractor
+
+{rsocket-protocol-extensions}/CompositeMetadata.md[复合元数据]可以将路由、认证和链路追踪等信息分别编码，每个条目有自己的 MIME 类型。
+`MetadataExtractor` 将序列化的元数据解码为名称和值，注解式处理方法可以使用 `@Header` 按名称读取。
+
+`DefaultMetadataExtractor` 默认支持
+{rsocket-protocol-extensions}/Routing.md[`message/x.rsocket.routing.v0`]，将路由解码为 `String` 并存入 `route` 键。
+要提取其他类型的元数据，需要提供支持该 MIME 类型的 `Decoder` 并注册提取规则：
+
+[source,java]
+----
+DefaultMetadataExtractor extractor = new DefaultMetadataExtractor(metadataDecoders);
+extractor.metadataToExtract(fooMimeType, Foo.class, "foo");
+----
+
+如果请求方没有使用复合元数据，而是用一种格式编码整个元数据对象，可以在提取时自定义如何将解码后的对象写入结果。
+下面假设已配置支持 `application/vnd.myapp.metadata+json` 的 JSON 解码器，并将解码后 `Map` 的各个条目写入结果：
+
+[source,java]
+----
+DefaultMetadataExtractor extractor = new DefaultMetadataExtractor(metadataDecoders);
+extractor.metadataToExtract(
+    MimeType.valueOf("application/vnd.myapp.metadata+json"),
+    new ParameterizedTypeReference<Map<String, String>>() {},
+    (jsonMap, outputMap) -> outputMap.putAll(jsonMap));
+----
+
+通过 `RSocketStrategies` 配置时，也可以让 `RSocketStrategies.Builder` 使用已配置的解码器创建默认提取器，再通过回调注册提取规则：
+
+[source,java]
+----
+RSocketStrategies strategies = RSocketStrategies.builder()
+    .metadataExtractorRegistry(registry ->
+        registry.metadataToExtract(MimeType.valueOf("text/plain"), String.class, "requestId"))
+    .build();
+----
+
+在响应方使用这份策略后，前面由请求方添加的 `text/plain` 元数据就可以通过 `@Header("requestId")` 读取。
+
+[[rsocket-interface]]
+== RSocket 服务接口
+
+可以用带有 `@RSocketExchange` 方法的 Java 接口定义 RSocket 服务。
+`RSocketServiceProxyFactory` 可以为接口创建代理，通过 <<rsocket-requester,`RSocketRequester`>> 发起请求。
+响应方则可实现同一个接口来处理请求。
+
+[source,java]
+----
+public interface RadarsService {
+
+  @RSocketExchange("locate.radars.within")
+  Flux<AirportLocation> radars(@Payload MapRequest request);
+}
+----
+
+将已有的 `RSocketRequester` 传给代理工厂，即可通过服务接口发起请求：
+
+[source,java]
+----
+RSocketServiceProxyFactory factory = RSocketServiceProxyFactory.builder(requester).build();
+RadarsService service = factory.createClient(RadarsService.class);
+Flux<AirportLocation> locations = service.radars(request);
+----
+
+关于如何实现该接口来处理请求，参见 <<rsocket-annot-rsocketexchange,注解式响应方的 `@RSocketExchange`>>。
+
+[[rsocket-interface-method-parameters]]
+=== 方法参数
+
+服务接口代理支持以下方法参数：
+
+[cols="1,2",options="header"]
+|===
+| 参数 | 说明
+
+| `@DestinationVariable`
+| 展开 `@RSocketExchange` 路由中的模板变量。参数可以是 `String`，也可以是通过 `toString()` 格式化的其他对象。
+
+| `@Payload`
+| 设置请求载荷，可以是普通值，也可以是能通过 `ReactiveAdapterRegistry` 适配为 Reactive Streams `Publisher` 的值源。
+  默认必须提供载荷，除非将 `required` 设为 `false`，或者 {today-framework-api}/core/MethodParameter.html#isOptional()[`MethodParameter#isOptional()`] 判定该参数是可选的。
+
+| `Object`（下一参数为 `MimeType`）
+| 元数据条目的值，可以是普通值，也可以是能通过 `ReactiveAdapterRegistry` 适配为单值 `Publisher` 的值源。
+
+| `MimeType`
+| 元数据条目的 MIME 类型。前一参数是对应的元数据值。
+|===
+
+[[rsocket-interface-return-values]]
+=== 返回值
+
+服务接口方法可以返回普通值，也可以返回 `ReactiveAdapterRegistry` 支持的异步类型，例如 `Mono<T>` 或 `Flux<T>`。
+对于不产生返回值的方法，请求含数据载荷时代理执行 `Fire-and-Forget`，不含数据载荷时执行 `Metadata-Push`。
+
+对于使用同步方法签名的服务接口，默认的等待行为取决于底层 RSocket `ClientTransport` 的超时设置和 RSocket 的保活设置。
+`RSocketServiceProxyFactory.Builder#blockTimeout` 可限制同步调用等待响应的最长时间。
+如需更细粒度的超时控制，优先在底层 RSocket 传输上配置。
