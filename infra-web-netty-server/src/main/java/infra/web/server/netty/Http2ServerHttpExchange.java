@@ -289,7 +289,6 @@ final class Http2ServerHttpExchange extends NettyServerHttpExchange implements R
     }
 
     @Override
-    @Deprecated
     public @Nullable Http2DataFrame readChunk(ChannelHandlerContext ctx) throws Exception {
       return readChunk(ctx.alloc());
     }

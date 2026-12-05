@@ -57,7 +57,6 @@ public class HttpStatusTests {
     statusCodes.put(302, "FOUND");
     statusCodes.put(303, "SEE_OTHER");
     statusCodes.put(304, "NOT_MODIFIED");
-    statusCodes.put(305, "USE_PROXY");
     statusCodes.put(307, "TEMPORARY_REDIRECT");
     statusCodes.put(308, "PERMANENT_REDIRECT");
 
@@ -80,9 +79,7 @@ public class HttpStatusTests {
     statusCodes.put(416, "REQUESTED_RANGE_NOT_SATISFIABLE");
     statusCodes.put(417, "EXPECTATION_FAILED");
     statusCodes.put(418, "I_AM_A_TEAPOT");
-    statusCodes.put(419, "INSUFFICIENT_SPACE_ON_RESOURCE");
-    statusCodes.put(420, "METHOD_FAILURE");
-    statusCodes.put(421, "DESTINATION_LOCKED");
+    statusCodes.put(421, "MISDIRECTED_REQUEST");
     statusCodes.put(422, "UNPROCESSABLE_ENTITY");
     statusCodes.put(423, "LOCKED");
     statusCodes.put(424, "FAILED_DEPENDENCY");
@@ -115,6 +112,11 @@ public class HttpStatusTests {
       assertThat(status.value()).as("Invalid value").isEqualTo(value);
       assertThat(status.name()).as("Invalid name for [" + value + "]").isEqualTo(entry.getValue());
     }
+  }
+
+  @Test
+  void misdirectedRequestHasStandardReasonPhrase() {
+    assertThat(HttpStatus.valueOf(421).getReasonPhrase()).isEqualTo("Misdirected Request");
   }
 
   @Test

@@ -159,14 +159,7 @@ public enum HttpStatus implements HttpStatusCode {
    * @see <a href="https://tools.ietf.org/html/rfc7232#section-4.1">HTTP/1.1: Conditional Requests, section 4.1</a>
    */
   NOT_MODIFIED(304, Series.REDIRECTION, "Not Modified"),
-  /**
-   * {@code 305 Use Proxy}.
-   *
-   * @see <a href="https://tools.ietf.org/html/rfc7231#section-6.4.5">HTTP/1.1: Semantics and Content, section 6.4.5</a>
-   * @deprecated due to security concerns regarding in-band configuration of a proxy
-   */
-  @Deprecated
-  USE_PROXY(305, Series.REDIRECTION, "Use Proxy"),
+
   /**
    * {@code 307 Temporary Redirect}.
    *
@@ -303,26 +296,13 @@ public enum HttpStatus implements HttpStatusCode {
    * @see <a href="https://tools.ietf.org/html/rfc2324#section-2.3.2">HTCPCP/1.0</a>
    */
   I_AM_A_TEAPOT(418, Series.CLIENT_ERROR, "I'm a teapot"),
+
   /**
-   * @deprecated See
-   * <a href="https://tools.ietf.org/rfcdiff?difftype=--hwdiff&amp;url2=draft-ietf-webdav-protocol-06.txt">
-   * WebDAV Draft Changes</a>
+   * {@code 421 Misdirected Request}.
+   *
+   * @see <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.20">HTTP Semantics, section 15.5.20</a>
    */
-  @Deprecated
-  INSUFFICIENT_SPACE_ON_RESOURCE(419, Series.CLIENT_ERROR, "Insufficient Space On Resource"),
-  /**
-   * @deprecated See
-   * <a href="https://tools.ietf.org/rfcdiff?difftype=--hwdiff&amp;url2=draft-ietf-webdav-protocol-06.txt">
-   * WebDAV Draft Changes</a>
-   */
-  @Deprecated
-  METHOD_FAILURE(420, Series.CLIENT_ERROR, "Method Failure"),
-  /**
-   * @deprecated See <a href="https://tools.ietf.org/rfcdiff?difftype=--hwdiff&amp;url2=draft-ietf-webdav-protocol-06.txt">
-   * WebDAV Draft Changes</a>
-   */
-  @Deprecated
-  DESTINATION_LOCKED(421, Series.CLIENT_ERROR, "Destination Locked"),
+  MISDIRECTED_REQUEST(421, Series.CLIENT_ERROR, "Misdirected Request"),
   /**
    * {@code 422 Unprocessable Entity}.
    *
