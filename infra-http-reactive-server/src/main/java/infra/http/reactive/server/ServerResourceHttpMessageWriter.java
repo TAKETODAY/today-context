@@ -44,7 +44,7 @@ import reactor.core.scheduler.Schedulers;
 /**
  * Writes resources in a server response, including byte ranges requested by the client.
  */
-public class ServerResourceHttpMessageWriter extends ResourceHttpMessageWriter {
+public class ServerResourceHttpMessageWriter extends ResourceHttpMessageWriter implements ServerHttpMessageWriter<Resource> {
 
   private static final ResolvableType REGION_TYPE = ResolvableType.forClass(ResourceRegion.class);
 
@@ -72,6 +72,12 @@ public class ServerResourceHttpMessageWriter extends ResourceHttpMessageWriter {
       message.getHeaders().setOrRemove(HttpHeaders.ACCEPT_RANGES, "bytes");
       return super.addDefaultHeaders(message, resource, mediaType, hints);
     });
+  }
+
+  @Override
+  public Mono<Void> write(Publisher<? extends Resource> input, ResolvableType actualType, ResolvableType elementType,
+          @Nullable MediaType mediaType, ServerHttpRequest request, ServerHttpResponse response, Map<String, Object> hints) {
+    return write(input, elementType, mediaType, request, response, hints);
   }
 
   /**

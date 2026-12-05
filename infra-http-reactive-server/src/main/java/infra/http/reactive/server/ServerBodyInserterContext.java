@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 
 import infra.core.ResolvableType;
-import infra.core.io.Resource;
 import infra.http.MediaType;
 import infra.http.codec.BodyInserter;
 import infra.http.codec.HttpMessageWriter;
@@ -30,19 +29,20 @@ import infra.http.reactive.ReactiveHttpOutputMessage;
 import reactor.core.publisher.Mono;
 
 /**
- * Supplies the current request to a range-capable writer selected by a body inserter.
- * Register a {@link ServerResourceHttpMessageWriter} in the writer list to enable range handling.
+ * Supplies the current request to a selected {@link ServerHttpMessageWriter}
+ * when a body inserter writes to a server response.
+ *
+ * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
+ * @since 1.0
  */
 public record ServerBodyInserterContext(ServerHttpRequest request,
         List<HttpMessageWriter<?>> messageWriters, Map<String, Object> hints) implements BodyInserter.Context {
 
   @Override
-  @SuppressWarnings("unchecked")
   public <T> Mono<Void> write(HttpMessageWriter<T> writer, Publisher<? extends T> body,
           ResolvableType type, @Nullable MediaType mediaType, ReactiveHttpOutputMessage message) {
-    if (writer instanceof ServerResourceHttpMessageWriter resourceWriter && message instanceof ServerHttpResponse response) {
-      // Selection of this writer implies the publisher contains Resource values.
-      return resourceWriter.write((Publisher<? extends Resource>) body, type, mediaType, this.request, response, this.hints);
+    if (writer instanceof ServerHttpMessageWriter<T> serverWriter && message instanceof ServerHttpResponse response) {
+      return serverWriter.write(body, type, type, mediaType, this.request, response, this.hints);
     }
     return writer.write(body, type, type, mediaType, message, this.hints);
   }

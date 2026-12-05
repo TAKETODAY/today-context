@@ -549,9 +549,8 @@ public abstract class BodyInserters {
     public Mono<Void> insert(ReactiveHttpOutputMessage outputMessage, Context context) {
       HttpMessageWriter<MultiValueMap<String, String>> messageWriter =
               findWriter(context, FORM_DATA_TYPE, MediaType.APPLICATION_FORM_URLENCODED);
-      return messageWriter.write(Mono.just(this.data), FORM_DATA_TYPE,
-              MediaType.APPLICATION_FORM_URLENCODED,
-              outputMessage, context.hints());
+      return context.write(messageWriter, Mono.just(this.data), FORM_DATA_TYPE,
+              MediaType.APPLICATION_FORM_URLENCODED, outputMessage);
     }
   }
 
@@ -600,8 +599,8 @@ public abstract class BodyInserters {
       HttpMessageWriter<MultiValueMap<String, HttpEntity<?>>> messageWriter =
               findWriter(context, MULTIPART_DATA_TYPE, MediaType.MULTIPART_FORM_DATA);
       MultiValueMap<String, HttpEntity<?>> body = this.builder.build();
-      return messageWriter.write(Mono.just(body), MULTIPART_DATA_TYPE,
-              MediaType.MULTIPART_FORM_DATA, outputMessage, context.hints());
+      return context.write(messageWriter, Mono.just(body), MULTIPART_DATA_TYPE,
+              MediaType.MULTIPART_FORM_DATA, outputMessage);
     }
   }
 
