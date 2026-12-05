@@ -22,7 +22,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.StringJoiner;
 
 import infra.bytecode.MethodVisitor;
@@ -31,8 +30,6 @@ import infra.expression.TypedValue;
 import infra.expression.spel.CodeFlow;
 import infra.expression.spel.ExpressionState;
 import infra.expression.spel.SpelNode;
-import infra.expression.spel.support.SimpleEvaluationContext;
-import infra.util.Assert;
 
 /**
  * Represent a list in an expression, e.g. '{1,2,3}'
@@ -113,30 +110,10 @@ public class InlineList extends SpelNodeImpl {
   /**
    * Return whether this list is structurally a constant value.
    * <p>Note that the resulting constant value is created lazily on the
-   * first call to {@link #getValueInternal(ExpressionState)} or
-   * {@link #getConstantValue()}.
+   * first call to {@link #getValueInternal(ExpressionState)}.
    */
   public boolean isConstant() {
     return this.isConstant;
-  }
-
-  /**
-   * Return the cached constant {@link List} value for this inline list,
-   * lazily creating it on first access.
-   *
-   * @see #isConstant()
-   * @deprecated as of 5.0; this method was only intended for testing purposes
-   */
-  @SuppressWarnings("unchecked")
-  @Deprecated(since = "5.0")
-  public @Nullable List<Object> getConstantValue() {
-    Assert.state(this.isConstant, "Not a constant");
-    TypedValue result = this.constant;
-    if (result == null) {
-      result = createList(new ExpressionState(SimpleEvaluationContext.forReadOnlyDataBinding().build()));
-      this.constant = result;
-    }
-    return (List<Object>) result.getValue();
   }
 
   @Override

@@ -58,12 +58,10 @@ class MockServerHttpRequestTests {
       assertThat(request.getSslInfo()).isNull();
       StepVerifier.create(request.getBody()).verifyComplete();
     }
-    assertThat(MockServerHttpRequest.method("GET", "/").build().getMethod()).isEqualTo(HttpMethod.GET);
-    assertThatIllegalArgumentException().isThrownBy(() -> MockServerHttpRequest.method("PROPFIND", "/"));
-    assertThatIllegalArgumentException().isThrownBy(() -> MockServerHttpRequest.method(" ", "/"))
+    assertThat(MockServerHttpRequest.method(HttpMethod.GET, URI.create("/")).build().getMethod())
+            .isEqualTo(HttpMethod.GET);
+    assertThatIllegalArgumentException().isThrownBy(() -> MockServerHttpRequest.method(null, URI.create("/")))
             .withMessage("HTTP method is required.");
-    assertThatIllegalArgumentException().isThrownBy(() -> MockServerHttpRequest.method((HttpMethod) null, URI.create("/")))
-            .withMessageContaining("HTTP method is required");
     assertThatIllegalStateException().isThrownBy(requests.get(0)::getNativeRequest)
             .withMessageContaining("no native request");
   }

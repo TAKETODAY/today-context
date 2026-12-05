@@ -28,8 +28,6 @@ import infra.expression.EvaluationException;
 import infra.expression.TypedValue;
 import infra.expression.spel.ExpressionState;
 import infra.expression.spel.SpelNode;
-import infra.expression.spel.support.SimpleEvaluationContext;
-import infra.util.Assert;
 
 /**
  * Represent a map in an expression, e.g. '{name:'foo',age:12}'
@@ -133,30 +131,10 @@ public class InlineMap extends SpelNodeImpl {
   /**
    * Return whether this map is structurally a constant value.
    * <p>Note that the resulting constant value is created lazily on the
-   * first call to {@link #getValueInternal(ExpressionState)} or
-   * {@link #getConstantValue()}.
+   * first call to {@link #getValueInternal(ExpressionState)}.
    */
   public boolean isConstant() {
     return this.isConstant;
-  }
-
-  /**
-   * Return the cached constant {@link Map} value for this inline map,
-   * lazily creating it on first access.
-   *
-   * @see #isConstant()
-   * @deprecated as of 5.0; this method was only intended for testing purposes
-   */
-  @SuppressWarnings("unchecked")
-  @Deprecated(since = "5.0")
-  public @Nullable Map<Object, Object> getConstantValue() {
-    Assert.state(this.isConstant, "Not a constant");
-    TypedValue result = this.constant;
-    if (result == null) {
-      result = createMap(new ExpressionState(SimpleEvaluationContext.forReadOnlyDataBinding().build()));
-      this.constant = result;
-    }
-    return (Map<Object, Object>) result.getValue();
   }
 
 }

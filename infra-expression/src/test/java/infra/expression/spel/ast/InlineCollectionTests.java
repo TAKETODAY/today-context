@@ -48,16 +48,6 @@ class InlineCollectionTests {
   class InlineListTests {
 
     @Test
-    @SuppressWarnings({ "rawtypes", "unchecked", "deprecation" })
-    void getConstantValue() {
-      infra.expression.spel.ast.InlineList inlineList = parseList("{1, -2, 3, 4}");
-      assertThat(inlineList.isConstant()).isTrue();
-      List list1 = inlineList.getConstantValue();
-      List list2 = inlineList.getValue(expressionState(), List.class);
-      assertThat(list1).containsExactly(1, -2, 3, 4).isSameAs(list2);
-    }
-
-    @Test
     @SuppressWarnings({ "rawtypes", "unchecked" })
     void constantListIsCached() {
       ExpressionState expressionState = expressionState();
@@ -127,16 +117,6 @@ class InlineCollectionTests {
 
   @Nested
   class InlineMapTests {
-
-    @Test
-    @SuppressWarnings({ "rawtypes", "unchecked", "deprecation" })
-    void getConstantValue() {
-      InlineMap inlineMap = parseMap("{1 : 2, 3 : 4}");
-      assertThat(inlineMap.isConstant()).isTrue();
-      Map map1 = inlineMap.getConstantValue();
-      Map map2 = inlineMap.getValue(expressionState(), Map.class);
-      assertThat(map1).isEqualTo(Map.of(1, 2, 3, 4)).isSameAs(map2);
-    }
 
     @Test
     @SuppressWarnings({ "rawtypes", "unchecked" })

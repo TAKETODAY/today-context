@@ -44,7 +44,6 @@ import infra.util.Assert;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MimeType;
 import infra.util.MultiValueMap;
-import infra.util.StringUtils;
 import infra.web.util.UriComponentsBuilder;
 import reactor.core.publisher.Flux;
 
@@ -200,8 +199,7 @@ public final class MockServerHttpRequest extends AbstractServerHttpRequest {
    * @return the created builder
    */
   public static BodyBuilder method(HttpMethod method, URI url) {
-    Assert.notNull(method, "HTTP method is required. " +
-            "For a custom HTTP method, please provide a String HTTP method value.");
+    Assert.notNull(method, "HTTP method is required.");
     return new DefaultBodyBuilder(method, url);
   }
 
@@ -217,22 +215,6 @@ public final class MockServerHttpRequest extends AbstractServerHttpRequest {
    */
   public static BodyBuilder method(HttpMethod method, String uri, Object... vars) {
     return method(method, toUri(uri, vars));
-  }
-
-  /**
-   * Create a builder with a raw HTTP method value value that is outside the
-   * range of {@link HttpMethod} enum values.
-   *
-   * @param httpMethod the HTTP methodValue value
-   * @param uri the URI template for target the URL
-   * @param vars variables to expand into the template
-   * @return the created builder
-   * @deprecated in favor of {@link #method(HttpMethod, String, Object...)}
-   */
-  @Deprecated
-  public static BodyBuilder method(String httpMethod, String uri, Object... vars) {
-    Assert.isTrue(StringUtils.hasText(httpMethod), "HTTP method is required.");
-    return new DefaultBodyBuilder(HttpMethod.valueOf(httpMethod), toUri(uri, vars));
   }
 
   private static URI toUri(String uri, Object[] vars) {
