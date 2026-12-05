@@ -185,10 +185,13 @@ const diagram = `flowchart BT
         WEB["infra-web<br/>Web APIs, Path Matching"]
         WEBCORE["infra-web-core<br/>Shared URI and Web Utilities"]
         WMVC["infra-webmvc<br/>DispatcherHandler, MVC Pattern"]
-        WREACT["infra-http-reactive<br/>Reactive Messages, Client Connectors,<br/>Server Handlers"]
+        WREACT["infra-http-reactive<br/>Shared Reactive HTTP Messages"]
+        REACTCLIENT["infra-http-reactive-client<br/>Reactive Client Connectors"]
+        REACTSERVER["infra-http-reactive-server<br/>Reactive Server Handlers,<br/>ServerHttpMessageWriter"]
         WBSOCK["infra-websocket<br/>WebSocket Client / Server"]
         HTTP["infra-http<br/>Shared HTTP Types and Transport Support"]
-        HTTPCLIENT["infra-http-client<br/>Client Settings and Request Factories"]
+        CLIENTSUPPORT["infra-http-client-support<br/>Shared Client Settings and Builders"]
+        HTTPCLIENT["infra-http-client<br/>Synchronous Request Factories"]
         HTTPSERVER["infra-http-server<br/>Server Request / Response, Path Models"]
         HTTPSERVICE["infra-http-service<br/>Declarative HTTP Interfaces"]
         RESTCLIENT["infra-restclient<br/>RestClient / RestTemplate"]
@@ -267,15 +270,16 @@ const diagram = `flowchart BT
     CORE --> HTTP
     CTX --> WSERV
     HTTP --> WEBCORE
-    HTTP --> HTTPCLIENT
+    HTTP --> CLIENTSUPPORT
     HTTP --> HTTPSERVER
     HTTP --> WREACT
     HTTP --> WCONV
     HTTPSERVER --> WEB
-    HTTPSERVER --> WREACT
+    HTTPSERVER --> REACTSERVER
     WEBCORE --> WEB
     WEBCORE --> RESTCLIENT
     WEBCORE --> WEBCLIENT
+    WEBCORE --> REACTSERVER
     WEB --> WMVC
     WEB --> WSERV
     WEB --> WBSOCK
@@ -283,21 +287,24 @@ const diagram = `flowchart BT
     WMVC --> NETTY
     WSERV --> NETTY
     WSERV --> REACTNETTY
-    WREACT --> REACTNETTY
+    REACTSERVER --> REACTNETTY
+    REACTSERVER -.-> WSERV
+    WREACT --> REACTCLIENT
+    WREACT --> REACTSERVER
     WREACT --> WCODE
-    WREACT --> WEBCLIENT
+    REACTCLIENT --> WEBCLIENT
     WCODE --> WEBCLIENT
+    WCODE -.-> REACTSERVER
     WCONV --> RESTCLIENT
     WCONV --> WMVC
+    CLIENTSUPPORT --> HTTPCLIENT
+    CLIENTSUPPORT --> REACTCLIENT
     HTTPCLIENT --> RESTCLIENT
-    HTTPCLIENT -.-> WREACT
-    HTTPCLIENT -.-> WEBCLIENT
     HTTPCLIENT -.-> WBSOCK
     RESTCLIENT -.-> HTTPSERVICE
     WEBCLIENT -.-> HTTPSERVICE
 
     WEB -.-> APP
-    WREACT -.-> APP
     INTEGRATION --> APP
     PERSIST --> APP
     TX --> APP
@@ -316,9 +323,10 @@ const diagram = `flowchart BT
     style ASPECTS fill:#4527a0,color:#ffffff,stroke:#512da8
     style HTTP fill:#e65100,color:#ffffff,stroke:#ef6c00
     classDef webHttp fill:#e65100,color:#ffffff,stroke:#ef6c00
-    class WEB,WEBCORE,HTTPCLIENT,HTTPSERVER,HTTPSERVICE,RESTCLIENT,WEBCLIENT,WCONV,WCODE webHttp
+    class WEB,WEBCORE,CLIENTSUPPORT,HTTPCLIENT,HTTPSERVER,HTTPSERVICE,RESTCLIENT,WEBCLIENT,WCONV,WCODE webHttp
     style WMVC fill:#bf360c,color:#ffffff,stroke:#d84315
-    style WREACT fill:#d84315,color:#ffffff,stroke:#e64a19
+    classDef reactiveHttp fill:#d84315,color:#ffffff,stroke:#e64a19
+    class WREACT,REACTCLIENT,REACTSERVER reactiveHttp
     style WBSOCK fill:#e64a19,color:#ffffff,stroke:#f4511e
     style WSERV fill:#ef6c00,color:#ffffff,stroke:#f57c00
     style NETTY fill:#f57c00,color:#ffffff,stroke:#fb8c00

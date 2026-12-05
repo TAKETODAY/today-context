@@ -2,7 +2,7 @@
 
 > 版本: {infra-version} · 七层纵向分层架构
 
-Web / HTTP 部分的箭头由被依赖模块指向使用方，虚线表示可选依赖。
+Web / HTTP 部分仅展示主要依赖。箭头由被依赖模块指向使用方，虚线表示可选依赖。
 
 ```mermaid
 graph BT
@@ -15,10 +15,13 @@ graph BT
         WEB["infra-web<br/>Web APIs, Path Matching"]
         WEBCORE["infra-web-core<br/>Shared URI and Web Utilities"]
         WMVC["infra-webmvc<br/>DispatcherHandler, MVC Pattern"]
-        WREACT["infra-http-reactive<br/>Reactive Messages, Client Connectors,<br/>Server Handlers"]
+        WREACT["infra-http-reactive<br/>Shared Reactive HTTP Messages"]
+        REACTCLIENT["infra-http-reactive-client<br/>Reactive Client Connectors"]
+        REACTSERVER["infra-http-reactive-server<br/>Reactive Server Handlers,<br/>ServerHttpMessageWriter"]
         WBSOCK["infra-websocket<br/>WebSocket Client / Server"]
         HTTP["infra-http<br/>Shared HTTP Types and Transport Support"]
-        HTTPCLIENT["infra-http-client<br/>Client Settings and Request Factories"]
+        CLIENTSUPPORT["infra-http-client-support<br/>Shared Client Settings and Builders"]
+        HTTPCLIENT["infra-http-client<br/>Synchronous Request Factories"]
         HTTPSERVER["infra-http-server<br/>Server Request / Response, Path Models"]
         HTTPSERVICE["infra-http-service<br/>Declarative HTTP Interfaces"]
         RESTCLIENT["infra-restclient<br/>RestClient / RestTemplate"]
@@ -93,15 +96,16 @@ graph BT
     CORE --> HTTP
     CTX --> WSERV
     HTTP --> WEBCORE
-    HTTP --> HTTPCLIENT
+    HTTP --> CLIENTSUPPORT
     HTTP --> HTTPSERVER
     HTTP --> WREACT
     HTTP --> WCONV
     HTTPSERVER --> WEB
-    HTTPSERVER --> WREACT
+    HTTPSERVER --> REACTSERVER
     WEBCORE --> WEB
     WEBCORE --> RESTCLIENT
     WEBCORE --> WEBCLIENT
+    WEBCORE --> REACTSERVER
     WEB --> WMVC
     WEB --> WSERV
     WEB --> WBSOCK
@@ -109,21 +113,24 @@ graph BT
     WMVC --> NETTY
     WSERV --> NETTY
     WSERV --> REACTNETTY
-    WREACT --> REACTNETTY
+    REACTSERVER --> REACTNETTY
+    REACTSERVER -.-> WSERV
+    WREACT --> REACTCLIENT
+    WREACT --> REACTSERVER
     WREACT --> WCODE
-    WREACT --> WEBCLIENT
+    REACTCLIENT --> WEBCLIENT
     WCODE --> WEBCLIENT
+    WCODE -.-> REACTSERVER
     WCONV --> RESTCLIENT
     WCONV --> WMVC
+    CLIENTSUPPORT --> HTTPCLIENT
+    CLIENTSUPPORT --> REACTCLIENT
     HTTPCLIENT --> RESTCLIENT
-    HTTPCLIENT -.-> WREACT
-    HTTPCLIENT -.-> WEBCLIENT
     HTTPCLIENT -.-> WBSOCK
     RESTCLIENT -.-> HTTPSERVICE
     WEBCLIENT -.-> HTTPSERVICE
 
     WEB -.-> APP
-    WREACT -.-> APP
     INTEGRATION --> APP
     PERSIST --> APP
     TX --> APP
@@ -145,5 +152,5 @@ graph BT
 | **AOP** | JDK/CGLIB 代理、@AspectJ | `infra-aop`, `infra-aspects` |
 | **Context / IoC** | ApplicationContext、事件、条件配置、调度、校验 | `infra-context` |
 | **Data** | JDBC 抽象、事务管理、轻量 ORM、缓存 | `infra-jdbc`, `infra-tx`, `infra-persistence` |
-| **Web / HTTP** | 共享 HTTP 模型、客户端实现、服务端抽象、响应式适配与 MVC | `infra-http`, `infra-http-client`, `infra-http-server`, `infra-http-reactive`, `infra-restclient`, `infra-webclient`, `infra-webmvc` |
+| **Web / HTTP** | 共享 HTTP 模型、客户端实现、服务端抽象、响应式编解码与 MVC | `infra-http`, `infra-http-client-support`, `infra-http-client`, `infra-http-server`, `infra-http-reactive`, `infra-http-reactive-client`, `infra-http-reactive-server`, `infra-http-codec`, `infra-restclient`, `infra-webclient`, `infra-webmvc` |
 | **Application** | 应用启动、自动配置、健康检查 | `infra-app`, `infra-starter-*` |
