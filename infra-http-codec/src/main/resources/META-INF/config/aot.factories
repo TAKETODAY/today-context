@@ -1,0 +1,2 @@
+infra.aot.hint.RuntimeHintsRegistrar= \
+infra.http.codec.support.BaseDefaultCodecs$ServerResourceWriterRuntimeHints

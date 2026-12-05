@@ -21,6 +21,7 @@ import infra.http.MediaType;
 import infra.http.codec.ClientCodecConfigurer;
 import infra.http.codec.DecoderHttpMessageReader;
 import infra.http.codec.EncoderHttpMessageWriter;
+import infra.http.codec.ResourceHttpMessageWriter;
 import infra.http.codec.ServerCodecConfigurer;
 import infra.http.codec.ServerSentEventHttpMessageReader;
 import infra.http.codec.ServerSentEventHttpMessageWriter;
@@ -31,6 +32,14 @@ import infra.test.classpath.ClassPathExclusions;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class OptionalCodecConfigurerTests {
+
+  @Test
+  @ClassPathExclusions(packages = "infra.http.reactive.server")
+  void usesGenericResourceWriterWithoutReactiveServer() {
+    assertThat(ServerCodecConfigurer.create().getWriters())
+            .filteredOn(ResourceHttpMessageWriter.class::isInstance)
+            .singleElement().isExactlyInstanceOf(ResourceHttpMessageWriter.class);
+  }
 
   @Test
   @ClassPathExclusions({ "jackson-databind-*.jar", "protobuf-java-*.jar", "netty-buffer-*.jar" })

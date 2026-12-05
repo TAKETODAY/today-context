@@ -20,13 +20,18 @@ package infra.http.codec.support;
 
 import org.jspecify.annotations.Nullable;
 
+import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
+import infra.aot.hint.ExecutableMode;
+import infra.aot.hint.RuntimeHints;
+import infra.aot.hint.RuntimeHintsRegistrar;
 import infra.core.codec.AbstractDataBufferDecoder;
 import infra.core.codec.ByteArrayDecoder;
 import infra.core.codec.ByteArrayEncoder;
@@ -51,6 +56,7 @@ import infra.http.codec.HttpMessageReader;
 import infra.http.codec.HttpMessageWriter;
 import infra.http.codec.ResourceHttpMessageReader;
 import infra.http.codec.ResourceHttpMessageWriter;
+import infra.http.codec.ServerCodecConfigurer.ServerDefaultCodecs;
 import infra.http.codec.ServerSentEventHttpMessageReader;
 import infra.http.codec.ServerSentEventHttpMessageWriter;
 import infra.http.codec.cbor.JacksonCborDecoder;
@@ -134,6 +140,8 @@ class BaseDefaultCodecs implements CodecConfigurer.DefaultCodecs, CodecConfigure
 
   private boolean registerDefaults = true;
 
+  private final @Nullable UnaryOperator<HttpMessageWriter<?>> defaultTypedWriterMapper;
+
   // The default reader and writer instances to use
 
   private final List<HttpMessageReader<?>> typedReaders = new ArrayList<>();
@@ -145,6 +153,11 @@ class BaseDefaultCodecs implements CodecConfigurer.DefaultCodecs, CodecConfigure
   private final List<HttpMessageWriter<?>> objectWriters = new ArrayList<>();
 
   BaseDefaultCodecs() {
+    this((UnaryOperator<HttpMessageWriter<?>>) null);
+  }
+
+  BaseDefaultCodecs(@Nullable UnaryOperator<HttpMessageWriter<?>> defaultTypedWriterMapper) {
+    this.defaultTypedWriterMapper = defaultTypedWriterMapper;
     initReaders();
     initWriters();
   }
@@ -186,6 +199,7 @@ class BaseDefaultCodecs implements CodecConfigurer.DefaultCodecs, CodecConfigure
     this.maxInMemorySize = other.maxInMemorySize;
     this.enableLoggingRequestDetails = other.enableLoggingRequestDetails;
     this.registerDefaults = other.registerDefaults;
+    this.defaultTypedWriterMapper = other.defaultTypedWriterMapper;
     this.typedReaders.addAll(other.typedReaders);
     this.objectReaders.addAll(other.objectReaders);
     this.typedWriters.addAll(other.typedWriters);
@@ -549,23 +563,35 @@ class BaseDefaultCodecs implements CodecConfigurer.DefaultCodecs, CodecConfigure
       return Collections.emptyList();
     }
     List<HttpMessageWriter<?>> writers = new ArrayList<>();
-    addCodec(writers, new EncoderHttpMessageWriter<>(new ByteArrayEncoder()));
-    addCodec(writers, new EncoderHttpMessageWriter<>(new ByteBufferEncoder()));
-    addCodec(writers, new EncoderHttpMessageWriter<>(new DataBufferEncoder()));
+    addDefaultTypedWriter(writers, new EncoderHttpMessageWriter<>(new ByteArrayEncoder()));
+    addDefaultTypedWriter(writers, new EncoderHttpMessageWriter<>(new ByteBufferEncoder()));
+    addDefaultTypedWriter(writers, new EncoderHttpMessageWriter<>(new DataBufferEncoder()));
     if (NETTY_BYTE_BUF_PRESENT) {
-      addCodec(writers, new EncoderHttpMessageWriter<>(new NettyByteBufEncoder()));
+      addDefaultTypedWriter(writers, new EncoderHttpMessageWriter<>(new NettyByteBufEncoder()));
     }
-    addCodec(writers, new ResourceHttpMessageWriter());
-    addCodec(writers, new EncoderHttpMessageWriter<>(CharSequenceEncoder.textPlainOnly()));
+    if (this instanceof ServerDefaultCodecs && ServerResourceWriter.CONSTRUCTOR != null) {
+      addDefaultTypedWriter(writers, ServerResourceWriter.create(ServerResourceWriter.CONSTRUCTOR));
+    }
+    else {
+      addDefaultTypedWriter(writers, new ResourceHttpMessageWriter());
+    }
+    addDefaultTypedWriter(writers, new EncoderHttpMessageWriter<>(CharSequenceEncoder.textPlainOnly()));
     if (isPresent(Feature.PROTOBUF)) {
-      addCodec(writers, new ProtobufHttpMessageWriter(this.protobufEncoder != null ?
+      addDefaultTypedWriter(writers, new ProtobufHttpMessageWriter(this.protobufEncoder != null ?
               (ProtobufEncoder) this.protobufEncoder : new ProtobufEncoder()));
     }
 
-    addCodec(writers, new MultipartHttpMessageWriter(this::getPartWriters, new FormHttpMessageWriter()));
-    addCodec(writers, new PartEventHttpMessageWriter());
-    addCodec(writers, new PartHttpMessageWriter());
+    addDefaultTypedWriter(writers, new MultipartHttpMessageWriter(this::getPartWriters, new FormHttpMessageWriter()));
+    addDefaultTypedWriter(writers, new PartEventHttpMessageWriter());
+    addDefaultTypedWriter(writers, new PartHttpMessageWriter());
     return writers;
+  }
+
+  private void addDefaultTypedWriter(List<HttpMessageWriter<?>> writers, HttpMessageWriter<?> writer) {
+    if (defaultTypedWriterMapper != null) {
+      writer = defaultTypedWriterMapper.apply(writer);
+    }
+    addCodec(writers, writer);
   }
 
   private List<HttpMessageWriter<?>> getPartWriters() {
@@ -744,6 +770,44 @@ class BaseDefaultCodecs implements CodecConfigurer.DefaultCodecs, CodecConfigure
       this.gsonEncoder = new GsonEncoder();
     }
     return this.gsonEncoder;
+  }
+
+  private static final class ServerResourceWriter {
+
+    private static final String CLASS_NAME = "infra.http.reactive.server.ServerResourceHttpMessageWriter";
+
+    private static final @Nullable Constructor<? extends ResourceHttpMessageWriter> CONSTRUCTOR = findConstructor();
+
+    private static @Nullable Constructor<? extends ResourceHttpMessageWriter> findConstructor() {
+      Class<?> writerType = ClassUtils.load(CLASS_NAME, BaseDefaultCodecs.class.getClassLoader());
+      if (writerType == null) {
+        return null;
+      }
+      try {
+        return writerType.asSubclass(ResourceHttpMessageWriter.class).getConstructor();
+      }
+      catch (NoSuchMethodException ex) {
+        throw new IllegalStateException("No default constructor for " + CLASS_NAME, ex);
+      }
+    }
+
+    private static ResourceHttpMessageWriter create(Constructor<? extends ResourceHttpMessageWriter> constructor) {
+      try {
+        return constructor.newInstance();
+      }
+      catch (ReflectiveOperationException ex) {
+        throw new IllegalStateException("Failed to instantiate " + CLASS_NAME, ex);
+      }
+    }
+  }
+
+  static class ServerResourceWriterRuntimeHints implements RuntimeHintsRegistrar {
+
+    @Override
+    public void registerHints(RuntimeHints hints, @Nullable ClassLoader classLoader) {
+      hints.reflection().registerTypeIfPresent(classLoader, ServerResourceWriter.CLASS_NAME,
+              hint -> hint.withConstructor(List.of(), ExecutableMode.INVOKE));
+    }
   }
 
   /**

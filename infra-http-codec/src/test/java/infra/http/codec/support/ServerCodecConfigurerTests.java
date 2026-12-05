@@ -67,6 +67,7 @@ import infra.http.codec.protobuf.ProtobufDecoder;
 import infra.http.codec.protobuf.ProtobufHttpMessageWriter;
 import infra.http.codec.smile.JacksonSmileDecoder;
 import infra.http.codec.smile.JacksonSmileEncoder;
+import infra.http.reactive.server.ServerResourceHttpMessageWriter;
 import infra.util.MimeType;
 import reactor.core.publisher.Flux;
 
@@ -114,7 +115,7 @@ class ServerCodecConfigurerTests {
     assertThat(getNextEncoder(writers).getClass()).isEqualTo(ByteBufferEncoder.class);
     assertThat(getNextEncoder(writers).getClass()).isEqualTo(DataBufferEncoder.class);
     assertThat(getNextEncoder(writers).getClass()).isEqualTo(NettyByteBufEncoder.class);
-    assertThat(writers.get(index.getAndIncrement()).getClass()).isEqualTo(ResourceHttpMessageWriter.class);
+    assertThat(writers.get(index.getAndIncrement())).isExactlyInstanceOf(ServerResourceHttpMessageWriter.class);
     assertStringEncoder(getNextEncoder(writers), true);
     assertThat(writers.get(index.getAndIncrement()).getClass()).isEqualTo(ProtobufHttpMessageWriter.class);
     assertThat(writers.get(this.index.getAndIncrement()).getClass()).isEqualTo(MultipartHttpMessageWriter.class);
@@ -125,6 +126,16 @@ class ServerCodecConfigurerTests {
     assertThat(getNextEncoder(writers).getClass()).isEqualTo(JacksonCborEncoder.class);
     assertSseWriter(writers);
     assertStringEncoder(getNextEncoder(writers), false);
+  }
+
+  @Test
+  void mapsTheDetectedDefaultWriter() {
+    var resourceWriter = new ResourceHttpMessageWriter(1024);
+    var configurer = new DefaultServerCodecConfigurer(writer ->
+            writer instanceof ServerResourceHttpMessageWriter ? resourceWriter : writer);
+
+    assertThat(configurer.clone().getWriters()).filteredOn(ResourceHttpMessageWriter.class::isInstance)
+            .singleElement().isSameAs(resourceWriter);
   }
 
   @Test

@@ -43,6 +43,9 @@ import reactor.core.scheduler.Schedulers;
 
 /**
  * Writes resources in a server response, including byte ranges requested by the client.
+ *
+ * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
+ * @since 1.0
  */
 public class ServerResourceHttpMessageWriter extends ResourceHttpMessageWriter implements ServerHttpMessageWriter<Resource> {
 

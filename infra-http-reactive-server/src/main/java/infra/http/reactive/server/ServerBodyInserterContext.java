@@ -31,6 +31,7 @@ import reactor.core.publisher.Mono;
 /**
  * Supplies the current request to a selected {@link ServerHttpMessageWriter}
  * when a body inserter writes to a server response.
+ * Use {@link infra.http.codec.ServerCodecConfigurer#create()} to configure the default server writers.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @since 1.0

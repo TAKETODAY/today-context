@@ -72,7 +72,8 @@ public interface ServerCodecConfigurer extends CodecConfigurer {
   ServerCodecConfigurer clone();
 
   /**
-   * Static factory method for a {@code ServerCodecConfigurer}.
+   * Create a {@code ServerCodecConfigurer}. If the reactive server resource writer
+   * is on the classpath, it is used in place of the generic resource writer.
    */
   static ServerCodecConfigurer create() {
     return new DefaultServerCodecConfigurer();

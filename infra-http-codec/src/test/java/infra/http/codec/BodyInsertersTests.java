@@ -45,13 +45,13 @@ import infra.core.io.buffer.DefaultDataBuffer;
 import infra.core.io.buffer.DefaultDataBufferFactory;
 import infra.http.HttpMethod;
 import infra.http.HttpRange;
+import infra.http.HttpStatus;
 import infra.http.MediaType;
 import infra.http.ServerSentEvent;
 import infra.http.codec.json.JacksonJsonEncoder;
 import infra.http.codec.multipart.MultipartHttpMessageWriter;
 import infra.http.reactive.ReactiveHttpOutputMessage;
 import infra.http.reactive.server.ServerBodyInserterContext;
-import infra.http.reactive.server.ServerResourceHttpMessageWriter;
 import infra.http.reactive.server.ServerHttpResponse;
 import infra.test.classpath.resources.WithResource;
 import infra.util.LinkedMultiValueMap;
@@ -273,8 +273,9 @@ class BodyInsertersTests {
             .build();
     MockServerHttpResponse response = new MockServerHttpResponse();
     Mono<Void> result = inserter.insert(response, new ServerBodyInserterContext(request,
-            List.of(new ServerResourceHttpMessageWriter()), hints));
+            ServerCodecConfigurer.create().getWriters(), hints));
     StepVerifier.create(result).expectComplete().verify();
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.PARTIAL_CONTENT);
 
     byte[] allBytes = Files.readAllBytes(body.getFile().toPath());
     byte[] expectedBytes = new byte[allBytes.length - rangeStart];

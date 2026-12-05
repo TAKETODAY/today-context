@@ -21,6 +21,7 @@ package infra.http.codec.support;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.UnaryOperator;
 
 import infra.core.codec.Encoder;
 import infra.http.codec.HttpMessageWriter;
@@ -40,7 +41,8 @@ class ServerDefaultCodecsImpl extends BaseDefaultCodecs implements ServerCodecCo
 
   private @Nullable Encoder<?> sseEncoder;
 
-  ServerDefaultCodecsImpl() {
+  ServerDefaultCodecsImpl(@Nullable UnaryOperator<HttpMessageWriter<?>> defaultTypedWriterMapper) {
+    super(defaultTypedWriterMapper);
   }
 
   ServerDefaultCodecsImpl(ServerDefaultCodecsImpl other) {

@@ -26,9 +26,12 @@ import java.util.Map;
 
 import infra.core.ResolvableType;
 import infra.core.codec.CharSequenceEncoder;
+import infra.core.io.Resource;
 import infra.http.MediaType;
 import infra.http.codec.BodyInserters;
 import infra.http.codec.EncoderHttpMessageWriter;
+import infra.http.codec.ResourceHttpMessageWriter;
+import infra.http.codec.ServerCodecConfigurer;
 import infra.web.testfixture.http.server.reactive.MockServerHttpRequest;
 import infra.web.testfixture.http.server.reactive.MockServerHttpResponse;
 import reactor.core.publisher.Mono;
@@ -38,6 +41,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ServerBodyInserterContextTests {
 
   private static final Duration TIMEOUT = Duration.ofSeconds(5);
+
+  @Test
+  void configuresResourceWriterAsAnOverridableDefault() {
+    var configurer = ServerCodecConfigurer.create();
+    var resourceType = ResolvableType.forClass(Resource.class);
+
+    assertThat(configurer.getWriters()).filteredOn(ResourceHttpMessageWriter.class::isInstance)
+            .singleElement().isInstanceOf(ServerResourceHttpMessageWriter.class);
+    var clone = configurer.clone();
+    var customWriter = new ResourceHttpMessageWriter(1024);
+    clone.customCodecs().register(customWriter);
+    assertThat(clone.getWriters()).filteredOn(writer -> writer.canWrite(resourceType, null))
+            .first().isSameAs(customWriter);
+
+    clone.registerDefaults(false);
+    assertThat(clone.getWriters()).containsExactly(customWriter);
+    clone.registerDefaults(true);
+    assertThat(clone.getWriters()).anyMatch(ServerResourceHttpMessageWriter.class::isInstance);
+  }
 
   @Test
   void suppliesRequestAndResponseToSelectedServerWriter() {

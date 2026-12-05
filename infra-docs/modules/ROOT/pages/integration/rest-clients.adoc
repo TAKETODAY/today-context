@@ -360,11 +360,6 @@ parts.add("xmlPart", new HttpEntity<>(myBean, headers));
 原先直接依赖 `infra-http-reactive` 来使用 `ClientHttpConnector` 的项目，需改为依赖 `infra-http-reactive-client`。
 `infra-http-reactive` 仅提供两端共享的流式消息接口。
 
-服务端的 `HttpHandler` 和响应式请求、响应类型由 `infra-http-reactive-server` 提供；
-`ReactorHttpHandlerAdapter` 由 `infra-web-reactor-server` 提供。直接使用服务端正文编解码时，显式添加 `infra-http-codec`。
-原来调用 `ResourceHttpMessageWriter` 的服务端重载处理 `Range` 的代码，改用 `ServerResourceHttpMessageWriter`；
-通过 `BodyInserter` 写资源时，在 `ServerBodyInserterContext` 的 writer 列表中注册该 writer。
-
 `WebClient` 支持以下内容：
 
 * 非阻塞 I/O
@@ -374,6 +369,29 @@ parts.add("xmlPart", new HttpEntity<>(myBean, headers));
 * 同步和异步交互
 * 向上流式传输或从服务器向下流式传输
 
+[[reactive-server-resource-writing]]
+=== 响应式服务端资源写入
+
+`infra-http-reactive-server` 提供 `HttpHandler` 和响应式请求、响应类型，`infra-web-reactor-server` 提供 `ReactorHttpHandlerAdapter`。
+使用 `BodyInserter` 等服务端正文编解码功能时，需要显式添加 `infra-http-codec`；只收发 `DataBuffer` 时不需要添加它。
+
+类路径上存在 `ServerResourceHttpMessageWriter` 时，`ServerCodecConfigurer.create()` 会将它用作默认资源写入器，无需手动注册。
+缺少该实现时，服务端配置器会回退到普通的 `ResourceHttpMessageWriter`。客户端配置器始终使用普通实现作为默认资源写入器。
+
+在初始化时构建写入器列表，并在每次请求时通过 `ServerBodyInserterContext` 将当前请求传给写入器。这样，写入器才能读取 `Range` 请求头：
+
+[source,java]
+----
+Resource resource = new FileSystemResource("downloads/example.txt");
+var writers = ServerCodecConfigurer.create().getWriters();
+var inserter = BodyInserters.fromResource(resource);
+
+HttpHandler handler = (request, response) ->
+        inserter.insert(response, new ServerBodyInserterContext(request, writers, Map.of()));
+----
+
+可满足的范围请求返回 `206 Partial Content`；无法满足的范围请求返回 `416 Range Not Satisfiable`。
+原来直接调用 `ResourceHttpMessageWriter` 的服务端重载来处理 `Range` 的代码，可改用 `ServerResourceHttpMessageWriter`。
 
 [[rest-resttemplate]]
 == `RestTemplate`

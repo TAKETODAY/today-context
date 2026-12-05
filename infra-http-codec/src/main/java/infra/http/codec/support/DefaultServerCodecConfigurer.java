@@ -18,6 +18,11 @@
 
 package infra.http.codec.support;
 
+import org.jspecify.annotations.Nullable;
+
+import java.util.function.UnaryOperator;
+
+import infra.http.codec.HttpMessageWriter;
 import infra.http.codec.ServerCodecConfigurer;
 
 /**
@@ -30,7 +35,18 @@ import infra.http.codec.ServerCodecConfigurer;
 public class DefaultServerCodecConfigurer extends BaseCodecConfigurer implements ServerCodecConfigurer {
 
   public DefaultServerCodecConfigurer() {
-    super(new ServerDefaultCodecsImpl());
+    this((UnaryOperator<HttpMessageWriter<?>>) null);
+  }
+
+  /**
+   * Create a configurer with substitutions for the built-in typed writers.
+   * The operator is applied to the selected defaults before codec configuration
+   * whenever the defaults are initialized.
+   *
+   * @param defaultTypedWriterMapper returns the given writer or a new writer to use in its place
+   */
+  public DefaultServerCodecConfigurer(@Nullable UnaryOperator<HttpMessageWriter<?>> defaultTypedWriterMapper) {
+    super(new ServerDefaultCodecsImpl(defaultTypedWriterMapper));
   }
 
   private DefaultServerCodecConfigurer(BaseCodecConfigurer other) {
