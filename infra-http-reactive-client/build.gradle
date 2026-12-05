@@ -4,7 +4,7 @@ description = "Reactive HTTP clients and connectors"
 
 dependencies {
   api(project(":infra-http-reactive"))
-  api(project(":infra-http-client"))
+  api(project(":infra-http-client-support"))
 
   optional(project(":infra-context"))
   optional("io.projectreactor.netty:reactor-netty-http")
@@ -19,6 +19,6 @@ dependencies {
   testImplementation(project(":infra-test-support"))
   testImplementation(project(":infra-webclient"))
   testImplementation("io.projectreactor:reactor-test")
-  testImplementation(testFixtures(project(":infra-http-client")))
+  testImplementation(testFixtures(project(":infra-web-netty-server")))
   testFixturesApi(project(":infra-web-core"))
 }

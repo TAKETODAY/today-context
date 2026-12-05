@@ -1,0 +1,15 @@
+description = "Shared HTTP client settings and transport builders"
+
+dependencies {
+  api(project(":infra-http"))
+
+  optional(project(":infra-context"))
+  optional("io.projectreactor.netty:reactor-netty-http")
+  optional("org.apache.httpcomponents.client5:httpclient5")
+
+  annotationProcessor(project(":infra-build:infra-configuration-processor"))
+  annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
+
+  testImplementation(project(":infra-app"))
+  testImplementation(project(":infra-test"))
+}

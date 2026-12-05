@@ -42,6 +42,7 @@ import infra.http.client.ClientHttpRequestFactoryBuilderCustomizer;
 import infra.http.client.HttpClientSettings;
 import infra.http.client.HttpComponentsClientHttpRequestFactoryBuilder;
 import infra.http.client.HttpRedirects;
+import infra.http.client.JdkClientHttpRequestFactory;
 import infra.http.client.JdkClientHttpRequestFactoryBuilder;
 import infra.test.util.ReflectionTestUtils;
 
@@ -69,6 +70,13 @@ class ImperativeHttpClientAutoConfigurationTests {
     this.contextRunner.withPropertyValues("http.clients.imperative.factory=jdk")
             .run((context) -> assertThat(context.getBean(ClientHttpRequestFactoryBuilder.class))
                     .isInstanceOf(JdkClientHttpRequestFactoryBuilder.class));
+  }
+
+  @Test
+  void createsTheConfiguredImperativeRequestFactory() {
+    this.contextRunner.withPropertyValues("http.clients.imperative.factory=jdk")
+            .run(context -> assertThat(context.getBean(ClientHttpRequestFactory.class))
+                    .isInstanceOf(JdkClientHttpRequestFactory.class));
   }
 
   @Test

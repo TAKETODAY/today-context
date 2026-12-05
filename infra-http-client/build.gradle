@@ -1,10 +1,7 @@
-apply plugin: "java-test-fixtures"
-
 description = "TODAY Infrastructure HTTP Client"
 
 dependencies {
-  api(project(":infra-core"))
-  api(project(":infra-http"))
+  api(project(":infra-http-client-support"))
 
   optional("org.apache.httpcomponents.client5:httpclient5")
   optional("org.apache.httpcomponents.core5:httpcore5")
@@ -27,8 +24,5 @@ dependencies {
   testImplementation("org.apache.httpcomponents.client5:httpclient5")
   testImplementation("io.projectreactor.netty:reactor-netty-http")
 
-  testFixturesApi("com.squareup.okhttp3:mockwebserver")
-  testFixturesApi(testFixtures(project(":infra-core")))
-  testFixturesApi(project(":infra-web-server"))
-  testFixturesApi(project(":infra-web-netty-server"))
+  testImplementation(testFixtures(project(":infra-web-netty-server")))
 }

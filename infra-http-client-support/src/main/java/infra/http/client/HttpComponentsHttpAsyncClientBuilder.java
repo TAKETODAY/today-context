@@ -37,7 +37,7 @@ import java.util.function.Function;
 import infra.core.ssl.SslBundle;
 import infra.util.Assert;
 
-import static infra.http.client.HttpComponentsHttpClientBuilder.createConnectionConfig;
+import static infra.http.client.HttpComponentsConnectionConfig.createConnectionConfig;
 
 /**
  * Builder that can be used to create a

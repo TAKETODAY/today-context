@@ -1,5 +1,5 @@
 /**
- * Auto-configuration for client-side HTTP.
+ * Auto-configuration for imperative HTTP clients.
  */
 @NullMarked
 package infra.http.client.config;

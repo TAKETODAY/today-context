@@ -32,11 +32,12 @@ import org.apache.hc.core5.http.io.SocketConfig;
 import org.jspecify.annotations.Nullable;
 
 import java.net.http.HttpClient;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 import infra.core.ssl.SslBundle;
 import infra.util.Assert;
+
+import static infra.http.client.HttpComponentsConnectionConfig.createConnectionConfig;
 
 /**
  * Builder that can be used to create an
@@ -231,20 +232,6 @@ public final class HttpComponentsHttpClientBuilder {
   private SocketConfig createSocketConfig() {
     SocketConfig.Builder builder = SocketConfig.custom();
     this.socketConfigCustomizer.accept(builder);
-    return builder.build();
-  }
-
-  static ConnectionConfig createConnectionConfig(HttpClientSettings settings, Consumer<ConnectionConfig.Builder> connectionConfigCustomizer) {
-    ConnectionConfig.Builder builder = ConnectionConfig.custom();
-    if (settings.connectTimeout() != null) {
-      builder.setConnectTimeout(settings.connectTimeout().toMillis(), TimeUnit.MILLISECONDS);
-    }
-
-    if (settings.readTimeout() != null) {
-      builder.setSocketTimeout((int) settings.readTimeout().toMillis(), TimeUnit.MILLISECONDS);
-    }
-
-    connectionConfigCustomizer.accept(builder);
     return builder.build();
   }
 

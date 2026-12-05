@@ -51,6 +51,7 @@ include 'infra-websocket'
 include 'infra-messaging'
 
 include 'infra-http'
+include 'infra-http-client-support'
 include 'infra-http-client'
 include 'infra-http-server'
 include 'infra-http-codec'
