@@ -411,7 +411,7 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
     if (CollectionUtils.isEmpty(interceptors)) {
       return handler;
     }
-    return new HandlerExecutionChain(handler, interceptors.toArray(new HandlerInterceptor[interceptors.size()]));
+    return new HandlerExecutionChain(handler, interceptors);
   }
 
   protected HandlerInterceptor @Nullable [] getHandlerInterceptors(Object handler) {
@@ -472,8 +472,7 @@ public abstract class AbstractHandlerMapping extends ApplicationObjectSupport
       if (interceptors.isEmpty()) {
         return preFlightHandler;
       }
-      return new HandlerExecutionChain(preFlightHandler,
-              interceptors.toArray(new HandlerInterceptor[interceptors.size()]));
+      return new HandlerExecutionChain(preFlightHandler, interceptors);
     }
     return getHandlerExecutionChain(handler, new CorsInterceptor(config));
   }

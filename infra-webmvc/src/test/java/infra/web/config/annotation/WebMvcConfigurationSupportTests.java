@@ -24,7 +24,6 @@ import org.junit.jupiter.api.Test;
 
 import java.security.Principal;
 import java.time.Duration;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -128,11 +127,10 @@ class WebMvcConfigurationSupportTests {
             new MockServerHttpExchange(new MockRequest("GET", "/")));
 
     assertThat(chain).isNotNull();
-    HandlerInterceptor[] interceptors = chain.getInterceptors();
-    assertThat(interceptors).isNotNull();
+    List<HandlerInterceptor> interceptors = chain.getInterceptors();
     assertThat(interceptors).hasSize(2);
-    assertThat(interceptors[0].getClass().getSimpleName()).isEqualTo("CorsInterceptor");
-    assertThat(interceptors[1].getClass()).isEqualTo(LocaleChangeInterceptor.class);
+    assertThat(interceptors.get(0).getClass().getSimpleName()).isEqualTo("CorsInterceptor");
+    assertThat(interceptors.get(1)).isExactlyInstanceOf(LocaleChangeInterceptor.class);
 
     Map<RequestMappingInfo, HandlerMethod> map = rmHandlerMapping.getHandlerMethods();
     assertThat(map).hasSize(2);
@@ -161,10 +159,9 @@ class WebMvcConfigurationSupportTests {
     assertThat(chain).isNotNull();
     assertThat(chain.getRawHandler()).isNotNull();
     interceptors = chain.getInterceptors();
-    assertThat(interceptors.length).as(Arrays.toString(interceptors)).isEqualTo(2);
-    assertThat(interceptors[0].getClass().getSimpleName()).isEqualTo("CorsInterceptor");
-    // PathExposingHandlerInterceptor at interceptors[1]
-    assertThat(interceptors[1].getClass()).isEqualTo(LocaleChangeInterceptor.class);
+    assertThat(interceptors).hasSize(2);
+    assertThat(interceptors.get(0).getClass().getSimpleName()).isEqualTo("CorsInterceptor");
+    assertThat(interceptors.get(1)).isExactlyInstanceOf(LocaleChangeInterceptor.class);
 
   }
 

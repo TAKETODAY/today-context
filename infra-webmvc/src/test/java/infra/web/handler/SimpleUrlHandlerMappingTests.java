@@ -156,11 +156,8 @@ public class SimpleUrlHandlerMappingTests {
             null, request, new MockResponse());
     Object handler = mapping.getHandler(context);
     if (handler instanceof HandlerExecutionChain chain) {
-      HandlerInterceptor[] interceptors = chain.getInterceptors();
-      if (interceptors != null) {
-        for (HandlerInterceptor interceptor : interceptors) {
-          interceptor.preProcessing(context, chain.getRawHandler());
-        }
+      for (HandlerInterceptor interceptor : chain.getInterceptors()) {
+        interceptor.preProcessing(context, chain.getRawHandler());
       }
     }
 

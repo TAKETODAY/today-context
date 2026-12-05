@@ -20,6 +20,9 @@ package infra.web.handler;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import infra.web.HandlerAdapter;
 import infra.web.HandlerInterceptor;
 import infra.web.InterceptorChain;
@@ -45,26 +48,26 @@ class HandlerExecutionChainTests {
     HandlerExecutionChain chain = new HandlerExecutionChain(handler);
 
     assertThat(chain.getRawHandler()).isSameAs(handler);
-    assertThat(chain.getInterceptors()).isNull();
+    assertThat(chain.getInterceptors()).isEmpty();
   }
 
   @Test
-  void constructorWithHandlerAndInterceptors() {
+  void constructorRetainsInterceptorList() {
     Object handler = new Object();
-    HandlerInterceptor[] interceptors = new HandlerInterceptor[] { mock(HandlerInterceptor.class), mock(HandlerInterceptor.class) };
+    HandlerInterceptor first = mock(HandlerInterceptor.class);
+    HandlerInterceptor second = mock(HandlerInterceptor.class);
+    var interceptors = new ArrayList<>(List.of(first, second));
 
     HandlerExecutionChain chain = new HandlerExecutionChain(handler, interceptors);
 
     assertThat(chain.getRawHandler()).isSameAs(handler);
-    assertThat(chain.getInterceptors()).isSameAs(interceptors);
+    assertThat(chain.getInterceptors()).isSameAs(interceptors).containsExactly(first, second);
   }
 
   @Test
   void toStringReturnsFormattedString() {
     Object handler = new Object();
-    HandlerInterceptor[] interceptors = new HandlerInterceptor[] { mock(HandlerInterceptor.class) };
-
-    HandlerExecutionChain chain = new HandlerExecutionChain(handler, interceptors);
+    HandlerExecutionChain chain = new HandlerExecutionChain(handler, List.of(mock(HandlerInterceptor.class)));
 
     String result = chain.toString();
 
@@ -106,7 +109,8 @@ class HandlerExecutionChainTests {
     ServerHttpExchange request = mock(ServerHttpExchange.class);
     Object result = new Object();
     HandlerInterceptor interceptor = mock(HandlerInterceptor.class);
-    HandlerExecutionChain chain = new HandlerExecutionChain(new Object(), new HandlerInterceptor[] { interceptor });
+    HandlerExecutionChain chain = new HandlerExecutionChain(new Object(), new ArrayList<>());
+    chain.getInterceptors().add(interceptor);
 
     given(interceptor.intercept(same(request), any())).willReturn(result);
 
@@ -124,7 +128,7 @@ class HandlerExecutionChainTests {
     Object outerResult = new Object();
     Object innerResult = new Object();
     HandlerInterceptor interceptor = mock(HandlerInterceptor.class);
-    HandlerExecutionChain chain = new HandlerExecutionChain(handler, new HandlerInterceptor[] { interceptor });
+    HandlerExecutionChain chain = new HandlerExecutionChain(handler, List.of(interceptor));
 
     given(outerAdapter.handle(outerRequest, handler)).willReturn(outerResult);
     given(innerAdapter.handle(innerRequest, handler)).willReturn(innerResult);

@@ -18,13 +18,19 @@ package infra.web;
 
 import org.jspecify.annotations.Nullable;
 
+import java.util.Collections;
+import java.util.List;
+
+import infra.lang.Unmodifiable;
 import infra.web.handler.HandlerWrapper;
 import infra.web.handler.method.HandlerMethod;
 
 /**
- * Represents a chain of {@link HandlerInterceptor}s that are executed in sequence
- * before the target handler is invoked. This class manages the execution order
- * and allows interceptors to short-circuit the request processing.
+ * Executes an ordered sequence of {@link HandlerInterceptor} instances for a target handler.
+ *
+ * <p>The chain retains its position across calls to {@link #proceed(ServerHttpExchange)}.
+ * An interceptor can continue by calling this method, or short-circuit the chain by
+ * returning without calling it.
  *
  * @author TODAY 2021/8/8 14:57
  * @since 1.0
@@ -35,107 +41,92 @@ public abstract class InterceptorChain {
 
   private final Object handler;
 
-  private final int interceptorLength;
-
-  private final HandlerInterceptor[] interceptors;
+  private final List<HandlerInterceptor> interceptors;
 
   /**
-   * Constructs a new {@code InterceptorChain} with the specified interceptors and handler.
+   * Creates a chain with the given interceptors and target handler.
    *
-   * @param interceptors the array of interceptors to be executed in sequence
-   * @param handler the target handler to be invoked after all interceptors have been processed
+   * <p>The supplied list is retained without copying. Do not modify it once execution
+   * begins, including between successive calls to {@link #proceed(ServerHttpExchange)}.
+   *
+   * @param interceptors the interceptors in execution order
+   * @param handler the handler to invoke when the chain reaches its end
    */
-  protected InterceptorChain(HandlerInterceptor[] interceptors, Object handler) {
-    this.interceptorLength = interceptors.length;
+  protected InterceptorChain(List<HandlerInterceptor> interceptors, Object handler) {
     this.interceptors = interceptors;
     this.handler = handler;
   }
 
   /**
-   * Executes the next interceptor in the chain, or invokes the target
-   * handler if all interceptors have been executed.
-   * <p>
-   * This method is called recursively by each interceptor to proceed
-   * with the execution chain. If there are remaining interceptors,
-   * the next one is invoked. Otherwise, the target handler is invoked.
+   * Invokes the next interceptor, or the target handler if no interceptors remain.
    *
-   * @param exchange the current exchange
-   * @return the result returned by the handler or an interceptor,
-   * which will be processed by {@link infra.web.ReturnValueHandler}
-   * @throws Exception if any interceptor or the handler throws an exception
-   * @see infra.web.ReturnValueHandler
+   * <p>The index advances before the interceptor is invoked, so a call to this method
+   * from within that interceptor continues at the next position. Once the chain is
+   * exhausted, each subsequent call invokes the target handler again.
+   *
+   * @param exchange the current HTTP exchange
+   * @return the result of the interceptor or handler, possibly {@code null}
+   * @throws Exception if interceptor or handler invocation fails
+   * @see ReturnValueHandler
    */
   public final @Nullable Object proceed(ServerHttpExchange exchange) throws Exception {
-    if (currentIndex < interceptorLength) {
-      return interceptors[currentIndex++].intercept(exchange, this);
+    if (currentIndex < interceptors.size()) {
+      return interceptors.get(currentIndex++).intercept(exchange, this);
     }
     return invokeHandler(exchange, handler);
   }
 
   /**
-   * Invokes the target handler after all interceptors in the chain have been executed.
-   * <p>
-   * This method is called by {@link #proceed(ServerHttpExchange)} when there are no more
-   * interceptors to process. Subclasses must implement this method to handle the
-   * actual invocation of the target handler, which may be a {@link HandlerMethod}
-   * or another type of handler wrapped by {@link HandlerWrapper}.
+   * Invokes the target handler when {@link #proceed(ServerHttpExchange)} reaches
+   * the end of the chain.
    *
-   * @param exchange the current request context containing request and response information
-   * @param handler the target handler to invoke, which may need to be unwrapped using
-   * {@link HandlerWrapper#unwrapIfNecessary(Object)} if it is a wrapped handler
-   * @return the result returned by the handler, which will be processed by
-   * {@link infra.web.ReturnValueHandler}
-   * @throws Exception if the handler invocation fails or throws an exception
-   * @see HandlerMethod
-   * @see HandlerWrapper
+   * @param exchange the current HTTP exchange
+   * @param handler the target handler as supplied to the chain, potentially wrapped
+   * @return the handler result, possibly {@code null}
+   * @throws Exception if handler invocation fails
+   * @see #unwrapHandler()
    */
   protected abstract @Nullable Object invokeHandler(ServerHttpExchange exchange, Object handler)
           throws Exception;
 
   /**
-   * Returns the array of interceptors in this chain.
+   * Returns an unmodifiable view of the interceptors in execution order.
    *
-   * @return the interceptors
+   * <p>The view is backed by the list supplied at construction. It reflects changes
+   * made to that list before execution begins.
+   *
+   * @return an unmodifiable view of the interceptor list
    */
-  public HandlerInterceptor[] getInterceptors() {
-    return interceptors;
+  @Unmodifiable
+  public List<HandlerInterceptor> getInterceptors() {
+    return Collections.unmodifiableList(interceptors);
   }
 
   /**
-   * Returns the index of the current interceptor being executed.
+   * Returns the zero-based index of the next interceptor to be invoked by
+   * {@link #proceed(ServerHttpExchange)}.
    *
-   * @return the current interceptor index
+   * @return the next interceptor index, or the list size if no interceptors remain
    */
   public int getCurrentIndex() {
     return currentIndex;
   }
 
   /**
-   * Returns the target handler associated with this chain.
-   * <p>
-   * The returned handler may be a {@link HandlerMethod} or another object
-   * wrapped by a {@link HandlerWrapper}. To obtain the actual handler instance,
-   * consider using {@link #unwrapHandler()}.
+   * Returns the target handler as supplied to the chain, without unwrapping it.
    *
-   * @return the target handler, which may need unwrapping
+   * @return the target handler, potentially a {@link HandlerWrapper}
    * @see #unwrapHandler()
-   * @see HandlerMethod
-   * @see HandlerWrapper
    */
   public Object getHandler() {
     return handler;
   }
 
   /**
-   * Unwraps the target handler if it is wrapped by a {@link HandlerWrapper}.
-   * <p>
-   * This method delegates to {@link HandlerWrapper#unwrapIfNecessary(Object)} to retrieve
-   * the underlying handler instance. If the handler is not wrapped, it is
-   * returned as-is.
+   * Returns the underlying target handler, such as a {@link HandlerMethod}.
    *
-   * @return the unwrapped target handler
+   * @return the unwrapped handler, or the original handler if it is not wrapped
    * @see HandlerWrapper#unwrapIfNecessary(Object)
-   * @see HandlerMethod
    */
   public Object unwrapHandler() {
     return HandlerWrapper.unwrapIfNecessary(handler);

@@ -19,7 +19,11 @@ package infra.web;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -31,12 +35,20 @@ import static org.mockito.Mockito.when;
 class InterceptorChainTests {
   @Test
   void constructorInitializesFieldsCorrectly() {
-    HandlerInterceptor[] interceptors = new HandlerInterceptor[] { mock(HandlerInterceptor.class) };
+    HandlerInterceptor interceptor = mock(HandlerInterceptor.class);
+    var interceptors = new ArrayList<>(List.of(interceptor));
     Object handler = new Object();
 
     TestInterceptorChain chain = new TestInterceptorChain(interceptors, handler);
 
-    assertThat(chain.getInterceptors()).isSameAs(interceptors);
+    List<HandlerInterceptor> view = chain.getInterceptors();
+    assertThat(view).containsExactly(interceptor);
+    assertThatThrownBy(view::clear).isInstanceOf(UnsupportedOperationException.class);
+
+    HandlerInterceptor additionalInterceptor = mock(HandlerInterceptor.class);
+    interceptors.add(additionalInterceptor);
+    assertThat(view).containsExactly(interceptor, additionalInterceptor);
+
     assertThat(chain.getHandler()).isSameAs(handler);
     assertThat(chain.getCurrentIndex()).isEqualTo(0);
   }
@@ -45,7 +57,7 @@ class InterceptorChainTests {
   void proceedExecutesInterceptorsInOrder() throws Throwable {
     HandlerInterceptor interceptor1 = mock(HandlerInterceptor.class);
     HandlerInterceptor interceptor2 = mock(HandlerInterceptor.class);
-    HandlerInterceptor[] interceptors = new HandlerInterceptor[] { interceptor1, interceptor2 };
+    List<HandlerInterceptor> interceptors = List.of(interceptor1, interceptor2);
     Object handler = new Object();
 
     TestInterceptorChain chain = new TestInterceptorChain(interceptors, handler);
@@ -64,7 +76,7 @@ class InterceptorChainTests {
   void proceedMultipleTimesExecutesInterceptorsSequentially() throws Throwable {
     HandlerInterceptor interceptor1 = mock(HandlerInterceptor.class);
     HandlerInterceptor interceptor2 = mock(HandlerInterceptor.class);
-    HandlerInterceptor[] interceptors = new HandlerInterceptor[] { interceptor1, interceptor2 };
+    List<HandlerInterceptor> interceptors = List.of(interceptor1, interceptor2);
     Object handler = new Object();
 
     TestInterceptorChain chain = new TestInterceptorChain(interceptors, handler);
@@ -83,10 +95,9 @@ class InterceptorChainTests {
 
   @Test
   void proceedReturnsHandlerResultAfterAllInterceptors() throws Throwable {
-    HandlerInterceptor[] interceptors = HandlerInterceptor.EMPTY_ARRAY;
     Object handler = new Object();
 
-    TestInterceptorChain chain = new TestInterceptorChain(interceptors, handler);
+    TestInterceptorChain chain = new TestInterceptorChain(List.of(), handler);
     ServerHttpExchange context = mock(ServerHttpExchange.class);
     chain.testResult = "finalResult";
 
@@ -100,9 +111,7 @@ class InterceptorChainTests {
   void unwrapHandlerReturnsUnwrappedHandler() {
     Object rawHandler = new Object();
     infra.web.handler.HandlerWrapper handler = () -> rawHandler;
-    HandlerInterceptor[] interceptors = new HandlerInterceptor[0];
-
-    TestInterceptorChain chain = new TestInterceptorChain(interceptors, handler);
+    TestInterceptorChain chain = new TestInterceptorChain(List.of(), handler);
 
     Object result = chain.unwrapHandler();
 
@@ -112,9 +121,7 @@ class InterceptorChainTests {
   @Test
   void unwrapHandlerReturnsHandlerAsIsWhenNotWrapper() {
     Object handler = new Object();
-    HandlerInterceptor[] interceptors = new HandlerInterceptor[0];
-
-    TestInterceptorChain chain = new TestInterceptorChain(interceptors, handler);
+    TestInterceptorChain chain = new TestInterceptorChain(List.of(), handler);
 
     Object result = chain.unwrapHandler();
 
@@ -127,7 +134,7 @@ class InterceptorChainTests {
     Object invokeHandlerHandler;
     Object testResult;
 
-    public TestInterceptorChain(HandlerInterceptor[] interceptors, Object handler) {
+    public TestInterceptorChain(List<HandlerInterceptor> interceptors, Object handler) {
       super(interceptors, handler);
     }
 

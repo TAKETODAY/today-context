@@ -20,6 +20,8 @@ package infra.web.handler;
 
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+
 import infra.web.HandlerAdapter;
 import infra.web.HandlerInterceptor;
 import infra.web.HandlerMapping;
@@ -39,25 +41,27 @@ public class HandlerExecutionChain implements HandlerWrapper {
 
   private final Object handler;
 
-  private final HandlerInterceptor @Nullable [] interceptors;
+  private final List<HandlerInterceptor> interceptors;
 
   /**
-   * Create a new HandlerExecutionChain.
+   * Create a new HandlerExecutionChain with an immutable empty interceptor list.
    *
    * @param handler the handler object to execute
    */
   public HandlerExecutionChain(Object handler) {
-    this(handler, null);
+    this(handler, List.of());
   }
 
   /**
    * Create a new HandlerExecutionChain.
+   * The supplied list is retained without copying. If mutable, it may be
+   * configured before execution or between executions, but must not be
+   * modified while any execution of this chain is in progress.
    *
    * @param handler the handler object to execute
-   * @param interceptors the array of interceptors to apply
-   * (in the given order) before the handler itself executes
+   * @param interceptors the interceptors to apply in order before the handler executes
    */
-  public HandlerExecutionChain(Object handler, HandlerInterceptor @Nullable [] interceptors) {
+  public HandlerExecutionChain(Object handler, List<HandlerInterceptor> interceptors) {
     this.handler = handler;
     this.interceptors = interceptors;
   }
@@ -80,14 +84,23 @@ public class HandlerExecutionChain implements HandlerWrapper {
    * @throws Exception if an interceptor or the handler fails
    */
   public @Nullable Object execute(ServerHttpExchange exchange, HandlerAdapter handlerAdapter) throws Exception {
-    var interceptors = this.interceptors;
-    if (interceptors == null || interceptors.length == 0) {
+    if (interceptors.isEmpty()) {
       return handlerAdapter.handle(exchange, handler);
     }
     return new Chain(interceptors, handler, handlerAdapter).proceed(exchange);
   }
 
-  public HandlerInterceptor @Nullable [] getInterceptors() {
+  /**
+   * Return the interceptor list in execution order.
+   *
+   * <p>This method returns the list supplied to the constructor without copying it.
+   * Which modifications are supported depends on that list. Any supported
+   * modifications must be made before the first execution or between executions.
+   *
+   * @return the supplied interceptor list, or an unmodifiable empty list if this
+   * chain was constructed without a list
+   */
+  public List<HandlerInterceptor> getInterceptors() {
     return interceptors;
   }
 
@@ -97,14 +110,14 @@ public class HandlerExecutionChain implements HandlerWrapper {
   @Override
   public String toString() {
     return "HandlerExecutionChain with [%s] and %d interceptors"
-            .formatted(handler, interceptors != null ? interceptors.length : 0);
+            .formatted(handler, interceptors.size());
   }
 
   private static final class Chain extends InterceptorChain {
 
     private final HandlerAdapter handlerAdapter;
 
-    private Chain(HandlerInterceptor[] interceptors, Object handler, HandlerAdapter handlerAdapter) {
+    private Chain(List<HandlerInterceptor> interceptors, Object handler, HandlerAdapter handlerAdapter) {
       super(interceptors, handler);
       this.handlerAdapter = handlerAdapter;
     }
