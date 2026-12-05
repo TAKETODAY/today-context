@@ -192,7 +192,7 @@ public final class SourceFile extends DynamicFile implements AssertProvider<Sour
       Assert.state(javaSource.getClasses().size() == 1, "Source must define a single class");
       JavaClass javaClass = javaSource.getClasses().get(0);
       return (javaSource.getPackage() != null) ?
-             (javaSource.getPackageName() + "." + javaClass.getName()) : javaClass.getName();
+              (javaSource.getPackageName() + "." + javaClass.getName()) : javaClass.getName();
     }
     catch (Exception ex) {
       throw new IllegalStateException(
@@ -229,12 +229,8 @@ public final class SourceFile extends DynamicFile implements AssertProvider<Sour
 
   /**
    * AssertJ {@code assertThat} support.
-   *
-   * @deprecated use {@code assertThat(sourceFile)} rather than calling this
-   * method directly.
    */
   @Override
-  @Deprecated
   public SourceFileAssert assertThat() {
     return new SourceFileAssert(this);
   }

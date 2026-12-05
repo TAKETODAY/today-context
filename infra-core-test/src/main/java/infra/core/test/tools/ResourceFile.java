@@ -92,12 +92,8 @@ public final class ResourceFile extends DynamicFile implements AssertProvider<Re
 
   /**
    * AssertJ {@code assertThat} support.
-   *
-   * @deprecated use {@code assertThat(sourceFile)} rather than calling this
-   * method directly.
    */
   @Override
-  @Deprecated
   public ResourceFileAssert assertThat() {
     return new ResourceFileAssert(this);
   }
