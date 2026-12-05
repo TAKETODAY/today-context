@@ -89,6 +89,7 @@ class LogstashStructuredLogFormatter extends JsonWriterStructuredLogFormatter<IL
     return result;
   }
 
+  @SuppressWarnings("deprecation")  // SLF4J has no replacement for reading legacy nested markers.
   private static void addMarkers(Set<String> result, Iterator<Marker> iterator) {
     while (iterator.hasNext()) {
       Marker marker = iterator.next();

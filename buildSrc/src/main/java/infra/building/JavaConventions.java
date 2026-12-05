@@ -72,8 +72,7 @@ public class JavaConventions {
     COMPILER_ARGS = new ArrayList<>();
     COMPILER_ARGS.addAll(commonCompilerArgs);
     COMPILER_ARGS.addAll(List.of(
-            /* "-Xlint:varargs",*/ "-Xlint:fallthrough" // , "-Xlint:rawtypes" // "-Xlint:deprecation",
-            // "-Xlint:unchecked"/*, "-Werror"*/
+            "-Xlint:fallthrough", "-Xlint:deprecation"
     ));
     TEST_COMPILER_ARGS = new ArrayList<>();
     TEST_COMPILER_ARGS.addAll(commonCompilerArgs);

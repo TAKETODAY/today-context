@@ -615,6 +615,7 @@ public final class DataSourceBuilder<T extends DataSource> {
    */
   private static class MappedDbcp2DataSource extends MappedDataSourceProperties<BasicDataSource> {
 
+    @SuppressWarnings("deprecation")  // DBCP2 has no replacement for copying the configured password.
     MappedDbcp2DataSource() {
       add(DataSourceProperty.URL, BasicDataSource::getUrl, BasicDataSource::setUrl);
       add(DataSourceProperty.USERNAME, BasicDataSource::getUserName, BasicDataSource::setUsername);

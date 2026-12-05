@@ -130,6 +130,7 @@ final class Log4j2Logger extends Logger {
 
       @Nullable
       @Override
+      @Deprecated  // Retain the implementation for Log4j versions without a default method.
       public String getFormat() {
         return msg;
       }

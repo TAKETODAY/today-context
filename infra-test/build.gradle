@@ -136,7 +136,7 @@ test {
   // `include` test filters and system properties are configured in
   // TestConventions in buildSrc.
   filter.excludeTestsMatching("*TestCase")
-  systemProperty("testGroups", project.properties.get("testGroups"))
+  systemProperty("testGroups", project.findProperty("testGroups"))
   // Optionally configure Java Util Logging for the JUnit Platform.
   // systemProperty("java.util.logging.manager", "org.apache.logging.log4j.jul.LogManager")
 }

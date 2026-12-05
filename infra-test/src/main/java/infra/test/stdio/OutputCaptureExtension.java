@@ -106,7 +106,7 @@ public class OutputCaptureExtension
   }
 
   private OutputCapture getOutputCapture(ExtensionContext context) {
-    return getStore(context).getOrComputeIfAbsent(OutputCapture.class,
+    return getStore(context).computeIfAbsent(OutputCapture.class,
             key -> new OutputCapture(), OutputCapture.class);
   }
 

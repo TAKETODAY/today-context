@@ -24,13 +24,14 @@ import org.gradle.api.Project;
 import org.gradle.api.Task;
 import org.gradle.api.file.ConfigurableFileCollection;
 import org.gradle.api.file.CopySpec;
+import org.gradle.api.file.Directory;
 import org.gradle.api.plugins.JavaLibraryPlugin;
 import org.gradle.api.plugins.JavaPlugin;
 import org.gradle.api.plugins.JavaPluginExtension;
+import org.gradle.api.provider.Provider;
 import org.gradle.api.publish.PublishingExtension;
 import org.gradle.api.publish.maven.MavenPublication;
 import org.gradle.api.publish.maven.plugins.MavenPublishPlugin;
-import org.gradle.api.tasks.JavaExec;
 import org.gradle.api.tasks.OutputDirectory;
 import org.gradle.api.tasks.PathSensitivity;
 import org.gradle.api.tasks.SourceSet;
@@ -38,6 +39,7 @@ import org.gradle.api.tasks.SourceSetContainer;
 import org.gradle.api.tasks.Sync;
 import org.gradle.api.tasks.TaskAction;
 import org.gradle.api.tasks.TaskExecutionException;
+import org.gradle.api.tasks.TaskProvider;
 import org.gradle.api.tasks.bundling.Jar;
 import org.gradle.api.tasks.javadoc.Javadoc;
 import org.gradle.external.javadoc.StandardJavadocDocletOptions;
@@ -68,10 +70,10 @@ public class MavenPluginPlugin implements Plugin<Project> {
     project.getPlugins().apply(MavenPublishPlugin.class);
     project.getPlugins().apply(IntegrationTestPlugin.class);
 
-    Jar jarTask = (Jar) project.getTasks().getByName(JavaPlugin.JAR_TASK_NAME);
+    TaskProvider<Jar> jarTask = project.getTasks().named(JavaPlugin.JAR_TASK_NAME, Jar.class);
     configurePomPackaging(project);
-    MavenExec generateHelpMojoTask = addGenerateHelpMojoTask(project, jarTask);
-    MavenExec generatePluginDescriptorTask = addGeneratePluginDescriptorTask(
+    TaskProvider<MavenExec> generateHelpMojoTask = addGenerateHelpMojoTask(project, jarTask);
+    TaskProvider<MavenExec> generatePluginDescriptorTask = addGeneratePluginDescriptorTask(
             project, jarTask, generateHelpMojoTask);
     addDocumentPluginGoalsTask(project, generatePluginDescriptorTask);
   }
@@ -85,61 +87,52 @@ public class MavenPluginPlugin implements Plugin<Project> {
     mavenPublication.pom(pom -> pom.setPackaging("maven-plugin"));
   }
 
-  private void addDocumentPluginGoalsTask(Project project, MavenExec generatePluginDescriptorTask) {
-    DocumentPluginGoals task = project.getTasks().create("documentPluginGoals", DocumentPluginGoals.class);
-    File pluginXml = new File(generatePluginDescriptorTask.getOutputs().getFiles().getSingleFile(), "plugin.xml");
-    task.setPluginXml(pluginXml);
-    task.setOutputDir(new File(project.getBuildDir(), "docs/generated/goals/"));
-    task.dependsOn(generatePluginDescriptorTask);
+  private void addDocumentPluginGoalsTask(Project project, TaskProvider<MavenExec> generatePluginDescriptorTask) {
+    project.getTasks().register("documentPluginGoals", DocumentPluginGoals.class, task -> {
+      File pluginXml = new File(generatePluginDescriptorTask.get().getOutputs().getFiles().getSingleFile(), "plugin.xml");
+      task.setPluginXml(pluginXml);
+      task.setOutputDir(project.getLayout().getBuildDirectory().dir("docs/generated/goals").get().getAsFile());
+      task.dependsOn(generatePluginDescriptorTask);
+    });
   }
 
-  private MavenExec addGenerateHelpMojoTask(Project project, Jar jarTask) {
-    File helpMojoDir = new File(project.getBuildDir(), "help-mojo");
-    MavenExec task = createGenerateHelpMojoTask(project, helpMojoDir);
-    task.dependsOn(createSyncHelpMojoInputsTask(project, helpMojoDir));
-    includeHelpMojoInJar(jarTask, task);
-    return task;
+  private TaskProvider<MavenExec> addGenerateHelpMojoTask(Project project, TaskProvider<Jar> jarTask) {
+    Provider<Directory> helpMojoDir = project.getLayout().getBuildDirectory().dir("help-mojo");
+    TaskProvider<Sync> syncHelpMojoInputs = createSyncHelpMojoInputsTask(project, helpMojoDir);
+    TaskProvider<MavenExec> generateHelpMojo = project.getTasks().register("generateHelpMojo", MavenExec.class, task -> {
+      task.setProjectDir(helpMojoDir.get().getAsFile());
+      task.args("org.apache.maven.plugins:maven-plugin-plugin:3.6.1:helpmojo");
+      task.getOutputs().dir(helpMojoDir.map(dir -> dir.dir("target/generated-sources/plugin")));
+      task.dependsOn(syncHelpMojoInputs);
+    });
+    jarTask.configure(jar -> jar.from(generateHelpMojo).exclude("**/*.java"));
+    return generateHelpMojo;
   }
 
-  private MavenExec createGenerateHelpMojoTask(Project project, File helpMojoDir) {
-    MavenExec task = project.getTasks().create("generateHelpMojo", MavenExec.class);
-    task.setProjectDir(helpMojoDir);
-    task.args("org.apache.maven.plugins:maven-plugin-plugin:3.6.1:helpmojo");
-    task.getOutputs().dir(new File(helpMojoDir, "target/generated-sources/plugin"));
-    return task;
-  }
-
-  private Sync createSyncHelpMojoInputsTask(Project project, File helpMojoDir) {
-    Sync task = project.getTasks().create("syncHelpMojoInputs", Sync.class);
-    task.setDestinationDir(helpMojoDir);
+  private TaskProvider<Sync> createSyncHelpMojoInputsTask(Project project, Provider<Directory> helpMojoDir) {
     File pomFile = new File(project.getProjectDir(), "src/maven/resources/pom.xml");
-    task.from(pomFile, copy -> replaceVersionPlaceholder(copy, project.getVersion().toString()));
-    return task;
+    return project.getTasks().register("syncHelpMojoInputs", Sync.class, task -> {
+      task.into(helpMojoDir);
+      task.from(pomFile, copy -> replaceVersionPlaceholder(copy, project.getVersion().toString()));
+    });
   }
 
-  private void includeHelpMojoInJar(Jar jarTask, JavaExec generateHelpMojoTask) {
-    jarTask.from(generateHelpMojoTask).exclude("**/*.java");
-    jarTask.dependsOn(generateHelpMojoTask);
-  }
-
-  private MavenExec addGeneratePluginDescriptorTask(Project project, Jar jarTask, MavenExec generateHelpMojoTask) {
-    File pluginDescriptorDir = new File(project.getBuildDir(), "plugin-descriptor");
-    File generatedHelpMojoDir = new File(project.getBuildDir(), "generated/sources/helpMojo");
+  private TaskProvider<MavenExec> addGeneratePluginDescriptorTask(Project project, TaskProvider<Jar> jarTask,
+          TaskProvider<MavenExec> generateHelpMojoTask) {
+    Provider<Directory> pluginDescriptorDir = project.getLayout().getBuildDirectory().dir("plugin-descriptor");
+    Provider<Directory> generatedHelpMojoDir = project.getLayout().getBuildDirectory().dir("generated/sources/helpMojo");
     SourceSet mainSourceSet = getMainSourceSet(project);
-    project.getTasks().withType(Javadoc.class, this::setJavadocOptions);
+    project.getTasks().withType(Javadoc.class).configureEach(this::setJavadocOptions);
 
-    FormatHelpMojoSource formattedHelpMojoSource = createFormatHelpMojoSource(project,
+    TaskProvider<FormatHelpMojoSource> formattedHelpMojoSource = createFormatHelpMojoSource(project,
             generateHelpMojoTask, generatedHelpMojoDir);
 
-    project.getTasks().getByName(mainSourceSet.getCompileJavaTaskName()).dependsOn(formattedHelpMojoSource);
-
     mainSourceSet.java(javaSources -> javaSources.srcDir(formattedHelpMojoSource));
-    Sync pluginDescriptorInputs = createSyncPluginDescriptorInputs(project, pluginDescriptorDir, mainSourceSet);
-    pluginDescriptorInputs.dependsOn(mainSourceSet.getClassesTaskName());
-    MavenExec task = createGeneratePluginDescriptorTask(project, pluginDescriptorDir);
-    task.dependsOn(pluginDescriptorInputs);
-    includeDescriptorInJar(jarTask, task);
-    return task;
+    TaskProvider<Sync> pluginDescriptorInputs = createSyncPluginDescriptorInputs(project, pluginDescriptorDir, mainSourceSet);
+    TaskProvider<MavenExec> generatePluginDescriptor = createGeneratePluginDescriptorTask(project, pluginDescriptorDir,
+            pluginDescriptorInputs);
+    jarTask.configure(jar -> jar.from(generatePluginDescriptor, copy -> copy.into("META-INF/maven/")));
+    return generatePluginDescriptor;
   }
 
   private SourceSet getMainSourceSet(Project project) {
@@ -152,41 +145,38 @@ public class MavenPluginPlugin implements Plugin<Project> {
     options.addMultilineStringsOption("tag").setValue(Arrays.asList("goal:X", "requiresProject:X", "threadSafe:X"));
   }
 
-  private FormatHelpMojoSource createFormatHelpMojoSource(Project project,
-          MavenExec generateHelpMojoTask, File generatedHelpMojoDir) {
-    FormatHelpMojoSource formatHelpMojoSource = project.getTasks()
-            .create("formatHelpMojoSource", FormatHelpMojoSource.class);
-    formatHelpMojoSource.setGenerator(generateHelpMojoTask);
-    formatHelpMojoSource.setOutputDir(generatedHelpMojoDir);
-    return formatHelpMojoSource;
+  private TaskProvider<FormatHelpMojoSource> createFormatHelpMojoSource(Project project,
+          TaskProvider<MavenExec> generateHelpMojoTask, Provider<Directory> generatedHelpMojoDir) {
+    return project.getTasks().register("formatHelpMojoSource", FormatHelpMojoSource.class, task -> {
+      task.setGenerator(generateHelpMojoTask);
+      task.setOutputDir(generatedHelpMojoDir.get().getAsFile());
+    });
   }
 
-  private Sync createSyncPluginDescriptorInputs(Project project, File destination, SourceSet sourceSet) {
-    Sync pluginDescriptorInputs = project.getTasks().create("syncPluginDescriptorInputs", Sync.class);
-    pluginDescriptorInputs.setDestinationDir(destination);
+  private TaskProvider<Sync> createSyncPluginDescriptorInputs(Project project, Provider<Directory> destination,
+          SourceSet sourceSet) {
     File pomFile = new File(project.getProjectDir(), "src/maven/resources/pom.xml");
-    pluginDescriptorInputs.from(pomFile, copy -> replaceVersionPlaceholder(copy, project.getVersion().toString()));
-    pluginDescriptorInputs.from(sourceSet.getOutput().getClassesDirs(), (sync) -> sync.into("target/classes"));
-    pluginDescriptorInputs.from(sourceSet.getAllJava().getSrcDirs(), (sync) -> sync.into("src/main/java"));
-    pluginDescriptorInputs.getInputs().property("version", project.getVersion());
-    return pluginDescriptorInputs;
+    return project.getTasks().register("syncPluginDescriptorInputs", Sync.class, task -> {
+      task.into(destination);
+      task.from(pomFile, copy -> replaceVersionPlaceholder(copy, project.getVersion().toString()));
+      task.from(sourceSet.getOutput().getClassesDirs(), copy -> copy.into("target/classes"));
+      task.from(sourceSet.getAllJava().getSourceDirectories(), copy -> copy.into("src/main/java"));
+      task.getInputs().property("version", project.getVersion());
+      task.dependsOn(sourceSet.getClassesTaskName());
+    });
   }
 
-  private MavenExec createGeneratePluginDescriptorTask(Project project, File mavenDir) {
-    MavenExec generatePluginDescriptor = project.getTasks().create("generatePluginDescriptor", MavenExec.class);
-    generatePluginDescriptor.args("org.apache.maven.plugins:maven-plugin-plugin:3.6.1:descriptor");
-    generatePluginDescriptor.getOutputs().dir(new File(mavenDir, "target/classes/META-INF/maven"));
-    generatePluginDescriptor.getInputs()
-            .dir(new File(mavenDir, "target/classes/infra"))
-            .withPathSensitivity(PathSensitivity.RELATIVE)
-            .withPropertyName("plugin classes");
-    generatePluginDescriptor.setProjectDir(mavenDir);
-    return generatePluginDescriptor;
-  }
-
-  private void includeDescriptorInJar(Jar jar, JavaExec generatePluginDescriptorTask) {
-    jar.from(generatePluginDescriptorTask, copy -> copy.into("META-INF/maven/"));
-    jar.dependsOn(generatePluginDescriptorTask);
+  private TaskProvider<MavenExec> createGeneratePluginDescriptorTask(Project project, Provider<Directory> mavenDir,
+          TaskProvider<Sync> pluginDescriptorInputs) {
+    return project.getTasks().register("generatePluginDescriptor", MavenExec.class, task -> {
+      task.args("org.apache.maven.plugins:maven-plugin-plugin:3.6.1:descriptor");
+      task.getOutputs().dir(mavenDir.map(dir -> dir.dir("target/classes/META-INF/maven")));
+      task.getInputs().dir(mavenDir.map(dir -> dir.dir("target/classes/infra")))
+              .withPathSensitivity(PathSensitivity.RELATIVE)
+              .withPropertyName("plugin classes");
+      task.setProjectDir(mavenDir.get().getAsFile());
+      task.dependsOn(pluginDescriptorInputs);
+    });
   }
 
   private void replaceVersionPlaceholder(CopySpec copy, String version) {
@@ -201,13 +191,10 @@ public class MavenPluginPlugin implements Plugin<Project> {
 
     private final ConfigurableFileCollection generatedSource = getProject().files();
 
-    private File generatedSourceDir;
-
     private File outputDir;
 
-    void setGenerator(Task generator) {
-      this.generatedSource.from(generator.getOutputs());
-      this.generatedSourceDir = generator.getOutputs().getFiles().getSingleFile();
+    void setGenerator(TaskProvider<? extends Task> generator) {
+      this.generatedSource.from(generator);
       getInputs().files(this.generatedSource)
               .withPathSensitivity(PathSensitivity.RELATIVE)
               .withPropertyName("generated source");
@@ -225,12 +212,13 @@ public class MavenPluginPlugin implements Plugin<Project> {
     @TaskAction
     void syncAndFormat() {
       FileFormatter formatter = new FileFormatter();
+      Path generatedSourceDir = this.generatedSource.getSingleFile().toPath();
       formatter.formatFiles(this.generatedSource.getAsFileTree(), StandardCharsets.UTF_8)
-              .forEach(edit -> save(edit));
+              .forEach(edit -> save(edit, generatedSourceDir));
     }
 
-    private void save(FileEdit edit) {
-      Path relativePath = this.generatedSourceDir.toPath().relativize(edit.getFile().toPath());
+    private void save(FileEdit edit, Path generatedSourceDir) {
+      Path relativePath = generatedSourceDir.relativize(edit.getFile().toPath());
       Path outputLocation = this.outputDir.toPath().resolve(relativePath);
       try {
         Files.createDirectories(outputLocation.getParent());

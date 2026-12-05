@@ -27,7 +27,7 @@ import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.JavaExec;
 import org.gradle.api.tasks.PathSensitivity;
 import org.gradle.api.tasks.TaskExecutionException;
-import org.gradle.process.internal.ExecException;
+import org.gradle.process.ProcessExecutionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -79,7 +79,7 @@ public abstract class MavenExec extends JavaExec {
           Files.readAllLines(logFile).forEach(log::info);
         }
       }
-      catch (ExecException ex) {
+      catch (ProcessExecutionException ex) {
         System.out.println("Exec exception! Dumping log");
         Files.readAllLines(logFile).forEach(System.out::println);
         throw ex;

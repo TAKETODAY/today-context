@@ -322,6 +322,7 @@ public class MethodInvocationProceedingJoinPoint implements ProceedingJoinPoint,
     }
 
     @Override
+    @Deprecated
     public int getColumn() {
       throw new UnsupportedOperationException();
     }

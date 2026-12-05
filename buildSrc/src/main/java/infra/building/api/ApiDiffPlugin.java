@@ -36,6 +36,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 import me.champeau.gradle.japicmp.JapicmpPlugin;
 import me.champeau.gradle.japicmp.JapicmpTask;
@@ -84,14 +85,16 @@ public class ApiDiffPlugin implements Plugin<Project> {
   }
 
   private void createApiDiffTask(String baselineVersion, Project project) {
-    if (isProjectEligible(project)) {
-      JapicmpTask apiDiff = project.getTasks().create(TASK_NAME, JapicmpTask.class);
+    if (!isProjectEligible(project)) {
+      return;
+    }
+    TaskProvider<Jar> jar = project.getTasks().named("jar", Jar.class);
+    project.getTasks().register(TASK_NAME, JapicmpTask.class, apiDiff -> {
       apiDiff.setDescription("Generates an API diff report with japicmp");
       apiDiff.setGroup(JavaBasePlugin.DOCUMENTATION_GROUP);
 
-      apiDiff.getOldClasspath().setFrom(createBaselineConfiguration(baselineVersion, project));
-      TaskProvider<Jar> jar = project.getTasks().withType(Jar.class).named("jar");
-      apiDiff.getNewArchives().setFrom(project.getLayout().files(jar.get().getArchiveFile().get().getAsFile()));
+      apiDiff.getOldClasspath().setFrom(resolveBaseline(baselineVersion, project));
+      apiDiff.getNewArchives().setFrom(jar.flatMap(Jar::getArchiveFile));
       apiDiff.getNewClasspath().setFrom(getRuntimeClassPath(project));
       apiDiff.getPackageIncludes().set(PACKAGE_INCLUDES);
       apiDiff.getOnlyModified().set(true);
@@ -101,9 +104,7 @@ public class ApiDiffPlugin implements Plugin<Project> {
       apiDiff.getAnnotationExcludes().set(Collections.singletonList("@kotlin.Metadata"));
 
       apiDiff.getHtmlOutputFile().set(getOutputFile(baselineVersion, project));
-
-      apiDiff.dependsOn(project.getTasks().getByName("jar"));
-    }
+    });
   }
 
   private boolean isProjectEligible(Project project) {
@@ -111,21 +112,20 @@ public class ApiDiffPlugin implements Plugin<Project> {
             && project.getPlugins().hasPlugin(MavenPublishPlugin.class);
   }
 
-  private Configuration createBaselineConfiguration(String baselineVersion, Project project) {
+  private Set<File> resolveBaseline(String baselineVersion, Project project) {
     String baselineGroup = project.getProviders().gradleProperty(BASELINE_GROUP_PROPERTY)
             .getOrElse(project.getGroup().toString());
     String baseline = String.join(":", baselineGroup, project.getName(), baselineVersion);
     Dependency baselineDependency = project.getDependencies().create(baseline + "@jar");
-    Configuration baselineConfiguration = project.getRootProject().getConfigurations().detachedConfiguration(baselineDependency);
+    Configuration baselineConfiguration = project.getConfigurations().detachedConfiguration(baselineDependency);
     try {
       // eagerly resolve the baseline configuration to check whether this is a new Infra module
-      baselineConfiguration.resolve();
-      return baselineConfiguration;
+      return baselineConfiguration.resolve();
     }
     catch (GradleException exception) {
       logger.warn("Could not resolve {} - assuming this is a new Infra module.", baseline);
     }
-    return project.getRootProject().getConfigurations().detachedConfiguration();
+    return Collections.emptySet();
   }
 
   private Configuration getRuntimeClassPath(Project project) {
