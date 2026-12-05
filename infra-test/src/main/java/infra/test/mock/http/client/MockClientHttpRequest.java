@@ -28,8 +28,8 @@ import java.util.concurrent.Executor;
 import infra.http.HttpMethod;
 import infra.http.client.ClientHttpRequest;
 import infra.http.client.ClientHttpResponse;
-import infra.util.Assert;
 import infra.test.mock.http.MockHttpOutputMessage;
+import infra.util.Assert;
 import infra.util.concurrent.Future;
 import infra.web.util.UriComponentsBuilder;
 
@@ -88,12 +88,6 @@ public class MockClientHttpRequest extends MockHttpOutputMessage implements Clie
   @Override
   public HttpMethod getMethod() {
     return this.httpMethod;
-  }
-
-  @Override
-  @Deprecated
-  public String getMethodAsString() {
-    return this.httpMethod.name();
   }
 
   public void setURI(URI uri) {
