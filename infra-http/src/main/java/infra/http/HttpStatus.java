@@ -58,21 +58,11 @@ public enum HttpStatus implements HttpStatusCode {
   PROCESSING(102, Series.INFORMATIONAL, "Processing"),
 
   /**
-   * {code 103 Early Hints}.
+   * {@code 103 Early Hints}.
    *
    * @see <a href="https://tools.ietf.org/html/rfc8297">An HTTP Status Code for Indicating Hints</a>
    */
   EARLY_HINTS(103, Series.INFORMATIONAL, "Early Hints"),
-
-  /**
-   * {@code 103 Checkpoint}.
-   *
-   * @see <a href="https://code.google.com/p/gears/wiki/ResumableHttpRequestsProposal">A proposal for supporting
-   * resumable POST/PUT HTTP requests in HTTP/1.0</a>
-   * @deprecated in favor of {@link #EARLY_HINTS} which will be returned from {@code HttpStatus.valueOf(103)}
-   */
-  @Deprecated
-  CHECKPOINT(103, Series.INFORMATIONAL, "Checkpoint"),
 
   // 2xx Success
 
@@ -157,14 +147,6 @@ public enum HttpStatus implements HttpStatusCode {
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-6.4.3">HTTP/1.1: Semantics and Content, section 6.4.3</a>
    */
   FOUND(302, Series.REDIRECTION, "Found"),
-  /**
-   * {@code 302 Moved Temporarily}.
-   *
-   * @see <a href="https://tools.ietf.org/html/rfc1945#section-9.3">HTTP/1.0, section 9.3</a>
-   * @deprecated in favor of {@link #FOUND} which will be returned from {@code HttpStatus.valueOf(302)}
-   */
-  @Deprecated
-  MOVED_TEMPORARILY(302, Series.REDIRECTION, "Moved Temporarily"),
   /**
    * {@code 303 See Other}.
    *
@@ -289,29 +271,12 @@ public enum HttpStatus implements HttpStatusCode {
    */
   PAYLOAD_TOO_LARGE(413, Series.CLIENT_ERROR, "Payload Too Large"),
   /**
-   * {@code 413 Request Entity Too Large}.
-   *
-   * @see <a href="https://tools.ietf.org/html/rfc2616#section-10.4.14">HTTP/1.1, section 10.4.14</a>
-   * @deprecated in favor of {@link #PAYLOAD_TOO_LARGE} which will be
-   * returned from {@code HttpStatus.valueOf(413)}
-   */
-  @Deprecated
-  REQUEST_ENTITY_TOO_LARGE(413, Series.CLIENT_ERROR, "Request Entity Too Large"),
-  /**
    * {@code 414 URI Too Long}.
    *
    * @see <a href="https://tools.ietf.org/html/rfc7231#section-6.5.12">
    * HTTP/1.1: Semantics and Content, section 6.5.12</a>
    */
   URI_TOO_LONG(414, Series.CLIENT_ERROR, "URI Too Long"),
-  /**
-   * {@code 414 Request-URI Too Long}.
-   *
-   * @see <a href="https://tools.ietf.org/html/rfc2616#section-10.4.15">HTTP/1.1, section 10.4.15</a>
-   * @deprecated in favor of {@link #URI_TOO_LONG} which will be returned from {@code HttpStatus.valueOf(414)}
-   */
-  @Deprecated
-  REQUEST_URI_TOO_LONG(414, Series.CLIENT_ERROR, "Request-URI Too Long"),
   /**
    * {@code 415 Unsupported Media Type}.
    *

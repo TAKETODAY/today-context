@@ -52,7 +52,7 @@ public class RedirectViewControllerRegistration {
   /**
    * Set the specific redirect 3xx status code to use.
    * <p>If not set, {@link infra.web.view.RedirectView}
-   * will select {@code HttpStatus.MOVED_TEMPORARILY (302)} by default.
+   * will select {@code HttpStatus.FOUND (302)} by default.
    */
   public RedirectViewControllerRegistration setStatusCode(HttpStatusCode statusCode) {
     Assert.isTrue(statusCode.is3xxRedirection(), "Not a redirect status code");

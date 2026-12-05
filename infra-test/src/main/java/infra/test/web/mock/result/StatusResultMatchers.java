@@ -146,19 +146,10 @@ public class StatusResultMatchers {
   }
 
   /**
-   * Assert the response status code is {@code HttpStatus.CHECKPOINT} (103).
-   *
-   * @see #isEarlyHints()
-   */
-  public ResultMatcher isCheckpoint() {
-    return isEarlyHints();
-  }
-
-  /**
    * Assert the response status code is {@code HttpStatus.EARLY_HINTS} (103).
    */
   public ResultMatcher isEarlyHints() {
-    return matcher(HttpStatus.valueOf(103));
+    return matcher(HttpStatus.EARLY_HINTS);
   }
 
   /**
@@ -250,17 +241,6 @@ public class StatusResultMatchers {
    */
   public ResultMatcher isFound() {
     return matcher(HttpStatus.FOUND);
-  }
-
-  /**
-   * Assert the response status code is {@code HttpStatus.MOVED_TEMPORARILY} (302).
-   *
-   * @see #isFound()
-   * @deprecated in favor of {@link #isFound()}
-   */
-  @Deprecated
-  public ResultMatcher isMovedTemporarily() {
-    return matcher(HttpStatus.MOVED_TEMPORARILY);
   }
 
   /**
@@ -394,40 +374,16 @@ public class StatusResultMatchers {
 
   /**
    * Assert the response status code is {@code HttpStatus.PAYLOAD_TOO_LARGE} (413).
-   *
    */
   public ResultMatcher isPayloadTooLarge() {
     return matcher(HttpStatus.PAYLOAD_TOO_LARGE);
   }
 
   /**
-   * Assert the response status code is {@code HttpStatus.REQUEST_ENTITY_TOO_LARGE} (413).
-   *
-   * @see #isPayloadTooLarge()
-   * @deprecated matching the deprecation of {@code HttpStatus.REQUEST_ENTITY_TOO_LARGE}
-   */
-  @Deprecated
-  public ResultMatcher isRequestEntityTooLarge() {
-    return matcher(HttpStatus.REQUEST_ENTITY_TOO_LARGE);
-  }
-
-  /**
-   * Assert the response status code is {@code HttpStatus.REQUEST_URI_TOO_LONG} (414).
-   *
+   * Assert the response status code is {@code HttpStatus.URI_TOO_LONG} (414).
    */
   public ResultMatcher isUriTooLong() {
     return matcher(HttpStatus.URI_TOO_LONG);
-  }
-
-  /**
-   * Assert the response status code is {@code HttpStatus.REQUEST_URI_TOO_LONG} (414).
-   *
-   * @see #isUriTooLong()
-   * @deprecated matching the deprecation of {@code HttpStatus.REQUEST_URI_TOO_LONG}
-   */
-  @Deprecated
-  public ResultMatcher isRequestUriTooLong() {
-    return matcher(HttpStatus.REQUEST_URI_TOO_LONG);
   }
 
   /**

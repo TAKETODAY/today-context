@@ -818,7 +818,6 @@ public class MvcUriComponentsBuilder {
       this.argumentValues = new Object[method.getParameterCount()];
     }
 
-    @Deprecated
     private static String getPath() {
       UriComponentsBuilder builder = HttpExchangeUriComponentsBuilder.fromCurrentRequest();
       String path = builder.build().getPath();

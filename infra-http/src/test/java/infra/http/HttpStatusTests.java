@@ -20,18 +20,11 @@ package infra.http;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 /**
  * @author Arjen Poutsma
@@ -126,11 +119,9 @@ public class HttpStatusTests {
 
   @Test
   void fromEnumToMap() {
+    assertThat(HttpStatus.values()).extracting(HttpStatus::value).doesNotHaveDuplicates();
     for (HttpStatus status : HttpStatus.values()) {
       int code = status.value();
-      if (DEPRECATED_CODES.contains(status)) {
-        continue;
-      }
       assertThat(statusCodes).as("Map has no value for [" + code + "]").containsKey(code);
       assertThat(status.name()).as("Invalid name for [" + code + "]").isEqualTo(statusCodes.get(code));
     }
@@ -143,37 +134,6 @@ public class HttpStatusTests {
       HttpStatus.Series expectedSeries = HttpStatus.Series.valueOf(status.value());
       assertThat(status.series()).isEqualTo(expectedSeries);
     }
-  }
-
-  @ParameterizedTest(name = "[{index}] code {0}")
-  @MethodSource("codesWithAliases")
-  void codeWithDeprecatedAlias(int code, HttpStatus expected, HttpStatus outdated) {
-    HttpStatus resolved = HttpStatus.valueOf(code);
-    assertThat(resolved)
-            .as("HttpStatus.valueOf(" + code + ")")
-            .isSameAs(expected)
-            .isNotEqualTo(outdated);
-    assertThat(outdated.isSameCodeAs(resolved))
-            .as("outdated isSameCodeAs(resolved)")
-            .isTrue();
-    assertThat(outdated.value())
-            .as("outdated value()")
-            .isEqualTo(resolved.value());
-  }
-
-  private static final Set<HttpStatus> DEPRECATED_CODES = codesWithAliases()
-          .stream()
-          .map(args -> (HttpStatus) args.get()[2])
-          .collect(Collectors.toUnmodifiableSet());
-
-  @SuppressWarnings("deprecation")
-  static List<Arguments> codesWithAliases() {
-    return List.of(
-            arguments(103, HttpStatus.EARLY_HINTS, HttpStatus.CHECKPOINT),
-            arguments(302, HttpStatus.FOUND, HttpStatus.MOVED_TEMPORARILY),
-            arguments(413, HttpStatus.PAYLOAD_TOO_LARGE, HttpStatus.REQUEST_ENTITY_TOO_LARGE),
-            arguments(414, HttpStatus.URI_TOO_LONG, HttpStatus.REQUEST_URI_TOO_LONG)
-    );
   }
 
 }
