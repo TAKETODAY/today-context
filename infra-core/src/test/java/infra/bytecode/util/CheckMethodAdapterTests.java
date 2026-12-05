@@ -431,18 +431,6 @@ class CheckMethodAdapterTests extends AsmTest implements Opcodes {
   }
 
   @Test
-  @SuppressWarnings("deprecation")
-  void testDeprecatedVisitMethodInsn_invalidOpcode() {
-    checkMethodAdapter.visitCode();
-
-    Executable visitMethodInsn = () -> checkMethodAdapter.visitMethodInsn(42, "o", "m", "()V");
-
-    Exception exception = assertThrows(IllegalArgumentException.class, visitMethodInsn);
-    assertEquals(
-            "Invalid combination of opcode and method: 42, VISIT_METHOD_INSN", exception.getMessage());
-  }
-
-  @Test
   void testVisitMethodInsn_invalidOpcode() {
     checkMethodAdapter.visitCode();
 

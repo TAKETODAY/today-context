@@ -90,93 +90,6 @@ class MethodVisitorTests extends AsmTest {
     assertTrue(exception.getMessage().contains("versions V1_5 or less must use F_NEW frames."));
   }
 
-  /** Tests the ASM4 visitMethodInsn on an ASM4 visitor. */
-  @Test
-  @SuppressWarnings("deprecation")
-  public void testDeprecatedVisitMethodInsn_asm4Visitor() {
-    StringWriter log = new StringWriter();
-    LogMethodVisitor logMethodVisitor = new LogMethodVisitor(log);
-    MethodVisitor methodVisitor = new MethodVisitor4(logMethodVisitor);
-
-    methodVisitor.visitMethodInsn(0, "C", "m", "()V");
-
-    assertEquals("LogMethodVisitor:m()V;", log.toString());
-  }
-
-  /** Tests the ASM4 visitMethodInsn on an ASM5 visitor. */
-  @Test
-  @SuppressWarnings("deprecation")
-  public void testDeprecatedVisitMethodInsn_asm5Visitor() {
-    StringWriter log = new StringWriter();
-    LogMethodVisitor logMethodVisitor = new LogMethodVisitor(log);
-    MethodVisitor methodVisitor = new MethodVisitor5(logMethodVisitor);
-
-    methodVisitor.visitMethodInsn(0, "C", "m", "()V");
-
-    assertEquals("LogMethodVisitor:m()V;", log.toString());
-  }
-
-  /** Tests the ASM4 visitMethodInsn on an ASM5 visitor which overrides the ASM5 method. */
-  @Test
-  @SuppressWarnings("deprecation")
-  public void testDeprecatedVisitMethodInsn_overridenAsm5Visitor() {
-    StringWriter log = new StringWriter();
-    LogMethodVisitor logMethodVisitor = new LogMethodVisitor(log);
-    MethodVisitor methodVisitor = new MethodVisitor5Override(logMethodVisitor, log);
-
-    methodVisitor.visitMethodInsn(0, "C", "m", "()V");
-
-    assertEquals("LogMethodVisitor:m5()V;MethodVisitor5:m()V;", log.toString());
-  }
-
-  /**
-   * Tests the ASM4 visitMethodInsn on an ASM4 visitor which overrides this method, and is a
-   * subclass of an ASM subclass of MethodVisitor.
-   */
-  @Test
-  @SuppressWarnings("deprecation")
-  public void testDeprecatedVisitMethodInsn_userTraceMethodVisitor4() {
-    StringWriter log = new StringWriter();
-    LogMethodVisitor logMethodVisitor = new LogMethodVisitor(log);
-    MethodVisitor methodVisitor = new UserTraceMethodVisitor4(logMethodVisitor, log);
-
-    methodVisitor.visitMethodInsn(0, "C", "m", "()V");
-
-    assertEquals(
-            "LogMethodVisitor:m()V;TraceMethodVisitor:m()V;UserTraceMethodVisitor4:m()V;",
-            log.toString());
-  }
-
-  /**
-   * Tests the ASM4 visitMethodInsn on an ASM5 visitor which overrides the ASM5 method, and is a
-   * subclass of an ASM subclass of MethodVisitor.
-   */
-  @Test
-  @SuppressWarnings("deprecation")
-  public void testDeprecatedVisitMethodInsn_userTraceMethodVisitor5() {
-    StringWriter log = new StringWriter();
-    LogMethodVisitor logMethodVisitor = new LogMethodVisitor(log);
-    MethodVisitor methodVisitor = new UserTraceMethodVisitor5(logMethodVisitor, log);
-
-    methodVisitor.visitMethodInsn(0, "C", "m", "()V");
-
-    assertEquals(
-            "LogMethodVisitor:m()V;TraceMethodVisitor:m()V;UserTraceMethodVisitor5:m()V;",
-            log.toString());
-  }
-
-  /** Tests the ASM5 visitMethodInsn on an ASM4 visitor, with isInterface set to false. */
-  @Test
-  public void testVisitMethodInsn_asm4Visitor_isNotInterface() {
-    StringWriter log = new StringWriter();
-    LogMethodVisitor logMethodVisitor = new LogMethodVisitor(log);
-    MethodVisitor methodVisitor = new MethodVisitor4(logMethodVisitor);
-
-    methodVisitor.visitMethodInsn(0, "C", "m", "()V", false);
-
-    assertEquals("LogMethodVisitor:m()V;", log.toString());
-  }
-
   /** Tests the ASM5 visitMethodInsn on an ASM5 visitor. */
   @Test
   public void testVisitMethodInsn_asm5Visitor() {
@@ -202,23 +115,6 @@ class MethodVisitorTests extends AsmTest {
   }
 
   /**
-   * Tests the ASM5 visitMethodInsn on an ASM4 visitor which overrides this method, and is a
-   * subclass of an ASM subclass of MethodVisitor.
-   */
-  @Test
-  public void testVisitMethodInsn_userTraceMethodVisitor4() {
-    StringWriter log = new StringWriter();
-    LogMethodVisitor logMethodVisitor = new LogMethodVisitor(log);
-    MethodVisitor methodVisitor = new UserTraceMethodVisitor4(logMethodVisitor, log);
-
-    methodVisitor.visitMethodInsn(0, "C", "m", "()V");
-
-    assertEquals(
-            "LogMethodVisitor:m()V;TraceMethodVisitor:m()V;UserTraceMethodVisitor4:m()V;",
-            log.toString());
-  }
-
-  /**
    * Tests the ASM5 visitMethodInsn on an ASM5 visitor which overrides this method, and is a
    * subclass of an ASM subclass of MethodVisitor.
    */
@@ -233,13 +129,6 @@ class MethodVisitorTests extends AsmTest {
     assertEquals(
             "LogMethodVisitor:m()V;TraceMethodVisitor:m()V;UserTraceMethodVisitor5:m()V;",
             log.toString());
-  }
-
-  /** An ASM4 {@link MethodVisitor} which does not override the ASM4 visitMethodInsn method. */
-  private static class MethodVisitor4 extends MethodVisitor {
-    MethodVisitor4(final MethodVisitor methodVisitor) {
-      super(methodVisitor);
-    }
   }
 
   /** An ASM5 {@link MethodVisitor} which does not override the ASM5 visitMethodInsn method. */
@@ -293,22 +182,6 @@ class MethodVisitorTests extends AsmTest {
             final boolean isInterface) {
       super.visitMethodInsn(opcodeAndSource, owner, name, descriptor, isInterface);
       log.append("TraceMethodVisitor:" + name + descriptor + ";");
-    }
-  }
-
-  /** A user subclass of {@link TraceMethodVisitor}, implemented for ASM4. */
-  private static class UserTraceMethodVisitor4 extends TraceMethodVisitor {
-
-    UserTraceMethodVisitor4(final MethodVisitor methodVisitor, final StringWriter log) {
-      super(methodVisitor, log);
-    }
-
-    @Override
-    @SuppressWarnings("deprecation")
-    public void visitMethodInsn(
-            final int opcode, final String owner, final String name, final String descriptor) {
-      super.visitMethodInsn(opcode, owner, name, descriptor);
-      log.append("UserTraceMethodVisitor4:" + name + descriptor + ";");
     }
   }
 

@@ -376,20 +376,6 @@ public class MethodVisitor {
    * Type#getInternalName()}).
    * @param name the method's name.
    * @param descriptor the method's descriptor (see {@link Type}).
-   */
-  public void visitMethodInsn(final int opcode, final String owner, final String name, final String descriptor) {
-    visitMethodInsn(opcode, owner, name, descriptor, opcode == Opcodes.INVOKEINTERFACE);
-  }
-
-  /**
-   * Visits a method instruction. A method instruction is an instruction that invokes a method.
-   *
-   * @param opcode the opcode of the type instruction to be visited. This opcode is either
-   * INVOKEVIRTUAL, INVOKESPECIAL, INVOKESTATIC or INVOKEINTERFACE.
-   * @param owner the internal name of the method's owner class (see {@link
-   * Type#getInternalName()}).
-   * @param name the method's name.
-   * @param descriptor the method's descriptor (see {@link Type}).
    * @param isInterface if the method's owner class is an interface.
    */
   public void visitMethodInsn(final int opcode, final String owner,

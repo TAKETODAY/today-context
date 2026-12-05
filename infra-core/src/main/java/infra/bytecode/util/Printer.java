@@ -953,26 +953,6 @@ public abstract class Printer {
    * Type#getInternalName()}).
    * @param name the method's name.
    * @param descriptor the method's descriptor (see {@link Type}).
-   * @deprecated use {@link #visitMethodInsn(int, String, String, String, boolean)} instead.
-   */
-  @Deprecated
-  public void visitMethodInsn(
-          final int opcode, final String owner, final String name, final String descriptor) {
-    // This method was abstract before ASM5, and was therefore always overridden (without any
-    // call to 'super'). Thus, at this point we necessarily have api >= ASM5, and we must then
-    // redirect the method call to the ASM5 visitMethodInsn() method.
-    visitMethodInsn(opcode, owner, name, descriptor, opcode == Opcodes.INVOKEINTERFACE);
-  }
-
-  /**
-   * Method instruction. See {@link MethodVisitor#visitMethodInsn}.
-   *
-   * @param opcode the opcode of the type instruction to be visited. This opcode is either
-   * INVOKEVIRTUAL, INVOKESPECIAL, INVOKESTATIC or INVOKEINTERFACE.
-   * @param owner the internal name of the method's owner class (see {@link
-   * Type#getInternalName()}).
-   * @param name the method's name.
-   * @param descriptor the method's descriptor (see {@link Type}).
    * @param isInterface if the method's owner class is an interface.
    */
   public void visitMethodInsn(

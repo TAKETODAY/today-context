@@ -124,17 +124,6 @@ public class InstructionAdapterTests extends AsmTest {
   }
 
   @Test
-  @SuppressWarnings("deprecation")
-  public void testDeprecatedVisitMethodInsn_illegalArgument() {
-    InstructionAdapter instructionAdapter = new InstructionAdapter(new MethodNode());
-
-    Executable visitMethodInsn =
-            () -> instructionAdapter.visitMethodInsn(Opcodes.GETFIELD, "pkg/Class", "name", "I");
-
-    assertThrows(IllegalArgumentException.class, visitMethodInsn);
-  }
-
-  @Test
   public void testVisitMethodInsn_illegalArgument() {
     InstructionAdapter instructionAdapter = new InstructionAdapter(new MethodNode());
 

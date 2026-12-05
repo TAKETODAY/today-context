@@ -1459,17 +1459,6 @@ public class Textifier extends Printer {
    * Appends a string representation of the given handle to {@link #stringBuilder}.
    *
    * @param handle a handle.
-   * @deprecated use {@link #appendHandle(Handle, String)} instead.
-   */
-  @Deprecated(forRemoval = false)
-  protected void appendHandle(final Handle handle) {
-    appendHandle(handle, tab3);
-  }
-
-  /**
-   * Appends a string representation of the given handle to {@link #stringBuilder}.
-   *
-   * @param handle a handle.
    * @param afterComment this is the prefix of the line after the handle kind.
    */
   protected void appendHandle(final Handle handle, final String afterComment) {
