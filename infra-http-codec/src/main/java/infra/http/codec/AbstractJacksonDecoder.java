@@ -35,8 +35,7 @@ import infra.core.codec.Hints;
 import infra.core.io.buffer.DataBuffer;
 import infra.core.io.buffer.DataBufferLimitException;
 import infra.core.io.buffer.DataBufferUtils;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
+import infra.http.reactive.ReactiveHttpInputMessage;
 import infra.util.Assert;
 import infra.util.LogFormatUtils;
 import infra.util.MimeType;
@@ -267,7 +266,7 @@ public abstract class AbstractJacksonDecoder<T extends ObjectMapper> extends Jac
 
   @Override
   public Map<String, Object> getDecodeHints(ResolvableType actualType, ResolvableType elementType,
-          ServerHttpRequest request, ServerHttpResponse response) {
+          ReactiveHttpInputMessage message) {
 
     return getHints(actualType);
   }

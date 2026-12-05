@@ -31,7 +31,6 @@ import infra.core.ResolvableType;
 import infra.core.codec.Hints;
 import infra.core.codec.ResourceDecoder;
 import infra.core.codec.ResourceEncoder;
-import infra.core.codec.ResourceRegionEncoder;
 import infra.core.io.InputStreamResource;
 import infra.core.io.Resource;
 import infra.core.io.ResourceRegion;
@@ -39,16 +38,11 @@ import infra.core.io.buffer.DataBuffer;
 import infra.core.io.buffer.DataBufferFactory;
 import infra.http.HttpHeaders;
 import infra.http.HttpLogging;
-import infra.http.HttpRange;
-import infra.http.HttpStatus;
 import infra.http.MediaType;
 import infra.http.MediaTypeFactory;
 import infra.http.reactive.ReactiveHttpOutputMessage;
 import infra.http.reactive.ZeroCopyHttpOutputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.logging.Logger;
-import infra.util.MimeTypeUtils;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
@@ -75,13 +69,9 @@ public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
 
   private static final Logger logger = HttpLogging.forLogName(ResourceHttpMessageWriter.class);
 
-  private static final ResolvableType REGION_TYPE = ResolvableType.forClass(ResourceRegion.class);
-
   private final ResourceEncoder encoder;
 
   private final List<MediaType> mediaTypes;
-
-  private final ResourceRegionEncoder regionEncoder;
 
   public ResourceHttpMessageWriter() {
     this(ResourceEncoder.DEFAULT_BUFFER_SIZE);
@@ -89,7 +79,6 @@ public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
 
   public ResourceHttpMessageWriter(int bufferSize) {
     this.encoder = new ResourceEncoder(bufferSize);
-    this.regionEncoder = new ResourceRegionEncoder(bufferSize);
     this.mediaTypes = MediaType.asMediaTypes(this.encoder.getEncodableMimeTypes());
   }
 
@@ -144,11 +133,6 @@ public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
       HttpHeaders headers = message.getHeaders();
       MediaType resourceMediaType = getResourceMediaType(contentType, resource, hints);
       headers.setContentType(resourceMediaType);
-      if (message instanceof ServerHttpResponse) {
-        // server side
-        headers.setOrRemove(HttpHeaders.ACCEPT_RANGES, "bytes");
-      }
-
       if (headers.contains(HttpHeaders.CONTENT_LENGTH)) {
         return Mono.empty();
       }
@@ -160,7 +144,7 @@ public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
     });
   }
 
-  private static MediaType getResourceMediaType(@Nullable MediaType mediaType, Resource resource, Map<String, Object> hints) {
+  protected static MediaType getResourceMediaType(@Nullable MediaType mediaType, Resource resource, Map<String, Object> hints) {
     if (mediaType != null && mediaType.isConcrete() && !mediaType.equals(MediaType.APPLICATION_OCTET_STREAM)) {
       return mediaType;
     }
@@ -172,7 +156,7 @@ public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
     return mediaType;
   }
 
-  private static Mono<Long> lengthOf(Resource resource) {
+  protected static Mono<Long> lengthOf(Resource resource) {
     // Don't consume InputStream...
     if (InputStreamResource.class != resource.getClass()) {
       return Mono.fromCallable(resource::contentLength)
@@ -185,7 +169,7 @@ public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
     }
   }
 
-  private static @Nullable Mono<Void> zeroCopy(Resource resource,
+  protected static @Nullable Mono<Void> zeroCopy(Resource resource,
           @Nullable ResourceRegion region, ReactiveHttpOutputMessage message, Map<String, Object> hints) {
 
     if (message instanceof ZeroCopyHttpOutputMessage zchom && resource.isFile()) {
@@ -204,85 +188,6 @@ public class ResourceHttpMessageWriter implements HttpMessageWriter<Resource> {
       }
     }
     return null;
-  }
-
-  // Server-side only: single Resource or sub-regions...
-
-  @Override
-  public Mono<Void> write(Publisher<? extends Resource> inputStream, @Nullable ResolvableType actualType,
-          ResolvableType elementType, @Nullable MediaType mediaType, ServerHttpRequest request,
-          ServerHttpResponse response, Map<String, Object> hints) {
-
-    HttpHeaders headers = response.getHeaders();
-    headers.setOrRemove(HttpHeaders.ACCEPT_RANGES, "bytes");
-
-    List<HttpRange> ranges;
-    try {
-      ranges = HttpRange.resolveRanges(request.getHeaders(), response.getHeaders());
-    }
-    catch (IllegalArgumentException ex) {
-      return handleInvalidRange(response);
-    }
-
-    return Mono.from(inputStream).flatMap(resource -> {
-      if (ranges.isEmpty()) {
-        return writeResource(resource, elementType, mediaType, response, hints);
-      }
-      response.setStatusCode(HttpStatus.PARTIAL_CONTENT);
-      List<ResourceRegion> regions;
-      try {
-        regions = HttpRange.toResourceRegions(ranges, resource);
-      }
-      catch (IllegalArgumentException ex) {
-        return handleInvalidRange(response);
-      }
-      MediaType resourceMediaType = getResourceMediaType(mediaType, resource, hints);
-      if (regions.size() == 1) {
-        ResourceRegion region = regions.get(0);
-        headers.setContentType(resourceMediaType);
-        return lengthOf(resource)
-                .flatMap(contentLength -> {
-                  long start = region.getPosition();
-                  long end = start + region.getCount() - 1;
-                  end = Math.min(end, contentLength - 1);
-                  headers.add("Content-Range", "bytes " + start + '-' + end + '/' + contentLength);
-                  headers.setContentLength(end - start + 1);
-                  return Mono.empty();
-                })
-                .then(writeSingleRegion(region, response, hints));
-      }
-      else {
-        String boundary = MimeTypeUtils.generateMultipartBoundaryString();
-        MediaType multipartType = MediaType.parseMediaType("multipart/byteranges;boundary=" + boundary);
-        headers.setContentType(multipartType);
-        Map<String, Object> allHints = Hints.merge(hints, ResourceRegionEncoder.BOUNDARY_STRING_HINT, boundary);
-        return encodeAndWriteRegions(Flux.fromIterable(regions), resourceMediaType, response, allHints);
-      }
-    });
-  }
-
-  private static Mono<Void> handleInvalidRange(ServerHttpResponse response) {
-    response.setStatusCode(HttpStatus.REQUESTED_RANGE_NOT_SATISFIABLE);
-    return response.setComplete();
-  }
-
-  private Mono<Void> writeSingleRegion(ResourceRegion region, ReactiveHttpOutputMessage message, Map<String, Object> hints) {
-    Mono<Void> result = zeroCopy(region.getResource(), region, message, hints);
-    if (result != null) {
-      return result;
-    }
-    Publisher<? extends ResourceRegion> input = Mono.just(region);
-    MediaType mediaType = message.getHeaders().getContentType();
-    return encodeAndWriteRegions(input, mediaType, message, hints);
-  }
-
-  private Mono<Void> encodeAndWriteRegions(Publisher<? extends ResourceRegion> publisher,
-          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message, Map<String, Object> hints) {
-
-    Flux<DataBuffer> body = this.regionEncoder.encode(publisher, message.bufferFactory(), REGION_TYPE, mediaType, hints)
-            .subscribeOn(Schedulers.boundedElastic());
-
-    return message.writeWith(body);
   }
 
 }

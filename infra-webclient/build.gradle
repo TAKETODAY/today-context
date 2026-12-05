@@ -1,14 +1,12 @@
 description = "Reactive Web Client (WebClient) infrastructure"
 
 dependencies {
-  api(project(":infra-http-reactive"))
+  api(project(":infra-http-reactive-client"))
   api(project(":infra-http-codec"))
   api(project(":infra-web-core"))
-  api("io.projectreactor:reactor-core")
 
   optional(project(":infra-beans"))
   optional(project(":infra-context"))
-  optional(project(":infra-http-client"))
   optional("io.projectreactor.netty:reactor-netty-http")
 
   annotationProcessor(project(":infra-build:infra-configuration-processor"))
@@ -17,7 +15,7 @@ dependencies {
   testImplementation(project(":infra-app"))
   testImplementation(project(":infra-test"))
   testImplementation(testFixtures(project(":infra-core")))
-  testImplementation(testFixtures(project(":infra-http-reactive")))
+  testImplementation(testFixtures(project(":infra-http-reactive-client")))
   testImplementation(testFixtures(project(":infra-web")))
   testImplementation("tools.jackson.core:jackson-databind")
   testImplementation("com.squareup.okhttp3:mockwebserver")

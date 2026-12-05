@@ -33,10 +33,8 @@ import infra.http.HttpHeaders;
 import infra.http.HttpLogging;
 import infra.http.MediaType;
 import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
-import infra.util.Assert;
 import infra.logging.Logger;
+import infra.util.Assert;
 import infra.util.StringUtils;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -202,17 +200,14 @@ public class EncoderHttpMessageWriter<T> implements HttpMessageWriter<T> {
     return true;
   }
 
-  // Server side only...
-
   @Override
-  public Mono<Void> write(Publisher<? extends T> inputStream, ResolvableType actualType,
-          ResolvableType elementType, @Nullable MediaType mediaType, ServerHttpRequest request,
-          ServerHttpResponse response, Map<String, Object> hints) {
+  public Mono<Void> write(Publisher<? extends T> inputStream, ResolvableType actualType, ResolvableType elementType,
+          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message, Map<String, Object> hints) {
 
     Map<String, Object> allHints = Hints.merge(
-            hints, getWriteHints(actualType, elementType, mediaType, request, response));
+            hints, getWriteHints(actualType, elementType, mediaType, message));
 
-    return write(inputStream, elementType, mediaType, response, allHints);
+    return write(inputStream, elementType, mediaType, message, allHints);
   }
 
   /**
@@ -221,10 +216,10 @@ public class EncoderHttpMessageWriter<T> implements HttpMessageWriter<T> {
    * the encoder if it is an instance of {@link HttpMessageEncoder}.
    */
   protected Map<String, Object> getWriteHints(ResolvableType streamType, ResolvableType elementType,
-          @Nullable MediaType mediaType, ServerHttpRequest request, ServerHttpResponse response) {
+          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message) {
 
     if (this.encoder instanceof HttpMessageEncoder<?> encoder) {
-      return encoder.getEncodeHints(streamType, elementType, mediaType, request, response);
+      return encoder.getEncodeHints(streamType, elementType, mediaType, message);
     }
     return Hints.none();
   }

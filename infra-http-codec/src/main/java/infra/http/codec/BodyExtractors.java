@@ -31,8 +31,6 @@ import infra.core.io.buffer.DataBuffer;
 import infra.http.MediaType;
 import infra.http.codec.multipart.Part;
 import infra.http.reactive.ReactiveHttpInputMessage;
-import infra.http.reactive.client.ClientHttpResponse;
-import infra.http.reactive.server.ServerHttpRequest;
 import infra.util.MultiValueMap;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -142,8 +140,7 @@ public abstract class BodyExtractors {
    *
    * @return {@code BodyExtractor} for multipart data
    */
-  // Parameterized for server-side use
-  public static BodyExtractor<Mono<MultiValueMap<String, Part>>, ServerHttpRequest> toMultipartData() {
+  public static <M extends ReactiveHttpInputMessage> BodyExtractor<Mono<MultiValueMap<String, Part>>, M> toMultipartData() {
     return (serverRequest, context) -> {
       ResolvableType elementType = MULTIPART_DATA_TYPE;
       MediaType mediaType = MediaType.MULTIPART_FORM_DATA;
@@ -157,8 +154,7 @@ public abstract class BodyExtractors {
    *
    * @return {@code BodyExtractor} for multipart request parts
    */
-  // Parameterized for server-side use
-  public static BodyExtractor<Flux<Part>, ServerHttpRequest> toParts() {
+  public static <M extends ReactiveHttpInputMessage> BodyExtractor<Flux<Part>, M> toParts() {
     return (serverRequest, context) -> {
       ResolvableType elementType = PART_TYPE;
       MediaType mediaType = MediaType.MULTIPART_FORM_DATA;
@@ -207,17 +203,13 @@ public abstract class BodyExtractors {
   private static <T> Mono<T> readToMono(ReactiveHttpInputMessage message, BodyExtractor.Context context,
           ResolvableType type, HttpMessageReader<T> reader) {
 
-    return context.serverResponse()
-            .map(response -> reader.readMono(type, type, (ServerHttpRequest) message, response, context.hints()))
-            .orElseGet(() -> reader.readMono(type, message, context.hints()));
+    return reader.readMono(type, message, context.hints());
   }
 
   private static <T> Flux<T> readToFlux(ReactiveHttpInputMessage message, BodyExtractor.Context context,
           ResolvableType type, HttpMessageReader<T> reader) {
 
-    return context.serverResponse()
-            .map(response -> reader.read(type, type, (ServerHttpRequest) message, response, context.hints()))
-            .orElseGet(() -> reader.read(type, message, context.hints()));
+    return reader.read(type, message, context.hints());
   }
 
   private static <T> Flux<T> unsupportedErrorHandler(ReactiveHttpInputMessage message, UnsupportedMediaTypeException ex) {
@@ -231,8 +223,7 @@ public abstract class BodyExtractors {
       });
     }
     else {
-      result = message instanceof ClientHttpResponse ?
-              consumeAndCancel(message).thenMany(Flux.error(ex)) : Flux.error(ex);
+      result = message.discardBody().thenMany(Flux.error(ex));
     }
     return result;
   }
@@ -254,20 +245,11 @@ public abstract class BodyExtractors {
   }
 
   private static <T> Supplier<Flux<T>> skipBodyAsFlux(ReactiveHttpInputMessage message) {
-    return message instanceof ClientHttpResponse ?
-            () -> consumeAndCancel(message).thenMany(Mono.empty()) : Flux::empty;
+    return () -> message.discardBody().thenMany(Flux.empty());
   }
 
   private static <T> Supplier<Mono<T>> skipBodyAsMono(ReactiveHttpInputMessage message) {
-    return message instanceof ClientHttpResponse ?
-            () -> consumeAndCancel(message).then(Mono.empty()) : Mono::empty;
-  }
-
-  private static Flux<DataBuffer> consumeAndCancel(ReactiveHttpInputMessage message) {
-    return message.getBody().takeWhile(buffer -> {
-      buffer.release();
-      return false;
-    });
+    return () -> message.discardBody().then(Mono.empty());
   }
 
 }

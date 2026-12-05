@@ -37,8 +37,6 @@ import infra.http.MediaType;
 import infra.http.ServerSentEvent;
 import infra.http.SseUtils;
 import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.logging.Logger;
 import infra.util.Assert;
 import reactor.core.publisher.Flux;
@@ -171,19 +169,19 @@ public class ServerSentEventHttpMessageWriter implements HttpMessageWriter<Objec
 
   @Override
   public Mono<Void> write(Publisher<?> input, ResolvableType actualType, ResolvableType elementType,
-          @Nullable MediaType mediaType, ServerHttpRequest request, ServerHttpResponse response, Map<String, Object> hints) {
+          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message, Map<String, Object> hints) {
 
     Map<String, Object> allHints = Hints.merge(hints,
-            getEncodeHints(actualType, elementType, mediaType, request, response));
+            getEncodeHints(actualType, elementType, mediaType, message));
 
-    return write(input, elementType, mediaType, response, allHints);
+    return write(input, elementType, mediaType, message, allHints);
   }
 
   private Map<String, Object> getEncodeHints(ResolvableType actualType, ResolvableType elementType,
-          @Nullable MediaType mediaType, ServerHttpRequest request, ServerHttpResponse response) {
+          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message) {
 
     if (this.encoder instanceof HttpMessageEncoder<?> httpMessageEncoder) {
-      return httpMessageEncoder.getEncodeHints(actualType, elementType, mediaType, request, response);
+      return httpMessageEncoder.getEncodeHints(actualType, elementType, mediaType, message);
     }
     return Hints.none();
   }

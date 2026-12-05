@@ -90,7 +90,7 @@ class JacksonHttpMessageCodecTests {
     var decoder = new DecoderHttpMessageReader<>(new JacksonJsonDecoder());
     var invalid = ResolvableType.forMethodParameter(getClass().getDeclaredMethod("invalidView", Document.class), 0);
     assertThatIllegalArgumentException().isThrownBy(() ->
-            decoder.readMono(invalid, DOCUMENT, jsonRequest("{}"), this.response, Map.of()))
+            decoder.readMono(invalid, DOCUMENT, jsonRequest("{}"), Map.of()))
             .withMessageContaining("@JsonView");
   }
 
@@ -123,9 +123,9 @@ class JacksonHttpMessageCodecTests {
     MockServerHttpRequest request = jsonRequest(json);
     Document expected = new Document("sample", null);
 
-    StepVerifier.create(reader.readMono(actualType, DOCUMENT, request, this.response, Map.of()))
+    StepVerifier.create(reader.readMono(actualType, DOCUMENT, request, Map.of()))
             .expectNext(expected).expectComplete().verify(TIMEOUT);
-    StepVerifier.create(reader.read(actualType, DOCUMENT, jsonRequest("[" + json + "]"), this.response, Map.of())
+    StepVerifier.create(reader.read(actualType, DOCUMENT, jsonRequest("[" + json + "]"), Map.of())
                     .contextWrite(context -> context.put("request-id", "sample")))
             .expectNext(expected).expectComplete().verify(TIMEOUT);
   }
@@ -136,7 +136,7 @@ class JacksonHttpMessageCodecTests {
     var writer = new EncoderHttpMessageWriter<>(new JacksonJsonEncoder());
 
     StepVerifier.create(writer.write(Flux.just(new Document("example", "private")), actualType, DOCUMENT,
-                    MediaType.APPLICATION_JSON, jsonRequest(""), this.response, Map.of()))
+                    MediaType.APPLICATION_JSON, this.response, Map.of()))
             .expectComplete().verify(TIMEOUT);
 
     assertThat(this.response.getBodyAsString().block(TIMEOUT)).isEqualTo("[{\"displayName\":\"example\"}]");
@@ -180,7 +180,7 @@ class JacksonHttpMessageCodecTests {
     var reader = new DecoderHttpMessageReader<>(StringDecoder.allMimeTypes());
     var string = ResolvableType.forClass(String.class);
     var request = MockServerHttpRequest.post("/").body("alpha\nbeta\n");
-    StepVerifier.create(reader.read(string, string, request, this.response, Map.of()))
+    StepVerifier.create(reader.read(string, string, request, Map.of()))
             .expectNext("alpha", "beta").expectComplete().verify(TIMEOUT);
   }
 

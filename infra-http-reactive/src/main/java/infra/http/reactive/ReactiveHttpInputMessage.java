@@ -23,6 +23,7 @@ import org.reactivestreams.Publisher;
 import infra.core.io.buffer.DataBuffer;
 import infra.http.HttpMessage;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 /**
  * An "reactive" HTTP input message that exposes the input as {@link Publisher}.
@@ -42,5 +43,13 @@ public interface ReactiveHttpInputMessage extends HttpMessage {
    * @return the body content publisher
    */
   Flux<DataBuffer> getBody();
+
+  /**
+   * Abandon an unread body when the transport requires explicit cleanup.
+   * By default, leave the body unsubscribed.
+   */
+  default Mono<Void> discardBody() {
+    return Mono.empty();
+  }
 
 }

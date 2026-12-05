@@ -25,8 +25,6 @@ import infra.core.codec.Hints;
 import infra.core.codec.ResourceDecoder;
 import infra.core.io.Resource;
 import infra.http.reactive.ReactiveHttpInputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.util.StringUtils;
 
 /**
@@ -54,13 +52,6 @@ public class ResourceHttpMessageReader extends DecoderHttpMessageReader<Resource
     return StringUtils.hasText(filename)
             ? Hints.from(ResourceDecoder.FILENAME_HINT, filename)
             : Hints.none();
-  }
-
-  @Override
-  protected Map<String, Object> getReadHints(ResolvableType actualType,
-          ResolvableType elementType, ServerHttpRequest request, ServerHttpResponse response) {
-
-    return getReadHints(elementType, request);
   }
 
 }

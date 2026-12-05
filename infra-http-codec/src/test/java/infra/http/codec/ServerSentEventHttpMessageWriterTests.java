@@ -34,7 +34,6 @@ import infra.core.testfixture.io.buffer.AbstractDataBufferAllocatingTests;
 import infra.http.MediaType;
 import infra.http.ServerSentEvent;
 import infra.http.codec.json.JacksonJsonEncoder;
-import infra.web.testfixture.http.server.reactive.MockServerHttpRequest;
 import infra.web.testfixture.http.server.reactive.MockServerHttpResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -68,7 +67,7 @@ class ServerSentEventHttpMessageWriterTests extends AbstractDataBufferAllocating
     assertThat(writer.getWritableMediaTypes()).containsExactly(MediaType.TEXT_EVENT_STREAM);
 
     StepVerifier.create(writer.write(Mono.just(ServerSentEvent.builder().comment("heartbeat").build()), type, type,
-                    null, MockServerHttpRequest.get("/").build(), response, HINTS))
+                    null, response, HINTS))
             .expectComplete().verify(Duration.ofSeconds(5));
     assertThat(response.getBodyAsString().block(Duration.ofSeconds(5))).isEqualTo(":heartbeat\n\n");
   }

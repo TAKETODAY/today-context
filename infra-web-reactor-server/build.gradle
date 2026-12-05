@@ -1,7 +1,7 @@
 description = "Infra application reactor netty integration"
 
 dependencies {
-  api project(":infra-http-reactive")
+  api project(":infra-http-reactive-server")
   api project(":infra-web-server")
   api 'io.projectreactor.netty:reactor-netty-http'
 
@@ -18,4 +18,5 @@ dependencies {
   testImplementation project(":infra-webmvc-mock")
 
   testImplementation(testFixtures(project(":infra-web-server")))
+  testImplementation(testFixtures(project(":infra-http-reactive-server")))
 }

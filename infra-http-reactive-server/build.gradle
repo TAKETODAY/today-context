@@ -1,0 +1,20 @@
+apply plugin: "java-test-fixtures"
+
+description = "Reactive HTTP server abstractions"
+
+dependencies {
+  api(project(":infra-http-reactive"))
+  api(project(":infra-http-server"))
+  implementation(project(":infra-web-core"))
+  optional(project(":infra-http-codec"))
+
+  testImplementation(project(":infra-test-support"))
+  testImplementation("io.projectreactor:reactor-test")
+  testImplementation("tools.jackson.core:jackson-databind")
+  testImplementation("io.netty:netty-codec-http")
+  testImplementation("io.projectreactor.netty:reactor-netty-core")
+
+  testFixturesApi(testFixtures(project(":infra-core")))
+  testFixturesApi(testFixtures(project(":infra-http")))
+  testFixturesApi(project(":infra-web-core"))
+}

@@ -29,8 +29,6 @@ import java.util.Map;
 import infra.core.ResolvableType;
 import infra.http.MediaType;
 import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import reactor.core.publisher.Mono;
 
 /**
@@ -96,7 +94,7 @@ public interface HttpMessageWriter<T> {
           @Nullable MediaType mediaType, ReactiveHttpOutputMessage message, Map<String, Object> hints);
 
   /**
-   * Server-side only alternative to
+   * Alternative to
    * {@link #write(Publisher, ResolvableType, MediaType, ReactiveHttpOutputMessage, Map)}
    * with additional context available.
    *
@@ -106,14 +104,13 @@ public interface HttpMessageWriter<T> {
    * @param elementType the type of Objects in the input stream
    * @param mediaType the content type to use (possibly {@code null} indicating
    * the default content type of the writer should be used)
-   * @param request the current request
-   * @param response the current response
+   * @param message the message to write to
    * @return a {@link Mono} that indicates completion of writing or error
    */
   default Mono<Void> write(Publisher<? extends T> inputStream, ResolvableType actualType, ResolvableType elementType,
-          @Nullable MediaType mediaType, ServerHttpRequest request, ServerHttpResponse response, Map<String, Object> hints) {
+          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message, Map<String, Object> hints) {
 
-    return write(inputStream, elementType, mediaType, response, hints);
+    return write(inputStream, elementType, mediaType, message, hints);
   }
 
 }

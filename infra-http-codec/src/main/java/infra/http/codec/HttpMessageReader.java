@@ -28,8 +28,6 @@ import infra.core.MethodParameter;
 import infra.core.ResolvableType;
 import infra.http.MediaType;
 import infra.http.reactive.ReactiveHttpInputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -68,7 +66,7 @@ public interface HttpMessageReader<T> {
    * @return the list of media types supported for the given class
    */
   default List<MediaType> getReadableMediaTypes(ResolvableType elementType) {
-    return (canRead(elementType, null) ? getReadableMediaTypes() : Collections.emptyList());
+    return canRead(elementType, null) ? getReadableMediaTypes() : Collections.emptyList();
   }
 
   /**
@@ -103,7 +101,7 @@ public interface HttpMessageReader<T> {
   Mono<T> readMono(ResolvableType elementType, ReactiveHttpInputMessage message, Map<String, Object> hints);
 
   /**
-   * Server-side only alternative to
+   * Alternative to
    * {@link #read(ResolvableType, ReactiveHttpInputMessage, Map)}
    * with additional context available.
    *
@@ -111,19 +109,18 @@ public interface HttpMessageReader<T> {
    * for annotated controllers, the {@link MethodParameter} can be accessed
    * via {@link ResolvableType#getSource()}.
    * @param elementType the type of Objects in the output stream
-   * @param request the current request
-   * @param response the current response
+   * @param message the message to read from
    * @param hints additional information about how to read the body
    * @return the decoded stream of elements
    */
   default Flux<T> read(ResolvableType actualType, ResolvableType elementType,
-          ServerHttpRequest request, ServerHttpResponse response, Map<String, Object> hints) {
+          ReactiveHttpInputMessage message, Map<String, Object> hints) {
 
-    return read(elementType, request, hints);
+    return read(elementType, message, hints);
   }
 
   /**
-   * Server-side only alternative to
+   * Alternative to
    * {@link #readMono(ResolvableType, ReactiveHttpInputMessage, Map)}
    * with additional, context available.
    *
@@ -131,15 +128,14 @@ public interface HttpMessageReader<T> {
    * for annotated controllers, the {@link MethodParameter} can be accessed
    * via {@link ResolvableType#getSource()}.
    * @param elementType the type of Objects in the output stream
-   * @param request the current request
-   * @param response the current response
+   * @param message the message to read from
    * @param hints additional information about how to read the body
    * @return the decoded stream of elements
    */
-  default Mono<T> readMono(ResolvableType actualType, ResolvableType elementType, ServerHttpRequest request,
-          ServerHttpResponse response, Map<String, Object> hints) {
+  default Mono<T> readMono(ResolvableType actualType, ResolvableType elementType,
+          ReactiveHttpInputMessage message, Map<String, Object> hints) {
 
-    return readMono(elementType, request, hints);
+    return readMono(elementType, message, hints);
   }
 
 }

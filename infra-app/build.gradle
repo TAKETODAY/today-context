@@ -10,7 +10,6 @@ dependencies {
   optional project(':infra-aop')
   optional project(':infra-web')
   optional project(':infra-instrument')
-  optional project(":infra-http-reactive")
 
   annotationProcessor(project(":infra-build:infra-configuration-processor"))
   annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
@@ -28,6 +27,7 @@ dependencies {
   optional 'org.crac:crac'
 
   testImplementation(project(":infra-aop"))
+  testImplementation(project(":infra-http-reactive-client"))
   testImplementation(project(":infra-beans"))
   testImplementation(project(":infra-context"))
   testImplementation(project(":infra-core"))

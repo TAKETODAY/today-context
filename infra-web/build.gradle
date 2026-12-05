@@ -13,7 +13,6 @@ dependencies {
   api(project(":infra-web-core"))
 
   optional(project(":infra-aop"))
-  optional(project(":infra-http-reactive"))
   optional(project(":infra-oxm"))
   optional("org.apache.groovy:groovy-templates")
   optional('io.micrometer:context-propagation')
@@ -88,7 +87,7 @@ dependencies {
   testImplementation(testFixtures(project(":infra-context")))
   testImplementation(testFixtures(project(":infra-http")))
   testImplementation(testFixtures(project(":infra-webmvc")))
-  testImplementation(testFixtures(project(":infra-http-reactive")))
+  testImplementation(testFixtures(project(":infra-http-reactive-client")))
 
   testImplementation("org.mozilla:rhino")
   testImplementation("org.dom4j:dom4j") {
@@ -118,6 +117,5 @@ dependencies {
   testFixturesImplementation("com.google.code.findbugs:jsr305")
 
   testFixturesApi(testFixtures(project(":infra-http")))
-  testFixturesApi(project(":infra-http-reactive"))
   testFixturesImplementation("jakarta.xml.bind:jakarta.xml.bind-api")
 }

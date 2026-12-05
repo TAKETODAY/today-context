@@ -14,6 +14,8 @@ dependencies {
   optional(project(":infra-websocket"))
   optional(project(":infra-app"))
   optional(project(":infra-http-codec"))
+  optional(project(":infra-http-reactive-client"))
+  optional(project(":infra-http-reactive-server"))
   optional(project(":infra-http-converter"))
   optional(project(":infra-webclient"))
   optional(project(":infra-restclient"))
@@ -70,6 +72,7 @@ dependencies {
   optional 'org.apache.commons:commons-fileupload2-core'
 
   testFixturesImplementation(testFixtures(project(":infra-web")))
+  testFixturesApi(project(":infra-web-reactor-server"))
 
   testImplementation(project(":infra-core-test"))
   testImplementation(project(":infra-oxm"))

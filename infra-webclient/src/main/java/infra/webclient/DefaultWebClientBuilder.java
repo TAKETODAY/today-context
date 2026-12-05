@@ -63,7 +63,8 @@ final class DefaultWebClientBuilder implements WebClient.Builder {
 
   static {
     ClassLoader loader = DefaultWebClientBuilder.class.getClassLoader();
-    reactorClientPresent = ClassUtils.isPresent("reactor.netty.http.client.HttpClient", loader);
+    reactorClientPresent = ClassUtils.isPresent("reactor.netty.http.client.HttpClient", loader)
+            && ClassUtils.isPresent("infra.http.reactive.client.ReactorClientHttpConnector", loader);
     httpComponentsClientPresent = ClassUtils.isPresent("org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient", loader)
             && ClassUtils.isPresent("org.apache.hc.core5.reactive.ReactiveDataConsumer", loader);
   }

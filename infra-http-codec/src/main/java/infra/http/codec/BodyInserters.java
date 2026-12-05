@@ -40,8 +40,6 @@ import infra.http.MediaType;
 import infra.http.ServerSentEvent;
 import infra.http.codec.multipart.MultipartBodyBuilder;
 import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.reactive.client.ClientHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.util.Assert;
 import infra.util.LinkedMultiValueMap;
 import infra.util.MultiValueMap;
@@ -246,15 +244,14 @@ public abstract class BodyInserters {
    * @return the inserter to write a {@code ServerSentEvent} publisher
    * @see <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Server-Sent Events</a>
    */
-  // Parameterized for server-side use
-  public static <T, S extends Publisher<ServerSentEvent<T>>>
-  BodyInserter<S, ServerHttpResponse> fromServerSentEvents(S eventsPublisher) {
+  public static <T, S extends Publisher<ServerSentEvent<T>>, M extends ReactiveHttpOutputMessage>
+  BodyInserter<S, M> fromServerSentEvents(S eventsPublisher) {
     Assert.notNull(eventsPublisher, "'eventsPublisher' is required");
-    return (serverResponse, context) -> {
+    return (message, context) -> {
       ResolvableType elementType = SSE_TYPE;
       MediaType mediaType = MediaType.TEXT_EVENT_STREAM;
       HttpMessageWriter<ServerSentEvent<T>> writer = findWriter(context, elementType, mediaType);
-      return write(eventsPublisher, elementType, mediaType, serverResponse, context, writer);
+      return write(eventsPublisher, elementType, mediaType, message, context, writer);
     };
   }
 
@@ -454,12 +451,7 @@ public abstract class BodyInserters {
           @Nullable MediaType mediaType, ReactiveHttpOutputMessage message,
           BodyInserter.Context context, HttpMessageWriter<T> writer) {
 
-    return context.serverRequest()
-            .map(request -> {
-              ServerHttpResponse response = (ServerHttpResponse) message;
-              return writer.write(input, type, type, mediaType, request, response, context.hints());
-            })
-            .orElseGet(() -> writer.write(input, type, mediaType, message, context.hints()));
+    return context.write(writer, input, type, mediaType, message);
   }
 
   private static <T> HttpMessageWriter<T> findWriter(
@@ -485,9 +477,7 @@ public abstract class BodyInserters {
    *
    * @param <T> the value type
    */
-  public interface FormInserter<T> extends BodyInserter<MultiValueMap<String, T>, ClientHttpRequest> {
-
-    // FormInserter is parameterized to ClientHttpRequest (for client-side use only)
+  public interface FormInserter<T> extends BodyInserter<MultiValueMap<String, T>, ReactiveHttpOutputMessage> {
 
     /**
      * Adds the specified key-value pair to the form.
@@ -556,7 +546,7 @@ public abstract class BodyInserters {
     }
 
     @Override
-    public Mono<Void> insert(ClientHttpRequest outputMessage, Context context) {
+    public Mono<Void> insert(ReactiveHttpOutputMessage outputMessage, Context context) {
       HttpMessageWriter<MultiValueMap<String, String>> messageWriter =
               findWriter(context, FORM_DATA_TYPE, MediaType.APPLICATION_FORM_URLENCODED);
       return messageWriter.write(Mono.just(this.data), FORM_DATA_TYPE,
@@ -606,7 +596,7 @@ public abstract class BodyInserters {
     }
 
     @Override
-    public Mono<Void> insert(ClientHttpRequest outputMessage, Context context) {
+    public Mono<Void> insert(ReactiveHttpOutputMessage outputMessage, Context context) {
       HttpMessageWriter<MultiValueMap<String, HttpEntity<?>>> messageWriter =
               findWriter(context, MULTIPART_DATA_TYPE, MediaType.MULTIPART_FORM_DATA);
       MultiValueMap<String, HttpEntity<?>> body = this.builder.build();

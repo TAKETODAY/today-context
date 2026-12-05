@@ -36,8 +36,7 @@ import infra.core.codec.Hints;
 import infra.core.io.buffer.DataBuffer;
 import infra.core.io.buffer.DataBufferFactory;
 import infra.http.MediaType;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
+import infra.http.reactive.ReactiveHttpOutputMessage;
 import infra.util.Assert;
 import infra.util.CollectionUtils;
 import infra.util.LogFormatUtils;
@@ -399,7 +398,7 @@ public abstract class AbstractJacksonEncoder<T extends ObjectMapper> extends Jac
 
   @Override
   public Map<String, Object> getEncodeHints(@Nullable ResolvableType actualType, ResolvableType elementType,
-          @Nullable MediaType mediaType, ServerHttpRequest request, ServerHttpResponse response) {
+          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message) {
 
     return (actualType != null ? getHints(actualType) : Hints.none());
   }

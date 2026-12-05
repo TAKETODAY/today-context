@@ -23,8 +23,8 @@ import java.util.Map;
 
 import infra.core.ResolvableType;
 import infra.http.MediaType;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
+import infra.http.reactive.ReactiveHttpInputMessage;
+import infra.http.reactive.ReactiveHttpOutputMessage;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -37,19 +37,19 @@ class HttpMessageContractsTests {
 
   private final ResolvableType type = ResolvableType.forClass(String.class);
 
-  private final ServerHttpRequest request = mock(ServerHttpRequest.class);
+  private final ReactiveHttpInputMessage request = mock(ReactiveHttpInputMessage.class);
 
-  private final ServerHttpResponse response = mock(ServerHttpResponse.class);
+  private final ReactiveHttpOutputMessage response = mock(ReactiveHttpOutputMessage.class);
 
   @Test
   void encoderDefaultsToNoHints() {
     var encoder = mock(HttpMessageEncoder.class, CALLS_REAL_METHODS);
-    assertThat(encoder.getEncodeHints(type, type, MediaType.TEXT_PLAIN, request, response)).isEmpty();
+    assertThat(encoder.getEncodeHints(type, type, MediaType.TEXT_PLAIN, response)).isEmpty();
   }
 
   @Test
   @SuppressWarnings("unchecked")
-  void readerDefaultsFilterMediaTypesAndDelegateServerReads() {
+  void readerDefaultsFilterMediaTypesAndDelegateTypedReads() {
     HttpMessageReader<String> reader = mock(HttpMessageReader.class, CALLS_REAL_METHODS);
     given(reader.canRead(type, null)).willReturn(true);
     given(reader.getReadableMediaTypes()).willReturn(List.of(MediaType.TEXT_PLAIN));
@@ -60,13 +60,13 @@ class HttpMessageContractsTests {
     var mono = Mono.just("first");
     given(reader.read(type, request, hints)).willReturn(flux);
     given(reader.readMono(type, request, hints)).willReturn(mono);
-    assertThat(reader.read(type, type, request, response, hints)).isSameAs(flux);
-    assertThat(reader.readMono(type, type, request, response, hints)).isSameAs(mono);
+    assertThat(reader.read(type, type, request, hints)).isSameAs(flux);
+    assertThat(reader.readMono(type, type, request, hints)).isSameAs(mono);
   }
 
   @Test
   @SuppressWarnings("unchecked")
-  void writerDefaultsFilterMediaTypesAndDelegateServerWrites() {
+  void writerDefaultsFilterMediaTypesAndDelegateTypedWrites() {
     HttpMessageWriter<String> writer = mock(HttpMessageWriter.class, CALLS_REAL_METHODS);
     given(writer.canWrite(type, null)).willReturn(true);
     given(writer.getWritableMediaTypes()).willReturn(List.of(MediaType.TEXT_PLAIN));
@@ -76,6 +76,6 @@ class HttpMessageContractsTests {
     Map<String, Object> hints = Map.of("sample", "value");
     Mono<Void> completion = Mono.empty();
     given(writer.write(input, type, MediaType.TEXT_PLAIN, response, hints)).willReturn(completion);
-    assertThat(writer.write(input, type, type, MediaType.TEXT_PLAIN, request, response, hints)).isSameAs(completion);
+    assertThat(writer.write(input, type, type, MediaType.TEXT_PLAIN, response, hints)).isSameAs(completion);
   }
 }

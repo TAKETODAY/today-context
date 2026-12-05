@@ -23,8 +23,7 @@ import java.util.Map;
 
 import infra.core.ResolvableType;
 import infra.core.codec.Decoder;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
+import infra.http.reactive.ReactiveHttpInputMessage;
 
 /**
  * Extension of {@code Decoder} exposing extra methods relevant in the context
@@ -46,11 +45,10 @@ public interface HttpMessageDecoder<T> extends Decoder<T> {
    * i.e. providing access to method parameter annotations
    * @param elementType the element type within {@code Flux/Mono} that we're
    * trying to decode to
-   * @param request the current request
-   * @param response the current response
+   * @param message the message to read from
    * @return a Map with hints, possibly empty
    */
   Map<String, Object> getDecodeHints(ResolvableType actualType,
-          ResolvableType elementType, ServerHttpRequest request, ServerHttpResponse response);
+          ResolvableType elementType, ReactiveHttpInputMessage message);
 
 }

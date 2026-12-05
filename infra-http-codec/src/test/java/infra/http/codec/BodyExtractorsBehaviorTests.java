@@ -20,12 +20,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import infra.core.io.buffer.DataBuffer;
 import infra.http.HttpStatus;
 import infra.http.reactive.ReactiveHttpInputMessage;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.web.testfixture.http.client.reactive.MockClientHttpResponse;
 import infra.web.testfixture.http.server.reactive.MockServerHttpRequest;
 import reactor.core.publisher.Flux;
@@ -79,11 +77,6 @@ class BodyExtractorsBehaviorTests {
       @Override
       public List<HttpMessageReader<?>> messageReaders() {
         return List.of();
-      }
-
-      @Override
-      public Optional<ServerHttpResponse> serverResponse() {
-        return Optional.empty();
       }
 
       @Override

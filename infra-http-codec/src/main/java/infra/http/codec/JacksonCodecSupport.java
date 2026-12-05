@@ -40,10 +40,9 @@ import infra.core.codec.Hints;
 import infra.http.HttpLogging;
 import infra.http.MediaType;
 import infra.http.ProblemDetail;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
-import infra.util.Assert;
+import infra.http.reactive.ReactiveHttpInputMessage;
 import infra.logging.Logger;
+import infra.util.Assert;
 import infra.util.CollectionUtils;
 import infra.util.MimeType;
 import tools.jackson.databind.JacksonModule;
@@ -75,8 +74,8 @@ public abstract class JacksonCodecSupport<T extends ObjectMapper> {
 
   /**
    * The key for the hint to access the actual ResolvableType passed into
-   * {@link infra.http.codec.HttpMessageReader#read(ResolvableType, ResolvableType, ServerHttpRequest, ServerHttpResponse, Map)}
-   * (server-side only). Currently set when the method argument has generics because
+   * {@link HttpMessageReader#read(ResolvableType, ResolvableType, ReactiveHttpInputMessage, Map)}.
+   * Currently set when the method argument has generics because
    * in case of reactive types, use of {@code ResolvableType.getGeneric()} means no
    * MethodParameter source and no knowledge of the containing class.
    */

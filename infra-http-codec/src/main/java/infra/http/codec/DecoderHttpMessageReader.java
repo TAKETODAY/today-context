@@ -31,8 +31,6 @@ import infra.http.HttpLogging;
 import infra.http.HttpMessage;
 import infra.http.MediaType;
 import infra.http.reactive.ReactiveHttpInputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.util.Assert;
 import infra.logging.Logger;
 import reactor.core.publisher.Flux;
@@ -133,26 +131,24 @@ public class DecoderHttpMessageReader<T> implements HttpMessageReader<T> {
     return Hints.none();
   }
 
-  // Server-side only...
-
   @Override
   public Flux<T> read(ResolvableType actualType, ResolvableType elementType,
-          ServerHttpRequest request, ServerHttpResponse response, Map<String, Object> hints) {
+          ReactiveHttpInputMessage message, Map<String, Object> hints) {
 
     Map<String, Object> allHints = Hints.merge(
-            hints, getReadHints(actualType, elementType, request, response));
+            hints, getReadHints(actualType, elementType, message));
 
-    return read(elementType, request, allHints);
+    return read(elementType, message, allHints);
   }
 
   @Override
   public Mono<T> readMono(ResolvableType actualType, ResolvableType elementType,
-          ServerHttpRequest request, ServerHttpResponse response, Map<String, Object> hints) {
+          ReactiveHttpInputMessage message, Map<String, Object> hints) {
 
     Map<String, Object> allHints = Hints.merge(
-            hints, getReadHints(actualType, elementType, request, response));
+            hints, getReadHints(actualType, elementType, message));
 
-    return readMono(elementType, request, allHints);
+    return readMono(elementType, message, allHints);
   }
 
   /**
@@ -161,10 +157,10 @@ public class DecoderHttpMessageReader<T> implements HttpMessageReader<T> {
    * the decoder if it is an instance of {@link HttpMessageDecoder}.
    */
   protected Map<String, Object> getReadHints(ResolvableType actualType,
-          ResolvableType elementType, ServerHttpRequest request, ServerHttpResponse response) {
+          ResolvableType elementType, ReactiveHttpInputMessage message) {
 
     if (this.decoder instanceof HttpMessageDecoder<?> decoder) {
-      return decoder.getDecodeHints(actualType, elementType, request, response);
+      return decoder.getDecodeHints(actualType, elementType, message);
     }
     return Hints.none();
   }

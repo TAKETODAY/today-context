@@ -26,7 +26,6 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.Consumer;
 
 import infra.core.ParameterizedTypeReference;
@@ -38,7 +37,6 @@ import infra.http.codec.BodyInserter;
 import infra.http.codec.BodyInserters;
 import infra.http.codec.HttpMessageWriter;
 import infra.http.reactive.client.ClientHttpRequest;
-import infra.http.reactive.server.ServerHttpRequest;
 import infra.util.Assert;
 import infra.util.CollectionUtils;
 import infra.util.LinkedMultiValueMap;
@@ -294,14 +292,10 @@ final class DefaultClientRequestBuilder implements ClientRequest.Builder {
       }
 
       return this.body.insert(request, new BodyInserter.Context() {
+
         @Override
         public List<HttpMessageWriter<?>> messageWriters() {
           return strategies.messageWriters();
-        }
-
-        @Override
-        public Optional<ServerHttpRequest> serverRequest() {
-          return Optional.empty();
         }
 
         @Override

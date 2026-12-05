@@ -31,7 +31,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import infra.core.ParameterizedTypeReference;
 import infra.core.codec.ByteBufferDecoder;
@@ -51,7 +50,6 @@ import infra.http.codec.multipart.MultipartHttpMessageReader;
 import infra.http.codec.multipart.Part;
 import infra.http.reactive.ReactiveHttpInputMessage;
 import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.util.MultiValueMap;
 import infra.web.testfixture.http.client.reactive.MockClientHttpResponse;
 import infra.web.testfixture.http.server.reactive.MockServerHttpRequest;
@@ -76,8 +74,6 @@ class BodyExtractorsTests {
 
   private Map<String, Object> hints;
 
-  private Optional<ServerHttpResponse> serverResponse = Optional.empty();
-
   @BeforeEach
   void createContext() {
     final List<HttpMessageReader<?>> messageReaders = new ArrayList<>();
@@ -95,11 +91,6 @@ class BodyExtractorsTests {
       @Override
       public List<HttpMessageReader<?>> messageReaders() {
         return messageReaders;
-      }
-
-      @Override
-      public Optional<ServerHttpResponse> serverResponse() {
-        return serverResponse;
       }
 
       @Override
@@ -282,11 +273,6 @@ class BodyExtractorsTests {
       @Override
       public List<HttpMessageReader<?>> messageReaders() {
         return Collections.emptyList();
-      }
-
-      @Override
-      public Optional<ServerHttpResponse> serverResponse() {
-        return Optional.empty();
       }
 
       @Override

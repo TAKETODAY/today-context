@@ -20,10 +20,8 @@ package infra.http.codec;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import infra.http.reactive.ReactiveHttpInputMessage;
-import infra.http.reactive.server.ServerHttpResponse;
 
 /**
  * A function that can extract data from a {@link ReactiveHttpInputMessage} body.
@@ -57,11 +55,6 @@ public interface BodyExtractor<T, M extends ReactiveHttpInputMessage> {
      * @return the stream of message readers
      */
     List<HttpMessageReader<?>> messageReaders();
-
-    /**
-     * Optionally return the {@link ServerHttpResponse}, if present.
-     */
-    Optional<ServerHttpResponse> serverResponse();
 
     /**
      * Return the map of hints to use to customize body extraction.

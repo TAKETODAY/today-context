@@ -43,6 +43,7 @@ import infra.http.HttpStatus;
 import infra.http.MediaType;
 import infra.http.reactive.ZeroCopyHttpOutputMessage;
 import infra.http.reactive.server.ServerHttpResponse;
+import infra.http.reactive.server.ServerResourceHttpMessageWriter;
 import infra.util.MimeType;
 import infra.util.StringUtils;
 import infra.web.testfixture.http.server.reactive.MockServerHttpRequest;
@@ -79,6 +80,8 @@ public class ResourceHttpMessageWriterTests {
 
   private final ResourceHttpMessageWriter writer = new ResourceHttpMessageWriter();
 
+  private final ServerResourceHttpMessageWriter serverWriter = new ServerResourceHttpMessageWriter();
+
   private final MockServerHttpResponse response = new MockServerHttpResponse();
 
   private final Mono<Resource> input = Mono.just(new ByteArrayResource(
@@ -101,7 +104,7 @@ public class ResourceHttpMessageWriterTests {
     given(response.getHeaders()).willReturn(headers);
     given(zeroCopyResponse.writeWith(path, position, count)).willReturn(Mono.empty());
 
-    StepVerifier.create(this.writer.write(Mono.just(resource), null, ResolvableType.forClass(Resource.class),
+    StepVerifier.create(this.serverWriter.write(Mono.just(resource), ResolvableType.forClass(Resource.class),
                     MediaType.APPLICATION_OCTET_STREAM, requestBuilder.build(), response, HINTS))
             .expectComplete().verify(Duration.ofSeconds(5));
 
@@ -224,7 +227,8 @@ public class ResourceHttpMessageWriterTests {
   }
 
   private void testWrite(MockServerHttpRequest request) {
-    Mono<Void> mono = this.writer.write(this.input, null, null, TEXT_PLAIN, request, this.response, HINTS);
+    Mono<Void> mono = this.serverWriter.write(this.input, ResolvableType.forClass(Resource.class), TEXT_PLAIN,
+            request, this.response, HINTS);
     StepVerifier.create(mono).expectComplete().verify();
   }
 

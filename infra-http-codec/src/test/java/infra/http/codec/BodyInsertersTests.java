@@ -30,11 +30,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import infra.core.ParameterizedTypeReference;
 import infra.core.codec.ByteBufferEncoder;
@@ -52,8 +50,8 @@ import infra.http.ServerSentEvent;
 import infra.http.codec.json.JacksonJsonEncoder;
 import infra.http.codec.multipart.MultipartHttpMessageWriter;
 import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.reactive.client.ClientHttpRequest;
-import infra.http.reactive.server.ServerHttpRequest;
+import infra.http.reactive.server.ServerBodyInserterContext;
+import infra.http.reactive.server.ServerResourceHttpMessageWriter;
 import infra.http.reactive.server.ServerHttpResponse;
 import infra.test.classpath.resources.WithResource;
 import infra.util.LinkedMultiValueMap;
@@ -99,11 +97,6 @@ class BodyInsertersTests {
       @Override
       public List<HttpMessageWriter<?>> messageWriters() {
         return messageWriters;
-      }
-
-      @Override
-      public Optional<ServerHttpRequest> serverRequest() {
-        return Optional.empty();
       }
 
       @Override
@@ -279,22 +272,8 @@ class BodyInsertersTests {
             .range(HttpRange.createByteRange(rangeStart))
             .build();
     MockServerHttpResponse response = new MockServerHttpResponse();
-    Mono<Void> result = inserter.insert(response, new BodyInserter.Context() {
-      @Override
-      public List<HttpMessageWriter<?>> messageWriters() {
-        return Collections.singletonList(new ResourceHttpMessageWriter());
-      }
-
-      @Override
-      public Optional<ServerHttpRequest> serverRequest() {
-        return Optional.of(request);
-      }
-
-      @Override
-      public Map<String, Object> hints() {
-        return hints;
-      }
-    });
+    Mono<Void> result = inserter.insert(response, new ServerBodyInserterContext(request,
+            List.of(new ServerResourceHttpMessageWriter()), hints));
     StepVerifier.create(result).expectComplete().verify();
 
     byte[] allBytes = Files.readAllBytes(body.getFile().toPath());
@@ -332,7 +311,7 @@ class BodyInsertersTests {
     body.add("name 2", "value 2+2");
     body.add("name 3", null);
 
-    BodyInserter<MultiValueMap<String, String>, ClientHttpRequest>
+    BodyInserter<MultiValueMap<String, String>, ReactiveHttpOutputMessage>
             inserter = infra.http.codec.BodyInserters.fromFormData(body);
 
     MockClientHttpRequest request = new MockClientHttpRequest(HttpMethod.GET, URI.create("https://example.com"));
@@ -353,7 +332,7 @@ class BodyInsertersTests {
 
   @Test
   void fromFormDataWith() {
-    BodyInserter<MultiValueMap<String, String>, ClientHttpRequest>
+    BodyInserter<MultiValueMap<String, String>, ReactiveHttpOutputMessage>
             inserter = infra.http.codec.BodyInserters.fromFormData("name 1", "value 1")
             .with("name 2", "value 2+1")
             .with("name 2", "value 2+2")

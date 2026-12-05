@@ -47,7 +47,6 @@ import infra.http.codec.BodyExtractors;
 import infra.http.codec.DecoderHttpMessageReader;
 import infra.http.codec.HttpMessageReader;
 import infra.http.reactive.client.ClientHttpResponse;
-import infra.http.reactive.server.ServerHttpResponse;
 import infra.lang.Constant;
 import infra.util.Assert;
 import infra.util.MimeType;
@@ -94,11 +93,6 @@ final class DefaultClientResponse implements ClientResponse {
       @Override
       public List<HttpMessageReader<?>> messageReaders() {
         return strategies.messageReaders();
-      }
-
-      @Override
-      public Optional<ServerHttpResponse> serverResponse() {
-        return Optional.empty();
       }
 
       @Override

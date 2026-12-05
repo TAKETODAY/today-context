@@ -1,0 +1,24 @@
+apply plugin: "java-test-fixtures"
+
+description = "Reactive HTTP clients and connectors"
+
+dependencies {
+  api(project(":infra-http-reactive"))
+  api(project(":infra-http-client"))
+
+  optional(project(":infra-context"))
+  optional("io.projectreactor.netty:reactor-netty-http")
+  optional("org.apache.httpcomponents.client5:httpclient5")
+  optional("org.apache.httpcomponents.core5:httpcore5-reactive")
+
+  annotationProcessor(project(":infra-build:infra-configuration-processor"))
+  annotationProcessor(project(":infra-build:infra-annotation-config-processor"))
+
+  testImplementation(project(":infra-app"))
+  testImplementation(project(":infra-test"))
+  testImplementation(project(":infra-test-support"))
+  testImplementation(project(":infra-webclient"))
+  testImplementation("io.projectreactor:reactor-test")
+  testImplementation(testFixtures(project(":infra-http-client")))
+  testFixturesApi(project(":infra-web-core"))
+}

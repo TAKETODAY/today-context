@@ -56,6 +56,8 @@ include 'infra-http-server'
 include 'infra-http-codec'
 include 'infra-http-service'
 include 'infra-http-reactive'
+include 'infra-http-reactive-client'
+include 'infra-http-reactive-server'
 include 'infra-http-converter'
 
 include 'infra-restclient'

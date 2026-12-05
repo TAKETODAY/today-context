@@ -354,6 +354,17 @@ parts.add("xmlPart", new HttpEntity<>(myBean, headers));
 `WebClient` 是一个非阻塞的响应式客户端，用于执行 HTTP 请求。
 它是在 5.0 中引入的，提供了 `RestTemplate` 的替代方案，支持同步、异步和流式场景。
 
+直接依赖 `infra-webclient` 即可使用 `WebClient.create()`。未引入可用的第三方连接器时，使用 JDK HTTP 客户端；
+响应式服务端和 JSON 编解码库不会随 `infra-webclient` 引入。需要 Reactor Netty、Jackson 和自动配置时，可以使用 `infra-starter-webclient`。
+
+原先直接依赖 `infra-http-reactive` 来使用 `ClientHttpConnector` 的项目，需改为依赖 `infra-http-reactive-client`。
+`infra-http-reactive` 仅提供两端共享的流式消息接口。
+
+服务端的 `HttpHandler` 和响应式请求、响应类型由 `infra-http-reactive-server` 提供；
+`ReactorHttpHandlerAdapter` 由 `infra-web-reactor-server` 提供。直接使用服务端正文编解码时，显式添加 `infra-http-codec`。
+原来调用 `ResourceHttpMessageWriter` 的服务端重载处理 `Range` 的代码，改用 `ServerResourceHttpMessageWriter`；
+通过 `BodyInserter` 写资源时，在 `ServerBodyInserterContext` 的 writer 列表中注册该 writer。
+
 `WebClient` 支持以下内容：
 
 * 非阻塞 I/O

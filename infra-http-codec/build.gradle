@@ -3,16 +3,12 @@ description = "HTTP Reactive Codec infrastructure"
 dependencies {
   api(project(":infra-http-reactive"))
 
-  optional(project(":infra-beans"))
   optional(project(":infra-context"))
 
-  optional("org.reactivestreams:reactive-streams")
-  optional("io.projectreactor.netty:reactor-netty-http")
-  optional("io.projectreactor:reactor-core")
+  optional("io.netty:netty-buffer")
   optional("tools.jackson.core:jackson-databind")
   optional("tools.jackson.dataformat:jackson-dataformat-smile")
   optional("tools.jackson.dataformat:jackson-dataformat-cbor")
-  optional("tools.jackson.dataformat:jackson-dataformat-smile")
   optional("tools.jackson.dataformat:jackson-dataformat-xml")
   optional("tools.jackson.dataformat:jackson-dataformat-yaml")
   optional("com.google.protobuf:protobuf-java-util")
@@ -31,9 +27,9 @@ dependencies {
   testImplementation("io.projectreactor:reactor-test")
   testImplementation("io.reactivex.rxjava3:rxjava")
   testImplementation testFixtures(project(":infra-http"))
-  testImplementation testFixtures(project(":infra-http-reactive"))
+  testImplementation testFixtures(project(":infra-http-reactive-client"))
+  testImplementation testFixtures(project(":infra-http-reactive-server"))
 
-  testImplementation(testFixtures(project(":infra-beans")))
   testImplementation(testFixtures(project(":infra-beans")))
 
   testImplementation("ch.qos.logback:logback-classic")

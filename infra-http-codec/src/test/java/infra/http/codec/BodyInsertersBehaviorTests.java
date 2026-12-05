@@ -25,13 +25,11 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.Executor;
 
 import infra.core.io.ByteArrayResource;
 import infra.core.io.buffer.DataBuffer;
 import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
 import infra.web.testfixture.http.server.reactive.MockServerHttpResponse;
 import reactor.core.publisher.Mono;
 
@@ -103,11 +101,6 @@ class BodyInsertersBehaviorTests {
       @Override
       public List<HttpMessageWriter<?>> messageWriters() {
         return List.of();
-      }
-
-      @Override
-      public Optional<ServerHttpRequest> serverRequest() {
-        return Optional.empty();
       }
 
       @Override

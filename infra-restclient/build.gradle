@@ -3,7 +3,6 @@ description = "Web Client (RestClient) infrastructure"
 dependencies {
   api(project(":infra-http"))
   api(project(":infra-http-client"))
-  api(project(":infra-http-client"))
   api(project(":infra-http-converter"))
   api(project(":infra-web-core"))
 
@@ -15,6 +14,7 @@ dependencies {
 
   testImplementation project(":infra-test")
   testImplementation project(':infra-test-support')
+  testImplementation(project(":infra-http-reactive-client"))
 
   testImplementation("org.apache.httpcomponents.client5:httpclient5")
   testImplementation("tools.jackson.core:jackson-databind")

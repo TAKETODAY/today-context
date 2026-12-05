@@ -18,12 +18,15 @@
 
 package infra.http.codec;
 
+import org.jspecify.annotations.Nullable;
+import org.reactivestreams.Publisher;
+
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
+import infra.core.ResolvableType;
+import infra.http.MediaType;
 import infra.http.reactive.ReactiveHttpOutputMessage;
-import infra.http.reactive.server.ServerHttpRequest;
 import reactor.core.publisher.Mono;
 
 /**
@@ -61,9 +64,12 @@ public interface BodyInserter<T, M extends ReactiveHttpOutputMessage> {
     List<HttpMessageWriter<?>> messageWriters();
 
     /**
-     * Optionally return the {@link ServerHttpRequest}, if present.
+     * Write the body with the selected writer.
      */
-    Optional<ServerHttpRequest> serverRequest();
+    default <T> Mono<Void> write(HttpMessageWriter<T> writer, Publisher<? extends T> body,
+            ResolvableType type, @Nullable MediaType mediaType, ReactiveHttpOutputMessage message) {
+      return writer.write(body, type, mediaType, message, hints());
+    }
 
     /**
      * Return the map of hints to use for response body conversion.

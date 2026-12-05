@@ -28,8 +28,7 @@ import infra.core.ResolvableType;
 import infra.core.codec.Encoder;
 import infra.core.codec.Hints;
 import infra.http.MediaType;
-import infra.http.reactive.server.ServerHttpRequest;
-import infra.http.reactive.server.ServerHttpResponse;
+import infra.http.reactive.ReactiveHttpOutputMessage;
 
 /**
  * Extension of {@code Encoder} exposing extra methods relevant in the context
@@ -49,20 +48,19 @@ public interface HttpMessageEncoder<T> extends Encoder<T> {
   List<MediaType> getStreamingMediaTypes();
 
   /**
-   * Get decoding hints based on the server request or annotations on the
-   * target controller method parameter.
+   * Get encoding hints based on the output message or source type annotations.
    *
    * @param actualType the actual source type to encode, possibly a reactive
    * wrapper and sourced from {@link Parameter},
    * i.e. providing access to method annotations.
    * @param elementType the element type within {@code Flux/Mono} that we're
    * trying to encode.
-   * @param request the current request
-   * @param response the current response
+   * @param mediaType the media type to write
+   * @param message the message to write to
    * @return a Map with hints, possibly empty
    */
   default Map<String, Object> getEncodeHints(ResolvableType actualType, ResolvableType elementType,
-          @Nullable MediaType mediaType, ServerHttpRequest request, ServerHttpResponse response) {
+          @Nullable MediaType mediaType, ReactiveHttpOutputMessage message) {
 
     return Hints.none();
   }

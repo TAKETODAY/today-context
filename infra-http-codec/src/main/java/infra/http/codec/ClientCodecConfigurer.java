@@ -19,6 +19,7 @@
 package infra.http.codec;
 
 import infra.core.codec.Decoder;
+import infra.http.codec.support.DefaultClientCodecConfigurer;
 
 /**
  * Extension of {@link CodecConfigurer} for HTTP message reader and writer
@@ -75,7 +76,7 @@ public interface ClientCodecConfigurer extends CodecConfigurer {
    * Static factory method for a {@code ClientCodecConfigurer}.
    */
   static ClientCodecConfigurer create() {
-    return CodecConfigurerFactory.create(ClientCodecConfigurer.class);
+    return new DefaultClientCodecConfigurer();
   }
 
   /**
