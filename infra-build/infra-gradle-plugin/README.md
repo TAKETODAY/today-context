@@ -1,6 +1,6 @@
-# TODAY Infrastructure Gradle Plugins
+# TODAY INFRA Gradle Plugins
 
-Gradle plugins for building and running TODAY Infrastructure applications.
+Gradle plugins for building and running TODAY INFRA applications.
 
 ## Plugin Portal IDs
 

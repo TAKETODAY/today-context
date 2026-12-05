@@ -8,7 +8,7 @@ antora:
     - require: '@today-tech/antora-extensions/root-component-extension'
       root_component_name: 'framework'
 site:
-  title: TODAY 框架文档手册
+  title: TODAY INFRA 框架文档手册
   keys:
     icp_number: '蜀ICP备17031147号-5'
     navbar_title: TODAY

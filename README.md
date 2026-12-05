@@ -1,4 +1,4 @@
-# TODAY Infrastructure
+# TODAY INFRA
 
 简体中文 | [English](README.en.md)
 
@@ -54,7 +54,7 @@
 
 ## 和 Spring 的关系
 
-TODAY Infrastructure 与 Spring 的关系可以概括为：**受其设计启发，研究其实现，并结合自身工程体系进行适配和演进。**
+TODAY INFRA 与 Spring 的关系可以概括为：**受其设计启发，研究其实现，并结合自身工程体系进行适配和演进。**
 
 - 一些模块的设计思想和部分实现来自对 Spring Framework、Spring Boot 源码的学习与重构；
 - 项目使用独立的包命名空间、模块坐标、应用启动模型和构建工具；
@@ -66,7 +66,7 @@ TODAY Infrastructure 与 Spring 的关系可以概括为：**受其设计启发�
 
 ### 向上游反馈问题
 
-在维护 TODAY Infrastructure、阅读和适配上游源码的过程中，我也发现过一些问题，并将其中一部分整理成 PR 反馈给上游。例如，以下 Spring Framework 改进已进入上游仓库：
+在维护 TODAY INFRA、阅读和适配上游源码的过程中，我也发现过一些问题，并将其中一部分整理成 PR 反馈给上游。例如，以下 Spring Framework 改进已进入上游仓库：
 
 - [补齐 DefaultErrorResponseBuilder 的 headers(Consumer) 实现 #33156](https://github.com/spring-projects/spring-framework/pull/33156)；
 - [优化 SpEL 的 InlineMap 和 InlineList #30251](https://github.com/spring-projects/spring-framework/pull/30251)；
@@ -82,13 +82,13 @@ TODAY Infrastructure 与 Spring 的关系可以概括为：**受其设计启发�
 
 ## 真实应用：TODAY BLOG
 
-[TODAY BLOG](https://github.com/TAKETODAY/today-blog) 是作者使用 TODAY Infrastructure 构建的开源博客应用，也是框架在真实业务中的实践案例。
+[TODAY BLOG](https://github.com/TAKETODAY/today-blog) 是作者使用 TODAY INFRA 构建的开源博客应用，也是框架在真实业务中的实践案例。
 
 | 项目     | 说明                                                                                                       |
 |----------|------------------------------------------------------------------------------------------------------------|
 | 在线网站 | [taketoday.cn](https://taketoday.cn)                                                                       |
 | 应用源码 | [TAKETODAY/today-blog](https://github.com/TAKETODAY/today-blog)                                            |
-| 后端     | Java + TODAY Infrastructure，源码见 [blog-api](https://github.com/TAKETODAY/today-blog/tree/main/blog-api) |
+| 后端     | Java + TODAY INFRA，源码见 [blog-api](https://github.com/TAKETODAY/today-blog/tree/main/blog-api) |
 | 前端     | PC 端使用 React，移动端使用 Vue，后台管理使用 React + Ant Design                                           |
 
 可以通过该项目了解框架如何用于业务工程：从后端依赖和应用配置，到接口实现及前后端协作。
@@ -386,7 +386,7 @@ Hello, TODAY!
 
 ## AI 辅助开发
 
-[TODAY Infrastructure Skill](https://github.com/today-tech/today-infra-skill) 是一个面向 AI 编码代理的 Agent Skill，按框架的真实 API 提供应用开发指引：
+[TODAY INFRA Skill](https://github.com/today-tech/today-infra-skill) 是一个面向 AI 编码代理的 Agent Skill，按框架的真实 API 提供应用开发指引：
 
 - 工程搭建、`@InfraApplication` 启动模型、`infra.application` Gradle 插件
 - 控制器与请求映射、参数绑定、异常处理、MVC 配置

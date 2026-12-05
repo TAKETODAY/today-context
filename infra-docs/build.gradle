@@ -73,9 +73,10 @@ tasks.named('antora') {
  * Produce Javadoc for all Infrastructure modules in "build/docs/javadoc"
  */
 tasks.register('api', Javadoc) {
+  def displayName = "TODAY INFRA"
   group = "documentation"
   description = "Generates aggregated Javadoc API documentation."
-  title = "${rootProject.description} ${version} API"
+  title = "${displayName} ${version} API"
 
   dependsOn {
     moduleProjects.collect {
@@ -94,8 +95,8 @@ tasks.register('api', Javadoc) {
     encoding = "UTF-8"
     memberLevel = JavadocMemberLevel.PROTECTED
     author = true
-    header = rootProject.description
-    overview = "infra-docs/api/overview.html"
+    header = displayName
+    overview = file('src/docs/api/overview.html').absolutePath
     splitIndex = true
     links(project.ext.javadocLinks)
     // Keep syntax validation enabled. Legacy references and warnings from external

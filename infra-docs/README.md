@@ -1,6 +1,6 @@
-# TODAY Infrastructure 文档
+# TODAY INFRA 文档
 
-本目录包含 TODAY Infrastructure 的参考文档及文档站点构建配置。
+本目录包含 TODAY INFRA 的参考文档及文档站点构建配置。
 
 在线参考手册位于 <https://today-infra.cn/docs>。本仓库的 `master` 更新后，[刷新工作流](../.github/workflows/refresh-docs.yml) 会通知 [`today-tech/today-infra.cn` 的 Pages 工作流](https://github.com/today-tech/today-infra.cn/blob/main/.github/workflows/pages.yml) 构建和发布文档，也可在官网仓库手动运行 Pages 工作流。[发版工作流](../.github/workflows/release.yml) 等待制品同步后会触发官网的版本归档工作流。
 

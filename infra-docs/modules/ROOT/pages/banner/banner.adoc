@@ -25,6 +25,6 @@ _  /    / /_/ / _  /_/ / _  ___ |_  /         __/ /   _  /|  /  _  __/    _  _, 
 /_/     \____/  /_____/  /_/  |_|/_/          /___/   /_/ |_/   /_/       /_/ |_|  /_/  |_|
 
 ${app.title} ${app.version}
-Powered by Today Infrastructure ${infra.version}
+Powered by TODAY INFRA ${infra.version}
 ----
 

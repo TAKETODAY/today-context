@@ -1,7 +1,7 @@
 [[getting-started.first-application]]
 = 开发第一个 Web 应用
 
-本教程使用 TODAY Infrastructure 和 Netty 构建一个 Web 应用。启动后，访问 `GET /` 即可收到 `Hello World!`。
+本教程使用 TODAY INFRA 和 Netty 构建一个 Web 应用。启动后，访问 `GET /` 即可收到 `Hello World!`。
 选择 Gradle 或 Maven 中的一种构建方式，两种方式使用同一份 Java 代码。
 
 [[getting-started.first-application.prerequisites]]

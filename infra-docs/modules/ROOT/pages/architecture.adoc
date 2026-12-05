@@ -1,7 +1,7 @@
 [[architecture]]
 = 系统架构
 
-本文档展示 TODAY Infrastructure 的整体模块架构与分层设计。
+本文档展示 TODAY INFRA 的整体模块架构与分层设计。
 
 [[architecture-diagram]]
 == 架构图

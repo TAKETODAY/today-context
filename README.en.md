@@ -1,4 +1,4 @@
-# TODAY Infrastructure
+# TODAY INFRA
 
 [简体中文](README.md) | English
 
@@ -14,7 +14,7 @@ A modular Java application framework with dependency injection, auto-configurati
 
 ## Overview
 
-TODAY Infrastructure began in 2017 as infrastructure for the author's personal blog and has evolved into a multi-module Java application framework. It adapts parts of Spring Framework and Spring Boot alongside its own implementations, and powers the author's website, [taketoday.cn](https://taketoday.cn).
+TODAY INFRA began in 2017 as infrastructure for the author's personal blog and has evolved into a multi-module Java application framework. It adapts parts of Spring Framework and Spring Boot alongside its own implementations, and powers the author's website, [taketoday.cn](https://taketoday.cn).
 
 The project is individually maintained, with a focus on framework design, source-code research and practical application development.
 
@@ -45,7 +45,7 @@ Choose application-oriented `infra-starter-*` modules or use lower-level `infra-
 
 ## Relationship with Spring
 
-TODAY Infrastructure studies, adapts and evolves designs and implementations from Spring Framework and Spring Boot within its own engineering structure.
+TODAY INFRA studies, adapts and evolves designs and implementations from Spring Framework and Spring Boot within its own engineering structure.
 
 - Parts of the implementation are ported and adapted from those projects.
 - The project has its own Java package namespace, artifact coordinates, application runtime and build tooling.
@@ -56,7 +56,7 @@ See [NOTICE](NOTICE) for attribution and third-party license information.
 
 ### Contributing back upstream
 
-While maintaining TODAY Infrastructure and studying and adapting upstream code, I have also found issues and submitted some of the fixes upstream. The following Spring Framework changes have been integrated into the upstream repository:
+While maintaining TODAY INFRA and studying and adapting upstream code, I have also found issues and submitted some of the fixes upstream. The following Spring Framework changes have been integrated into the upstream repository:
 
 - [Implement DefaultErrorResponseBuilder.headers(Consumer), #33156](https://github.com/spring-projects/spring-framework/pull/33156).
 - [Optimize InlineMap and InlineList in SpEL, #30251](https://github.com/spring-projects/spring-framework/pull/30251).
@@ -69,13 +69,13 @@ These contributions are part of the same learning process: understand an impleme
 
 ## Real-world application: TODAY BLOG
 
-[TODAY BLOG](https://github.com/TAKETODAY/today-blog) is an open-source blog application built by the author using TODAY Infrastructure.
+[TODAY BLOG](https://github.com/TAKETODAY/today-blog) is an open-source blog application built by the author using TODAY INFRA.
 
 | Resource | Details |
 |----------|---------|
 | Website | [taketoday.cn](https://taketoday.cn) |
 | Source | [TAKETODAY/today-blog](https://github.com/TAKETODAY/today-blog) |
-| Backend | Java + TODAY Infrastructure; see [blog-api](https://github.com/TAKETODAY/today-blog/tree/main/blog-api) |
+| Backend | Java + TODAY INFRA; see [blog-api](https://github.com/TAKETODAY/today-blog/tree/main/blog-api) |
 | Frontend | React for desktop, Vue for mobile, React + Ant Design for administration |
 
 Explore the application for examples of dependencies, configuration, HTTP endpoints and frontend/backend integration. Consult its [README](https://github.com/TAKETODAY/today-blog#readme) and source configuration before running it locally; external dependencies and application settings must be prepared.
@@ -177,7 +177,7 @@ Some documentation and contribution instructions are currently in Chinese.
 
 ## AI-assisted development
 
-[TODAY Infrastructure Skill](https://github.com/today-tech/today-infra-skill) is an Agent Skill for AI coding assistants that guides application development using the framework's real APIs:
+[TODAY INFRA Skill](https://github.com/today-tech/today-infra-skill) is an Agent Skill for AI coding assistants that guides application development using the framework's real APIs:
 
 - Project setup, the `@InfraApplication` bootstrap model, and the `infra.application` Gradle plugin
 - Controllers and request mapping, argument binding, exception handling, MVC configuration
@@ -295,7 +295,7 @@ For the author's detailed account and historical source-size snapshot, see the [
 
 ## License and acknowledgments
 
-TODAY Infrastructure is licensed under the [Apache License 2.0](LICENSE).
+TODAY INFRA is licensed under the [Apache License 2.0](LICENSE).
 
 The project benefits from the work of:
 

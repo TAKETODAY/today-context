@@ -57,7 +57,7 @@ public interface NamingPolicy {
   boolean equals(@Nullable Object o);
 
   /**
-   * Returns the standard naming policy used for TODAY Infrastructure.
+   * Returns the standard naming policy used for TODAY INFRA.
    *
    * @return the infrastructure naming policy instance
    */

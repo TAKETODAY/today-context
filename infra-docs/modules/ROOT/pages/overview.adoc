@@ -36,9 +36,8 @@ https://github.com/TAKETODAY/today-blog[today-blog]
 我个人很喜欢 `TODAY` 这个单词，从高中开始一直是我的网名。
 
 刚开始的时候每个模块都是一个单独的 Git 仓库，名称都是以 `today-` 开头，后来我发现不好维护所以将各个模块合并到了一个 Git 仓库，
-合并后叫 `today-framework`。后来我感觉这些模块合起来就是用来开发 应用的基础设施嘛，后面更名 `today-infrastructure`，
-简写 INFRA 或者 TODAY。因此本文档提到的 类似 `TODAY` `Infra` `TODAY INFRA` 的词的时候基本上都是指的本框架。代码里面的
-有的关键性代码取名也带有上面的字样。
+合并后叫 `today-framework`。后来这些模块逐渐发展为应用开发的基础设施，仓库也更名为 `today-infrastructure`。
+框架的正式名称是 TODAY Infrastructure，文档和界面统一展示为 TODAY INFRA。
 
 
 == 系统要求

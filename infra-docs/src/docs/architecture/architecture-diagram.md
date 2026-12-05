@@ -1,4 +1,4 @@
-# TODAY Infrastructure 架构图
+# TODAY INFRA 架构图
 
 > 版本: {infra-version} · 七层纵向分层架构
 

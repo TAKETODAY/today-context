@@ -1,6 +1,6 @@
 name: framework
 version: true
-title: TODAY 框架文档
+title: TODAY INFRA 框架文档
 nav:
   - modules/ROOT/nav-root.adoc
 
