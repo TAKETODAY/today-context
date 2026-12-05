@@ -129,15 +129,14 @@ public abstract class ResourceUtils {
       return new ClassPathResource(path.charAt(0) == PATH_SEPARATOR ? path.substring(1) : path);
     }
     try {
-      return getResource(new URL(location));
+      return resourceFromURL(new URL(location));
     }
     catch (MalformedURLException e) {
       return new ClassPathResource(location);
     }
   }
 
-  @Deprecated
-  public static Resource getResource(URL url) {
+  private static Resource resourceFromURL(URL url) {
     if (ResourceUtils.URL_PROTOCOL_FILE.equals(url.getProtocol())) {
       try {
         // URI decoding for special characters such as spaces.
